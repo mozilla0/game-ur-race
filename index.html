@@ -2,8 +2,8 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<title>Klausen-Kart</title>
-<meta name="claude:search" content="Klausen-Kart ist ein 3D-Kartrennen über fünf Schweizer Alpenpässe: Gotthard, Klausen, Susten, Furka und Oberalp. Zwei Spieler fahren im Splitscreen oder einer gegen den Computer, mit Drift, Items, Hupe, Musik, Verkehr, Kühen und Radarkästen. Realistische Berglandschaft mit Licht und Schatten, spielbar mit Gamepad, Tastatur oder Touch.">
+<title>Kehrenkönig</title>
+<meta name="claude:search" content="Kehrenkönig ist ein 3D-Kartrennen über fünf Schweizer Alpenpässe: Gotthard, Klausen, Susten, Furka und Oberalp. Zwei Spieler fahren im Splitscreen oder einer gegen den Computer, mit Drift, Items, Hupe, Musik, Verkehr, Kühen und Radarkästen. Realistische Berglandschaft mit Licht und Schatten, spielbar mit Gamepad, Tastatur oder Touch.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -69,7 +69,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
   <div><button data-t="drift">Drift</button><button data-t="item">Item</button><button data-t="hupe">Hupe</button></div>
 </div>
 <section class="tafel" id="menu">
-  <h1 id="titel">Klausen-Kart</h1>
+  <h1 id="titel">Kehrenkönig</h1>
   <p id="text"></p>
   <p class="hinweis" id="pads">Grafik wird geladen …</p>
   <div class="knoepfe">
@@ -176,7 +176,7 @@ const STRECKEN={
     bruecken:[[1115,-20]],tunnel:[[[430,133],[455,129]],[[1262,-19],[1285,-23]]],kuehe:[[330,130],[570,135],[1180,-20]],
     radar:[['Andermatt',null,82],['Tschamut',[1120,-21]],['Sedrun',null,'ziel']]}
 };
-const NAME='Klausen-Kart';
+const NAME='Kehrenkönig';
 let ST,HALB,RAND,N,S,TA,LAENGE,DS,OFFEN,VK,EIG,SEEN=[],MITTE,TUNNEL,BRUECKE,TREMOLA,ZIEL,ORT=[],HB,DORF,KREIS,BAHN,RADAR=[],EIS=null;
 const Q0=10000; // ab hier liegen die Punkte der Dorfumfahrung in denselben Listen
 const ix=i=>i>=9000?clamp(i,Q0,Q0+DORF.m-1):OFFEN?clamp(i,0,N-1):((i%N)+N)%N;

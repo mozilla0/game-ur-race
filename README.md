@@ -1,6 +1,6 @@
-# Klausen-Kart
+# Kehrenkönig
 
-3D-Kartrennen über fünf Urner Alpenpässe, für zwei Spieler im Splitscreen oder allein gegen den Computer. Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.
+3D-Kartrennen über fünf Alpenpässe, für zwei Spieler im Splitscreen oder allein gegen den Computer. Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.
 
 ## Starten
 
