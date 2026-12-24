@@ -1,6 +1,14 @@
-# Kehrenkönig
+<p align="center"><img src="bilder/logo.svg" alt="Kehrenkönig" width="560"></p>
 
-3D-Kartrennen über fünf Alpenpässe, für zwei Spieler im Splitscreen oder allein gegen den Computer. Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.
+<h1 align="center">Kehrenkönig</h1>
+
+<p align="center">3D-Kartrennen über fünf Alpenpässe, für zwei Spieler im Splitscreen oder allein gegen den Computer.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
+
+<p align="center"><img src="bilder/klausen.gif" alt="Überholmanöver neben dem Postauto am Klausenpass" width="640"></p>
+
+| Dorfumfahrung in Andermatt | Kopfsteinpflaster in der Tremola |
+|---|---|
+| ![Zwei Karts im Splitscreen in Andermatt](bilder/gotthard.gif) | ![Kart überholt einen Wohnwagen in der Tremola](bilder/tremola.gif) |
 
 ## Starten
 
@@ -18,6 +26,14 @@
 
 Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Kartendaten.
 
+### Bilder
+
+| | |
+|---|---|
+| **Splitscreen auf dem Urnerboden** ![Splitscreen](bilder/splitscreen.jpg) | **Gotthard: Barriere in Andermatt** ![Gotthard](bilder/gotthard.jpg) |
+| **Klausen: Urigen** ![Klausen](bilder/klausen.jpg) | **Susten: Steingletscher** ![Susten](bilder/susten.jpg) |
+| **Furka: vor dem Belvédère** ![Furka](bilder/furka.jpg) | **Oberalp: Leuchtturm** ![Oberalp](bilder/oberalp.jpg) |
+
 ## Steuerung
 
 | | Uristier | Murmeli | Controller |
@@ -34,7 +50,7 @@ Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
 ## Aufbau
 
-Das ganze Spiel steckt in `index.html`. Oberflächen, Motor, Geräusche und Musik werden im Browser berechnet, es gibt keine Bild- oder Audiodateien.
+Das ganze Spiel steckt in `index.html`. Oberflächen, Motor, Geräusche und Musik werden im Browser berechnet, das Spiel lädt keine Bild- oder Audiodateien. Der Ordner `bilder` ist nur für dieses README.
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
@@ -43,6 +59,8 @@ Das ganze Spiel steckt in `index.html`. Oberflächen, Motor, Geräusche und Musi
 - `NAME`: Name des Spiels im Menü
 
 Die Grafik hat drei Stufen und schaltet von selbst herunter, wenn das Gerät nicht nachkommt.
+
+Die Kontrollschilder im Spiel sind erfunden.
 
 ## Lizenz
 
