@@ -2,7 +2,7 @@
 
 <h1 align="center">Kehrenkönig</h1>
 
-<p align="center">3D-Kartrennen über fünf Alpenpässe, für bis zu vier Spieler im Splitscreen oder allein gegen den Computer. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
+<p align="center">3D-Kartrennen über fünf Alpenpässe, für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
 <p align="center"><img src="bilder/klausen.gif" alt="Überholmanöver neben dem Postauto am Klausenpass" width="640"></p>
 
@@ -28,6 +28,14 @@
 | Bergfuchs | Lenkung, Drift | neben der Strasse |
 
 Items: Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hinten liegt, bekommt eher Aufholhilfen.
+
+## Online spielen
+
+1. Im Menü auf **Online spielen** und **Raum eröffnen** klicken, dann den Link oder den Code verschicken.
+2. Wer den Link öffnet, ist im Raum. Bis zu vier Spieler, freie Karts fährt der Computer.
+3. Der Gastgeber wählt Strecke, Modus und Stärke und startet. Das geht für einzelne Rennen und für den Alpen-Cup.
+
+Jeder Computer rechnet sein eigenes Kart, die Lenkung reagiert deshalb ohne Verzögerung. Verbunden wird direkt über WebRTC, sonst über den gleichen Umweg wie beim Handy. Eine Pause gibt es online nicht. Das Spielfenster muss sichtbar bleiben, vor allem beim Gastgeber: Im Hintergrund bremst der Browser das Spiel.
 
 ## Handy als Controller
 
