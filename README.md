@@ -37,6 +37,10 @@ Items: Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hint
 
 Jeder Computer rechnet sein eigenes Kart, die Lenkung reagiert deshalb ohne Verzögerung. Verbunden wird direkt über WebRTC, sonst über den gleichen Umweg wie beim Handy. Eine Pause gibt es online nicht. Das Spielfenster muss sichtbar bleiben, vor allem beim Gastgeber: Im Hintergrund bremst der Browser das Spiel.
 
+## Verkehr
+
+In beide Richtungen sind Autos, Wohnwagengespanne, Postautos, Velos und Töffs unterwegs. Wer hupt, bekommt Platz. Dazu kommt ab und zu ein Polizeiauto mit Blaulicht entgegen oder überholt von hinten, dann heisst es Platz machen.
+
 ## Handy als Controller
 
 <img src="bilder/handy.jpg" alt="Steuerung auf dem Handy mit Lenkrad, Hupe, Turbo, Bremse und Drift" width="480">
@@ -71,7 +75,8 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 | **Gotthard: Barriere in Andermatt** ![Gotthard](bilder/gotthard.jpg) | **Klausen: Urigen** ![Klausen](bilder/klausen.jpg) |
 | **Susten: Steingletscher** ![Susten](bilder/susten.jpg) | **Oberalp: Leuchtturm** ![Oberalp](bilder/oberalp.jpg) |
 | **Furka: vor dem Belvédère** ![Furka](bilder/furka.jpg) | **Siegerehrung im Alpen-Cup** ![Siegerehrung](bilder/cup.jpg) |
-| **Gegenverkehr am Susten** ![Gegenverkehr](bilder/gegenverkehr.jpg) | |
+| **Gegenverkehr am Susten** ![Gegenverkehr](bilder/gegenverkehr.jpg) | **Polizei im Einsatz** ![Polizei](bilder/polizei.jpg) |
+| **Windräder auf dem Gotthardpass** ![Windpark](bilder/windpark.jpg) | |
 | **Nebel für alle vor dir** ![Nebel](bilder/nebel.jpg) | **Zeitfahren mit Geist** ![Geist](bilder/geist.jpg) |
 
 ## Steuerung
