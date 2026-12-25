@@ -87,7 +87,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
     <div class="wahl" role="group" aria-label="Strecke"><button id="s-gotthard" class="zwei">Gotthard</button><button id="s-klausen" class="zwei">Klausen</button><button id="s-susten" class="zwei">Susten</button><button id="s-furka" class="zwei">Furka</button><button id="s-oberalp" class="zwei">Oberalp</button></div>
     <button id="weiter" class="zwei" hidden>Weiterfahren</button>
     <div class="reihe"><button id="zwei">2 Spieler</button><button id="drei">3 Spieler</button><button id="vier">4 Spieler</button></div>
-    <button id="solo" class="zwei">Gegen den Computer</button>
+    <button id="solo" class="zwei">Allein gegen den Computer</button>
     <button id="handyan" class="zwei" aria-expanded="false" aria-controls="handy">Handy als Controller</button>
     <div id="handy" hidden><div id="qr"></div><div><span id="handytext" role="status"></span><ul id="handys"></ul></div></div>
     <div class="reihe"><button id="ton" class="zwei">Ton: ein</button><button id="musik" class="zwei">Musik: ein</button><button id="grafik" class="zwei">Grafik: hoch</button></div>
@@ -582,7 +582,7 @@ function bewegeBahn(dt){
   if(modus==='rennen'&&blink&&t<10.8&&(B.klang-=dt)<=0){B.klang=.46;const l=hoerbar(B.x,B.z,95);if(l>.01)klang('bahn',null,A,undefined,l)}
   if(modus==='rennen'&&t>2.2&&t-dt<=2.2){const l=hoerbar(B.x,B.z,170);if(l>.01)klang('zughorn',null,A,undefined,l)}
 }
-const hoerbar=(x,z,w)=>Math.max(...karts.filter(k=>!k.ki||!solo).map(k=>clamp(1-Math.hypot(k.x-x,k.z-z)/w,0,1)**2));
+const hoerbar=(x,z,w)=>Math.max(0,...karts.filter(k=>!k.ki||!solo).map(k=>clamp(1-Math.hypot(k.x-x,k.z-z)/w,0,1)**2));
 function baueRadar(){
   const m=v=>Math.round(v/DS),T50=bildMat(160,160,q=>{kreis(q,80,80,78,'#d8232a');kreis(q,80,80,58,'#fff');q.fillStyle='#17150f';q.font='900 74px Arial,sans-serif';q.textAlign='center';q.fillText('50',80,107)});
   const TW=bildMat(384,300,q=>{q.fillStyle='#fff';q.fillRect(0,0,384,300);q.strokeStyle='#d8232a';q.lineWidth=16;q.strokeRect(8,8,368,284);q.fillStyle='#17150f';q.fillRect(112,62,150,92);q.fillRect(150,42,54,30);kreis(q,187,108,32,'#fff');kreis(q,187,108,20,'#17150f');q.beginPath();for(let k=0;k<3;k++){q.moveTo(284,78+k*30);q.lineTo(330,64+k*44)}q.lineWidth=9;q.stroke();q.font='900 72px "Arial Narrow",Arial,sans-serif';q.textAlign='center';q.fillText('RADAR',192,250,330)});
@@ -792,8 +792,8 @@ function handyDa(c){
 function handyKart(h){const f=FAHRER[handy.indexOf(h)];h.stand='';if(h.c.open)h.c.send({t:'da',name:f.name,farbe:f.farbe,karts:FAHRER.map(f=>[f.name,f.farbe]),strecken:Object.keys(STRECKEN).map(n=>[n,$('s-'+n).textContent])});handyZeigen()}
 function handyAuf(h,nr){if(handy[nr])return;handy[handy.indexOf(h)]=null;handy[nr]=h;handyKart(h)}
 function handyWeg(h){
-  const nr=handy.indexOf(h);if(nr<0)return;const dabei=handyFuer(karts[0])===h||nr<karts.length;handy[nr]=null;h.c.close();handyZeigen();
-  if(modus==='rennen'&&!angehalten&&dabei&&!(solo&&handy.some(Boolean))){pause();$('text').textContent=`Das Handy von ${FAHRER[nr].name} ist nicht mehr verbunden.`}
+  const nr=handy.indexOf(h);if(nr<0)return;const dabei=solo?handyFuer(karts[0])===h:nr<karts.length;handy[nr]=null;h.c.close();handyZeigen();
+  if(modus==='rennen'&&!angehalten&&dabei){pause();$('text').textContent=`Das Handy von ${FAHRER[nr].name} ist nicht mehr verbunden.`}
 }
 function handyDaten(h,m){
   if(!m||typeof m!=='object')return;h.neu=true;
@@ -801,13 +801,13 @@ function handyDaten(h,m){
   const imMenu=!$('menu').hidden;
   if(m.k==='pause'&&modus==='rennen'&&!angehalten)pause();
   else if(m.k==='weiter'&&imMenu&&angehalten)weiter();
-  else if(m.k==='los'&&imMenu&&[1,2,3,4].includes(m.v))los(m.v);
+  else if(m.k==='los'&&imMenu&&[1,2,3,4].includes(m.v))los(m.v,h);
   else if(m.k==='kart'&&imMenu&&!angehalten&&[0,1,2,3].includes(m.v))handyAuf(h,m.v);
   else if(m.k==='strecke'&&imMenu&&Object.hasOwn(STRECKEN,m.v))waehle(m.v);
 }
 setInterval(()=>handy.forEach((h,nr)=>{ // Stand ans Handy melden und stille Verbindungen lösen
   if(!h)return;h.leer=h.neu?0:h.leer+1;h.neu=false;if(h.leer>3)h.e=[0,0,0,0,0,0];if(h.leer>50)return handyWeg(h);
-  const k=solo&&modus==='rennen'?karts[0]:ALLE[nr],dabei=modus!=='rennen'||karts.includes(k),km=Math.round(Math.abs(k.v)*3.6/2)*2;
+  const k=solo&&modus==='rennen'?karts[0]:ALLE[nr],dabei=modus!=='rennen'||(solo?handyFuer(k)===h:karts.includes(k)),km=Math.round(Math.abs(k.v)*3.6/2)*2;
   const s={t:'s',m:modus!=='rennen'?'menu':angehalten?'pause':dabei?'rennen':'zu',b:handy.map(h=>+!!h),s:Object.keys(STRECKEN).find(n=>STRECKEN[n]===ST),ti:$('titel').hidden?'':$('titel').textContent,
     i:k.item||'',p:dabei?platz(k):0,v:km,z:+k.h.t.classList.contains('schnell'),l:k.lad>F.stufe2?2:k.lad>F.stufe1?1:0},j=JSON.stringify(s);
   if((j!==h.stand||++h.ruhe>=10)&&h.c.open){h.stand=j;h.ruhe=0;try{h.c.send(s)}catch(e){}}
@@ -1155,7 +1155,8 @@ function zeichne(){
 }
 
 /* ===== Ablauf ===== */
-function los(n){ // Anzahl Menschen: 1 fährt gegen den Computer, 2 bis 4 im Splitscreen
+function los(n,h){ // Anzahl Menschen: 1 fährt gegen den Computer, 2 bis 4 im Splitscreen. h: Handy, das gestartet hat
+  if(n===1&&(h=h||handy.find(Boolean))&&handy[0]!==h){const a=handy[0],i=handy.indexOf(h);handy[0]=h;handy[i]=a;handyKart(h);if(a)handyKart(a)} // allein fährt man den Uristier
   const s=n===1;besetze(Math.max(2,n));baueKarte();
   if(!s)handy.forEach((h,i)=>{const f=handy.indexOf(null);if(h&&i>=n&&f>=0&&f<n)handyAuf(h,f)});
   solo=s;touchAn=s&&matchMedia('(pointer:coarse)').matches&&!pads().length&&!handy.some(Boolean);modus='rennen';angehalten=false;tonStart();

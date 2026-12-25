@@ -19,7 +19,7 @@
 <img src="bilder/handy.jpg" alt="Steuerung auf dem Handy mit Lenkrad, Hupe, Turbo, Bremse und Drift" width="480">
 
 1. Im Menü auf **Handy als Controller** klicken und den QR-Code mit dem Handy scannen. Bis zu vier Handys gehen gleichzeitig.
-2. Kart wählen und losfahren. Strecke, Start und Pause lassen sich auch vom Handy aus bedienen.
+2. Kart wählen und losfahren, zu mehreren oder mit **Allein gegen den Computer**. Allein fährt das Handy, das startet, immer den Uristier. Strecke, Start und Pause lassen sich auch vom Handy aus bedienen.
 3. Gelenkt wird mit dem Daumen oder durch Neigen, Gas gibt das Handy automatisch oder per Taste.
 
 Eine Website kann ein Handy nicht als Bluetooth-Controller anmelden, deshalb läuft die Verbindung über WebRTC. Am besten sind Handy und Computer im gleichen WLAN; Gäste-WLANs blockieren das oft.
