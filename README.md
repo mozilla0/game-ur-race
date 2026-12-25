@@ -14,19 +14,34 @@
 
 `index.html` im Browser öffnen. Es braucht keine Installation, aber eine Internetverbindung: Three.js und die Schriften werden online geladen.
 
+## Modi
+
+- **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen.
+- **Alpen-Cup:** alle fünf Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung.
+- **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Pass wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
+
+| Fahrer | Stärke | Schwäche |
+|---|---|---|
+| Uristier | Höchsttempo | Antritt, Lenkung |
+| Murmeli | Antritt | leicht weniger Tempo |
+| Steinbock | neben der Strasse und am Berg | leicht weniger Tempo |
+| Bergfuchs | Lenkung, Drift | neben der Strasse |
+
+Items: Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hinten liegt, bekommt eher Aufholhilfen.
+
 ## Handy als Controller
 
 <img src="bilder/handy.jpg" alt="Steuerung auf dem Handy mit Lenkrad, Hupe, Turbo, Bremse und Drift" width="480">
 
 1. Im Menü auf **Handy als Controller** klicken und den QR-Code mit dem Handy scannen. Bis zu vier Handys gehen gleichzeitig.
-2. Kart wählen und losfahren, zu mehreren oder mit **Allein gegen den Computer**. Allein fährt das Handy, das startet, immer den Uristier. Strecke, Start und Pause lassen sich auch vom Handy aus bedienen.
+2. Kart wählen und losfahren, zu mehreren oder mit **Allein gegen den Computer**. Allein fährt das Handy, das startet. Strecke, Start und Pause lassen sich auch vom Handy aus bedienen.
 3. Gelenkt wird mit dem Daumen oder durch Neigen, Gas gibt das Handy automatisch oder per Taste.
 
-Eine Website kann ein Handy nicht als Bluetooth-Controller anmelden, deshalb läuft die Verbindung über WebRTC. Am besten sind Handy und Computer im gleichen WLAN; Gäste-WLANs blockieren das oft.
+Eine Website kann ein Handy nicht als Bluetooth-Controller anmelden, deshalb läuft die Verbindung über WebRTC. Am besten sind Handy und Computer im gleichen WLAN. Blockiert eine Firewall oder das WLAN die direkte Verbindung, wechselt das Handy nach ein paar Sekunden von selbst auf einen Umweg über das Internet.
 
 Der QR-Code zeigt auf `controller.html` bei GitHub Pages. Dafür muss Pages im Repo eingeschaltet sein (Settings, Pages, Branch `main`, Ordner `/`). Eine andere Adresse kommt in `HANDY.seite` in `index.html`.
 
-Den Verbindungsaufbau vermittelt der öffentliche Server von [PeerJS](https://peerjs.com). Kommt keine direkte Verbindung zustande, kann er die Steuerdaten auch weiterleiten. Ein eigener PeerJS-Server wird in `HANDY.vermittler` (`index.html`) und `VERMITTLER` (`controller.html`) eingetragen.
+Den Verbindungsaufbau vermittelt der öffentliche Server von [PeerJS](https://peerjs.com). Der Umweg läuft über den öffentlichen MQTT-Server von HiveMQ. Dort laufen nur Spieldaten durch (Lenkung, Tasten, Rang), sie sind dort aber nicht vor Dritten geschützt. Ein eigener MQTT-Server wird in `HANDY.ersatz` und `ERSATZ` eingetragen, leer schaltet den Umweg aus. Ein eigener PeerJS-Server wird in `HANDY.vermittler` (`index.html`) und `VERMITTLER` (`controller.html`) eingetragen.
 
 ## Strecken
 
@@ -47,11 +62,12 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 | **Zu viert am Klausen** ![Vier Karts im Splitscreen](bilder/vier.jpg) | **Splitscreen auf dem Urnerboden** ![Splitscreen](bilder/splitscreen.jpg) |
 | **Gotthard: Barriere in Andermatt** ![Gotthard](bilder/gotthard.jpg) | **Klausen: Urigen** ![Klausen](bilder/klausen.jpg) |
 | **Susten: Steingletscher** ![Susten](bilder/susten.jpg) | **Oberalp: Leuchtturm** ![Oberalp](bilder/oberalp.jpg) |
-| **Furka: vor dem Belvédère** ![Furka](bilder/furka.jpg) | |
+| **Furka: vor dem Belvédère** ![Furka](bilder/furka.jpg) | **Siegerehrung im Alpen-Cup** ![Siegerehrung](bilder/cup.jpg) |
+| **Nebel für alle vor dir** ![Nebel](bilder/nebel.jpg) | **Zeitfahren mit Geist** ![Geist](bilder/geist.jpg) |
 
 ## Steuerung
 
-| | Uristier | Murmeli | Controller |
+| | Spieler 1 | Spieler 2 | Controller |
 |---|---|---|---|
 | Gas | W | ↑ | RT/R2, A/✕ |
 | Bremse | S | ↓ | LT/L2, B/○ |
@@ -61,7 +77,7 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 | Hupe | Q | Punkt | Y/△ |
 | Pause | Esc | Esc | Menu/Options |
 
-Steinbock und Bergfuchs fahren mit Handy oder Controller. Fehlt das Gerät, übernimmt der Computer. Controller belegen bei drei oder vier Spielern zuerst diese beiden Karts, damit die Tastatur für die ersten zwei frei bleibt.
+Spieler 3 und 4 fahren mit Handy oder Controller. Fehlt das Gerät, übernimmt der Computer. Controller belegen bei drei oder vier Spielern zuerst diese beiden Plätze, damit die Tastatur für die ersten zwei frei bleibt.
 
 Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
@@ -71,7 +87,8 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
-- `FAHRER`: Namen, Farben und Kontrollschilder der vier Karts
+- `FAHRER`: Namen, Farben, Kontrollschilder und Stärken der vier Karts
+- `KI`: Stärke der Computergegner
 - `HANDY`: Adresse der Handy-Steuerung und Vermittlungsserver
 - `STOFF`: Materialien
 - `TEILE` und `ABLAUF`: Musik
