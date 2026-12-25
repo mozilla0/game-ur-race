@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kehrenkönig</title>
-<meta name="claude:search" content="Kehrenkönig ist ein 3D-Kartrennen über fünf Schweizer Alpenpässe: Gotthard, Klausen, Susten, Furka und Oberalp. Zwei Spieler fahren im Splitscreen oder einer gegen den Computer, mit Drift, Items, Hupe, Musik, Verkehr, Kühen und Radarkästen. Realistische Berglandschaft mit Licht und Schatten, spielbar mit Gamepad, Tastatur oder Touch.">
+<meta name="claude:search" content="Kehrenkönig ist ein 3D-Kartrennen über fünf Schweizer Alpenpässe: Gotthard, Klausen, Susten, Furka und Oberalp. Bis zu vier Spieler fahren im Splitscreen oder einer gegen den Computer, mit Drift, Items, Hupe, Musik, Verkehr, Kühen und Radarkästen. Realistische Berglandschaft mit Licht und Schatten, spielbar mit Gamepad, Handy als Controller, Tastatur oder Touch.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23ffd21f%22/%3E%3Cpath%20d=%22M8%2044L6%2020%2018%2032%2024%2014%2028%2020%2032%208%2036%2020%2040%2014%2046%2032%2058%2020%2056%2044Z%22%20fill=%22%232f5378%22%20stroke=%22%2317150f%22%20stroke-width=%223%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M29%2016L32%208%2035%2016%2032%2019Z%22%20fill=%22%23fff%22/%3E%3Crect%20x=%227%22%20y=%2243%22%20width=%2250%22%20height=%2211%22%20rx=%223%22%20fill=%22%23d8232a%22%20stroke=%22%2317150f%22%20stroke-width=%223%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
@@ -38,7 +38,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 @media(max-width:600px){.tafel{top:auto;height:78%;padding:20px;gap:12px}}
 .hud{position:fixed;pointer-events:none;color:#fff;text-shadow:0 2px 0 #0009,0 0 6px #0006;z-index:2;overflow:hidden}
 .hud .platz{position:absolute;left:16px;bottom:10px;font-size:clamp(48px,8vw,84px)}
-.hud+.hud .platz{left:auto;right:16px}
+.hud:nth-child(even) .platz{left:auto;right:16px}
 .hud .runde{position:absolute;left:18px;top:14px;font-size:24px;line-height:1.2}
 .hud .runde small{display:block;font:800 16px Nunito,sans-serif}
 .hud .item{position:absolute;right:16px;top:14px;width:84px;height:84px;border-radius:18px;background:#17150fb0;border:4px solid #fff;display:grid;place-items:center}
@@ -51,7 +51,8 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 .hud .blitz{position:absolute;inset:0;background:#fff;opacity:0}
 .hud .ladung{position:absolute;left:50%;bottom:22px;width:140px;height:12px;margin-left:-70px;border-radius:6px;background:#17150f90;overflow:hidden}
 .hud .ladung i{display:block;height:100%;width:0;background:#fff}
-#trenn{position:fixed;background:var(--ink);z-index:3}
+#trenn{position:fixed;inset:0;pointer-events:none;z-index:3}
+.vier .platz{font-size:clamp(34px,5vw,60px)}.vier .runde{font-size:19px;top:10px}.vier .runde small{font-size:14px}.vier .item{width:62px;height:62px;top:10px;right:12px;border-width:3px;border-radius:14px}.vier .item svg{width:42px;height:42px}.vier .meldung{font-size:clamp(20px,3vw,36px);top:26%}.vier .tempo{font-size:23px;bottom:28px}.vier .tempo b{width:36px;height:36px;border-width:5px;font-size:16px}.vier .ladung{bottom:14px;height:9px}
 #count{position:fixed;inset:0;display:grid;place-items:center;font-size:clamp(110px,24vw,240px);color:var(--gelb);-webkit-text-stroke:6px var(--ink);paint-order:stroke;pointer-events:none;z-index:4}
 #karte{position:fixed;left:50%;bottom:12px;width:150px;height:112px;margin-left:-75px;pointer-events:none;z-index:4}
 #karte.breit{width:260px;height:70px;margin-left:-130px;bottom:auto;top:8px}
@@ -60,6 +61,12 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #touch{position:fixed;inset:auto 0 0 0;height:150px;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;padding:14px}
 #touch div{display:flex;gap:10px}
 #touch button{width:min(68px,17vw);height:min(68px,17vw);padding:0;border-radius:50%;background:#17150fa8;font-size:15px;touch-action:none}
+#handy{background:#fff;border-radius:12px;padding:14px;display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start;font-size:15px}
+#qr svg{display:block;width:132px;height:132px}
+#handy b.gross{font-size:30px;letter-spacing:.08em}
+#handy ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+#handy li::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px}
+#handy li.da::before{background:var(--f)}
 </style>
 </head>
 <body>
@@ -79,8 +86,10 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
   <div class="knoepfe">
     <div class="wahl" role="group" aria-label="Strecke"><button id="s-gotthard" class="zwei">Gotthard</button><button id="s-klausen" class="zwei">Klausen</button><button id="s-susten" class="zwei">Susten</button><button id="s-furka" class="zwei">Furka</button><button id="s-oberalp" class="zwei">Oberalp</button></div>
     <button id="weiter" class="zwei" hidden>Weiterfahren</button>
-    <button id="zwei">Zu zweit fahren</button>
+    <div class="reihe"><button id="zwei">2 Spieler</button><button id="drei">3 Spieler</button><button id="vier">4 Spieler</button></div>
     <button id="solo" class="zwei">Gegen den Computer</button>
+    <button id="handyan" class="zwei" aria-expanded="false" aria-controls="handy">Handy als Controller</button>
+    <div id="handy" hidden><div id="qr"></div><div><span id="handytext" role="status"></span><ul id="handys"></ul></div></div>
     <div class="reihe"><button id="ton" class="zwei">Ton: ein</button><button id="musik" class="zwei">Musik: ein</button><button id="grafik" class="zwei">Grafik: hoch</button></div>
   </div>
   <table class="tasten">
@@ -595,7 +604,7 @@ function radarNeu(){if(!RADAR.length)return; // pro Rennen stehen zufällig zwei
 const LIMIT=50,TOLERANZ=5;
 function blitze(k,r){
   const v=Math.round(k.v*3.6)-TOLERANZ,zuviel=v-LIMIT;if(zuviel<=0)return;
-  r.t=.35;r.li.color.set('#ffffff');k.blitz=1;k.limit=2;k.boost=0;
+  r.t=.35;r.li.color.set('#ffffff');k.blitz=1;k.limit=2;k.boost=0;stoss(k,[40,40,40]);
   const b=zuviel<=5?40:zuviel<=10?120:zuviel<=15?250:0;k.busse+=b;if(!b)k.anzeige++;
   melde(k,`Blitz! ${v} km/h – ${b?b+' Fr.':'Anzeige!'}`,2.4);klang('blitz',k);
 }
@@ -683,11 +692,12 @@ function bewegeVerkehr(dt){
 }
 
 /* ===== Karts ===== */
-const FAHRER=[{name:'Uristier',farbe:'#ffd21f',fell:'#2a2621'},{name:'Murmeli',farbe:'#d8232a',fell:'#b07a45'}];
+const FAHRER=[{name:'Uristier',farbe:'#ffd21f',fell:'#2a2621',schnauze:'#c98d80',anzug:'#c4152a',nr:'1',schild:'UR·900 001'},{name:'Murmeli',farbe:'#d8232a',fell:'#b07a45',schnauze:'#d8b78c',anzug:'#1d2b4a',nr:'7',schild:'UR·900 007'},
+  {name:'Steinbock',farbe:'#1f7fd1',fell:'#85715a',schnauze:'#cdbba0',anzug:'#e8e4d8',nr:'3',schild:'UR·900 003'},{name:'Bergfuchs',farbe:'#2fa84f',fell:'#c8581f',schnauze:'#f4efe6',anzug:'#2b2f36',nr:'5',schild:'UR·900 005'}];
 const kartReifen=(b,r)=>{const f=[[0,r*.55],[b*.32,r*.6],[b*.5,r*.72],[b*.5,r*.92],[b*.38,r],[0,r*1.005]],p=[...f.map(([x,y])=>new T.Vector2(y,x)),...f.slice(0,-1).reverse().map(([x,y])=>new T.Vector2(y,-x))];return new T.LatheGeometry([...f.map(([x,y])=>new T.Vector2(y,-x)).reverse().slice(1).reverse(),...f.slice().reverse().map(([x,y])=>new T.Vector2(y,x))],32).rotateZ(Math.PI/2)};
 function bauKart(f,nr){
   const g=new T.Group(),k=new T.Group(),st=new T.Group();g.add(k);k.add(st);scene.add(g);
-  const m=mat(f.farbe,{stoff:'lack'}),sw=mat('#17181a',{stoff:'plastik'}),gu=mat('#141516',{stoff:'gummi'}),fe=mat(f.fell,{stoff:'fell'}),we=mat('#f4f2ec',{stoff:'lack'}),e=mat('#a9aeb4',{stoff:'metall'}),du=mat('#3b3f45',{stoff:'metall'}),an=mat(nr?'#1d2b4a':'#c4152a',{stoff:'stoff'});
+  const m=mat(f.farbe,{stoff:'lack'}),sw=mat('#17181a',{stoff:'plastik'}),gu=mat('#141516',{stoff:'gummi'}),fe=mat(f.fell,{stoff:'fell'}),we=mat('#f4f2ec',{stoff:'lack'}),e=mat('#a9aeb4',{stoff:'metall'}),du=mat('#3b3f45',{stoff:'metall'}),an=mat(f.anzug,{stoff:'stoff'});
   const rohr=(a,b,d=.04,mm=du)=>{const p=new T.Vector3(...a),q=new T.Vector3(...b),o=mesh(new T.CylinderGeometry(d,d,p.distanceTo(q),12),mm,0,0,0,st);o.position.copy(p).add(q).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.sub(p).normalize())};
   // Rahmen, Verschalung, Motor
   for(const s of[-1,1]){rohr([s*.42,.3,-1.25],[s*.42,.3,1.1]);rohr([s*.42,.3,1.1],[s*.24,.34,1.75]);rohr([s*.62,.36,-1.55],[s*.62,.36,-.9],.035)}rohr([-.62,.36,-1.55],[.62,.36,-1.55],.045);rohr([-.95,.36,-.95],[.95,.36,-.95],.05,e);rohr([-.92,.36,.98],[.92,.36,.98],.045,e);rohr([-.62,.62,-1.6],[.62,.62,-1.6],.045,m);for(const s of[-1,1])rohr([s*.62,.36,-1.55],[s*.62,.62,-1.6],.04,m);
@@ -695,15 +705,20 @@ function bauKart(f,nr){
   for(const s of[-1,1]){mesh(profil([[-.6,.2],[.62,.2],[.7,.42],[.45,.58],[-.55,.6]],.36,.1),m,s*.78,0,0,st);mesh(kasten(.05,.1,1,.02),we,s*.98,.42,0,st)}
   mesh(kasten(.46,.42,.5,.06),du,.52,.62,-.92,st);for(let q=0;q<5;q++)mesh(new T.BoxGeometry(.52,.025,.44),e,.52,.86+q*.05,-.92,st);mesh(kasten(.2,.24,.3,.08),sw,.5,1.0,-.62,st);rohr([.35,.7,-1.1],[-.1,.55,-1.45],.05,e);mesh(new T.CylinderGeometry(.1,.1,.62,18).rotateZ(Math.PI/2),e,-.35,.56,-1.42,st);mesh(kasten(.3,.36,.12,.03),e,-.52,.62,-.7,st);
   mesh(profil([[-.62,.34],[.2,.32],[.24,.42],[-.4,.5],[-.72,1.12],[-.86,1.1]],.62,.06),sw,0,0,0,st);const lr=mesh(new T.TorusGeometry(.17,.024,10,28),sw,0,1.02,.62,st);lr.rotation.x=-.75;rohr([0,.98,.66],[0,.5,1.05],.025);
-  mesh(new T.CircleGeometry(.24,28),tafelBild(nr?'7':'1','#ffffff','#17150f',128,128),0,.7,1.51,k).rotation.x=-.95;
-  mesh(kasten(.92,.235,.03,.012),sw,0,.49,-1.665,k);mesh(new T.PlaneGeometry(.88,.187),nummer('CH',nr?'UR·900 007':'UR·900 001',true),0,.49,-1.684,k).rotation.y=Math.PI; // Urner Nummer
+  mesh(new T.CircleGeometry(.24,28),tafelBild(f.nr,'#ffffff','#17150f',128,128),0,.7,1.51,k).rotation.x=-.95;
+  mesh(kasten(.92,.235,.03,.012),sw,0,.49,-1.665,k);mesh(new T.PlaneGeometry(.88,.187),nummer('CH',f.schild,true),0,.49,-1.684,k).rotation.y=Math.PI; // Urner Nummer
   // Fahrer
   mesh(kapsel(.27,.42,18),an,0,.92,-.32,st).rotation.x=-.18;for(const s of[-1,1]){const a=mesh(kapsel(.085,.52,12),an,s*.25,1.1,.1,st);a.rotation.set(-1.25,0,s*.16);mesh(new T.SphereGeometry(.09,12,10),mat('#17181a',{stoff:'stoff'}),s*.16,1.03,.56,st);const b=mesh(kapsel(.115,.75,12),an,s*.2,.58,.42,st);b.rotation.x=1.42;mesh(kasten(.15,.24,.14,.05),sw,s*.2,.5,1.02,st)}
   const kopf=new T.Group(),kk=new T.Group();kopf.position.set(0,1.55,-.3);k.add(kopf);kopf.add(kk);
-  mesh(new T.SphereGeometry(.31,30,22),fe,0,.1,0,kk).scale.set(1,1.02,1.08);const sn=mat(nr?'#d8b78c':'#c98d80',{stoff:nr?'fell':'matt'});mesh(kapsel(.15,.1,18).rotateX(Math.PI/2),sn,0,.0,.3,kk).scale.set(1.2,.95,1);
+  mesh(new T.SphereGeometry(.31,30,22),fe,0,.1,0,kk).scale.set(1,1.02,1.08);const sn=mat(f.schnauze,{stoff:nr?'fell':'matt'});mesh(kapsel(.15,.1,18).rotateX(Math.PI/2),sn,0,.0,.3,kk).scale.set(1.2,.95,1);
   for(const x of[-.12,.12]){mesh(new T.SphereGeometry(.058,16,12),mat('#f7f7f5',{stoff:'glas'}),x,.17,.26,kk);mesh(new T.SphereGeometry(.036,12,10),mat('#0b0b0c',{stoff:'glas'}),x,.17,.297,kk)}
   mesh(new T.TorusGeometry(.325,.028,10,36,Math.PI*1.05).rotateX(-Math.PI/2).rotateY(Math.PI*1.0),sw,0,.2,0,kk);
-  if(nr){for(const x of[-.22,.22])mesh(new T.SphereGeometry(.09,14,10),fe,x,.36,-.04,kk);mesh(new T.SphereGeometry(.05,12,8),sw,0,.05,.46,kk);mesh(kasten(.1,.1,.03,.01),mat('#f7f3e4'),0,-.13,.42,kk)}
+  if(nr===2){for(const s of[-1,1]){for(let q=0;q<9;q++){const w=q*.24,h=mesh(new T.CylinderGeometry(.07-q*.005+(q%2)*.008,.075-q*.005+(q%2)*.008,.13,14),mat(q%2?'#5d5143':'#75675a'),s*(.13+q*.022),.33+.44*Math.sin(w),-.4+.44*Math.cos(w),kk);h.rotation.x=-w}
+      const o=mesh(new T.SphereGeometry(.085,12,8),fe,s*.35,.2,-.04,kk);o.scale.set(1.4,.5,.8);mesh(new T.SphereGeometry(.026,8,6),sw,s*.055,.04,.46,kk)}
+    const ba=mesh(new T.ConeGeometry(.085,.3,14),mat('#5a4a3a',{stoff:'fell'}),0,-.27,.3,kk);ba.rotation.x=Math.PI}
+  else if(nr===3){for(const s of[-1,1]){const o=mesh(new T.ConeGeometry(.12,.3,16),fe,s*.19,.46,-.02,kk);o.scale.z=.55;o.rotation.z=-s*.22;const i=mesh(new T.ConeGeometry(.055,.13,12),mat('#1c1714',{stoff:'fell'}),s*.213,.56,-.02,kk);i.scale.z=.7;i.rotation.z=-s*.22;mesh(new T.SphereGeometry(.13,14,10),sn,s*.17,-.02,.2,kk)}
+    mesh(new T.ConeGeometry(.11,.26,16).rotateX(Math.PI/2),sn,0,.02,.44,kk);mesh(new T.SphereGeometry(.045,12,8),sw,0,.03,.57,kk)}
+  else if(nr){for(const x of[-.22,.22])mesh(new T.SphereGeometry(.09,14,10),fe,x,.36,-.04,kk);mesh(new T.SphereGeometry(.05,12,8),sw,0,.05,.46,kk);mesh(kasten(.1,.1,.03,.01),mat('#f7f3e4'),0,-.13,.42,kk)}
   else{for(const s of[-1,1]){for(let q=0;q<5;q++){const h=mesh(new T.CylinderGeometry(.055-q*.011,.065-q*.011,.12,14),mat(q<3?'#e6dcc0':'#3a3029'),s*(.3+q*.075),.27+q*q*.022+q*.03,.0,kk);h.rotation.z=-s*(1.25-q*.26)}const o=mesh(new T.SphereGeometry(.09,12,8),fe,s*.36,.12,-.02,kk);o.scale.set(1.4,.6,.8);mesh(new T.SphereGeometry(.028,8,6),sw,s*.06,.04,.46,kk)}
     mesh(new T.TorusGeometry(.07,.016,8,20),mat('#d9a827',{stoff:'metall'}),0,-.08,.47,kk).rotation.x=.3}
   const v=kk.children.slice();backe(kk,kk);backe(st,st);
@@ -722,10 +737,12 @@ function rauch(x,y,z,vx,vy,vz,dauer,gross,staub){Object.assign(rauchL[rauchI=(ra
 function bewegeRauch(dt){const p=rauchG.attributes.position,q=rauchG.attributes.q;rauchL.forEach((r,i)=>{if(r.t>0){r.t-=dt;r.x+=r.vx*dt;r.y+=r.vy*dt;r.z+=r.vz*dt;r.vx*=1-2*dt;r.vz*=1-2*dt}const u=r.t>0?1-r.t/r.d:1;p.setXYZ(i,r.x,r.t>0?r.y:-999,r.z);q.setXYZ(i,r.g*(.35+u*1.3),r.t>0?(1-u)*.42:0,r.s||0)});p.needsUpdate=q.needsUpdate=true}
 const SPUR=900,spurG=new T.BufferGeometry();spurG.setAttribute('position',new T.BufferAttribute(new Float32Array(SPUR*18),3));const spurO=new T.Mesh(spurG,new T.MeshBasicMaterial({color:'#050505',transparent:true,opacity:.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));spurO.frustumCulled=false;scene.add(spurO);let spurI=0;
 function spur(a,b,br){const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.02||l>3)return;const nx=-dz/l*br,nz=dx/l*br,p=spurG.attributes.position,o=spurI*6,h=.035;[[a.x+nx,a.y,a.z+nz],[a.x-nx,a.y,a.z-nz],[b.x+nx,b.y,b.z+nz],[a.x-nx,a.y,a.z-nz],[b.x-nx,b.y,b.z-nz],[b.x+nx,b.y,b.z+nz]].forEach((v,i)=>p.setXYZ(o+i,v[0],v[1]+h,v[2]));p.needsUpdate=true;spurI=(spurI+1)%SPUR}
-const karts=FAHRER.map((f,nr)=>({nr,f,m:bauKart(f,nr),cam:new T.PerspectiveCamera(64,1,.35,2600)}));
+const ALLE=FAHRER.map((f,nr)=>({nr,f,m:bauKart(f,nr),cam:new T.PerspectiveCamera(64,1,.35,2600)}));let karts; // karts: wer gerade mitfährt
+function besetze(n){karts=ALLE.slice(0,n);ALLE.forEach(k=>k.m.g.visible=k.nr<n)}besetze(2);
+const platz=k=>k.fertig?k.rang:1+karts.filter(o=>o!==k&&(o.fertig||o.prog>k.prog||o.prog===k.prog&&o.nr<k.nr)).length;
 function start(k){
-  const i0=OFFEN?14:N-8,p=punkt(i0,(k.nr?-.43:.43)*HALB);
-  Object.assign(k,{x:p.x,z:p.z,y:p.y,a:richtung(i0),va:richtung(i0),v:0,i:i0,prog:OFFEN?i0:-8,ort:0,cy:undefined,hi:i0,dorf:0,busse:0,anzeige:0,limit:0,blitz:0,kmsg:0,lat:0,drift:0,lad:0,boost:0,dreh:0,schild:0,item:null,fertig:0,falsch:0,rT:0,runde:[],lenk:0,itemAlt:false,ki:k.ki,spur:k.nr?-2:2,nick:0});
+  const re=(k.nr>>1)*Math.ceil(4.6/DS),i0=(OFFEN?14:N-8)-re,p=punkt(i0,(k.nr%2?-.43:.43)*HALB);
+  Object.assign(k,{x:p.x,z:p.z,y:p.y,a:richtung(i0),va:richtung(i0),v:0,i:i0,prog:OFFEN?i0:-8-re,ort:0,cy:undefined,hi:i0,dorf:0,busse:0,anzeige:0,limit:0,blitz:0,kmsg:0,lat:0,drift:0,lad:0,boost:0,dreh:0,schild:0,item:null,fertig:0,falsch:0,rT:0,runde:[],lenk:0,itemAlt:false,ki:k.ki,spur:k.nr%2?-2:2,nick:0});
   k.camA=k.a;
 }
 
@@ -735,6 +752,67 @@ const ICON={turbo:'<svg viewBox="0 0 56 56"><path d="M31 3 10 32h14l-4 21 26-32H
  oel:'<svg viewBox="0 0 56 56"><path d="M28 5c9 14 16 21 16 30a16 16 0 0 1-32 0c0-9 7-16 16-30z" fill="#6b4bd8"/><path d="M20 35a8 8 0 0 0 7 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
  schild:'<svg viewBox="0 0 56 56"><path d="M28 4 48 11v16c0 13-9 21-20 26C17 48 8 40 8 27V11z" fill="#7fe0ff"/><path d="M25 17h6v8h8v6h-8v8h-6v-8h-8v-6h8z" fill="#fff"/></svg>'};
 const oel=[],oelG=new T.CircleGeometry(1.7,32).rotateX(-Math.PI/2),oelM=new T.MeshStandardMaterial({color:'#07060a',roughness:.04,metalness:.4,envMapIntensity:1.6});
+/* ===== Handy als Controller ===== */
+// Das Handy öffnet controller.html und verbindet sich über WebRTC direkt mit dieser Seite. Der PeerJS-Server vermittelt nur den Aufbau.
+const HANDY={seite:'https://mozilla0.github.io/game-ur-race/controller.html',vermittler:{}, // vermittler: eigener PeerJS-Server, gleich wie in controller.html
+  peer:['https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js','sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu'],qr:['https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js','sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA']};
+const handy=[null,null,null,null];let funk=null,raum='',raumV=0;
+const ladeSkript=([src,integrity])=>new Promise((ok,nein)=>{const s=document.createElement('script');Object.assign(s,{src,integrity,crossOrigin:'anonymous',onload:ok,onerror:()=>{s.remove();nein(Error('laden'))}});document.head.append(s)});
+const handyFuer=k=>handy[k.nr]||(solo&&!k.nr&&handy.find(Boolean))||null;
+function stoss(k,v){const h=handyFuer(k);if(h?.c.open&&!k.ki)try{h.c.send({t:'stoss',v})}catch(e){}}
+function handyZeigen(t){
+  if(t!==undefined)$('handytext').textContent=t;
+  $('handys').replaceChildren(...FAHRER.map((f,i)=>{const l=document.createElement('li');l.className=handy[i]?'da':'';l.style.setProperty('--f',f.farbe);l.textContent=f.name+': '+(handy[i]?'verbunden':'frei');return l}));
+}
+async function handyStart(){
+  if(funk)return;handyZeigen('Verbindung wird vorbereitet …');
+  try{if(!window.Peer)await ladeSkript(HANDY.peer);if(!window.qrcode)await ladeSkript(HANDY.qr)}catch(e){return handyZeigen('Das geht in dieser Ansicht nicht. Öffne das Spiel direkt im Browser und prüfe die Internetverbindung.')}
+  if(funk)return;
+  if(!raum){try{raum=sessionStorage.getItem('raum')||''}catch(e){}if(!/^[A-Z2-9]{6}$/.test(raum))raum=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');try{sessionStorage.setItem('raum',raum)}catch(e){}}
+  const p=funk=new Peer('kehrenkoenig-'+raum.toLowerCase(),HANDY.vermittler);
+  p.on('open',()=>{raumV=0;
+    const lokal=location.protocol==='https:'&&location.hostname.endsWith('.github.io'),url=(lokal?new URL('controller.html',location.href).href:HANDY.seite)+'#'+raum,q=qrcode(0,'M');q.addData(url);q.make();
+    $('qr').innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true});$('qr').firstChild.setAttribute('aria-label','QR-Code zur Handy-Steuerung');
+    handyZeigen();const c=document.createElement('b');c.className='gross';c.textContent=raum;$('handytext').replaceChildren('Mit dem Handy scannen, am besten im gleichen WLAN. Code: ',c)});
+  p.on('connection',handyDa);
+  p.on('disconnected',()=>setTimeout(()=>{if(p===funk&&!p.destroyed&&p.disconnected)p.reconnect()},2000));
+  p.on('error',e=>{if(p!==funk||['peer-unavailable','webrtc'].includes(e.type))return;
+    if(e.type==='unavailable-id'){funk=null;p.destroy();if(++raumV>4){raum='';raumV=0;try{sessionStorage.removeItem('raum')}catch(x){}}setTimeout(handyStart,1500);return} // nach dem Neuladen ist der alte Code kurz noch belegt
+    if(p.open||handy.some(Boolean))return;funk=null;p.destroy();$('qr').innerHTML='';handyZeigen('Keine Verbindung zum Vermittlungsserver. Prüfe das Internet und tippe nochmals auf «Handy als Controller».')});
+}
+function handyDa(c){
+  const id=String(c.metadata?.id||'').slice(0,40);
+  c.on('open',()=>{
+    let nr=handy.findIndex(h=>h&&id&&h.id===id);if(nr<0)nr=handy.indexOf(null);
+    if(nr<0){c.send({t:'voll'});setTimeout(()=>c.close(),500);return}
+    const alt=handy[nr],h=handy[nr]={c,id,nr:0,e:[0,0,0,0,0,0],item:false,leer:0,neu:true,stand:'',ruhe:0};alt?.c.close();
+    handyKart(h);c.on('data',m=>{if(handy.includes(h))handyDaten(h,m)});c.on('close',()=>handyWeg(h));
+  });
+}
+function handyKart(h){const f=FAHRER[handy.indexOf(h)];h.stand='';if(h.c.open)h.c.send({t:'da',name:f.name,farbe:f.farbe,karts:FAHRER.map(f=>[f.name,f.farbe]),strecken:Object.keys(STRECKEN).map(n=>[n,$('s-'+n).textContent])});handyZeigen()}
+function handyAuf(h,nr){if(handy[nr])return;handy[handy.indexOf(h)]=null;handy[nr]=h;handyKart(h)}
+function handyWeg(h){
+  const nr=handy.indexOf(h);if(nr<0)return;const dabei=handyFuer(karts[0])===h||nr<karts.length;handy[nr]=null;h.c.close();handyZeigen();
+  if(modus==='rennen'&&!angehalten&&dabei&&!(solo&&handy.some(Boolean))){pause();$('text').textContent=`Das Handy von ${FAHRER[nr].name} ist nicht mehr verbunden.`}
+}
+function handyDaten(h,m){
+  if(!m||typeof m!=='object')return;h.neu=true;
+  if(Array.isArray(m.e)){if(!(m.n>h.nr))return;h.nr=m.n;const z=i=>Number.isFinite(m.e[i])?m.e[i]:0;h.e=[clamp(z(0),-1,1),clamp(z(1),0,1),clamp(z(2),0,1),z(3)>0,z(4)>0,z(5)>0];if(h.e[4])h.item=true;return}
+  const imMenu=!$('menu').hidden;
+  if(m.k==='pause'&&modus==='rennen'&&!angehalten)pause();
+  else if(m.k==='weiter'&&imMenu&&angehalten)weiter();
+  else if(m.k==='los'&&imMenu&&[1,2,3,4].includes(m.v))los(m.v);
+  else if(m.k==='kart'&&imMenu&&!angehalten&&[0,1,2,3].includes(m.v))handyAuf(h,m.v);
+  else if(m.k==='strecke'&&imMenu&&Object.hasOwn(STRECKEN,m.v))waehle(m.v);
+}
+setInterval(()=>handy.forEach((h,nr)=>{ // Stand ans Handy melden und stille Verbindungen lösen
+  if(!h)return;h.leer=h.neu?0:h.leer+1;h.neu=false;if(h.leer>3)h.e=[0,0,0,0,0,0];if(h.leer>50)return handyWeg(h);
+  const k=solo&&modus==='rennen'?karts[0]:ALLE[nr],dabei=modus!=='rennen'||karts.includes(k),km=Math.round(Math.abs(k.v)*3.6/2)*2;
+  const s={t:'s',m:modus!=='rennen'?'menu':angehalten?'pause':dabei?'rennen':'zu',b:handy.map(h=>+!!h),s:Object.keys(STRECKEN).find(n=>STRECKEN[n]===ST),ti:$('titel').hidden?'':$('titel').textContent,
+    i:k.item||'',p:dabei?platz(k):0,v:km,z:+k.h.t.classList.contains('schnell'),l:k.lad>F.stufe2?2:k.lad>F.stufe1?1:0},j=JSON.stringify(s);
+  if((j!==h.stand||++h.ruhe>=10)&&h.c.open){h.stand=j;h.ruhe=0;try{h.c.send(s)}catch(e){}}
+}),100);
+
 /* ===== Eingabe ===== */
 const T_=new Set(),touch={};
 const TAB=[{g:'KeyW',b:'KeyS',l:'KeyA',r:'KeyD',d:['Space'],i:['KeyE'],h:'KeyQ'},{g:'ArrowUp',b:'ArrowDown',l:'ArrowLeft',r:'ArrowRight',d:['ShiftRight','Slash'],i:['Enter'],h:'Period'}];
@@ -743,10 +821,14 @@ addEventListener('keyup',e=>T_.delete(e.code));addEventListener('blur',()=>T_.cl
 document.querySelectorAll('#touch button').forEach(b=>{const s=v=>e=>{e.preventDefault();touch[b.dataset.t]=v};b.onpointerdown=s(true);b.onpointerup=b.onpointercancel=b.onpointerleave=s(false);b.oncontextmenu=e=>e.preventDefault()});
 let padFehler=false;
 function pads(){try{return[...navigator.getGamepads()].filter(p=>p&&p.connected&&p.buttons.length>5)}catch(e){padFehler=true;return[]}}
+// Handys sitzen fest auf ihrem Kart. Controller übernehmen die freien, zuerst Kart 3 und 4, weil dort keine Tastatur ist.
+function padFuer(k,ps){if(solo)return ps[k.nr];if(handy[k.nr])return null;const frei=karts.filter(o=>!handy[o.nr]).map(o=>o.nr),dran=[...frei.filter(n=>n>1),...frei.filter(n=>n<2)].slice(0,ps.length).sort();return ps[dran.indexOf(k.nr)]}
+const KEINE={d:[],i:[]};
 function eingabe(k,ps){
-  const t=TAB[k.nr],h=c=>T_.has(c),e={gas:+h(t.g),br:+h(t.b),l:(+h(t.l))-(+h(t.r)),d:t.d.some(h),i:t.i.some(h),h:h(t.h)};
+  const t=TAB[k.nr]||KEINE,h=c=>T_.has(c),e={gas:+h(t.g),br:+h(t.b),l:(+h(t.l))-(+h(t.r)),d:t.d.some(h),i:t.i.some(h),h:h(t.h)};
   if(k.nr===0&&solo){e.gas=Math.max(e.gas,+h('ArrowUp'));e.br=Math.max(e.br,+h('ArrowDown'));e.l=e.l||(+h('ArrowLeft'))-(+h('ArrowRight'))}
-  const p=ps[k.nr];
+  const y=handyFuer(k),p=padFuer(k,ps);
+  if(y){const m=y.e;e.l+=m[0];e.gas=Math.max(e.gas,m[1]);e.br=Math.max(e.br,m[2]);e.d=e.d||m[3];e.i=e.i||m[4]||y.item;e.h=e.h||m[5];y.item=false}
   if(p){const b=n=>p.buttons[n]?.value||0,x=p.axes[0]||0;
     e.gas=Math.max(e.gas,b(7),b(0));e.br=Math.max(e.br,b(6),b(1));if(Math.abs(x)>.14)e.l=-Math.sign(x)*Math.pow((Math.abs(x)-.14)/.86,1.3);e.l+=b(14)-b(15);
     e.d=e.d||b(5)>.4||b(4)>.4;e.i=e.i||b(2)>.4;e.h=e.h||b(3)>.4}
@@ -796,8 +878,8 @@ function baueTon(c){
   const ir=c.createBuffer(2,c.sampleRate*1.8|0,c.sampleRate);for(const ch of[0,1]){const d=ir.getChannelData(ch);let y=0;for(let i=0;i<d.length;i++){const t=i/c.sampleRate;y+=((Math.random()*2-1)-y)*(.6*Math.exp(-t*1.5)+.05);d[i]=y*Math.exp(-t*3.3);if(t<.09&&Math.random()<.004)d[i]+=(Math.random()-.5)*1.2}}hall.buffer=ir;
   welt.connect(hallIn);fx.connect(hallIn);
   const rau=rauschen(c,3),voll=MOTOR.map(f=>motorSchlaufe(c,f,true)),leer=MOTOR.map(f=>motorSchlaufe(c,f,false));
-  const karts=[-.35,.35].map((p,nr)=>{
-    const pan=c.createStereoPanner();pan.pan.value=p;pan.connect(welt);const laut=G(1,pan),mo=G(.7,laut),sch=B('highshelf',2600,.7,mo);sch.gain.value=3;const koe=B('peaking',nr?150:115,1.1,sch);koe.gain.value=5;const tief=B('lowpass',2400,.6,koe),gA=G(0,tief),gB=G(1,tief);
+  const karts=[-.35,.35,-.35,.35].map((p,nr)=>{
+    const pan=c.createStereoPanner();pan.pan.value=p;pan.connect(welt);const laut=G(1,pan),mo=G(.7,laut),sch=B('highshelf',2600,.7,mo);sch.gain.value=3;const koe=B('peaking',[115,150,95,185][nr],1.1,sch);koe.gain.value=5;const tief=B('lowpass',2400,.6,koe),gA=G(0,tief),gB=G(1,tief);
     const lagen=MOTOR.map((f,i)=>{const a=G(0,gA),b=G(0,gB);return{a,b,q:loop(voll[i],a),r:loop(leer[i],b),f}});
     const ansaug=G(0,laut),af=B('bandpass',500,1.6,ansaug);loop(rau,af);
     const pfeif=G(0,laut),po=c.createOscillator();po.type='triangle';po.frequency.value=1500;po.connect(pfeif);po.start(); // Getriebesingen
@@ -830,10 +912,10 @@ function motorRegler(a,m,k,t,nah){ // Drehzahl aus Tempo und Gang, Zugkraftunter
 }
 function tonRegler(){
   if(!A)return;const t=ac.currentTime,an=tonAn&&modus==='rennen'&&!angehalten;A.welt.gain.setTargetAtTime(an?.62:0,t,.05);A.fx.gain.setTargetAtTime(tonAn?1.5:0,t,.03);
-  const[a,b]=karts,ab=Math.hypot(a.x-b.x,a.z-b.z);if(motorRegler(A,A.karts[0],a,t,1)&&an)klang('knall',a);if(motorRegler(A,A.karts[1],b,t,solo?clamp(1-ab/70,0,1)**2*.8:1)&&an)klang('knall',b);
+  const a=karts[0],leise=Math.sqrt(2/Math.max(2,karts.length));A.karts.forEach((m,i)=>{const k=karts[i];if(!k)return m.laut.gain.setTargetAtTime(0,t,.1);if(motorRegler(A,m,k,t,solo&&i?clamp(1-Math.hypot(a.x-k.x,a.z-k.z)/70,0,1)**2*.8:leise)&&an)klang('knall',k)});
   const tun=k=>imTunnel(k.hi),schl=k=>ST.gotthard&&k.hi<TUNNEL[0][0];
   A.zug.gain.setTargetAtTime(BAHN&&BAHN.u>-900?hoerbar(BAHN.x+BAHN.qx*clamp(BAHN.u-23,-80,14),BAHN.z+BAHN.qz*clamp(BAHN.u-23,-80,14),110)*2.4:0,t,.12);
-  A.hallIn.gain.setTargetAtTime(tun(a)||!solo&&tun(b)?.75:schl(a)?.14:.06,t,.08);
+  A.hallIn.gain.setTargetAtTime((solo?tun(a):karts.some(tun))?.75:schl(a)?.14:.06,t,.08);
   if(an&&Math.random()<.005&&!tun(a))klang('glocke'); // ferne Kuhglocken
   if(an)for(const k of karts)if(!(solo&&k.nr))for(const o of verkehr){const d=(o.i-k.hi)*DS;if(o.vorD&&o.vorD[k.nr]>0&&d<=0&&d>-6&&Math.abs(k.v)>9)klang('vorbei',k,A,undefined,o.teile?1:.45);(o.vorD=o.vorD||[])[k.nr]=d}
 }
@@ -877,7 +959,7 @@ function musikNote(a,n,t){
 }
 /* ===== Einzelne Klänge ===== */
 function klang(n,k,a=A,t0,laut=1){
-  if(!a||(t0===undefined&&(!tonAn||modus==='demo')))return;const c=a.c,t=(t0??c.currentTime)+.005,p=c.createStereoPanner();p.pan.value=k&&!solo?(k.nr?.4:-.4):0;p.connect(laut<1?a.G(laut,a.fx):a.fx);if(k&&solo&&k.nr)return;
+  if(!a||(t0===undefined&&(!tonAn||modus==='demo')))return;const c=a.c,t=(t0??c.currentTime)+.005,p=c.createStereoPanner();p.pan.value=k&&!solo?(k.nr%2?.4:-.4):0;p.connect(laut<1?a.G(laut,a.fx):a.fx);if(k&&solo&&k.nr)return;
   const h=(t,at,d,v,z=p)=>{const g=a.G(0,z);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);return g};
   const osz=(typ,f,t,d,z,f2)=>{const o=c.createOscillator();o.type=typ;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(z);o.start(t);o.stop(t+d+.05);return o};
   const ns=(t,d,z,rate=1)=>{const q=c.createBufferSource();q.buffer=a.rau;q.loop=true;q.playbackRate.value=rate;q.connect(z);q.start(t,Math.random()*2);q.stop(t+d+.05)};
@@ -892,8 +974,8 @@ function klang(n,k,a=A,t0,laut=1){
   if(n==='oel'){for(const i of[0,1,2])osz('sine',240-i*30,t+i*.07,.12,h(t+i*.07,.01,.12,.35),95);ns(t,.25,a.B('lowpass',700,1,h(t,.02,.22,.3)))}
   if(n==='aufprall'||n==='rempler'){const v=n==='aufprall'?.9:.35;osz('sine',130,t,.25,h(t,.003,.22,v),42);ns(t,.3,a.B('lowpass',1100,.6,h(t,.002,.2,v)));metall(t,310,.35,v*.16,[[1,1,1],[1.83,.7,.7],[2.71,.5,.5],[4.4,.3,.3]])}
   if(n==='hupe')for(const[d,l]of[[0,.16],[.24,.55]])for(const f of[402,506]){const g=a.G(0,p);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.018);g.gain.setValueAtTime(.12,t+d+l);g.gain.linearRampToValueAtTime(0,t+d+l+.05);const lp=a.B('lowpass',3400,.7,g),pk=c.createBiquadFilter();pk.type='peaking';pk.frequency.value=1500;pk.gain.value=11;pk.Q.value=1.4;pk.connect(lp);osz('sawtooth',f,t+d,l+.06,pk)}
-  if(n==='horn0'||n==='horn1'){const fs=n==='horn0'?[415,349]:[523,622],d=.55; // Zweiklanghupe pro Kart
-    for(const f of fs){const g=a.G(0,p);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.014);g.gain.setValueAtTime(.05,t+d);g.gain.linearRampToValueAtTime(0,t+d+.045);const pk=a.B('peaking',n==='horn0'?1250:1900,1.6),lp=a.B('lowpass',4600,.8,g);pk.gain.value=12;pk.connect(lp);const w=a.zerre(2.5);w.connect(pk);for(const dt of[-4,3])osz('sawtooth',f*(1+dt/1500),t,d+.05,w)}}
+  if(n.startsWith('horn')){const fs=[[415,349],[523,622],[311,392],[587,740]][n[4]],d=.55; // Zweiklanghupe pro Kart
+    for(const f of fs){const g=a.G(0,p);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.014);g.gain.setValueAtTime(.05,t+d);g.gain.linearRampToValueAtTime(0,t+d+.045);const pk=a.B('peaking',[1250,1900,1050,2200][n[4]],1.6),lp=a.B('lowpass',4600,.8,g);pk.gain.value=12;pk.connect(lp);const w=a.zerre(2.5);w.connect(pk);for(const dt of[-4,3])osz('sawtooth',f*(1+dt/1500),t,d+.05,w)}}
   if(n==='postauto')[[277.2,.2],[329.6,.2],[440,.6]].forEach(([f,l],i)=>{const q=t+i*.23,g=a.G(0,p);g.gain.setValueAtTime(0,q);g.gain.linearRampToValueAtTime(.2,q+.02);g.gain.setValueAtTime(.18,q+l);g.gain.linearRampToValueAtTime(0,q+l+.06);const lp=a.B('lowpass',2300,1,g);for(const[m,v]of[[1,1],[2,.7],[3,.6],[4,.35],[5,.2]])osz('sawtooth',f*m,q,l+.06,a.G(v*.6,lp))});
   if(n==='knall')for(let i=0,q=t;i<2+Math.random()*4;i++){q+=.03+Math.random()*.11;ns(q,.07,a.B('bandpass',420+Math.random()*700,.9,h(q,.001,.045+Math.random()*.03,.35+Math.random()*.4)));osz('sine',150,q,.06,h(q,.001,.05,.4),60)}
   if(n==='vorbei'){const g=h(t,.13,.42,.36*laut+.05),f=a.B('bandpass',950,.7,g);f.frequency.setValueAtTime(1300,t);f.frequency.exponentialRampToValueAtTime(420,t+.5);ns(t,.55,f);osz('sawtooth',118,t,.5,a.B('lowpass',420,.8,h(t,.12,.38,.16)),86)}
@@ -910,10 +992,10 @@ function klang(n,k,a=A,t0,laut=1){
 /* ===== Rennen ===== */
 let remp=0,modus='demo',solo=false,touchAn=false,angehalten=false,zeit=0,cd=0,endeT=0,letzterCd=0;
 const melde=(k,t,s=1.4)=>{k.msg=t;k.msgT=s};
-function treffer(k,txt){if(k.dreh>0||k.immun>0)return;if(k.schild>0){k.schild=0;k.immun=1;melde(k,'Schild weg');klang('schildweg',k);return}k.dreh=1.1;k.immun=2.4;k.drift=0;k.lad=0;k.boost=0;k.v*=.35;melde(k,txt);klang('aufprall',k)}
+function treffer(k,txt){if(k.dreh>0||k.immun>0)return;if(k.schild>0){k.schild=0;k.immun=1;melde(k,'Schild weg');klang('schildweg',k);return}k.dreh=1.1;k.immun=2.4;k.drift=0;k.lad=0;k.boost=0;k.v*=.35;melde(k,txt);klang('aufprall',k);stoss(k,[140,50,90])}
 function benutze(k){
   const it=k.item;if(!it)return;k.item=null;
-  if(it==='turbo'){k.boost=Math.max(k.boost,1.8);klang('turbo',k)}
+  if(it==='turbo'){k.boost=Math.max(k.boost,1.8);stoss(k,60);klang('turbo',k)}
   if(it==='schild'){k.schild=8;klang('schild',k)}
   if(it==='oel'){const x=k.x-Math.sin(k.a)*3.6,z=k.z-Math.cos(k.a)*3.6,l=lageK(x,z,k.i),o=mesh(oelG,oelM,x,hoehe(x,z,l)+.09,z);oel.push({o,x,z,i:l.i,lat:l.lat,t:30});klang('oel',k)}
 }
@@ -989,6 +1071,7 @@ function schritt(dt){
   for(const b of kisten){b.weg=Math.max(0,b.weg-dt);b.o.visible=!b.weg;b.o.rotation.y+=dt*1.6}
   for(let i=oel.length;i--;){oel[i].t-=dt;if(oel[i].t<0){oel[i].o.removeFromParent();oel.splice(i,1)}}
   if(los)for(const k of karts){
+    if(modus==='rennen'&&!solo&&k.nr>1)k.ki=!handy[k.nr]&&!padFuer(k,ps); // Kart 3 und 4 ohne Gerät fährt der Computer
     fahre(k,k.ki||k.fertig||modus==='demo'?computer(k,dt):eingabe(k,ps),dt);
     for(const b of kisten)if(!b.weg&&(b.x-k.x)**2+(b.z-k.z)**2<4.6){b.weg=4;if(!k.item){k.item=ITEMS[Math.random()*3|0];klang('kiste',k)}}
     for(let i=oel.length;i--;){const o=oel[i];if((o.x-k.x)**2+(o.z-k.z)**2<4.4&&!k.immun){o.o.removeFromParent();oel.splice(i,1);treffer(k,'Ausgerutscht!')}}
@@ -996,8 +1079,8 @@ function schritt(dt){
     if(!k.immun)for(const o of verkehr)for(const p of o.k)if(!k.immun&&(p.x-k.x)**2+(p.z-k.z)**2<(o.teile?5.6:2.4)){o.hops=.9;klang(o.art==='bus'?'postauto':o.teile?'hupe':o.art==='toeff'?'aufprall':'velo',k);treffer(k,o.art==='bus'?'Achtung, Postauto!':o.teile?'Tuuut!':o.art==='toeff'?'Brumm!':'Klingeling!')}
     if(modus==='demo'&&OFFEN&&k.hi>ZIEL-20){start(k);k.v=15}
   }
-  const[a,b]=karts,dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
-  if(los&&d<2.2&&d>.01){const u=(2.2-d)/2/d;a.x-=dx*u;a.z-=dz*u;b.x+=dx*u;b.z+=dz*u;const m=(a.v+b.v)/2;a.v=lerp(a.v,m,.3);b.v=lerp(b.v,m,.3);if(d<1.9&&zeit-remp>.4){remp=zeit;klang('rempler')}}
+  if(los)karts.forEach((a,i)=>{for(const b of karts.slice(i+1)){const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
+    if(d<2.2&&d>.01){const u=(2.2-d)/2/d;a.x-=dx*u;a.z-=dz*u;b.x+=dx*u;b.z+=dz*u;const m=(a.v+b.v)/2;a.v=lerp(a.v,m,.3);b.v=lerp(b.v,m,.3);if(d<1.9&&zeit-remp>.4){remp=zeit;klang('rempler')}}}});
   bewegeRauch(dt);for(const k of karts)zeige(k,dt);
   if(modus==='rennen'){if(karts.every(k=>k.fertig)&&endeT>zeit+3)endeT=zeit+3;if(endeT&&zeit>endeT)ergebnis()}
   tonRegler();
@@ -1024,8 +1107,8 @@ function zeige(k,dt){
 const zf=s=>`${s/60|0}:${(s%60).toFixed(2).padStart(5,'0')}`;
 
 /* ===== Anzeige ===== */
-$('huds').innerHTML=karts.map(()=>'<div class="hud" hidden><div class="runde gross"><span></span><small></small></div><div class="item"></div><div class="meldung gross"></div><div class="platz gross"></div><div class="ladung"><i></i></div><div class="tempo gross"><b></b><span></span></div><div class="blitz"></div></div>').join('');
-karts.forEach((k,i)=>{const h=$('huds').children[i],q=s=>h.querySelector(s);k.h={h,r:q('.runde span'),z:q('small'),i:q('.item'),m:q('.meldung'),p:q('.platz'),l:q('.ladung'),b:q('.ladung i'),t:q('.tempo'),v:q('.tempo span'),f:q('.blitz')};k.h.t.firstChild.textContent='50'});
+$('huds').innerHTML=ALLE.map(()=>'<div class="hud" hidden><div class="runde gross"><span></span><small></small></div><div class="item"></div><div class="meldung gross"></div><div class="platz gross"></div><div class="ladung"><i></i></div><div class="tempo gross"><b></b><span></span></div><div class="blitz"></div></div>').join('');
+ALLE.forEach((k,i)=>{const h=$('huds').children[i],q=s=>h.querySelector(s);k.h={h,r:q('.runde span'),z:q('small'),i:q('.item'),m:q('.meldung'),p:q('.platz'),l:q('.ladung'),b:q('.ladung i'),t:q('.tempo'),v:q('.tempo span'),f:q('.blitz')};k.h.t.firstChild.textContent='50'});
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;let punkte=[];const setz=(e,t)=>{if(e.textContent!==t)e.textContent=t};
 function baueKarte(){
   const K=$('karte'),[mx,mz,bx,bz]=MITTE,u=OFFEN?3:1,d=S.slice(0,N).filter((_,i)=>i%(OFFEN?4:6)==0).map(p=>(-p.x).toFixed(0)+' '+(-p.z).toFixed(0)).join('L')+(OFFEN?'':'Z');
@@ -1042,10 +1125,12 @@ let B=[];
 function ansicht(){
   const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,STUFE[grafik].px));renderer.setSize(w,h,false);
   const einzeln=modus==='demo'||solo,quer=w>=h;
-  B=einzeln?[[0,0,w,h]]:quer?[[0,0,w/2,h],[w/2,0,w/2,h]]:[[0,0,w,h/2],[0,h/2,w,h/2]];
-  const t=$('trenn');t.hidden=einzeln;t.style.cssText=quer?'left:calc(50% - 3px);top:0;width:6px;height:100%':'top:calc(50% - 3px);left:0;height:6px;width:100%';
-  karts.forEach((k,i)=>{const b=B[i];k.h.h.hidden=!b||modus==='demo';if(b)k.h.h.style.cssText=`left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px`});
-  $('karte').toggleAttribute('hidden',modus==='demo');$('karte').style.cssText=touchAn?(MITTE&&MITTE[2]>=MITTE[3]?'':'left:auto;right:8px;bottom:auto;top:108px;margin:0'):solo&&MITTE&&MITTE[3]>MITTE[2]?'left:auto;right:16px;margin:0':!solo&&MITTE&&MITTE[2]>=MITTE[3]?(quer?'top:auto;bottom:10px;width:200px;height:54px;margin-left:-100px':'top:calc(50% + 6px)'):'';
+  const n=einzeln?1:karts.length,x=w/2,y=h/2,vier=n>2;
+  B=n<2?[[0,0,w,h]]:vier?[[0,0,x,y],[x,0,x,y],[0,y,x,y],[x,y,x,y]].slice(0,n):quer?[[0,0,x,h],[x,0,x,h]]:[[0,0,w,y],[0,y,w,y]];
+  const t=$('trenn'),f='linear-gradient(var(--ink),var(--ink))';t.hidden=n<2;t.style.background=[vier||quer?f+' center/6px 100% no-repeat':'',vier||!quer?f+' center/100% 6px no-repeat':'',n===3?f+' 100% 100%/50% 50% no-repeat':''].filter(Boolean).join(',');
+  $('huds').className=vier?'vier':'';ALLE.forEach((k,i)=>{const b=B[i];k.h.h.hidden=!b||modus==='demo';if(b)k.h.h.style.cssText=`left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px`});
+  const lang=MITTE&&MITTE[2]>=MITTE[3],K=$('karte');K.toggleAttribute('hidden',modus==='demo');
+  K.style.cssText=touchAn?(lang?'':'left:auto;right:8px;bottom:auto;top:108px;margin:0'):solo?(MITTE&&!lang?'left:auto;right:16px;margin:0':''):n===3?`left:${x+20}px;top:${y+20}px;width:${x-40}px;height:${y-40}px;margin:0`:n===4?`top:auto;bottom:calc(50% + 8px);${lang?'width:240px;height:66px;margin-left:-120px':`width:70px;height:${Math.min(170,y*.5)}px;margin-left:-35px`}`:lang?(quer?'top:auto;bottom:10px;width:200px;height:54px;margin-left:-100px':'top:calc(50% + 6px)'):'';
   $('touch').hidden=!(touchAn&&modus==='rennen');
   for(const k of karts){k.h.p.style.bottom=k.h.l.style.bottom=touchAn?'110px':'';k.h.t.style.bottom=touchAn?'128px':'';k.h.l.style.display=einzeln&&!touchAn?'none':''}
 }
@@ -1058,10 +1143,9 @@ function zeichne(){
     else c.clearViewOffset();
     c.updateProjectionMatrix();const f=62*2/sonne.shadow.mapSize.x*4,qx=Math.round((k.x+Math.sin(k.camA)*26)/f)*f,qz=Math.round((k.z+Math.cos(k.camA)*26)/f)*f,qy=Math.round(k.y/2)*2;sonne.target.position.set(qx,qy,qz);sonne.position.copy(SONNE).multiplyScalar(190).add(sonne.target.position);sonne.target.updateMatrixWorld();renderer.render(scene,c)});
   if(modus==='demo')return;
-  const vorne=karts[0].fertig||karts[1].fertig?null:karts[0].prog>=karts[1].prog?0:1;
   karts.forEach((k,i)=>{const h=k.h;punkte[i].setAttribute('cx',-k.x);punkte[i].setAttribute('cy',-k.z);if(!B[i])return;
     setz(h.r,OFFEN?`${Math.round(ST.basis+k.y*ST.mass)} m ü. M.`:`Runde ${Math.min(F.runden,Math.max(1,Math.floor(k.prog/N)+1))}/${F.runden}`);setz(h.z,zf(k.fertig||zeit));
-    setz(h.p,(k.fertig?k.rang:vorne===null?2:vorne===i?1:2)+'.');
+    setz(h.p,platz(k)+'.');
     const km=Math.round(Math.abs(k.v)*3.6),zo=RADAR.some(r=>r.an&&(r.i>=Q0)===(k.i>=Q0)&&k.i<r.i&&(r.i-k.i)*DS<66);setz(h.v,km+' km/h');h.t.classList.toggle('zone',zo);h.t.classList.toggle('schnell',zo&&km>LIMIT+TOLERANZ);
     h.f.style.opacity=ruhig?Math.min(.2,k.blitz):Math.max(0,(k.blitz-.55)*1.9);
     const it=k.item||'';if(h.i.dataset.i!==it){h.i.dataset.i=it;h.i.innerHTML=ICON[it]||''}
@@ -1071,10 +1155,12 @@ function zeichne(){
 }
 
 /* ===== Ablauf ===== */
-function los(s){
-  solo=s;touchAn=s&&matchMedia('(pointer:coarse)').matches&&!pads().length;modus='rennen';angehalten=false;tonStart();
+function los(n){ // Anzahl Menschen: 1 fährt gegen den Computer, 2 bis 4 im Splitscreen
+  const s=n===1;besetze(Math.max(2,n));baueKarte();
+  if(!s)handy.forEach((h,i)=>{const f=handy.indexOf(null);if(h&&i>=n&&f>=0&&f<n)handyAuf(h,f)});
+  solo=s;touchAn=s&&matchMedia('(pointer:coarse)').matches&&!pads().length&&!handy.some(Boolean);modus='rennen';angehalten=false;tonStart();
   for(const o of oel)o.o.removeFromParent();oel.length=0;kisten.forEach(b=>b.weg=0);
-  verkehr.forEach(o=>o.i=o.i0);if(BAHN){bahnNeu();radarNeu()}karts[0].ki=false;karts[1].ki=s;karts.forEach(k=>{start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
+  verkehr.forEach(o=>o.i=o.i0);if(BAHN){bahnNeu();radarNeu()}karts.forEach(k=>{k.ki=s&&k.nr>0;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
   zeit=0;remp=0;cd=3.6;letzterCd=4;endeT=0;$('menu').hidden=true;document.activeElement?.blur();ansicht();
 }
 function titel(t){$('titel').textContent=t;$('titel').hidden=t===NAME;$('logo').hidden=t!==NAME} // im Startmenü das Logo, sonst Text
@@ -1093,10 +1179,11 @@ function waehle(id){
   karts.forEach(k=>{start(k);k.v=15;k.ki=false;k.msgT=0});ansicht();try{localStorage.setItem('strecke',id)}catch(e){}
 }
 for(const n in STRECKEN)$('s-'+n).onclick=()=>waehle(n);
-$('zwei').onclick=()=>los(false);$('solo').onclick=()=>los(true);$('weiter').onclick=weiter;
+$('zwei').onclick=()=>los(2);$('drei').onclick=()=>los(3);$('vier').onclick=()=>los(4);$('solo').onclick=()=>los(1);$('weiter').onclick=weiter;
 $('ton').onclick=()=>{tonAn=!tonAn;$('ton').textContent='Ton: '+(tonAn?'ein':'aus')};
 $('musik').textContent='Musik: '+(musikAn?'ein':'aus');$('musik').onclick=()=>{musikAn=!musikAn;$('musik').textContent='Musik: '+(musikAn?'ein':'aus');try{localStorage.setItem('musik',musikAn?'ein':'aus')}catch(e){}};
 $('grafik').onclick=()=>{grafik=(grafik+2)%3;vonHand=true;try{localStorage.setItem('grafik',grafik)}catch(e){}stelleGrafik();ansicht()};
+$('handyan').onclick=()=>{const auf=$('handy').hidden||!funk;$('handy').hidden=!auf;$('handyan').setAttribute('aria-expanded',auf);if(auf){handyStart();$('handy').scrollIntoView({block:'nearest'})}};
 let padAlt={};
 function padMenue(){ // Menü mit Controller bedienen
   const ps=pads(),druck={};for(const p of ps)for(const n of[0,9,12,13])if(p.buttons[n]?.pressed)druck[n]=true;const neu=n=>druck[n]&&!padAlt[n];
@@ -1105,16 +1192,17 @@ function padMenue(){ // Menü mit Controller bedienen
     if(neu(13))bs[(i+1)%bs.length].focus();if(neu(12))bs[(i-1+bs.length)%bs.length].focus();if(neu(0)||neu(9))(bs[i]||bs[0]).click()}
   padAlt=druck;
   if(!$('menu').hidden){let gesperrt=padFehler;try{gesperrt=gesperrt||(document.featurePolicy&&!document.featurePolicy.allowsFeature('gamepad'))}catch(e){}
-    setz($('pads'),gesperrt?'Controller sind in dieser Ansicht gesperrt. Öffne dafür die HTML-Datei direkt im Browser. Tastatur und Touch gehen auch hier.':ps.length>1?'Zwei Controller bereit.':ps.length?'Controller 1 steuert den Uristier. Für den zweiten eine Taste darauf drücken.':'Controller verbinden und eine Taste drücken, oder zu zweit an der Tastatur fahren.')}
+    const hz=handy.filter(Boolean).length,da=[hz&&(hz>1?hz+' Handys':'1 Handy'),ps.length&&ps.length+' Controller'].filter(Boolean).join(' und ');setz($('pads'),da?`Bereit: ${da}. Kart 1 und 2 gehen auch mit der Tastatur, Kart 3 und 4 fährt ohne Gerät der Computer.`:gesperrt?'Controller sind in dieser Ansicht gesperrt. Öffne dafür die HTML-Datei direkt im Browser. Tastatur und Touch gehen auch hier.':'Zu zweit geht es an der Tastatur. Sonst Controller verbinden und eine Taste drücken, oder das Handy als Controller nehmen.')}
 }
 addEventListener('resize',ansicht);
 document.addEventListener('visibilitychange',()=>{lang=bilder=0;if(document.hidden&&modus==='rennen'&&!angehalten)pause()});
 let gemerkt;try{gemerkt=localStorage.getItem('strecke')}catch(e){}waehle(gemerkt in STRECKEN?gemerkt:'gotthard');
+try{if(sessionStorage.getItem('raum')){$('handy').hidden=false;$('handyan').setAttribute('aria-expanded',true);handyStart()}}catch(e){}
 let vor=0,manuell=false,lang=0,bilder=0;
 function takt(t){if(manuell)return;if(!vonHand&&!document.hidden&&vor){lang+=Math.min(200,t-vor);if(++bilder>=80){if(lang/bilder>30&&grafik>0){grafik--;stelleGrafik();ansicht()}lang=bilder=0}}requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);vor=t;padMenue();
   if(!angehalten)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}zeichne()}
 requestAnimationFrame(takt);
-window.spiel={F,lageK,naechster,blitze,get w(){return{DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,klang,motorRegler,karts,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
+window.spiel={handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
 </script>
 </body>
 </html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Kehrenkönig Controller</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#17150f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--gelb:#ffd21f;--ink:#17150f;--rot:#d8232a;--kart:#ffd21f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--gelb);color:var(--ink);font:600 17px/1.4 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+h1,.gross{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:800 17px/1.15 Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16px;border:0;border-radius:12px;background:var(--ink);color:#fff;touch-action:manipulation}
+button.zwei{background:#fff;color:var(--ink)}
+button[aria-pressed=true]{background:var(--rot);color:#fff}
+button:focus-visible,input:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
+#blatt{position:fixed;inset:0;overflow:auto;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+#blatt>div{max-width:560px;margin:0 auto;display:grid;gap:14px}
+#blatt img{display:block;width:min(260px,60%);margin:0 auto}
+#blatt h1{font-size:32px}
+#blatt p{margin:0}
+.wer{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 14px}
+.wer i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--kart);border:3px solid var(--ink)}
+form{display:grid;grid-template-columns:1fr auto;gap:8px}
+input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;padding:12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+.wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.drei button{padding:10px 4px}
+#karts{grid-template-columns:1fr 1fr}#karts button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;padding:8px}#karts i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}#karts button:disabled{opacity:.45}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pult{position:fixed;left:0;top:0;width:100vw;height:100vh;width:100dvw;height:100dvh;background:var(--ink);color:#fff;display:grid;gap:10px;touch-action:none;
+  --rand:max(12px,env(safe-area-inset-left),env(safe-area-inset-right),env(safe-area-inset-top));padding:10px var(--rand) max(12px,env(safe-area-inset-bottom));
+  grid-template-rows:48px minmax(0,1fr) minmax(0,1.25fr);grid-template-columns:1.25fr .5fr .5fr;grid-template-areas:"kopf kopf kopf" "lenk hupe item" "lenk bremse drift"}
+#pult.gas{grid-template-columns:1.1fr .42fr .42fr .5fr;grid-template-areas:"kopf kopf kopf kopf" "lenk hupe item gas" "lenk bremse drift gas"}
+#pult.neigen{grid-template-columns:.8fr .8fr .5fr .5fr;grid-template-areas:"kopf kopf kopf kopf" "bremse lenk hupe item" "bremse lenk drift drift"}
+#pult.neigen.gas{grid-template-areas:"kopf kopf kopf kopf" "bremse lenk hupe item" "bremse lenk drift gas"}
+/* Hochformat: Pult liegt quer, damit es auch mit gesperrter Drehung geht */
+@media (orientation:portrait){#pult{width:100vh;height:100vw;width:100dvh;height:100dvw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg);--rand:max(12px,env(safe-area-inset-top),env(safe-area-inset-bottom))}}
+#kopf{grid-area:kopf;display:flex;align-items:center;gap:14px;min-width:0}
+#kopf .name{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kopf .name i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--kart);border:2px solid #fff}
+#kopf .gross{font-size:26px;white-space:nowrap}
+#tempo.schnell{color:#ff7a6e}
+#kopf button{margin-left:auto;min-height:44px;padding:8px 18px;background:#fff;color:var(--ink)}
+.t{min-height:0;padding:6px;border-radius:20px;background:#37332a;color:#fff;font-size:20px;display:grid;place-content:center;justify-items:center;gap:4px;touch-action:none;pointer-events:none}
+.t.an{background:var(--gelb);color:var(--ink)}
+.t svg{width:clamp(30px,9vmin,52px);height:clamp(30px,9vmin,52px)}
+#gas{grid-area:gas;background:#1f6b3a}#bremse{grid-area:bremse;background:#8e1a1f}#drift{grid-area:drift}#item{grid-area:item}#hupe{grid-area:hupe}
+#gas.an,#bremse.an{background:var(--gelb)}
+#drift[data-l="1"]{box-shadow:inset 0 0 0 5px #3fb4ff}#drift[data-l="2"]{box-shadow:inset 0 0 0 5px #ff7a1a}
+#pult:not(.gas) #gas{display:none}
+#lenk{grid-area:lenk;position:relative;border-radius:20px;background:#26231b;border:3px solid #4b4638;overflow:hidden;display:grid;place-items:center;pointer-events:none}
+#lenk svg{width:min(78%,46vmin);max-height:80%}
+#lenk span{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:15px;color:#cfc9b8}
+#weg{position:absolute;inset:0;background:#17150fe0;display:grid;place-content:center;text-align:center;padding:24px;font-size:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="blatt"><div>
+  <img src="bilder/logo.svg" alt="Kehrenkönig">
+  <h1 id="titel">Controller</h1>
+  <p id="text" role="status">Verbindung wird aufgebaut …</p>
+  <form id="eingabe" hidden>
+    <input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code vom Bildschirm" placeholder="CODE">
+    <button>Verbinden</button>
+  </form>
+  <div id="menu" hidden style="display:grid;gap:12px">
+    <p class="wer"><i></i><span id="wer"></span></p>
+    <button id="weiter" hidden>Weiterfahren</button>
+    <div class="wahl" id="strecken" role="group" aria-label="Strecke"></div>
+    <div class="wahl" id="karts" role="group" aria-label="Kart"></div>
+    <div class="drei"><button data-n="2">2 Spieler</button><button data-n="3">3 Spieler</button><button data-n="4">4 Spieler</button></div>
+    <button data-n="1">Gegen den Computer</button>
+    <div class="paar"><button class="zwei" id="art">Lenken: Daumen</button><button class="zwei" id="gasart">Gas: automatisch</button></div>
+    <p id="tipp"></p>
+  </div>
+</div></main>
+<section id="pult" hidden aria-label="Steuerung">
+  <div id="kopf"><span class="name"><i></i><b id="name"></b></span><span class="gross" id="platz"></span><span class="gross" id="tempo"></span><button id="pause">Pause</button></div>
+  <div id="lenk"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="rad" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><circle r="50"/><path d="M-46 4H46M0 6V46"/><path d="M0-50V-49" stroke="#d8232a" stroke-width="15"/></g></svg><span id="lenktext"></span></div>
+  <button class="t" id="hupe" tabindex="-1">Hupe</button>
+  <button class="t" id="item" tabindex="-1">Item</button>
+  <button class="t" id="bremse" tabindex="-1">Bremse</button>
+  <button class="t" id="drift" tabindex="-1">Drift</button>
+  <button class="t" id="gas" tabindex="-1">Gas</button>
+  <div id="weg" hidden>Verbindung unterbrochen.<br>Ich verbinde neu …</div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
+<script>
+'use strict';
+// Eigener PeerJS-Server? Hier und in index.html (HANDY.vermittler) gleich eintragen, z. B. {host:'peer.example.ch',port:443,path:'/',secure:true}
+const VERMITTLER={};
+const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lies=(k,s=localStorage)=>{try{return s.getItem(k)}catch(e){return null}},merke=(k,v,s=localStorage)=>{try{s.setItem(k,v)}catch(e){}};
+const ICON={turbo:'<svg viewBox="0 0 56 56"><path d="M31 4 12 32h13l-4 20 23-30H30z" fill="#ff7a1a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>',
+ oel:'<svg viewBox="0 0 56 56"><path d="M28 6c9 13 15 20 15 29a15 15 0 0 1-30 0c0-9 6-16 15-29z" fill="#08070c" stroke="#fff" stroke-width="3"/></svg>',
+ schild:'<svg viewBox="0 0 56 56"><path d="M28 4 48 11v16c0 13-9 21-20 26C17 48 8 40 8 27V11z" fill="#7fe0ff"/><path d="M25 17h6v8h8v6h-8v8h-6v-8h-8v-6h8z" fill="#17150f"/></svg>'};
+const ITEM={turbo:'Turbo',oel:'Öl',schild:'Schild'};
+let ich=lies('kk-id',sessionStorage);if(!ich){ich=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');merke('kk-id',ich,sessionStorage)}
+let code='',peer=null,leitung=null,stand=null,zuletzt=0,frist=0,neuT=0,versuche=0;
+
+/* ===== Verbindung ===== */
+function melde(t,form){$('text').textContent=t;$('eingabe').hidden=!form;if(form)$('menu').hidden=true}
+const sauber=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+function trenne(){clearTimeout(frist);clearTimeout(neuT);const p=peer;peer=leitung=null;try{p?.destroy()}catch(e){}}
+function verbinde(){
+  trenne();if(typeof Peer==='undefined')return melde('Die Verbindungsbibliothek konnte nicht geladen werden. Ist das Handy online?',true);
+  if(!stand)melde('Verbindung wird aufgebaut …');
+  const p=peer=new Peer(VERMITTLER),akt=()=>p===peer;
+  frist=setTimeout(()=>{if(akt())fehler('Das Spiel antwortet nicht. Sind Handy und PC im gleichen WLAN? Gäste-WLANs blockieren die Verbindung oft.')},14000);
+  p.on('open',()=>{if(!akt())return;const c=p.connect('kehrenkoenig-'+code.toLowerCase(),{serialization:'json',reliable:false,metadata:{id:ich}});
+    c.on('open',()=>{if(akt()){leitung=c;zuletzt=performance.now();clearTimeout(frist)}});
+    c.on('data',m=>{if(akt())empfange(m)});
+    c.on('close',()=>{if(akt())abgebrochen()})});
+  p.on('error',e=>{if(!akt()||leitung)return;fehler(e.type==='peer-unavailable'?'Diesen Code gibt es gerade nicht. Ist das Spiel am PC noch offen?':'Keine Verbindung zum Vermittlungsserver. Ist das Handy online?')});
+}
+function fehler(t){if(stand&&++versuche<6)return abgebrochen();versuche=0;stand=null;trenne();$('pult').hidden=true;$('blatt').hidden=false;$('titel').textContent='Controller';$('code').value=code;melde(t,true)}
+function abgebrochen(){trenne();$('weg').hidden=false;if(!$('pult').hidden)return neuT=setTimeout(verbinde,1500);$('text').textContent='Verbindung unterbrochen. Ich verbinde neu …';neuT=setTimeout(verbinde,1500)}
+function sende(m){if(leitung?.open)try{leitung.send(m)}catch(e){}}
+function empfange(m){
+  if(!m||typeof m!=='object')return;zuletzt=performance.now();
+  if(m.t==='voll'){trenne();stand=null;zeige();return melde('Es sind schon vier Handys verbunden.',true)}
+  if(m.t==='stoss')return navigator.vibrate?.(m.v);
+  if(m.t==='da'){document.documentElement.style.setProperty('--kart',m.farbe);$('name').textContent=m.name;$('wer').textContent='Du fährst '+m.name+'.';$('eingabe').hidden=true;
+    $('strecken').replaceChildren(...m.strecken.map(([id,n])=>{const b=document.createElement('button');b.className='zwei';b.textContent=n;b.dataset.id=id;b.onclick=()=>sende({k:'strecke',v:id});return b}));
+    $('karts').replaceChildren(...m.karts.map(([n,f],i)=>{const b=document.createElement('button'),p=document.createElement('i');b.className='zwei';p.style.background=f;b.append(p,n);b.setAttribute('aria-pressed',n===m.name);b.onclick=()=>sende({k:'kart',v:i});return b}))}
+  if(m.t==='s'){versuche=0;stand=m;zeige()}
+}
+function zeige(){
+  $('weg').hidden=true;const s=stand,faehrt=s?.m==='rennen';if($('pult').hidden===faehrt){$('pult').hidden=!faehrt;$('blatt').hidden=faehrt;zeiger.clear();lies_()}
+  if(!s)return;
+  if(faehrt){$('platz').textContent=s.p+'.';$('tempo').textContent=s.v+' km/h';$('tempo').classList.toggle('schnell',!!s.z);$('drift').dataset.l=s.l;
+    if($('item').dataset.i!==s.i){$('item').dataset.i=s.i;$('item').innerHTML=(Object.hasOwn(ICON,s.i)?ICON[s.i]+'<span>'+ITEM[s.i]+'</span>':'Item')}}
+  else{$('menu').hidden=false;$('titel').textContent=s.ti||'Bereit';$('text').textContent=s.m==='pause'?'Das Rennen wartet.':s.m==='zu'?'Dieses Rennen läuft ohne dich. Beim nächsten bist du wieder dabei.':'Strecke wählen und losfahren.';$('weiter').hidden=s.m!=='pause';
+    [...$('karts').children].forEach((b,i)=>b.disabled=!!s.b[i]&&b.getAttribute('aria-pressed')!=='true'||s.m!=='menu');for(const b of document.querySelectorAll('[data-n],#strecken button'))b.disabled=s.m==='zu';
+    for(const b of $('strecken').children)b.setAttribute('aria-pressed',b.dataset.id===s.s)}
+}
+$('eingabe').onsubmit=e=>{e.preventDefault();code=sauber($('code').value);if(code.length<6)return melde('Der Code hat sechs Zeichen.',true);history.replaceState(null,'','#'+code);$('code').blur();stand=null;verbinde()};
+for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{voll();sende({k:'los',v:+b.dataset.n})};
+$('weiter').onclick=()=>{voll();sende({k:'weiter'})};$('pause').onclick=()=>sende({k:'pause'});
+
+/* ===== Bildschirm wach und gross ===== */
+let wach=null;
+async function wachhalten(){try{if(!wach||wach.released)wach=await navigator.wakeLock?.request('screen')}catch(e){}}
+async function voll(){wachhalten();try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.({navigationUI:'hide'});await screen.orientation?.lock?.('landscape')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{zeiger.clear();if(document.hidden)return;wachhalten();if(stand&&!leitung?.open)verbinde()});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('pagehide',()=>{try{leitung?.close()}catch(e){}});
+
+/* ===== Lenken und Tasten ===== */
+let neigen=false,gasSelbst=lies('kk-gas')==='1',kipp=0,l=0,nr=0,letzte='',still=0,an={};
+const zeiger=new Map(),TASTEN=['gas','bremse','drift','item','hupe'];
+const quer=()=>innerWidth>=innerHeight;
+function einstellung(){
+  $('pult').classList.toggle('neigen',neigen);$('pult').classList.toggle('gas',gasSelbst);
+  $('art').textContent='Lenken: '+(neigen?'Neigen':'Daumen');$('gasart').textContent='Gas: '+(gasSelbst?'selber':'automatisch');
+  $('lenktext').textContent=neigen?'Handy neigen':'Daumen auflegen und ziehen';
+  $('tipp').textContent=neigen?'Halte das Handy quer wie ein Lenkrad und neige es zur Seite.':'Halte das Handy quer. Links lenkst du mit dem Daumen, rechts sind die Tasten.';
+}
+// Neigung: Höhenunterschied zwischen linker und rechter Bildschirmkante, unabhängig davon, wie flach das Handy liegt
+function neigung(e){if(e.beta===null||e.gamma===null)return;const r=Math.PI/180,b=e.beta*r,g=e.gamma*r,w=((screen.orientation?.angle??window.orientation??0)+(quer()?0:90))*r,
+  x=Math.cos(w)*-Math.cos(b)*Math.sin(g)-Math.sin(w)*Math.sin(b),grad=Math.asin(clamp(x,-1,1))/r;kipp=Math.sign(grad)*clamp((Math.abs(grad)-2)/26,0,1)}
+async function setzeNeigen(v){
+  if(v){try{if(typeof DeviceOrientationEvent==='undefined')throw 0;if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')throw 0;
+      let da=false;const test=e=>{if(e.beta!==null)da=true};addEventListener('deviceorientation',test);await new Promise(r=>setTimeout(r,600));removeEventListener('deviceorientation',test);if(!da)throw 0;addEventListener('deviceorientation',neigung)}
+    catch(e){v=false;neigen=false;einstellung();$('tipp').textContent='Der Neigungssensor ist nicht verfügbar oder nicht erlaubt. Lenke mit dem Daumen.';return}}
+  else removeEventListener('deviceorientation',neigung);
+  neigen=v;kipp=0;einstellung();
+}
+$('art').onclick=()=>setzeNeigen(!neigen);$('gasart').onclick=()=>{gasSelbst=!gasSelbst;merke('kk-gas',gasSelbst?'1':'0');einstellung()};
+const drin=(el,x,y,r=0)=>{const b=el.getBoundingClientRect();return b.width&&x>=b.left-r&&x<=b.right+r&&y>=b.top-r&&y<=b.bottom+r};
+const pult=$('pult'),laengs=e=>quer()?e.clientX:e.clientY;
+pult.addEventListener('pointerdown',e=>{if(e.target.closest('#pause'))return;e.preventDefault();wachhalten();const z={x:e.clientX,y:e.clientY,lenk:!neigen&&drin($('lenk'),e.clientX,e.clientY),o:laengs(e),w:laengs(e)};zeiger.set(e.pointerId,z);try{pult.setPointerCapture(e.pointerId)}catch(x){}lies_()});
+pult.addEventListener('pointermove',e=>{const z=zeiger.get(e.pointerId);if(!z)return;z.x=e.clientX;z.y=e.clientY;z.w=laengs(e);const R=weite();z.o=clamp(z.o,z.w-R,z.w+R);lies_()});
+for(const n of['pointerup','pointercancel'])pult.addEventListener(n,e=>{if(zeiger.delete(e.pointerId))lies_()});
+const weite=()=>clamp(Math.max(innerWidth,innerHeight)*.11,55,110);
+function lies_(){ // ein Daumen darf zwei Tasten zugleich treffen, wenn er dazwischen liegt
+  const neu={};let s=0;for(const z of zeiger.values()){if(z.lenk)s=-(z.w-z.o)/weite();else for(const t of TASTEN)if(drin($(t),z.x,z.y,9))neu[t]=true}
+  for(const t of TASTEN)if(!!neu[t]!==!!an[t]){$(t).classList.toggle('an',!!neu[t]);if(neu[t])navigator.vibrate?.(12)}
+  const neueTaste=TASTEN.some(t=>!!neu[t]!==!!an[t]);an=neu;l=Math.sign(s)*Math.pow(Math.min(1,Math.abs(s)),1.25);if(neueTaste)takt(); // Tasten sofort senden, damit auch ein kurzer Tipp ankommt
+}
+function takt(){
+  const w=neigen?kipp:l,faehrt=!$('pult').hidden;if(faehrt)$('rad').setAttribute('transform',`rotate(${(-w*75).toFixed(1)})`);
+  if(leitung&&performance.now()-zuletzt>8000)return abgebrochen();if(!leitung?.open)return;
+  const m=faehrt?[+w.toFixed(3),gasSelbst?+!!an.gas:+!an.bremse,+!!an.bremse,+!!an.drift,+!!an.item,+!!an.hupe]:[0,0,0,0,0,0],j=m.join();
+  if(j!==letzte||++still>=4){letzte=j;still=0;sende({n:++nr,e:m})}
+}
+setInterval(takt,25);
+
+einstellung();code=sauber(decodeURIComponent(location.hash.slice(1)));
+if(code.length===6)verbinde();else melde('Tippe den Code ein, der im Spiel unter «Handy als Controller» steht.',true);
+addEventListener('hashchange',()=>{const c=sauber(location.hash.slice(1));if(c.length===6&&c!==code){code=c;stand=null;verbinde()}});
+</script>
+</body>
+</html>

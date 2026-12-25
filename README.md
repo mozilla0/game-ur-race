@@ -2,7 +2,7 @@
 
 <h1 align="center">Kehrenkönig</h1>
 
-<p align="center">3D-Kartrennen über fünf Alpenpässe, für zwei Spieler im Splitscreen oder allein gegen den Computer.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
+<p align="center">3D-Kartrennen über fünf Alpenpässe, für bis zu vier Spieler im Splitscreen oder allein gegen den Computer. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
 <p align="center"><img src="bilder/klausen.gif" alt="Überholmanöver neben dem Postauto am Klausenpass" width="640"></p>
 
@@ -13,6 +13,20 @@
 ## Starten
 
 `index.html` im Browser öffnen. Es braucht keine Installation, aber eine Internetverbindung: Three.js und die Schriften werden online geladen.
+
+## Handy als Controller
+
+<img src="bilder/handy.jpg" alt="Steuerung auf dem Handy mit Lenkrad, Hupe, Turbo, Bremse und Drift" width="480">
+
+1. Im Menü auf **Handy als Controller** klicken und den QR-Code mit dem Handy scannen. Bis zu vier Handys gehen gleichzeitig.
+2. Kart wählen und losfahren. Strecke, Start und Pause lassen sich auch vom Handy aus bedienen.
+3. Gelenkt wird mit dem Daumen oder durch Neigen, Gas gibt das Handy automatisch oder per Taste.
+
+Eine Website kann ein Handy nicht als Bluetooth-Controller anmelden, deshalb läuft die Verbindung über WebRTC. Am besten sind Handy und Computer im gleichen WLAN; Gäste-WLANs blockieren das oft.
+
+Der QR-Code zeigt auf `controller.html` bei GitHub Pages. Dafür muss Pages im Repo eingeschaltet sein (Settings, Pages, Branch `main`, Ordner `/`). Eine andere Adresse kommt in `HANDY.seite` in `index.html`.
+
+Den Verbindungsaufbau vermittelt der öffentliche Server von [PeerJS](https://peerjs.com). Kommt keine direkte Verbindung zustande, kann er die Steuerdaten auch weiterleiten. Ein eigener PeerJS-Server wird in `HANDY.vermittler` (`index.html`) und `VERMITTLER` (`controller.html`) eingetragen.
 
 ## Strecken
 
@@ -30,9 +44,10 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 
 | | |
 |---|---|
-| **Splitscreen auf dem Urnerboden** ![Splitscreen](bilder/splitscreen.jpg) | **Gotthard: Barriere in Andermatt** ![Gotthard](bilder/gotthard.jpg) |
-| **Klausen: Urigen** ![Klausen](bilder/klausen.jpg) | **Susten: Steingletscher** ![Susten](bilder/susten.jpg) |
-| **Furka: vor dem Belvédère** ![Furka](bilder/furka.jpg) | **Oberalp: Leuchtturm** ![Oberalp](bilder/oberalp.jpg) |
+| **Zu viert am Klausen** ![Vier Karts im Splitscreen](bilder/vier.jpg) | **Splitscreen auf dem Urnerboden** ![Splitscreen](bilder/splitscreen.jpg) |
+| **Gotthard: Barriere in Andermatt** ![Gotthard](bilder/gotthard.jpg) | **Klausen: Urigen** ![Klausen](bilder/klausen.jpg) |
+| **Susten: Steingletscher** ![Susten](bilder/susten.jpg) | **Oberalp: Leuchtturm** ![Oberalp](bilder/oberalp.jpg) |
+| **Furka: vor dem Belvédère** ![Furka](bilder/furka.jpg) | |
 
 ## Steuerung
 
@@ -46,14 +61,18 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 | Hupe | Q | Punkt | Y/△ |
 | Pause | Esc | Esc | Menu/Options |
 
+Steinbock und Bergfuchs fahren mit Handy oder Controller. Fehlt das Gerät, übernimmt der Computer. Controller belegen bei drei oder vier Spielern zuerst diese beiden Karts, damit die Tastatur für die ersten zwei frei bleibt.
+
 Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
 ## Aufbau
 
-Das ganze Spiel steckt in `index.html`. Oberflächen, Motor, Geräusche und Musik werden im Browser berechnet, das Spiel lädt keine Bild- oder Audiodateien. Der Ordner `bilder` ist nur für dieses README.
+Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Oberflächen, Motor, Geräusche und Musik werden im Browser berechnet, das Spiel lädt keine Bild- oder Audiodateien. Der Ordner `bilder` ist nur für dieses README.
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
+- `FAHRER`: Namen, Farben und Kontrollschilder der vier Karts
+- `HANDY`: Adresse der Handy-Steuerung und Vermittlungsserver
 - `STOFF`: Materialien
 - `TEILE` und `ABLAUF`: Musik
 - `NAME`: Name des Spiels im Menü
@@ -64,4 +83,4 @@ Die Kontrollschilder im Spiel sind erfunden.
 
 ## Lizenz
 
-[MIT](LICENSE). Verwendet [Three.js](https://threejs.org) (ebenfalls MIT).
+[MIT](LICENSE). Verwendet [Three.js](https://threejs.org), [PeerJS](https://peerjs.com) und [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (alle MIT).
