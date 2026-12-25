@@ -181,14 +181,14 @@ function kehren(x0,x1,y,dy,k,h0,h1){ // k Kehren, erste und letzte Gerade in Fah
 // Alle Pässe sind nachempfunden und verkleinert: [längs, quer, Höhe]. dreh = Fahrt von Ost nach West.
 // zonen: [von, bis, Steilheit, Abstand bis zum Hang, Abgrund: 1 = rechts fällt es ab, -1 = links]
 const STRECKEN={
-  gotthard:{name:'Gotthard',halb:5.5,rand:10.5,tannen:1500,basis:1106,mass:10.526,schnee:128,alpin:84,start:'GÖSCHENEN',ziel:'AIROLO',gotthard:true,verkehr:{wagen:9,velo:8,toeff:3},
+  gotthard:{name:'Gotthard',halb:5.5,rand:10.5,tannen:1500,basis:1106,mass:10.526,schnee:128,alpin:84,start:'GÖSCHENEN',ziel:'AIROLO',gotthard:true,verkehr:{wagen:7,auto:6,bus:2,velo:7,toeff:3},
     text:'Von Göschenen über den Pass nach Airolo. Achtung auf Wohnwagen, Velos, die Barriere in Andermatt und Radarkästen in den Dörfern.',
     p:GOTTHARD,zonen:[[[210,725],[274,392],4,13,0],[[275,380],[86,234],.5,50,0],[[0,-98],[40,-300],.38,22,0]],
     orte:[['Schöllenen',205,640],['Teufelsbrücke',184,500],['Andermatt',269,362],['Hospental',168,252],['Gotthardpass 2106 m',6,-200],['Tremola',62,-318]],
     doerfer:[[195,800,85,12,1],[256,300,100,36,1],[85,225,70,12,1],[300,-690,95,18,0]],kirchen:[[215,290],[290,-640]],seen:[[-47,-212,27,92.6],[64,-222,25,92.8]],
     bruecken:[[211,472]],tunnel:[[[250,431],[273,396]]],pflaster:[62,-318],kuehe:[[16,54],[45,-72],[-15,-142]],
     radar:[['Göschenen',null,82],['Andermatt',[222,267]],['Andermatt Dorf',null,'dorf'],['Hospental',[52,208]],['Airolo',null,'ziel']]},
-  klausen:{name:'Klausen',halb:3.5,rand:6.3,tannen:1500,basis:995,mass:10.5,schnee:122,alpin:74,start:'UNTERSCHÄCHEN',ziel:'LINTHAL',verkehr:{bus:5,velo:6,toeff:2},
+  klausen:{name:'Klausen',halb:3.5,rand:6.3,tannen:1500,basis:995,mass:10.5,schnee:122,alpin:74,start:'UNTERSCHÄCHEN',ziel:'LINTHAL',verkehr:{bus:4,auto:4,velo:5,toeff:2},
     text:'Von Unterschächen über den Klausen nach Linthal. Die Strasse ist schmal, rechts geht es hinunter, und das Postauto braucht seinen Platz.',
     p:fuelle([[-820,-5,0],[-760,0,1],[-700,10,4],[-640,2,7],...kehren(-600,-520,10,20,4,9,25),[-460,96,28],[-400,110,33],[-340,96,39],[-290,114,45],[-230,100,51],[-180,120,58],[-120,106,64],[-70,125,71],[-20,110,78],[30,122,85],[75,110,90],[115,96,88],...kehren(150,220,90,-20,6,85,50),[280,-34,43],[340,-24,38.5],[410,-32,38],[490,-20,37.5],[570,-32,37],[650,-20,36],[700,-24,32],...kehren(740,820,-28,-20,8,29,-17),[880,-194,-23],[940,-182,-29],[1000,-188,-33],[1060,-186,-34]]),
     zonen:[[[-440,100],[40,120],1.6,9,1],[[280,-34],[660,-20],.45,45,0],[[740,-28],[880,-194],1.2,14,0]],
@@ -196,7 +196,7 @@ const STRECKEN={
     doerfer:[[-790,5,75,12,1],[-450,85,55,6,1],[480,-25,170,14,1],[1010,-185,85,16,0]],kirchen:[[-745,-32],[430,8]],seen:[],kapelle:[88,82],
     bruecken:[[-435,103]],tunnel:[[[-262,107],[-238,102]],[[-95,115],[-80,121]]],kuehe:[[-40,115],[380,-30],[450,-26],[530,-26],[600,-28]],
     radar:[['Unterschächen',[-700,10]],['Urnerboden',[520,-25]],['Linthal',null,'ziel']]},
-  susten:{name:'Susten',halb:5,rand:9.4,tannen:1700,basis:916,mass:14,schnee:104,alpin:66,start:'WASSEN',ziel:'INNERTKIRCHEN',dreh:true,verkehr:{wagen:6,velo:5,toeff:6},
+  susten:{name:'Susten',halb:5,rand:9.4,tannen:1700,basis:916,mass:14,schnee:104,alpin:66,start:'WASSEN',ziel:'INNERTKIRCHEN',dreh:true,verkehr:{wagen:5,auto:5,bus:2,velo:4,toeff:5},
     text:'Von Wassen durchs Meiental, durch den Scheiteltunnel und am Steingletscher vorbei nach Innertkirchen. Viel Platz, viele Tunnel, viele Töffs.',
     p:fuelle([[-60,-5,0],[0,0,0],[50,4,2],...kehren(95,165,5,26,2,3,12),[230,62,16],[290,48,20],[360,60,25],[430,45,31],[500,60,37],[570,46,46],[640,60,54],[700,55,61],...kehren(745,825,58,26,2,63,78),[890,112,85],[950,106,92],[1010,111,93],[1060,102,90],...kehren(1095,1175,100,-26,4,88,71),[1240,-6,68],[1300,2,64],[1355,-6,58],...kehren(1405,1485,-5,-26,4,55,37),[1560,-122,30],[1630,-112,24],[1700,-126,15],[1780,-114,6],[1860,-128,-6],[1940,-118,-16],[2000,-124,-20],[2070,-122,-21]]),
     zonen:[[[250,58],[720,55],1.9,12,-1],[[900,112],[1060,102],1.2,16,0],[[1210,-5],[1330,0],.5,40,0],[[1540,-120],[1860,-128],1.8,13,1]],
@@ -204,7 +204,7 @@ const STRECKEN={
     doerfer:[[-10,0,80,14,1],[370,55,70,7,1],[1630,-112,75,9,1],[2010,-122,90,16,1]],kirchen:[[25,-38],[1660,-88]],seen:[[1262,64,30,65.5]],eis:[1330,150,120,75],
     bruecken:[[466,52]],tunnel:[[[590,50],[618,56]],[[955,106],[1000,110]],[[1318,1],[1345,-4]],[[1722,-124],[1748,-119]]],kuehe:[[300,49],[1580,-118]],
     radar:[['Wassen',null,82],['Gadmen',[1700,-126]],['Innertkirchen',null,'ziel']]},
-  furka:{name:'Furka',halb:4,rand:7.4,tannen:900,basis:1538,mass:10,schnee:98,alpin:44,start:'REALP',ziel:'GLETSCH',dreh:true,verkehr:{wagen:4,velo:7,toeff:5},
+  furka:{name:'Furka',halb:4,rand:7.4,tannen:900,basis:1538,mass:10,schnee:98,alpin:44,start:'REALP',ziel:'GLETSCH',dreh:true,verkehr:{wagen:3,auto:4,bus:2,velo:6,toeff:4},
     text:'Von Realp über den höchsten Pass der Runde, am Hotel in der Kehre und am Rhonegletscher vorbei nach Gletsch.',
     p:fuelle([[-60,0,0],[0,0,0],[55,4,3],...kehren(100,175,4,22,4,5,27),[240,90,31],[310,80,37],[380,95,44],[450,82,51],[520,95,58],[590,82,66],[660,95,74],[730,82,82],[800,92,89],[860,82,87],[930,90,82],[990,82,78],...kehren(1030,1110,80,-24,2,76,67),[1160,30,64],...kehren(1200,1290,32,-22,6,62,29),[1360,-104,25],[1430,-98,22.5],[1490,-102,21.5],[1560,-100,21]]),
     zonen:[[[250,88],[740,84],1.3,10,-1],[[770,88],[1000,82],.4,20,0],[[1350,-104],[1560,-100],.6,36,0]],
@@ -212,7 +212,7 @@ const STRECKEN={
     doerfer:[[0,0,75,10,1],[260,92,35,2,1],[1470,-100,70,6,0]],kirchen:[[30,34]],seen:[],hotel:[1152,72],eis:[1200,185,130,95],
     bruecken:[[415,88]],tunnel:[],kuehe:[[300,81],[560,88]],
     radar:[['Realp',null,82],['Gletsch',null,'ziel']]},
-  oberalp:{name:'Oberalp',halb:4.6,rand:8.8,tannen:1300,basis:1447,mass:7.5,schnee:112,alpin:58,start:'ANDERMATT',ziel:'SEDRUN',verkehr:{wagen:6,velo:6,toeff:3},
+  oberalp:{name:'Oberalp',halb:4.6,rand:8.8,tannen:1300,basis:1447,mass:7.5,schnee:112,alpin:58,start:'ANDERMATT',ziel:'SEDRUN',verkehr:{wagen:5,auto:5,bus:1,velo:5,toeff:3},
     text:'Von Andermatt die Kehren hoch zum Oberalpsee mit dem Leuchtturm und hinunter in die Surselva nach Sedrun.',
     p:fuelle([[-60,0,0],[0,0,0],[55,-5,1],...kehren(100,185,-5,24,6,3,37),[250,140,42],[320,128,48],[390,140,55],[460,128,62],[540,138,69],[610,130,75],[680,135,79],[750,130,80],[810,122,78],...kehren(850,935,120,-24,6,75,37),[1000,-26,32],[1080,-14,27],[1150,-26,20],[1230,-14,12],[1310,-26,4],[1390,-16,-3],[1450,-22,-6],[1510,-20,-6.5]]),
     zonen:[[[230,140],[560,136],1,16,-1],[[590,132],[800,124],.45,34,0],[[980,-24],[1300,-24],1.2,16,1]],
@@ -666,12 +666,13 @@ function kuh(i,n){
 const reifen=new T.CylinderGeometry(.34,.34,.24,24).rotateZ(Math.PI/2),felge=new T.CylinderGeometry(.21,.21,.25,16).rotateZ(Math.PI/2),veloRad=new T.TorusGeometry(.4,.028,8,32).rotateY(Math.PI/2);
 const profil=(pt,breite,rund=.09)=>{const f=new T.Shape();pt.forEach((p,i)=>i?f.lineTo(...p):f.moveTo(...p));f.closePath();return new T.ExtrudeGeometry(f,{depth:breite-rund*2,bevelEnabled:true,bevelSize:rund,bevelThickness:rund,bevelSegments:3}).translate(0,0,-breite/2+rund).rotateY(-Math.PI/2)};
 const raederAn=(g,x,zs,r=1)=>{for(const s of[-1,1])for(const z of zs){const a=mesh(reifen,mat('#17181a',{stoff:'gummi'}),s*x,.34*r,z,g);a.scale.setScalar(r);const b=mesh(felge,mat('#b9bec4',{stoff:'metall'}),s*x,.34*r,z,g);b.scale.setScalar(r)}};
-function bauAuto(farbe,land){ // Kombi mit Dachbox
+function bauAuto(farbe,land,form=0,hinten){ // 0 Kombi mit Dachbox, 1 Kombi, 2 Kleinwagen, 3 Geländewagen
   const g=new T.Group(),m=mat(farbe,{stoff:'lack'}),gl=mat('#1a2630',{stoff:'glas'}),sw=mat('#1d1f22');welt.add(g);
   mesh(profil([[-2.1,.38],[2.1,.38],[2.18,.72],[1.95,.88],[.95,1],[-2.12,1.02],[-2.2,.7]],1.78),m,0,0,0,g);mesh(profil([[-2,1],[.95,1],[.2,1.5],[-1.75,1.52]],1.52,.07),gl,0,0,0,g);mesh(profil([[-1.78,1.5],[.14,1.49],[.02,1.58],[-1.65,1.6]],1.46,.05),m,0,0,0,g);
-  for(const z of[.0,-1.02])for(const s of[-1,1])mesh(new T.BoxGeometry(.05,.55,.09),m,s*.79,1.25,z,g);mesh(kasten(.85,.34,1.75,.15,3),mat('#24272b',{stoff:'plastik'}),0,1.83,-.75,g);
+  for(const z of[.0,-1.02])for(const s of[-1,1])mesh(new T.BoxGeometry(.05,.55,.09),m,s*.79,1.25,z,g);if(!form)mesh(kasten(.85,.34,1.75,.15,3),mat('#24272b',{stoff:'plastik'}),0,1.83,-.75,g);if(form===3)for(const s of[-1,1])mesh(kasten(.06,.07,1.7,.03),mat('#9ba0a5',{stoff:'metall'}),s*.62,1.65,-.8,g);
   mesh(kasten(1.7,.2,.2,.08),sw,0,.5,2.16,g);mesh(kasten(1.7,.2,.2,.08),sw,0,.5,-2.16,g);for(const s of[-1,1]){mesh(kasten(.42,.17,.12,.05),mat('#f3f6fa',{stoff:'glas'}),s*.66,.79,2.1,g);mesh(kasten(.2,.3,.1,.04),mat('#a3161b',{stoff:'glas'}),s*.76,.85,-2.17,g);mesh(kasten(.16,.13,.1,.04),m,s*.98,1.08,.68,g)}
-  raederAn(g,.8,[-1.32,1.32]);backe(g,g);mesh(new T.PlaneGeometry(.56,.12),nummer(land),0,.52,2.29,g);return g}
+  raederAn(g,.8,[-1.32,1.32]);backe(g,g);const nr=land==='CH'&&hinten?nummer('CH',hinten,hinten.startsWith('UR')):nummer(land);mesh(new T.PlaneGeometry(.56,.12),nr,0,.52,2.29,g);if(hinten)mesh(new T.PlaneGeometry(.56,.12),nr,0,.52,-2.29,g).rotation.y=Math.PI;
+  if(form<2)return g;const h=new T.Group();welt.add(h);h.add(g);g.scale.set(...(form===2?[.94,1.02,.8]:[1.04,1.16,1.02]));return h}
 function bauWohnwagen(farbe,land){
   const g=new T.Group(),w=mat('#f1efe8',{stoff:'lack'}),f=mat(farbe,{stoff:'lack'}),gl=mat('#22323d',{stoff:'glas'}),sw=mat('#1d1f22'),e=mat('#9ba0a5',{stoff:'metall'});welt.add(g);
   mesh(profil([[-2.3,.55],[2.2,.55],[2.38,1.2],[2.05,2.35],[1.7,2.62],[-1.9,2.66],[-2.28,2.4]],2.16,.12),w,0,0,0,g);mesh(kasten(2.2,.16,4.3,.05),f,0,1.12,0,g);mesh(kasten(2.21,.06,4.3,.02),f,0,1.3,0,g);
@@ -679,12 +680,12 @@ function bauWohnwagen(farbe,land){
   mesh(kasten(.05,1.7,.62,.02),mat('#dedbd2'),1.1,1.45,-.1,g);mesh(kasten(.7,.18,.8,.06),w,0,2.74,.2,g);mesh(new T.CylinderGeometry(.045,.045,1.3,8).rotateX(Math.PI/2),e,0,.5,2.85,g);mesh(new T.CylinderGeometry(.12,.12,.75,14),mat('#8f959b'),.0,.95,2.55,g);raederAn(g,.95,[-.15],.95);
   backe(g,g);
   mesh(new T.PlaneGeometry(.62,.16),nummer(land),0,.82,-2.43,g).rotation.y=Math.PI;mesh(new T.CircleGeometry(.2,28),bildMat(128,128,q=>{kreis(q,64,64,63,'#17150f');kreis(q,64,64,57,'#fff');q.fillStyle='#17150f';q.font='900 62px Arial,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(land,64,68)}),.68,1.42,-2.43,g).rotation.y=Math.PI;return g}
-function bauBus(){ // gelbes Postauto
+function bauBus(ort){ // gelbes Postauto
   const g=new T.Group(),m=mat('#f5b800',{stoff:'lack'}),gl=mat('#18222b',{stoff:'glas'}),sw=mat('#1d1f22'),rot=mat('#c21f26',{stoff:'lack'});welt.add(g);
   mesh(kasten(2.36,2.5,9.6,.22,4),m,0,1.72,0,g);mesh(kasten(2.4,1.02,8.5,.08),gl,0,2.2,-.15,g);mesh(kasten(2.12,1.45,.2,.1),gl,0,2.05,4.75,g);mesh(kasten(2,.8,.2,.1),gl,0,2.2,-4.76,g);mesh(kasten(2.42,.13,9.4,.04),rot,0,1.18,0,g);mesh(kasten(1.7,.3,4,.12),mat('#e9e7e0'),0,3.08,-.6,g);
   for(let z=-3.6;z<4;z+=1.5)for(const s of[-1,1])mesh(new T.BoxGeometry(.05,1.02,.12),m,s*1.2,2.2,z,g);mesh(kasten(2.3,.4,.3,.1),sw,0,.55,4.75,g);for(const s of[-1,1]){mesh(kasten(.42,.26,.12,.08),mat('#f3f6fa',{stoff:'glas'}),s*.85,.95,4.82,g);mesh(kasten(.2,.6,.1,.04),mat('#a3161b',{stoff:'glas'}),s*1,1.1,-4.8,g);const a=mesh(kasten(.12,.55,.28,.05),sw,s*1.36,2.3,4.95,g)}
   raederAn(g,1.03,[-2.7,2.9],1.42);backe(g,g);
-  for(const[z,r]of[[4.88,0],[-4.88,Math.PI]])mesh(new T.PlaneGeometry(1.5,.26),tafelBild(ST.ziel,'#101214','#ffb52e',384,66),0,2.86,z,g).rotation.y=r;return g}
+  for(const[z,r]of[[4.88,0],[-4.88,Math.PI]])mesh(new T.PlaneGeometry(1.5,.26),tafelBild(ort,'#101214','#ffb52e',384,66),0,2.86,z,g).rotation.y=r;return g}
 function koerper(g,m,ha,he,zurueck=0){ // Fahrer in Sitzhaltung
   const k=mesh(kapsel(.19,.42),m,0,1.42,.02-zurueck,g);k.rotation.x=.85-zurueck*2;mesh(new T.SphereGeometry(.125,16,12),ha,0,1.79,.40-zurueck*1.6,g);const h=mesh(new T.SphereGeometry(.165,18,12,0,7,0,1.75),he,0,1.84,.37-zurueck*1.6,g);h.scale.set(.9,.95,1.2);
   for(const s of[-1,1]){const a=mesh(kapsel(.055,.46,8),m,s*.2,1.36,.40-zurueck,g);a.rotation.x=-.42}}
@@ -704,19 +705,27 @@ function bauToeff(farbe){
   const h=new T.Group();h.position.y=-.02;f.add(h);koerper(h,l,l,m,.12);const b=[-1,1].map(s=>{const o=new T.Group();g.add(o);mesh(kapsel(.09,.34,10),l,s*.2,.86,-.02,f).rotation.x=-1.2;mesh(kapsel(.07,.34,10),l,s*.22,.58,.08,f).rotation.x=.5;return o});backe(f,f);return {g,r,b}}
 function baueVerkehr(){
   const autos=['#23507f','#6e1f28','#3f5f49','#c9c5ba','#b55413','#2c343d','#5a8398'],str=['#f07a13','#23507f','#7d8288'],tri=['#c4264f','#1c86ad','#5f3bb8','#d79c10','#22875a','#e0631a'],V=ST.verkehr,L=ZIEL-160;
-  for(let k=0;k<(V.wagen||0);k++){const land=herkunft();verkehr.push({art:'wagen',i0:110+k*L/V.wagen,v:8.5,s:1,lat:-HALB*.45,teile:[bauAuto(autos[k%7],land),bauWohnwagen(str[k%3],land)],hops:0})}
-  for(let k=0;k<(V.bus||0);k++){const g=bauBus(),l=new T.Group();verkehr.push({art:'bus',i0:130+k*L/V.bus,v:9.5,s:1,lat:-HALB*.42,teile:[g,l],abst:4,hops:0})}
-  let n=0;for(let k=0;k<V.velo;k++){const gegen=HALB>4.3&&k%4===3;for(let j=0;j<(k%3)+1;j++)verkehr.push({art:'velo',i0:190+k*L/V.velo+j*3.4/DS,s:gegen?-1:1,lat:gegen?HALB-1.1:-(HALB-.85),velo:bauVelo(tri[n++%6]),hops:0})}
-  for(let k=0;k<(V.toeff||0);k++)verkehr.push({art:'toeff',i0:260+k*L/V.toeff,s:1,lat:HALB*.12,velo:bauToeff(tri[(k*2+1)%6]),hops:0});
+  // s = 1 fährt mit uns, s = -1 kommt entgegen. Gegenverkehr gibt es von allem, aber etwas weniger
+  const kt=['UR','SZ','LU','ZH','BE','TI','GR','AG'];let nr=0;
+  for(const s of[1,-1]){const f=n=>n?s>0?n:Math.max(1,Math.round(n*.6)):0,za={wagen:f(V.wagen),bus:f(V.bus),auto:f(V.auto)},ges=za.wagen+za.bus+za.auto,rest={...za};
+    for(let j=0;j<ges;j++){const art=Object.keys(rest).sort((a,b)=>rest[b]/(za[b]||1)-rest[a]/(za[a]||1))[0];rest[art]--;const k=nr++,o={art,i0:(s>0?110:175)+j*L/ges,s,lat:-s*HALB*(art==='bus'?.42:.45),hops:0};
+      if(art==='wagen'){const land=herkunft();Object.assign(o,{v:8.5,len:11.5,abst:5.9,teile:[bauAuto(autos[k%7],land),bauWohnwagen(str[k%3],land)]})}
+      if(art==='bus')Object.assign(o,{v:9.5,len:10.5,abst:4,teile:[bauBus(s>0?ST.ziel:ST.start),new T.Group()]});
+      if(art==='auto'){const land=Math.random()<.65?'CH':herkunft();Object.assign(o,{v:10+k%4,len:5,teile:[bauAuto(autos[(k*3+2)%7],land,k%4,land==='CH'?`${kt[k%8]}·99${k%10} ${String(100+k*37%900)}`:LAND[land][2])]})}
+      verkehr.push(o)}}
+  let n=0;for(let k=0;k<V.velo;k++){const gegen=k%2===1;for(let j=0;j<(k%3)+1;j++)verkehr.push({art:'velo',i0:190+k*L/V.velo+j*3.4/DS,s:gegen?-1:1,lat:(gegen?1:-1)*(HALB-.85),velo:bauVelo(tri[n++%6]),hops:0})}
+  for(const s of[1,-1])for(let k=0,m=s>0?V.toeff||0:Math.ceil((V.toeff||0)*.6);k<m;k++)verkehr.push({art:'toeff',i0:(s>0?260:330)+k*L/m,s,lat:s>0?0:HALB*.4,velo:bauToeff(tri[(k*2+(s>0?1:4))%6]),hops:0,len:2.6});
   verkehr.forEach(o=>o.i=o.i0);
 }
 function bewegeVerkehr(dt){
   for(const o of verkehr){
-    const a=Math.round(o.i),steig=(S[ix(a+4)].y-S[ix(a-4)].y)/(8*DS)*o.s;let v=o.v||clamp(6.5-steig*28,4.2,11);if(o.art==='toeff')v=clamp(VK[ix(a)]*.8,8,17);
+    const a=Math.round(o.i),steig=(S[ix(a+4)].y-S[ix(a-4)].y)/(8*DS)*o.s;let v=o.v||clamp(6.5-steig*28,4.2,11);if(o.art==='toeff')v=clamp(VK[ix(a)]*.8,8,o.s>0?17:14);if(o.art==='auto')v=Math.min(v,clamp(VK[ix(a)]*.75,6,99));
+    if(o.len)for(const q of verkehr)if(q!==o&&q.s===o.s&&q.len&&Math.abs(q.lat-o.lat)<1){const d=(q.i-o.i)*o.s*DS;if(d>0&&d<q.len+16)v=Math.min(v,(q.vi??8)*clamp((d-q.len-2)/7,0,1.15))}
+    if(o.s<0&&HALB<4.7&&o.teile&&!o.platz&&karts.some(k=>{const d=(o.i-k.hi)*DS;return d>-6&&d<50}))o.platz=.3;
     let frei=true;
-    if(BAHN&&BAHN.warnt&&BAHN.zu>.05){const h=BAHN.i-o.s*9/DS,d=(h-o.i)*o.s;if(d>-1.5&&d<45){let davor=0;for(const q of verkehr)if(q!==o&&q.s===o.s&&q.lat===o.lat&&(h-q.i)*o.s>-1.5&&(h-q.i)*o.s<d)davor++;if(d*DS<davor*(o.teile?13:3)+1)frei=false}}
-    if(!frei)v=0;o.i+=o.s*v*dt/DS;if(o.i>ZIEL-10)o.i=40;if(o.i<40)o.i=ZIEL-10;o.hops=Math.max(0,o.hops-dt);o.platz=Math.max(0,(o.platz||0)-dt);o.weg=lerp(o.weg||0,o.platz?HALB*(o.teile?.2:.06):0,1-Math.exp(-3*dt));
-    const setz3=(g,i)=>{const la=j=>o.lat-o.s*(o.weg||0)-o.s*kreisel(j)*(o.teile?9.4:8.6),p=punkt(i,la(i)),q=punkt(i+o.s*1.2,la(i+o.s*1.2));g.position.set(p.x,p.y+.05,p.z);g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z),0);return p};
+    if(BAHN&&BAHN.warnt&&BAHN.zu>.05){const h=BAHN.i-o.s*9/DS,d=(h-o.i)*o.s;if(d>-1.5&&d<45){let davor=0;for(const q of verkehr)if(q!==o&&q.s===o.s&&q.lat===o.lat&&(h-q.i)*o.s>-1.5&&(h-q.i)*o.s<d)davor+=(q.len||2)+1.5;if(d*DS<davor+1)frei=false}}
+    if(!frei)v=0;o.vi=v;o.i+=o.s*v*dt/DS;if(o.i>ZIEL-10)o.i=40;if(o.i<40)o.i=ZIEL-10;o.hops=Math.max(0,o.hops-dt);o.platz=Math.max(0,(o.platz||0)-dt);o.weg=lerp(o.weg||0,o.platz?HALB*(o.teile?.2:.06):0,1-Math.exp(-3*dt));
+    const setz3=(g,i)=>{const la=j=>o.lat-o.s*(o.weg||0)-o.s*kreisel(j)*(o.teile?9.4:8.6),p=punkt(i,la(i)),q=punkt(i+o.s*1.2,la(i+o.s*1.2));g.position.set(p.x,p.y+.05,p.z);g.scale.setScalar(clamp(Math.min(o.i-40,ZIEL-10-o.i)*DS/9,.01,1));g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z),0);return p};
     if(o.teile){o.k=o.teile.map((g,n)=>{const p=setz3(g,o.i-o.s*n*(o.abst||5.9)/DS);if(o.hops)g.position.y+=Math.abs(Math.sin(o.hops*9))*.35;return p})}
     else{const p=setz3(o.velo.g,o.i);o.k=[p];o.ph=(o.ph||0)+v*dt;o.velo.r.forEach(r=>r.rotation.x=o.ph/.45);o.velo.b.forEach((b,n)=>{if(o.art==='toeff')return;b.rotation.x=Math.sin(o.ph*1.1+n*Math.PI)*.5;b.position.y=.88+Math.cos(o.ph*1.1+n*Math.PI)*.1});
       {const kr=wrapA(richtung(o.i+6)-richtung(o.i-2));o.velo.g.rotation.z=o.hops?Math.sin(o.hops*16)*.35:o.art==='toeff'?clamp(-kr*1.6,-.6,.6)*o.s:Math.sin(o.ph*1.1)*.04}}
@@ -941,7 +950,7 @@ function computer(k,dt){
   // Hindernisse voraus sammeln und die freieste Linie wählen
   const hin=[],vor=(i,lat,m,b=1.9)=>{if((i>=Q0)!==(k.i>=Q0))return;const d=OFFEN?i-k.i:(i-k.i+N)%N;if(d*DS>-3&&d*DS<m)hin.push([lat,b])};
   for(const c of kuehe)vor(c.i,c.lat+Math.cos(c.ph)*2,36);for(const o of oel)vor(o.i,o.lat,28);
-  for(const o of verkehr)vor(o.i-(o.teile&&o.s>0?6/DS:0),o.lat,o.s<0?48:34,o.teile?2.9:2);
+  for(const o of verkehr)vor(o.i-(o.s>0&&o.art==='wagen'?6/DS:0),o.lat,o.s<0?62:34,o.art==='auto'?2.5:o.teile?2.9:2);
   if(BAHN){ // vor der Gabelung entscheiden
     if(k.i<DORF.a-3)k.dorf=BAHN.warnt||BAHN.auf-BAHN.t>0&&BAHN.auf-BAHN.t<4||k.laune<.25?1:0;
   }
@@ -1194,7 +1203,7 @@ function schritt(dt){
     for(const b of kisten)if(!b.weg&&(b.x-k.x)**2+(b.z-k.z)**2<4.6){b.weg=4;netzEv({e:'kiste',n:kisten.indexOf(b)});if(!k.item){k.item=zieh(k);klang('kiste',k)}}
     for(let i=oel.length;i--;){const o=oel[i];if((o.x-k.x)**2+(o.z-k.z)**2<4.4&&!k.immun){o.o.removeFromParent();oel.splice(i,1);netzEv({e:'oelweg',id:o.id});treffer(k,'Ausgerutscht!')}}
     for(const c of kuehe)if((c.x-k.x)**2+(c.z-k.z)**2<4.6&&!k.immun){c.hops=.6;klang('kuh',k);treffer(k,'Muuuh!')}
-    if(!k.immun)for(const o of verkehr)for(const p of o.k)if(!k.immun&&(p.x-k.x)**2+(p.z-k.z)**2<(o.teile?5.6:2.4)){o.hops=.9;klang(o.art==='bus'?'postauto':o.teile?'hupe':o.art==='toeff'?'aufprall':'velo',k);treffer(k,o.art==='bus'?'Achtung, Postauto!':o.teile?'Tuuut!':o.art==='toeff'?'Brumm!':'Klingeling!')}
+    if(!k.immun)for(const o of verkehr)for(const p of o.k)if(!k.immun&&(p.x-k.x)**2+(p.z-k.z)**2<(o.teile?5.6:2.4)){o.hops=.9;klang(o.art==='bus'?'postauto':o.teile?'hupe':o.art==='toeff'?'aufprall':'velo',k);treffer(k,o.art==='bus'?'Achtung, Postauto!':o.s<0&&o.teile?'Gegenverkehr!':o.teile?'Tuuut!':o.art==='toeff'?'Brumm!':'Klingeling!')}
     if(modus==='demo'&&OFFEN&&k.hi>ZIEL-20){start(k);k.v=15}
   }
   if(los)karts.forEach((a,i)=>{for(const b of karts.slice(i+1)){const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);

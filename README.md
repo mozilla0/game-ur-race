@@ -71,6 +71,7 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 | **Gotthard: Barriere in Andermatt** ![Gotthard](bilder/gotthard.jpg) | **Klausen: Urigen** ![Klausen](bilder/klausen.jpg) |
 | **Susten: Steingletscher** ![Susten](bilder/susten.jpg) | **Oberalp: Leuchtturm** ![Oberalp](bilder/oberalp.jpg) |
 | **Furka: vor dem Belvédère** ![Furka](bilder/furka.jpg) | **Siegerehrung im Alpen-Cup** ![Siegerehrung](bilder/cup.jpg) |
+| **Gegenverkehr am Susten** ![Gegenverkehr](bilder/gegenverkehr.jpg) | |
 | **Nebel für alle vor dir** ![Nebel](bilder/nebel.jpg) | **Zeitfahren mit Geist** ![Geist](bilder/geist.jpg) |
 
 ## Steuerung
