@@ -12,7 +12,9 @@
 
 ## Starten
 
-`index.html` im Browser öffnen. Es braucht keine Installation, aber eine Internetverbindung: Three.js und die Schriften werden online geladen.
+Am einfachsten online unter [mozilla0.github.io/game-ur-race](https://mozilla0.github.io/game-ur-race/). Es braucht keine Installation, aber eine Internetverbindung: Three.js und die Schriften werden online geladen.
+
+Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` im Ordner und dann `http://localhost:8000`. Wer `index.html` direkt öffnet, spielt ohne Aufnahmen und Fototexturen: Der Browser sperrt dann den Zugriff auf die Dateien, und das Spiel nimmt berechnete Klänge und Muster.
 
 ## Modi
 
@@ -71,10 +73,10 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 
 | | |
 |---|---|
-| **Zu viert am Klausen** ![Vier Karts im Splitscreen](bilder/vier.jpg) | **Splitscreen auf dem Urnerboden** ![Splitscreen](bilder/splitscreen.jpg) |
-| **Gotthard: Barriere in Andermatt** ![Gotthard](bilder/gotthard.jpg) | **Klausen: Urigen** ![Klausen](bilder/klausen.jpg) |
-| **Susten: Steingletscher** ![Susten](bilder/susten.jpg) | **Oberalp: Leuchtturm** ![Oberalp](bilder/oberalp.jpg) |
-| **Furka: vor dem Belvédère** ![Furka](bilder/furka.jpg) | **Siegerehrung im Alpen-Cup** ![Siegerehrung](bilder/cup.jpg) |
+| **Zu viert am Oberalp** ![Vier Karts im Splitscreen](bilder/vier.jpg) | **Splitscreen auf dem Urnerboden** ![Splitscreen](bilder/splitscreen.jpg) |
+| **Gotthard: Kopfsteinpflaster in der Tremola** ![Gotthard](bilder/gotthard.jpg) | **Klausen: mit Schild unterwegs** ![Klausen](bilder/klausen.jpg) |
+| **Susten: Rampe zur Passhöhe** ![Susten](bilder/susten.jpg) | **Oberalp: Leuchtturm** ![Oberalp](bilder/oberalp.jpg) |
+| **Furka: hoch über dem Tal** ![Furka](bilder/furka.jpg) | **Siegerehrung im Alpen-Cup** ![Siegerehrung](bilder/cup.jpg) |
 | **Gegenverkehr am Susten** ![Gegenverkehr](bilder/gegenverkehr.jpg) | **Polizei im Einsatz** ![Polizei](bilder/polizei.jpg) |
 | **Windräder auf dem Gotthardpass** ![Windpark](bilder/windpark.jpg) | |
 | **Nebel für alle vor dir** ![Nebel](bilder/nebel.jpg) | **Zeitfahren mit Geist** ![Geist](bilder/geist.jpg) |
@@ -97,7 +99,7 @@ Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
 ## Aufbau
 
-Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Oberflächen, Motor, Geräusche und Musik werden im Browser berechnet, das Spiel lädt keine Bild- oder Audiodateien. Der Ordner `bilder` ist nur für dieses README.
+Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr und Umgebung liegen in `sounds`, die Texturen für Asphalt, Pflaster, Wiese, Fels und Kies in `texturen`. Musik und übrige Geräusche werden im Browser berechnet. Der Ordner `bilder` ist nur für dieses README.
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
@@ -105,12 +107,32 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `KI`: Stärke der Computergegner
 - `HANDY`: Adresse der Handy-Steuerung und Vermittlungsserver
 - `STOFF`: Materialien
+- `AUFNAHME` und `MOTORTON`: Tondateien, Schlaufenlänge und Drehzahl der Motoraufnahmen
 - `TEILE` und `ABLAUF`: Musik
 - `NAME`: Name des Spiels im Menü
 
-Die Grafik hat drei Stufen und schaltet von selbst herunter, wenn das Gerät nicht nachkommt.
+Die Grafik hat vier Stufen (sparsam, mittel, hoch, ultra) und schaltet von selbst herunter, wenn das Gerät nicht nachkommt.
 
 Die Kontrollschilder im Spiel sind erfunden.
+
+## Quellen der Aufnahmen und Texturen
+
+Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.de) und wurden für das Spiel zugeschnitten und angepasst.
+
+| Datei | Quelle |
+|---|---|
+| `motor-leerlauf`, `motor-hoch` | [Renault 19 underhood acceleration](https://freesound.org/people/lovretta/sounds/141240/) von lovretta |
+| `motor-tief`, `motor-mittel`, `vorbei` | [Car](https://opengameart.org/content/car-1-1) von Yaroslav_Novikov |
+| `motor-voll` | [Car acceleration](https://opengameart.org/content/car-acceleration) von mikeask |
+| `reifen` | [Spin](https://opengameart.org/content/spin) von Rocha57 |
+| `zug` | [Train passing by in the desert](https://freesound.org/people/felix.blume/sounds/136451/) von felix.blume |
+| `wind` | [winter wind 01a](https://freesound.org/people/klangfabrik/sounds/117504/) von klangfabrik |
+| `voegel` | [general birdsong](https://freesound.org/people/keweldog/sounds/223127/) von keweldog |
+| `kuh1` | [ambience-Blaafarveverket](https://freesound.org/people/ra_gun/sounds/81269/) von ra_gun |
+| `kuh2` | [Cow mooing in south of France](https://freesound.org/people/felix.blume/sounds/163727/) von felix.blume |
+| `hupe` | [car-horn](https://freesound.org/people/krissyeliot/sounds/125520/) von krissyeliot |
+| `asphalt`, `fels`, `kies`, `pflaster` | [Poly Haven](https://polyhaven.com): Tarred Gravel, Rock Boulder Dry, Gray Rocks, Cobblestone Square |
+| `wiese` | [ambientCG](https://ambientcg.com): Grass004 |
 
 ## Lizenz
 
