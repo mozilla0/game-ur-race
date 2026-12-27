@@ -51,6 +51,9 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 .hud .blitz{position:absolute;inset:0;background:#fff;opacity:0}
 .hud .ladung{position:absolute;left:50%;bottom:22px;width:140px;height:12px;margin-left:-70px;border-radius:6px;background:#17150f90;overflow:hidden}
 .hud .ladung i{display:block;height:100%;width:0;background:#fff}
+#film{position:fixed;inset:0;z-index:4;color:#fff;border:solid #17150f;border-width:clamp(34px,8vh,72px) 0;pointer-events:none}
+#film p{position:absolute;left:18px;bottom:14px;right:180px;margin:0;text-shadow:0 2px 0 #0009,0 0 6px #0006}#film b{display:block;font-size:clamp(24px,4vw,44px)}#film small{font:800 16px Nunito,sans-serif}
+#film button{position:absolute;right:18px;bottom:14px;pointer-events:auto}
 #trenn{position:fixed;inset:0;pointer-events:none;z-index:3}
 .vier .platz{font-size:clamp(34px,5vw,60px)}.vier .runde{font-size:19px;top:10px}.vier .runde small{font-size:14px}.vier .item{width:62px;height:62px;top:10px;right:12px;border-width:3px;border-radius:14px}.vier .item svg{width:42px;height:42px}.vier .meldung{font-size:clamp(20px,3vw,36px);top:26%}.vier .tempo{font-size:23px;bottom:28px}.vier .tempo b{width:36px;height:36px;border-width:5px;font-size:16px}.vier .ladung{bottom:14px;height:9px}
 #count{position:fixed;inset:0;display:grid;place-items:center;font-size:clamp(110px,24vw,240px);color:var(--gelb);-webkit-text-stroke:6px var(--ink);paint-order:stroke;pointer-events:none;z-index:4}
@@ -88,7 +91,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="huds"></div><div id="trenn" hidden></div>
+<div id="huds"></div><div id="film" hidden><p><small></small><b class="gross"></b></p><button>Überspringen</button></div><div id="trenn" hidden></div>
 <svg id="karte" hidden></svg>
 <div id="count" class="gross"></div>
 <div id="touch" hidden>
@@ -101,6 +104,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
   <p id="text"></p>
   <ol id="rang" hidden></ol>
   <button id="weiter" hidden>Weiterfahren</button>
+  <button id="nochmal" class="zwei" hidden>Wiederholung ansehen</button>
   <div class="knoepfe">
     <section class="teil" aria-labelledby="t-wer"><h2 id="t-wer">Wer fährt?</h2>
       <div class="wahl vierer" id="anzahl" role="group" aria-label="Anzahl Spieler"><button class="zwei" data-v="1">1 Spieler</button><button class="zwei" data-v="2">2 Spieler</button><button class="zwei" data-v="3">3 Spieler</button><button class="zwei" data-v="4">4 Spieler</button></div>
@@ -402,7 +406,7 @@ const FELS=`vec4 f1=tri(.017),f2=tri(.083),f3=tri(.41);float sch=sin((vW.y+f1.r*
   vec3 ff=mix(vec3(.125,.127,.132),vec3(.30,.295,.285),clamp(f1.r*.55+sch*.22+f2.a*.25,0.,1.))*mix(vec3(1.),r.rgb,.85)*g.rgb;fels=mix(fels,ff,uFoto);fh=mix(fh,r.a*.55,uFoto);fg=(g.a*2.4+f2.a*.5)*uFoto;}`;
 const STOFF={
  matt:{r:.72},lack:{r:.34,m:.12,e:1.1,cc:1},plastik:{r:.5},gummi:{r:.93},metall:{r:.34,m:.9,e:1.1},glas:{r:.06,m:.35,e:1.6},fenster:{r:.06,m:.35,e:1.6},stoff:{r:.95},
- fell:{r:1,farbe:`float n=texture2D(uN,(vO.xy+vO.z*.7)*1.9).g;c*=.68+.62*n;`},
+ fell:{r:.96,farbe:`float n=texture2D(uN,(vO.xy+vO.z*.7)*1.9).g,h=texture2D(uN,vec2(vO.x*2.+vO.y*5.,vO.z*3.3+vO.y*1.5)).g,f=texture2D(uN,vec2(vO.z,vO.y)*.33).r;c*=(.70+.24*n+.26*h)*(.86+.28*f);hB=h*.0022;`},
  fleck:{r:.95,farbe:`float n=texture2D(uN,(vO.xy*.6+vO.zy)*.13).r;c=mix(c,vec3(.035,.024,.018),smoothstep(.47,.53,n))*(.8+.35*texture2D(uN,vO.zy*1.7).g);`},
  putz:{r:.95,farbe:`vec4 n=tri(.07),k=tri(.9);c*=.80+.26*n.r+.10*k.g;hB=k.g*.012;`},
  holz:{r:.85,farbe:`float y=vW.y*4.2,br=floor(y),fu=smoothstep(0.,.10,fract(y))*smoothstep(1.,.93,fract(y));float k=texture2D(uN,vec2((vW.x+vW.z)*.11+br*.37,vW.y*1.6)).g;c*=(.55+.7*k)*(.72+.45*hs(vec2(br,3.)))*mix(.35,1.,fu);hB=fu*.02+k*.006;`},
@@ -464,18 +468,26 @@ const kasten=(w,h,d,r=.08,s=2)=>new RoundedBoxGeometry(w,h,d,s,Math.min(r,w/2.01
 function backe(quelle,ziel){
   quelle.updateMatrixWorld(true);ziel.updateMatrixWorld(true);const inv=ziel.matrixWorld.clone().invert(),toepfe=new Map(),weg=[];
   quelle.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.material.userData.art||o.material.transparent)return;const cl=o.material.clippingPlanes,e=o.matrixWorld.elements,k=o.material.userData.art+(cl?'c':'')+(ziel===welt?Math.floor(e[12]/260)+'/'+Math.floor(e[14]/260):'');if(!toepfe.has(k))toepfe.set(k,{art:o.material.userData.art,cl,l:[]});toepfe.get(k).l.push(o);weg.push(o)});
-  for(const{art,cl,l}of toepfe.values()){const gs=l.map(o=>{const g=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));return g});let n=0;for(const g of gs)n+=g.attributes.position.count;
-    const p=new Float32Array(n*3),q=new Float32Array(n*3),f=new Float32Array(n*3);let a=0;gs.forEach((g,i)=>{const c=l[i].material.color,z=g.attributes.position.count;p.set(g.attributes.position.array,a*3);q.set(g.attributes.normal.array,a*3);for(let j=0;j<z;j++){f[(a+j)*3]=c.r;f[(a+j)*3+1]=c.g;f[(a+j)*3+2]=c.b}a+=z;g.dispose()});
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));g.setAttribute('color',new T.BufferAttribute(f,3));const o=new T.Mesh(g,vmat(art,cl));o.castShadow=o.receiveShadow=true;ziel.add(o)}
+  for(const{art,cl,l}of toepfe.values()){const gs=l.map(o=>{const g=o.geometry.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));return g});let n=0,ni=0;for(const g of gs){n+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
+    const p=new Float32Array(n*3),q=new Float32Array(n*3),f=new Float32Array(n*3),x=new Uint32Array(ni);let a=0,b=0;gs.forEach((g,i)=>{const c=l[i].material.color,z=g.attributes.position.count,y=g.index?.array;if(y)for(let j=0;j<y.length;j++)x[b++]=a+y[j];else for(let j=0;j<z;j++)x[b++]=a+j;p.set(g.attributes.position.array,a*3);q.set(g.attributes.normal.array,a*3);for(let j=0;j<z;j++){f[(a+j)*3]=c.r;f[(a+j)*3+1]=c.g;f[(a+j)*3+2]=c.b}a+=z;g.dispose()});
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));g.setAttribute('color',new T.BufferAttribute(f,3));g.setIndex(new T.BufferAttribute(n<65536?new Uint16Array(x):x,1));const o=new T.Mesh(g,vmat(art,cl));o.castShadow=o.receiveShadow=true;ziel.add(o)}
   weg.forEach(o=>o.removeFromParent());return ziel}
 
 // Viele gleiche Teile, nach Gebiet aufgeteilt: gezeichnet wird nur, was im Bild und näher als weit Meter ist
-let gebiete=[];
+let gebiete=[],ferne=[];
+// Einfache Fassung für die Ferne: Ecken im gleichen kleinen Würfel fallen zusammen, winzige Dreiecke verschwinden
+function vereinfacht(g,w){
+  const p=g.attributes.position,x=g.index.array,F=new Map(),z=new Uint32Array(p.count),l=[];for(let i=0;i<p.count;i++){const k=(Math.round(p.getX(i)/w)+512)*1048576+(Math.round(p.getY(i)/w)+512)*1024+Math.round(p.getZ(i)/w)+512,a=F.get(k);if(a===undefined)F.set(k,z[i]=i);else z[i]=a}
+  for(let i=0;i<x.length;i+=3){const a=z[x[i]],b=z[x[i+1]],c=z[x[i+2]];if(a!==b&&b!==c&&a!==c)l.push(a,b,c)}
+  const n=new T.BufferGeometry();for(const a of['position','normal','color'])n.setAttribute(a,g.attributes[a]);n.setIndex(l);n.boundingSphere=g.boundingSphere;return n}
+function fernBauen(){ferne=[...verkehr.flatMap(o=>o.teile||[o.velo.g]),...kuehe.map(c=>c.g),...herde.map(c=>c.g)].map(g=>{const l=[];g.traverse(o=>{if(o.isMesh&&o.geometry.index&&o.geometry.attributes.color&&o.geometry.index.count>300){o.geometry.computeBoundingSphere();l.push({o,nah:o.geometry,weit:vereinfacht(o.geometry,.1)})}});return{g,l,weit:false}})}
 const viele=(g,m,liste,schatten=true,weit=0,feld=110)=>{const d=new T.Object3D(),c=new T.Color(),F=new Map();for(const e of liste){const k=Math.floor(e.x/feld)+'/'+Math.floor(e.z/feld);if(!F.has(k))F.set(k,[]);F.get(k).push(e)}
   return[...F.values()].map(l=>{const o=new T.InstancedMesh(g,m,l.length);
     l.forEach((e,i)=>{d.position.set(e.x,e.y,e.z);d.rotation.set(e.n||0,e.r||0,0,'YXZ');d.scale.set(e.s||1,(e.s||1)*(e.hs||1),e.sz||e.s||1);d.updateMatrix();o.setMatrixAt(i,d.matrix);if(e.f)o.setColorAt(i,c.setRGB(...e.f))});
     o.computeBoundingSphere();o.userData.voll=l.length;o.castShadow=schatten;o.receiveShadow=true;welt.add(o);if(weit)gebiete.push({o,weit});return o})};
-function zeigeGebiete(p){for(const{o,weit}of gebiete){const b=o.boundingSphere;o.visible=o.count>0&&(b.center.x-p.x)**2+(b.center.z-p.z)**2<(weit+b.radius)**2}}
+function zeigeGebiete(p,zoom=1){
+  for(const f of ferne){const q=f.g.position,w=Math.hypot(q.x-p.x,q.z-p.z)*zoom>60;if(w!==f.weit){f.weit=w;for(const e of f.l)e.o.geometry=w?e.weit:e.nah}}
+  for(const{o,weit}of gebiete){const b=o.boundingSphere;o.visible=o.count>0&&(b.center.x-p.x)**2+(b.center.z-p.z)**2<(weit+b.radius)**2}}
 function tafelBild(text,bg,fg,w=1024,h=128){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const q=cv.getContext('2d');q.fillStyle=bg;q.fillRect(0,0,w,h);q.strokeStyle=fg;q.lineWidth=8;q.strokeRect(6,6,w-12,h-12);q.fillStyle=fg;let f=h*.66;do{q.font=`900 ${f}px "Arial Narrow",Arial,sans-serif`;f-=3}while(q.measureText(text).width>w*.9);q.textAlign='center';q.textBaseline='middle';q.fillText(text,w/2,h*.53);
   const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;return new T.MeshStandardMaterial({map:tx,roughness:.55,envMapIntensity:.5})}
 // Pflanzen als bemalte Karten
@@ -530,7 +542,7 @@ function kacheln(g,nx,nz,m){ // gleiche Punkte, aber pro Kachel eigene Dreiecke:
     const h=new T.BufferGeometry();for(const n in g.attributes)h.setAttribute(n,g.attributes[n]);h.setIndex(u);const box=new T.Box3();for(const q of u)box.expandByPoint(v.fromBufferAttribute(a,q));h.boundingSphere=box.getBoundingSphere(new T.Sphere());const o=mesh(h,m);o.castShadow=false;o.renderOrder=6;l.push(o)}
   return l}
 function baueWelt(){
-  scene.remove(welt);welt.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose()});
+  scene.remove(welt);for(const f of ferne)for(const e of f.l){e.nah.dispose();e.weit.dispose()}ferne=[];welt.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose()});
   welt=new T.Group();fest=new T.Group();scene.add(welt);gebiete=[];seed=7;kisten.length=kuehe.length=verkehr.length=windraeder.length=0;
   U.uSchnee.value=ST.schnee;U.uAlpin.value=ST.alpin;U.uHalb.value=HALB;U.uEis.value.set(...(EIS||[0,0,1,0]));
   const[mx,mz,bx,bz]=MITTE,gw=bx+330,gh=bz+330,c4=Math.max(3.6,Math.sqrt(gw*gh/92000));
@@ -559,7 +571,7 @@ function baueWelt(){
   }
   ST.kuehe.forEach((k,j)=>kuh(naheBei(...k),j));
   const ki=[];for(let i=130;i<ZIEL-60;i+=150){let j=i;while(VK[j]<30&&j<i+60)j++;if(!TUNNEL.some(([a,b])=>j>a-5&&j<b+5)&&(!DORF||j<DORF.a-5||j>DORF.b+5)&&(!KREIS||Math.abs(j-KREIS.i)*DS>32))ki.push(j)}if(DORF)ki.push(Q0+Math.round(DORF.m*.62));
-  bogen(20,ST.start);bogen(ZIEL,ST.ziel);passBauten();if(ST.gotthard)baueWindpark();baueVerkehr();baueLeben();backe(fest,welt);
+  bogen(20,ST.start);bogen(ZIEL,ST.ziel);passBauten();if(ST.gotthard)baueWindpark();baueVerkehr();baueLeben();fernBauen();backe(fest,welt);
   for(const i of ki)for(const l of HALB<4.2?[-.45,.45]:[-.57,0,.57]){const p=punkt(i,l*HALB),o=mesh(kasten(1.3,1.3,1.3,.16),new T.MeshStandardMaterial({color:'#ffc81a',emissive:'#7a4b00',emissiveIntensity:.55,roughness:.25,metalness:.2}),p.x,p.y+1.3,p.z);
     for(const r of[0,1,2]){const b=mesh(new T.BoxGeometry(1.34,.2,1.34),mat('#17150f',{stoff:'lack'}),0,0,0,o);if(r==1)b.rotation.x=Math.PI/2;if(r==2)b.rotation.z=Math.PI/2}backe(o,o);
     kisten.push({o,x:p.x,z:p.z,weg:0})}
@@ -741,40 +753,107 @@ function nummer(land,text,ur){const[bg,fg,nr]=LAND[land],W=640,H=136;return bild
   q.fillStyle=fg;q.font='700 100px "Arial Narrow",Arial,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(text||nr,(l+re)/2,H*.54,re-l-8)},{alphaTest:0})}
 // Wohnwagen aus den Nachbarländern, ab und zu ist es ein Schweizer
 let laender=[];const herkunft=()=>{if(Math.random()<.12)return'CH';if(!laender.length)laender=['NL','D','B','F','I'].sort(()=>Math.random()-.5);return laender.pop()};
+/* ===== Modellieren: weiche Körper aus Querschnitten ===== */
+function weich(xs,ys){ // glatte Kurve durch Stützwerte, ohne Überschwingen
+  const n=xs.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((ys[i+1]-ys[i])/(xs[i+1]-xs[i]));for(let i=0;i<n;i++)m.push(!i?d[0]:i===n-1?d[n-2]:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
+  return x=>{x=clamp(x,xs[0],xs[n-1]);let i=0;while(i<n-2&&x>xs[i+1])i++;const h=xs[i+1]-xs[i],t=(x-xs[i])/h,u=t*t,v=u*t;return(2*v-3*u+1)*ys[i]+(v-2*u+t)*h*m[i]+(3*u-2*v)*ys[i+1]+(v-u)*h*m[i+1]}}
+function ringNetz(P,n){ // P: Ringe mit je n Punkten, Enden geschlossen
+  const pos=[],id=[],k=P.length;for(const r of P)for(const q of r)pos.push(...q);for(let i=0;i<k-1;i++)for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n,c=a+n,e=b+n;id.push(a,b,c,b,e,c)}
+  for(const[i,um]of[[0,1],[k-1,0]]){const m=[0,1,2].map(q=>P[i].reduce((a,b)=>a+b[q],0)/n),z=pos.length/3;pos.push(...m);for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n;um?id.push(z,b,a):id.push(z,a,b)}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(id);g.computeVertexNormals();return g}
+// Leib oder Glied entlang einer Linie. R: [x,y,z, halbe Breite, Radius oben, Radius unten]
+function leib(R,n=14,fein=3){
+  const kurve=new T.CatmullRomCurve3(R.map(q=>new T.Vector3(q[0],q[1],q[2])),false,'centripetal'),ix_=R.map((_,i)=>i),f=[3,4,5].map(q=>weich(ix_,R.map(z=>z[q]??z[4]??z[3]))),k=(R.length-1)*fein,P=[],X=new T.Vector3(),o=new T.Vector3(),t=new T.Vector3(),c=new T.Vector3();
+  for(let i=0;i<=k;i++){const u=i/k;kurve.getPoint(u,c);kurve.getTangent(u,t);X.set(1,0,0);if(Math.abs(t.x)>.9)X.set(0,0,-Math.sign(t.x));X.addScaledVector(t,-X.dot(t)).normalize();o.crossVectors(t,X);const w=i/fein,a=f[0](w),b=f[1](w),e=f[2](w);
+    P.push([...Array(n)].map((_,j)=>{const q=j/n*Math.PI*2,x=Math.cos(q)*a,y=Math.sin(q),z=y*(y>0?b:e);return[c.x+X.x*x+o.x*z,c.y+X.y*x+o.y*z,c.z+X.z*x+o.z*z]}))}
+  return ringNetz(P,n)}
+// Karosserie entlang z. R: [z, halbe Breite, unten, oben, Einzug nach oben], ek: wie eckig. Liefert das Netz und Flicken, die genau auf der Haut liegen
+function karosse(R,ek=4,n=36,fein=4){
+  const zs=R.map(q=>q[0]),f=[1,2,3,4].map(q=>weich(zs,R.map(z=>z[q]??0))),an=z=>f.map(g=>g(z)),pot=(v,e)=>Math.sign(v)*Math.abs(v)**e;
+  const rand=(z,y)=>{const[w,u,o,k]=an(z),m=(u+o)/2,h=(o-u)/2,v=clamp((y-m)/h,-1,1);return w*(1-Math.abs(v)**ek)**(1/ek)*(1-k*(v+1)/2)},dach=(z,x)=>{const[w,u,o,k]=an(z);return(u+o)/2+(o-u)/2*Math.max(0,1-Math.min(1,Math.abs(x/(w*(1-k))))**ek)**(1/ek)};
+  const P=[],K=(R.length-1)*fein;for(let i=0;i<=K;i++){const j=Math.min(R.length-2,i/fein|0),z=lerp(zs[j],zs[j+1],i/fein-j),[w,u,o,k]=an(z);P.push([...Array(n)].map((_,q)=>{const a=(q+.5)/n*Math.PI*2,v=pot(Math.sin(a),2/ek);return[w*pot(Math.cos(a),2/ek)*(1-k*(v+1)/2),(u+o)/2+(o-u)/2*v,z]}))}
+  const drin=(z,x,y)=>{const[,u,o]=an(z);return y>u&&y<o&&Math.abs(x)<rand(z,y)},ende=(x,y,s)=>{let a=s>0?zs.at(-1):zs[0],b=(zs[0]+zs.at(-1))/2;if(drin(a,x,y))return a;for(let i=0;i<18;i++){const m=(a+b)/2;drin(m,x,y)?b=m:a=m}return b};
+  const flicken=(E,punkt,nu,nv,dreh)=>{const pos=[],id=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv,l=q=>lerp(lerp(E[0][q],E[1][q],u),lerp(E[3][q],E[2][q],u),v);pos.push(...punkt(l(0),l(1)))}for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+1,c=a+nv+1,e=c+1;dreh?id.push(a,b,c,b,e,c):id.push(a,c,b,b,c,e)}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(id);g.computeVertexNormals();return g};
+  // Ecken der Flicken jeweils im Uhrzeigersinn oder dagegen, die Seite richtet sich von selbst
+  const um=E=>{let a=0;E.forEach((p,i)=>{const q=E[(i+1)%4];a+=p[0]*q[1]-q[0]*p[1]});return a>0};
+  return{netz:ringNetz(P,n),rand,dach,ende,
+    seite:(E,s,auf=.007,nu=8,nv=4)=>flicken(E,(z,y)=>[s*(rand(z,y)+auf),y,z],nu,nv,um(E)===(s>0)),        // E: [z,y]
+    oben:(E,auf=.007,nu=6,nv=6)=>flicken(E,(z,x)=>[x,dach(z,x)+auf,z],nu,nv,!um(E)),                      // E: [z,x]
+    stirn:(E,s,auf=.007,nu=8,nv=4)=>flicken(E,(x,y)=>[x,y,ende(x,y,s)+s*auf],nu,nv,um(E)!==(s>0))}}      // E: [x,y]
+const drehform=(pt,n=28)=>new T.LatheGeometry(pt.map(p=>new T.Vector2(...p)),n).rotateZ(-Math.PI/2);
+const viereck=(a,b,c,d)=>[[a,c],[b,c],[b,d],[a,d]];
+// Rad: Reifen mit runden Schultern, Felge mit Speichen, Bremsscheibe. Aussen ist +x
+const REIFEN=drehform([[.225,-.105],[.30,-.12],[.332,-.10],[.34,-.055],[.34,.055],[.332,.10],[.30,.12],[.225,.105],[.215,.09]]),FELGE=drehform([[.0,.03],[.05,.035],[.055,.02],[.10,.0],[.195,.02],[.225,.085],[.235,.10],[.225,.11]],24),SPEICHE=new RoundedBoxGeometry(.028,.17,.05,1,.012).translate(.088,.125,0),NABE=new T.CylinderGeometry(.045,.05,.05,14).rotateZ(-Math.PI/2).translate(.09,0,0);
+function rad(g,x,y,z,r=1,sp=5,breit=1){const s=Math.sign(x)||1,o=new T.Group();o.position.set(x,y,z);o.rotation.y=s>0?0:Math.PI;o.scale.set(r*breit,r,r);g.add(o);const e=mat('#b9bec4',{stoff:'metall'});
+  mesh(REIFEN,mat('#17181a',{stoff:'gummi'}),0,0,0,o);mesh(FELGE,mat('#4a4e54',{stoff:'metall'}),0,0,0,o);mesh(NABE,e,0,0,0,o);for(let q=0;q<sp;q++)mesh(SPEICHE,e,0,0,0,o).rotation.x=q*Math.PI*2/sp;return o}
+function radhaus(g,x,y,z,r,m,dunkel){for(const s of[-1,1]){const c=mesh(new T.CircleGeometry(r,22,-.12,Math.PI+.24),dunkel,s*x,y,z,g);c.rotation.y=s*Math.PI/2;c.castShadow=false;const t=mesh(new T.TorusGeometry(r,.02,6,24,Math.PI+.1).rotateZ(-.05),m,s*x,y,z,g);t.rotation.y=Math.PI/2}}
 const kapsel=(r,l,s=12)=>new T.CapsuleGeometry(r,l,4,s);
-function bauKuh(n,schmuck){
-  const g=new T.Group(),k=new T.Group();g.add(k);welt.add(g);const w=n%3===1?mat('#efe9de',{stoff:'fleck'}):mat(n%3?'#8a5a38':'#7a6a5a',{stoff:'fell'}),h=mat('#e6d9bd'),rosa=mat('#c99184'),d=mat('#2a2320');
-  mesh(kapsel(.62,1.35,20).rotateX(Math.PI/2),w,0,1.42,0,k).scale.set(.95,1.08,1);mesh(kapsel(.42,.5,16).rotateX(Math.PI/2),w,0,1.62,.95,k);const ha=mesh(kapsel(.3,.55,14),w,0,1.85,1.35,k);ha.rotation.x=.75;
-  mesh(new T.SphereGeometry(.34,18,14),w,0,2.18,1.72,k).scale.set(.9,.95,1.15);mesh(kapsel(.2,.26,14).rotateX(Math.PI/2),rosa,0,2.02,2.08,k).scale.set(1.15,.95,1);
-  for(const s of[-1,1]){mesh(new T.SphereGeometry(.05,8,6),d,s*.26,2.28,1.95,k);const o=mesh(new T.SphereGeometry(.16,10,8),w,s*.42,2.22,1.6,k);o.scale.set(1.3,.5,.7);const hr=mesh(new T.ConeGeometry(.06,.42,10),h,s*.26,2.55,1.62,k);hr.rotation.z=-s*.6;
-    for(const z of[-.82,.72]){mesh(kapsel(.13,.62,10),w,s*.36,.72,z,k);mesh(new T.CylinderGeometry(.11,.13,.18,10),d,s*.36,.1,z,k)}}
-  mesh(new T.SphereGeometry(.3,14,10),rosa,0,.86,-.55,k);const sz=mesh(new T.CylinderGeometry(.03,.05,1,8),w,0,1.25,-1.42,k);sz.rotation.x=.12;mesh(new T.TorusGeometry(.36,.05,8,20),mat('#6b2a1a'),0,1.78,1.28,k).rotation.x=.6;mesh(new T.CylinderGeometry(.11,.19,.3,16),mat('#c9922a',{stoff:'metall'}),0,1.32,1.5,k);
-  if(schmuck){ // Alpabzug: Blumen, Tannenzweig und grosse Treichel
-    const bl=['#e2475c','#ffd21f','#ffffff','#d15fc0','#f07a13'];for(let q=0;q<13;q++){const w=q/13*Math.PI*2;mesh(new T.IcosahedronGeometry(.1+q%3*.02,1),mat(bl[q%5]),Math.cos(w)*.3,2.52+Math.sin(w*2)*.05,1.62+Math.sin(w)*.24,k)}
-    for(let q=0;q<5;q++)mesh(new T.IcosahedronGeometry(.13,1),mat(bl[(q+n)%5]),(q-2)*.13,2.74+(q%2)*.12-Math.abs(q-2)*.06,1.6,k);mesh(new T.ConeGeometry(.16,.62,8),mat('#2f5a2a'),0,3.02,1.55,k);
-    mesh(new T.CylinderGeometry(.17,.31,.5,18),mat('#c9922a',{stoff:'metall'}),0,1.12,1.52,k);mesh(new T.TorusGeometry(.42,.09,8,20),mat('#7a1f1a'),0,1.72,1.3,k).rotation.x=.6}
-  backe(k,k);return g}
+function bauKuh(n,schmuck){ // Braunvieh, Fleckvieh oder dunkelbraun. Mit Schmuck: Alpabzug, dann laufen die Beine einzeln
+  const g=new T.Group(),k=new T.Group(),u=1.2;g.add(k);welt.add(g);const art=n%3,w=art===1?mat('#efe9de',{stoff:'fleck'}):mat(art?'#6f4026':'#8a7562',{stoff:'fell'}),kopf=art===1?mat('#e9e2d6',{stoff:'fell'}):w,hell=mat('#d8ccb8',{stoff:'fell'}),h=mat('#e6d9bd'),rosa=mat('#c7958a'),maul=mat(art===1?'#c99a90':'#3a302c'),d=mat('#231d1a'),sp=mat('#1b1512'),huf=mat('#2a2320',{stoff:'fell'}),L=(R,m,z=14,o=k,f=3)=>{const a=mesh(leib(R.map(q=>q.map(v=>v*u)),z,f),m,0,0,0,o);return a};
+  L([[0,1.13,-1.05,.08,.10,.12],[0,1.12,-1.0,.19,.20,.26],[0,1.11,-.84,.275,.25,.36],[0,1.08,-.58,.29,.27,.40],[0,1.03,-.22,.335,.31,.45],[0,1.0,.14,.345,.34,.46],[0,1.02,.44,.295,.355,.43],[0,1.07,.68,.235,.33,.40],[0,1.14,.86,.175,.27,.34],[0,1.20,1.02,.135,.20,.27],[0,1.29,1.17,.115,.155,.20],[0,1.36,1.29,.10,.12,.14]],w,24);
+  // Kopf, Maul, Augen, Ohren, Hörner
+  const kp=new T.Group();kp.position.set(0,-.17*u,.07*u);k.add(kp);k.scale.set(1.1,.96,1);
+  L([[0,1.60,1.16,.07,.05,.07],[0,1.61,1.21,.115,.085,.11],[0,1.57,1.32,.135,.095,.145],[0,1.50,1.43,.118,.085,.135],[0,1.42,1.54,.088,.068,.10],[0,1.35,1.63,.078,.06,.08],[0,1.31,1.68,.08,.06,.075]],kopf,20,kp);L([[0,1.375,1.60,.082,.064,.086],[0,1.34,1.645,.094,.070,.088],[0,1.315,1.68,.098,.070,.082],[0,1.29,1.72,.086,.058,.066],[0,1.28,1.735,.045,.03,.035]],art===0?hell:maul,18,kp);if(art===0)L([[0,1.335,1.675,.088,.066,.05],[0,1.315,1.705,.084,.062,.045],[0,1.295,1.737,.05,.036,.03]],maul,16,kp);
+  for(const s of[-1,1]){mesh(new T.SphereGeometry(.027*u,14,10),mat('#120d0b',{stoff:'glas'}),s*.118*u,1.575*u,1.385*u,kp);const li=mesh(new T.SphereGeometry(.034*u,14,8,0,7,0,1.25),kopf,s*.113*u,1.578*u,1.383*u,kp);li.rotation.z=-s*.5;mesh(new T.SphereGeometry(.016*u,8,6),sp,s*.045*u,1.325*u,1.722*u,kp);
+    L([[s*.10,1.63,1.22,.022,.02],[s*.18,1.64,1.20,.055,.022],[s*.26,1.61,1.19,.058,.02],[s*.335,1.57,1.19,.012,.008]],kopf,12,kp);L([[s*.15,1.632,1.215,.02,.018],[s*.22,1.625,1.21,.04,.018],[s*.29,1.592,1.205,.018,.01]],rosa,8,kp);
+    L([[s*.06,1.68,1.23,.034,.034],[s*.14,1.72,1.24,.031,.031],[s*.215,1.76,1.28,.025,.025],[s*.245,1.83,1.33,.016,.016]],h,10,kp);L([[s*.238,1.80,1.31,.0195,.0195],[s*.248,1.85,1.345,.012,.012],[s*.245,1.89,1.36,.003,.003]],d,8,kp)}
+  L([[0,1.69,1.2,.06,.03,.03],[0,1.69,1.27,.055,.03,.03],[0,1.64,1.34,.03,.02,.02]],art===0?hell:kopf,10,kp); // Stirnschopf
+  // Euter, Schwanz mit Quaste, Wamme
+  mesh(new T.SphereGeometry(.2*u,18,14),rosa,0,.66*u,-.55*u,k).scale.set(.95,.8,1.15);for(const s of[-1,1])for(const z of[-.63,-.47])L([[s*.08,.54,z,.022,.022],[s*.085,.46,z,.014,.014]],rosa,8);
+  L([[0,1.3,-.98,.05,.04],[0,1.28,-1.08,.034,.034],[0,1.1,-1.13,.026,.026],[0,.8,-1.12,.022,.022],[0,.62,-1.11,.02,.02]],w,10);L([[0,.66,-1.11,.02,.02],[0,.54,-1.11,.05,.045],[0,.42,-1.1,.035,.03],[0,.34,-1.09,.006,.006]],huf,10);L([[0,1.1,1.02,.02,.05,.10],[0,.92,.86,.028,.06,.12],[0,.74,.68,.02,.05,.06]],w,10);
+  // Beine: vorn und hinten verschieden, gespaltene Klauen
+  const beine=[];for(const s of[-1,1])for(const v of[1,0]){let o=k,ab=q=>q;if(schmuck){o=new T.Group();const x=s*.17,y=.98,z=v?.62:-.74;o.position.set(x*u,y*u,z*u);k.add(o);ab=q=>[q[0]-x,q[1]-y,q[2]-z,...q.slice(3)];beine.push({o,ph:v?(s>0?0:Math.PI):(s>0?Math.PI*.55:Math.PI*1.55)})}
+    const R=v?[[s*.17,1.05,.60,.10,.14,.16],[s*.19,.86,.61,.105,.12,.13],[s*.185,.68,.60,.075,.078,.085],[s*.175,.50,.61,.06,.062,.058],[s*.175,.44,.61,.056,.058,.052],[s*.175,.30,.60,.038,.04,.042],[s*.175,.17,.60,.047,.05,.05],[s*.175,.10,.62,.043,.045,.045]]:[[s*.15,1.10,-.70,.12,.20,.22],[s*.19,.90,-.70,.115,.18,.20],[s*.195,.72,-.72,.085,.12,.12],[s*.185,.57,-.82,.058,.07,.065],[s*.18,.48,-.86,.056,.058,.062],[s*.18,.32,-.83,.04,.042,.045],[s*.18,.17,-.80,.048,.05,.05],[s*.18,.10,-.78,.043,.045,.045]];
+    L(R.map(ab),art===1&&!v?mat('#efe9de',{stoff:'fell'}):art===1?mat('#efe9de',{stoff:'fell'}):w,12,o,2);const z=v?.62:-.78,x=s*(v?.175:.18);for(const q of[-1,1])L([[x+q*.026,.115,z,.028,.045,.045],[x+q*.028,.06,z+.012,.034,.058,.05],[x+q*.028,.004,z+.02,.036,.072,.05]].map(ab),huf,10,o,1)}
+  // Halsband und Glocke
+  const band=mat(schmuck?'#7a1f1a':'#5a2a1a',{stoff:'stoff'}),messing=mat('#c9922a',{stoff:'metall'}),a=mesh(new T.TorusGeometry(.2*u,.028*u,8,28),band,0,1.20*u,1.07*u,k);a.scale.set(.8,1.24,1.6);a.rotation.x=.62;const G=(r,y)=>mesh(new T.LatheGeometry([[0,.3],[.10,.29],[.135,.24],[.15,.12],[.185,.02],[.2,0],[.185,0]].map(([x,z])=>new T.Vector2(x*r,z*r*1.25)),20),messing,0,y*u,1.16*u,k);G(schmuck?1.2:.72,schmuck?.58:.73);
+  if(schmuck){const bl=['#d23b52','#f3c51d','#f7f4ec','#c556b2','#e8702a'],zf0=q=>{const v=Math.sin((q+n*7)*127.1)*43758.5;return v-Math.floor(v)}; // Blumen auf Tannenreisig
+    for(let q=0;q<34;q++){const w=q*2.4,ho=q/34,ra=(.17-.12*ho)*(1+.2*zf0(q)),b=mesh(new T.IcosahedronGeometry((.030+.018*zf0(q+50))*u,1),mat(bl[q%5]),Math.cos(w)*ra*u,(1.74+ho*.27)*u,(1.22+Math.sin(w)*ra*.8)*u,kp);b.scale.y=.7}
+    for(let q=0;q<14;q++){const w=q*2.4,t=mesh(new T.ConeGeometry(.035*u,.2*u,6),mat('#2f5a2a'),Math.cos(w)*.13*u,(1.76+q*.012)*u,(1.22+Math.sin(w)*.1)*u,kp);t.rotation.set(Math.sin(w)*.9,0,-Math.cos(w)*.9)}L([[0,1.96,1.22,.05,.05],[0,2.08,1.22,.03,.03],[0,2.2,1.21,.003,.003]],mat('#2f5a2a'),8,kp);
+    for(const s of[-1,1])L([[s*.12,1.66,1.24,.012,.03],[s*.15,1.5,1.38,.012,.03],[s*.11,1.36,1.6,.012,.025]],band,6,kp)}
+  for(const b of beine)backe(b.o,b.o);const fest_=beine.map(b=>b.o);fest_.forEach(o=>k.remove(o));backe(k,k);fest_.forEach(o=>k.add(o));g.userData.beine=beine;return g}
 function kuh(i,n){kuehe.push({g:bauKuh(n),i,ph:n*1.7,lat:0,hops:0,x:0,z:0})}
-function bauSenn(tr,hut){ // Senn oder Sennerin zu Fuss
-  const g=new T.Group(),f=new T.Group();welt.add(g);g.add(f);const h=mat('#d9a27c'),sw=mat('#1c1b1e',{stoff:'stoff'}),w=mat('#f4f2ec',{stoff:'stoff'}),r=mat(tr,{stoff:'stoff'});
-  mesh(kapsel(.2,.42),w,0,1.22,0,f);mesh(kasten(.44,.5,.32,.1),r,0,1.22,0,f);mesh(new T.SphereGeometry(.15,16,12),h,0,1.68,.02,f);mesh(new T.CylinderGeometry(.16,.17,.12,16),hut?sw:r,0,1.82,0,f);if(hut)mesh(new T.CylinderGeometry(.27,.27,.03,18),sw,0,1.77,0,f);
-  for(const s of[-1,1])mesh(kapsel(.065,.44,8),w,s*.29,1.18,.08,f).rotation.x=-.35;mesh(new T.CylinderGeometry(.02,.02,1.7,6),mat('#6d4120'),.34,.95,.32,f);backe(f,f);
-  const b=[-1,1].map(s=>{const o=new T.Group();o.position.set(s*.11,.9,0);g.add(o);mesh(kapsel(.085,.6,8),sw,0,-.4,0,o);mesh(kasten(.12,.1,.28,.04),mat('#3a2a1c'),0,-.8,.06,o);return backe(o,o)});return{g,b}}
+function bauSenn(tr,hut){ // Senn oder Sennerin zu Fuss, in der Tracht
+  const g=new T.Group(),f=new T.Group();welt.add(g);g.add(f);const h=mat('#d3a07c'),sw=mat('#1c1b1e',{stoff:'stoff'}),w=mat('#f4f2ec',{stoff:'stoff'}),r=mat(tr,{stoff:'stoff'}),haar=mat(hut?'#4a3524':'#8a5a2c',{stoff:'fell'}),holz=mat('#6d4120'),gold=mat('#d9a827',{stoff:'metall'}),L=(R,m,n=14,q=3)=>mesh(leib(R,n,q),m,0,0,0,f);
+  L([[0,.86,0,.16,.11,.11],[0,1.0,0,.165,.115,.12],[0,1.18,.01,.165,.115,.125],[0,1.36,0,.195,.105,.115],[0,1.46,-.01,.13,.08,.09],[0,1.50,-.01,.06,.055,.06],[0,1.60,.01,.052,.055,.055]],w,20);
+  L([[0,.90,0,.172,.12,.122],[0,1.04,0,.176,.124,.132],[0,1.2,.01,.178,.126,.136],[0,1.36,0,.188,.112,.122],[0,1.42,-.01,.15,.10,.10]],r,20);for(let q=0;q<4;q++)mesh(new T.SphereGeometry(.012,8,6),gold,0,1.0+q*.09,.142,f);
+  if(!hut)L([[0,.96,0,.18,.13,.13],[0,.80,0,.25,.20,.20],[0,.50,0,.31,.27,.27],[0,.30,0,.33,.29,.29]],sw,22);
+  L([[0,1.555,.02,.05,.05],[0,1.60,.03,.085,.075,.09],[0,1.68,.02,.098,.10,.105],[0,1.76,.0,.098,.105,.10],[0,1.83,-.01,.06,.07,.06],[0,1.85,-.01,.01,.01]],h,20);mesh(new T.SphereGeometry(.02,10,8),h,0,1.675,.128,f).scale.set(.9,1.3,1.1);
+  for(const s of[-1,1]){mesh(new T.SphereGeometry(.012,8,6),mat('#1d1a18',{stoff:'glas'}),s*.038,1.71,.108,f);mesh(new T.SphereGeometry(.022,8,6),h,s*.1,1.69,.01,f).scale.set(.5,1.2,.9)}L([[0,1.64,-.085,.07,.03],[0,1.72,-.09,.105,.045,.09],[0,1.80,-.03,.108,.08,.10],[0,1.86,.0,.05,.05,.05]],haar,16);if(hut)L([[0,1.57,.085,.05,.03,.03],[0,1.615,.10,.07,.04,.03],[0,1.645,.112,.045,.02,.015]],haar,12);
+  if(hut){mesh(new T.CylinderGeometry(.115,.125,.12,22),sw,0,1.86,0,f);mesh(new T.CylinderGeometry(.23,.23,.018,26),sw,0,1.80,0,f);mesh(new T.CylinderGeometry(.127,.127,.03,22),r,0,1.822,0,f)}else for(const s of[-1,1])L([[s*.09,1.66,-.07,.022,.022],[s*.12,1.5,-.05,.024,.024],[s*.11,1.36,.09,.018,.018],[s*.11,1.32,.10,.004,.004]],haar,8);
+  for(const s of[-1,1]){L([[s*.17,1.40,0,.065,.065],[s*.225,1.27,.0,.062,.062],[s*.255,1.12,.03,.052,.054],[s*.25,1.05,.14,.045,.045],[s*.24,1.07,.25,.036,.036]],w,12);L([[s*.24,1.07,.24,.03,.03],[s*.24,1.08,.30,.036,.042],[s*.24,1.075,.35,.02,.03]],h,10,2)}
+  L([[.24,.02,.42,.013,.013],[.24,1.0,.32,.015,.015],[.24,1.55,.27,.016,.016]],holz,8);backe(f,f);
+  const b=[-1,1].map(s=>{const o=new T.Group();o.position.set(s*.085,.9,0);g.add(o);mesh(leib([[0,.02,0,.085,.095],[0,-.2,.01,.075,.085],[0,-.42,.015,.056,.062],[0,-.58,-.005,.054,.062],[0,-.78,.0,.038,.042]],12,3),hut?sw:mat('#e9e4da',{stoff:'stoff'}),0,0,0,o);mesh(leib([[0,-.74,-.02,.045,.05],[0,-.82,.0,.048,.055],[0,-.845,.09,.046,.036],[0,-.86,.18,.035,.018]],12,3),mat('#3a2a1c',{stoff:'lack'}),0,0,0,o);return backe(o,o)});return{g,b}}
 const reifen=new T.CylinderGeometry(.34,.34,.24,24).rotateZ(Math.PI/2),felge=new T.CylinderGeometry(.21,.21,.25,16).rotateZ(Math.PI/2),veloRad=new T.TorusGeometry(.4,.028,8,32).rotateY(Math.PI/2);
 const profil=(pt,breite,rund=.09)=>{const f=new T.Shape();pt.forEach((p,i)=>i?f.lineTo(...p):f.moveTo(...p));f.closePath();return new T.ExtrudeGeometry(f,{depth:breite-rund*2,bevelEnabled:true,bevelSize:rund,bevelThickness:rund,bevelSegments:3}).translate(0,0,-breite/2+rund).rotateY(-Math.PI/2)};
 const raederAn=(g,x,zs,r=1)=>{for(const s of[-1,1])for(const z of zs){const a=mesh(reifen,mat('#17181a',{stoff:'gummi'}),s*x,.34*r,z,g);a.scale.setScalar(r);const b=mesh(felge,mat('#b9bec4',{stoff:'metall'}),s*x,.34*r,z,g);b.scale.setScalar(r)}};
 function bauAuto(farbe,land,form=0,hinten){ // 0 Kombi mit Dachbox, 1 Kombi, 2 Kleinwagen, 3 Geländewagen
-  const g=new T.Group(),m=mat(farbe,{stoff:'lack'}),gl=mat('#1a2630',{stoff:'glas'}),sw=mat('#1d1f22');welt.add(g);
-  mesh(profil([[-2.1,.38],[2.1,.38],[2.18,.72],[1.95,.88],[.95,1],[-2.12,1.02],[-2.2,.7]],1.78),m,0,0,0,g);mesh(profil([[-2,1],[.95,1],[.2,1.5],[-1.75,1.52]],1.52,.07),gl,0,0,0,g);mesh(profil([[-1.78,1.5],[.14,1.49],[.02,1.58],[-1.65,1.6]],1.46,.05),m,0,0,0,g);
-  for(const z of[.0,-1.02])for(const s of[-1,1])mesh(new T.BoxGeometry(.05,.55,.09),m,s*.79,1.25,z,g);if(!form)mesh(kasten(.85,.34,1.75,.15,3),mat('#24272b',{stoff:'plastik'}),0,1.83,-.75,g);if(form===3)for(const s of[-1,1])mesh(kasten(.06,.07,1.7,.03),mat('#9ba0a5',{stoff:'metall'}),s*.62,1.65,-.8,g);
-  mesh(kasten(1.7,.2,.2,.08),sw,0,.5,2.16,g);mesh(kasten(1.7,.2,.2,.08),sw,0,.5,-2.16,g);for(const s of[-1,1]){mesh(kasten(.42,.17,.12,.05),mat('#f3f6fa',{stoff:'glas'}),s*.66,.79,2.1,g);mesh(kasten(.2,.3,.1,.04),mat('#a3161b',{stoff:'glas'}),s*.76,.85,-2.17,g);mesh(kasten(.16,.13,.1,.04),m,s*.98,1.08,.68,g)}
-  raederAn(g,.8,[-1.32,1.32]);backe(g,g);const nr=land==='CH'&&hinten?nummer('CH',hinten,hinten.startsWith('UR')):nummer(land);mesh(new T.PlaneGeometry(.56,.12),nr,0,.52,2.29,g);if(hinten)mesh(new T.PlaneGeometry(.56,.12),nr,0,.52,-2.29,g).rotation.y=Math.PI;
-  if(form<2)return g;const h=new T.Group();welt.add(h);h.add(g);g.scale.set(...(form===2?[.94,1.02,.8]:[1.04,1.16,1.02]));return h}
+  const g=new T.Group(),m=mat(farbe,{stoff:'lack'}),gl=mat('#1a2630',{stoff:'glas'}),sw=mat('#1d1f22',{stoff:'plastik'}),fu=mat('#0c0d0f'),chrom=mat('#c5cad0',{stoff:'metall'}),licht=mat('#f3f6fa',{stoff:'glas'}),rot=mat('#a3161b',{stoff:'glas'}),hoch=form>=2;welt.add(g);const M=(q,mm)=>{const o=mesh(q,mm,0,0,0,g);return o};
+  const K=karosse([[-2.24,.66,.46,.80],[-2.2,.80,.38,.93],[-2.08,.865,.32,.985],[-1.75,.89,.28,1.005],[-1.0,.90,.26,1.005],[0,.90,.25,.985],[.75,.895,.26,.965],[1.05,.89,.27,.935],[1.6,.875,.29,.87],[1.98,.83,.32,.79],[2.17,.745,.37,.71],[2.24,.60,.43,.63]],4.6,40,4);M(K.netz,m);
+  const zh=form===2?-1.95:form===3?-2.12:-2.08,H=karosse([[zh,.72,.80,form===3?1.12:1.0,.05],[zh+.10,.77,.80,form===3?1.40:1.20,.10],[zh+.36,.80,.80,1.475,.13],[-1.2,.81,.80,1.525,.14],[-.4,.81,.80,1.535,.14],[.12,.80,.80,1.49,.14],[.40,.795,.80,1.32,.11],[.75,.78,.80,1.08,.06],[.95,.76,.80,.945,.02]],5.5,40,4);M(H.netz,m);
+  // Scheiben und Säulen
+  const f=.82;M(H.oben([[.16,-f*.74],[.80,-f*.84],[.80,f*.84],[.16,f*.74]].map(q=>q),.006,8,10),gl);M(H.stirn([[-.56,1.06],[.56,1.06],[.50,1.39],[-.50,1.39]],-1,.008,8,6),gl);
+  for(const v of[-1,1]){const S=(E,mm=gl,auf=.006)=>M(H.seite(E,v,auf,10,5),mm);S([[-.42,1.02],[.60,1.02],[.13,1.42],[-.42,1.445]]);S([[-1.33,1.02],[-.52,1.02],[-.52,1.445],[-1.33,1.44]]);S([[-1.86,1.04],[-1.43,1.02],[-1.43,1.435],[-1.72,1.40]]);
+    const B=(E,mm=fu,auf=.004)=>M(K.seite(E,v,auf,8,6),mm);for(const z of[.62,-.47,-1.38])B([[z-.007,.40],[z+.007,.40],[z+.007,.95],[z-.007,.95]]);B([[-1.38,.395],[.62,.395],[.62,.408],[-1.38,.408]]);B([[-1.8,.955],[.9,.93],[.9,.945],[-1.8,.972]],chrom,.006);
+    B([[-1.0,.31],[1.0,.31],[1.0,.37],[-1.0,.37]],sw,.012);for(const z of[-.30,-1.22])mesh(kasten(.03,.035,.17,.012,1),form===3?sw:m,v*.915,.86,z,g); // Türfugen, Zierleiste, Schweller, Griffe
+    mesh(leib([[v*.80,1.0,.62,.02,.02],[v*.90,1.03,.62,.02,.02]],6,1),sw,0,0,0,g);mesh(leib([[v*1.0,1.075,.585,.03,.03],[v*1.0,1.075,.61,.085,.062],[v*1.0,1.075,.67,.075,.052],[v*1.0,1.075,.70,.03,.02]],14,2),m,0,0,0,g);mesh(new T.CircleGeometry(.07,18).scale(1.05,.75,1),gl,v*1.0,1.075,.582,g).rotation.y=Math.PI;
+    // Scheinwerfer und Rückleuchten
+    const L=(E,z,mm,a)=>M(K.stirn(E,z,a,8,5),mm);L([[v*.40,.62],[v*.77,.655],[v*.80,.755],[v*.44,.725]],1,sw,.004);L([[v*.43,.632],[v*.76,.665],[v*.785,.745],[v*.46,.715]],1,licht,.012);L([[v*.60,.62],[v*.80,.60],[v*.825,.90],[v*.66,.90]],-1,rot,.010);L([[v*.62,.74],[v*.80,.74],[v*.81,.79],[v*.63,.79]],-1,mat('#f2c9a0',{stoff:'glas'}),.014);mesh(new T.SphereGeometry(.045,12,8),licht,v*.60,.45,2.13,g)}
+  // Front, Heck, Haube, Dach
+  M(K.stirn(viereck(-.36,.36,.60,.69),1,.008),fu);for(const y of[.62,.645,.67])M(K.stirn(viereck(-.35,.35,y-.004,y+.004),1,.016,6,1),chrom);M(K.stirn(viereck(-.62,.62,.405,.47),1,.006),fu);M(K.stirn(viereck(-.66,.66,.40,.55),-1,.008),sw);M(K.stirn(viereck(-.30,.30,.70,.72),-1,.014,6,1),chrom);
+  for(const v of[-1,1]){M(K.oben([[1.0,v*.70],[2.0,v*.60],[2.0,v*.61],[1.0,v*.71]],.004,10,1),fu);mesh(kasten(.30,.012,.016,.005,1),fu,v*.22,1.02,.80,g).rotation.set(-.6,v*.12,0)}M(K.stirn([[-.70,.935],[.70,.935],[.70,.945],[-.70,.945]],-1,.005,8,1),fu);mesh(leib([[-.5,.33,-2.05,.03,.03],[-.5,.33,-2.27,.03,.03]],10,1),chrom,0,0,0,g);
+  if(!form){mesh(leib([[0,1.72,-1.62,.10,.03,.03],[0,1.75,-1.5,.38,.12,.09],[0,1.76,-.8,.42,.17,.10],[0,1.74,-.1,.40,.12,.09],[0,1.71,.12,.16,.03,.03]],20,3),sw,0,0,0,g);for(const z of[-1.2,-.3])mesh(kasten(1.3,.035,.05,.012,1),chrom,0,1.63,z,g)}
+  if(form===1||form===3||!form)for(const v of[-1,1]){mesh(leib([[v*.63,1.50,-1.6,.018,.018],[v*.63,1.60,-1.45,.018,.018],[v*.63,1.61,-.2,.018,.018],[v*.62,1.52,.02,.018,.018]],8,3),chrom,0,0,0,g)}
+  if(form===3){const e=mesh(REIFEN,mat('#17181a',{stoff:'gummi'}),0,.98,-2.30,g);e.rotation.y=Math.PI/2;const q=mesh(FELGE,chrom,0,.98,-2.32,g);q.rotation.y=Math.PI/2}
+  for(const z of[-1.32,1.32]){radhaus(g,.902,.36,z,.40,form===3?sw:m,fu);for(const v of[-1,1])rad(g,v*.835,.34,z,1,form===2?8:form===3?6:5)}
+  backe(g,g);const nr=land==='CH'&&hinten?nummer('CH',hinten,hinten.startsWith('UR')):nummer(land);mesh(new T.PlaneGeometry(.52,.11),nr,0,.53,2.262,g);if(hinten)mesh(new T.PlaneGeometry(.52,.11),nr,0,.56,-2.262,g).rotation.y=Math.PI;
+  if(!hoch)return g;const h=new T.Group();welt.add(h);h.add(g);g.scale.set(...(form===2?[.94,1.02,.8]:[1.04,1.16,1.02]));return h}
 function bauPolizei(){
   const g=bauAuto('#f4f5f3','CH',1,'UR·990 117'),o=new T.Group(),or=mat('#ff6a13',{stoff:'lack'}),t=tafelBild('POLIZEI','#1d3f8f','#ffffff',512,110);welt.add(o);o.add(g);
-  for(const s of[-1,1]){mesh(kasten(.03,.13,4,.01),or,s*.905,.62,0,o);const p=mesh(new T.PlaneGeometry(1.9,.3),t,s*.925,.84,-.15,o);p.rotation.y=s*Math.PI/2}
-  const h=mesh(new T.PlaneGeometry(1.1,.24),t,0,1.03,1.45,o);h.rotation.set(-Math.PI/2+.12,0,Math.PI);h.rotation.order='YXZ';h.rotation.set(-Math.PI/2+.12,0,0);
-  mesh(kasten(1.3,.07,.34,.03),mat('#1d1f22'),0,1.64,-.5,o);
+  for(const s of[-1,1]){mesh(kasten(.02,.11,1.78,.008),or,s*.903,.565,0,o);for(const z of[-1.95,1.86])mesh(kasten(.02,.11,z<0?.3:.24,.008),or,s*(z<0?.872:.838),.565,z,o).rotation.y=s*(z<0?-.12:.25);const p=mesh(new T.PlaneGeometry(1.62,.27),t,s*.917,.775,0,o);p.rotation.y=s*Math.PI/2}
+  const h=mesh(new T.PlaneGeometry(1.1,.24),t,0,.925,1.42,o);h.rotation.set(-Math.PI/2+.125,0,0);
+  mesh(kasten(1.3,.07,.34,.03),mat('#1d1f22'),0,1.60,-.5,o);
   const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),v=q.createRadialGradient(32,32,2,32,32,32);v.addColorStop(0,'#ffffff');v.addColorStop(.18,'#7fb0ff');v.addColorStop(.5,'#1f55ff66');v.addColorStop(1,'#1f55ff00');q.fillStyle=v;q.fillRect(0,0,64,64);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;
   const licht=[-1,1].map(s=>{const m=new T.MeshBasicMaterial({color:'#1546ff'});mesh(kasten(.46,.17,.3,.06),m,s*.4,1.74,-.5,o);const sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));sp.position.set(s*.45,1.78,-.5);sp.scale.setScalar(3.4);o.add(sp);return{m,sp}});
   o.visible=false;verkehr.push({art:'polizei',i0:-500,s:1,lat:0,teile:[o],k:[],licht,hops:0,aus:true,wann:1e9});
@@ -803,35 +882,63 @@ function bewegePolizei(o,dt){
   const h=karts.map(k=>k.hi);if(o.i>ZIEL-11||o.i<41||s>0&&(o.i-Math.max(...h))*DS>170||s<0&&(Math.min(...h)-o.i)*DS>70||o.t>45&&!karts.some(k=>(!solo||!k.pl)&&Math.abs(k.hi-o.i)*DS<130)){o.aus=true;o.wann=28+Math.random()*25}
 }
 function bauWohnwagen(farbe,land){
-  const g=new T.Group(),w=mat('#f1efe8',{stoff:'lack'}),f=mat(farbe,{stoff:'lack'}),gl=mat('#22323d',{stoff:'glas'}),sw=mat('#1d1f22'),e=mat('#9ba0a5',{stoff:'metall'});welt.add(g);
-  mesh(profil([[-2.3,.55],[2.2,.55],[2.38,1.2],[2.05,2.35],[1.7,2.62],[-1.9,2.66],[-2.28,2.4]],2.16,.12),w,0,0,0,g);mesh(kasten(2.2,.16,4.3,.05),f,0,1.12,0,g);mesh(kasten(2.21,.06,4.3,.02),f,0,1.3,0,g);
-  mesh(kasten(1.45,.66,.1,.05),gl,0,1.95,-2.3,g);mesh(kasten(1.4,.55,.1,.05),gl,0,1.9,2.2,g).rotation.x=-.28;for(const s of[-1,1]){mesh(kasten(.06,.6,1,.03),gl,s*1.08,1.9,.9,g);mesh(kasten(.06,.6,.8,.03),gl,s*1.08,1.9,-1.2,g);mesh(kasten(.2,.42,.08,.03),mat('#a3161b',{stoff:'glas'}),s*.9,.9,-2.34,g);mesh(kasten(.3,.5,1,.12),w,s*1,.52,-.15,g)}
-  mesh(kasten(.05,1.7,.62,.02),mat('#dedbd2'),1.1,1.45,-.1,g);mesh(kasten(.7,.18,.8,.06),w,0,2.74,.2,g);mesh(new T.CylinderGeometry(.045,.045,1.3,8).rotateX(Math.PI/2),e,0,.5,2.85,g);mesh(new T.CylinderGeometry(.12,.12,.75,14),mat('#8f959b'),.0,.95,2.55,g);raederAn(g,.95,[-.15],.95);
-  backe(g,g);
-  mesh(new T.PlaneGeometry(.62,.16),nummer(land),0,.82,-2.43,g).rotation.y=Math.PI;mesh(new T.CircleGeometry(.2,28),bildMat(128,128,q=>{kreis(q,64,64,63,'#17150f');kreis(q,64,64,57,'#fff');q.fillStyle='#17150f';q.font='900 62px Arial,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(land,64,68)}),.68,1.42,-2.43,g).rotation.y=Math.PI;return g}
+  const g=new T.Group(),w=mat('#f1efe8',{stoff:'lack'}),f=mat(farbe,{stoff:'lack'}),gl=mat('#22323d',{stoff:'glas'}),sw=mat('#1d1f22',{stoff:'plastik'}),fu=mat('#a9a69c'),e=mat('#9ba0a5',{stoff:'metall'}),rot=mat('#a3161b',{stoff:'glas'});welt.add(g);const M=(q,mm)=>mesh(q,mm,0,0,0,g);
+  const K=karosse([[-2.42,.92,.72,2.30],[-2.38,1.02,.62,2.46],[-2.25,1.07,.56,2.58],[-1.7,1.09,.54,2.66],[0,1.095,.53,2.68],[1.5,1.09,.54,2.64],[1.95,1.075,.56,2.48],[2.2,1.05,.60,2.10],[2.36,1.0,.68,1.55],[2.41,.90,.78,1.30]],7,48,4);M(K.netz,w);
+  for(const s of[-1,1]){const S=(E,mm,a=.006)=>M(K.seite(E,s,a,10,5),mm);S([[-2.30,.98],[2.28,.98],[2.28,1.14],[-2.30,1.14]],f);S([[-2.30,1.19],[2.28,1.19],[2.28,1.235],[-2.30,1.235]],f);S([[-2.30,.60],[2.2,.60],[2.2,.66],[-2.30,.66]],e,.012);
+    for(const[a,b]of[[.55,1.5],[-1.9,-1.05]]){S([[a-.04,1.62],[b+.04,1.62],[b+.04,2.24],[a-.04,2.24]],sw,.010);S([[a,1.66],[b,1.66],[b,2.20],[a,2.20]],gl,.022)}radhaus(g,1.103,.36,-.15,.40,w,mat('#0c0d0f'));rad(g,s*1.03,.33,-.15,.95,8);
+    M(K.stirn([[s*.74,.82],[s*.96,.84],[s*.97,1.30],[s*.76,1.30]],-1,.010),rot);M(K.stirn([[s*.75,1.02],[s*.965,1.02],[s*.968,1.12],[s*.755,1.12]],-1,.016),mat('#f0a030',{stoff:'glas'}));mesh(kasten(.05,.05,.05,.02,1),mat('#e87a1a',{stoff:'glas'}),s*1.1,.8,1.8,g)}
+  const S=(E,mm,a)=>M(K.seite(E,-1,a,8,6),mm);S([[-.62,.68],[.06,.68],[.06,2.36],[-.62,2.36]],fu,.008);S([[-.59,.71],[.03,.71],[.03,2.33],[-.59,2.33]],w,.018);S([[-.46,1.6],[-.10,1.6],[-.10,2.18],[-.46,2.18]],gl,.028);mesh(kasten(.04,.05,.13,.015,1),sw,-1.115,1.42,-.02,g);mesh(kasten(.26,.05,.5,.02,1),sw,-1.18,.50,-.28,g); // Tür mit Tritt
+  M(K.stirn(viereck(-.68,.68,1.60,2.22),-1,.010),sw);M(K.stirn(viereck(-.64,.64,1.64,2.18),-1,.022),gl);M(K.stirn(viereck(-.68,.68,1.52,2.04),1,.010),sw);M(K.stirn(viereck(-.64,.64,1.56,2.0),1,.022,8,8),gl);M(K.stirn(viereck(-.8,.8,.78,.88),-1,.010),e);
+  mesh(kasten(.7,.16,.8,.06,3),w,0,2.72,.2,g);mesh(kasten(.42,.12,.42,.05),mat('#d9d6cc',{stoff:'plastik'}),.3,2.71,-1.2,g);mesh(leib([[1.0,2.60,-2.1,.05,.05],[1.12,2.55,0,.05,.05],[1.0,2.60,1.7,.05,.05]],10,3),mat('#c9c6bc',{stoff:'metall'}),0,0,0,g); // Dachluke, Markise
+  for(const s of[-1,1])mesh(leib([[s*.75,.50,2.0,.04,.04],[s*.1,.48,3.15,.035,.035]],8,1),e,0,0,0,g);mesh(leib([[0,.48,3.0,.045,.045],[0,.50,3.5,.04,.04]],10,1),sw,0,0,0,g);mesh(leib([[0,.10,2.95,.02,.02],[0,.85,2.95,.02,.02]],8,1),e,0,0,0,g);const br=mesh(new T.CylinderGeometry(.10,.10,.06,18).rotateZ(Math.PI/2),mat('#17181a',{stoff:'gummi'}),0,.12,2.95,g);
+  for(const s of[-1,1])mesh(new T.CapsuleGeometry(.13,.34,6,18),mat(s>0?'#8f959b':'#3f6fa0',{stoff:'lack'}),s*.15,.80,2.62,g);backe(g,g);
+  mesh(new T.PlaneGeometry(.62,.16),nummer(land),0,.98,-2.452,g).rotation.y=Math.PI;mesh(new T.CircleGeometry(.17,28),bildMat(128,128,q=>{kreis(q,64,64,63,'#17150f');kreis(q,64,64,57,'#fff');q.fillStyle='#17150f';q.font='900 62px Arial,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(land,64,68)}),.52,1.33,-2.452,g).rotation.y=Math.PI;return g}
 function bauBus(ort){ // gelbes Postauto
-  const g=new T.Group(),m=mat('#f5b800',{stoff:'lack'}),gl=mat('#18222b',{stoff:'glas'}),sw=mat('#1d1f22'),rot=mat('#c21f26',{stoff:'lack'});welt.add(g);
-  mesh(kasten(2.36,2.5,9.6,.22,4),m,0,1.72,0,g);mesh(kasten(2.4,1.02,8.5,.08),gl,0,2.2,-.15,g);mesh(kasten(2.12,1.45,.2,.1),gl,0,2.05,4.75,g);mesh(kasten(2,.8,.2,.1),gl,0,2.2,-4.76,g);mesh(kasten(2.42,.13,9.4,.04),rot,0,1.18,0,g);mesh(kasten(1.7,.3,4,.12),mat('#e9e7e0'),0,3.08,-.6,g);
-  for(let z=-3.6;z<4;z+=1.5)for(const s of[-1,1])mesh(new T.BoxGeometry(.05,1.02,.12),m,s*1.2,2.2,z,g);mesh(kasten(2.3,.4,.3,.1),sw,0,.55,4.75,g);for(const s of[-1,1]){mesh(kasten(.42,.26,.12,.08),mat('#f3f6fa',{stoff:'glas'}),s*.85,.95,4.82,g);mesh(kasten(.2,.6,.1,.04),mat('#a3161b',{stoff:'glas'}),s*1,1.1,-4.8,g);const a=mesh(kasten(.12,.55,.28,.05),sw,s*1.36,2.3,4.95,g)}
-  raederAn(g,1.03,[-2.7,2.9],1.42);backe(g,g);
-  for(const[z,r]of[[4.88,0],[-4.88,Math.PI]])mesh(new T.PlaneGeometry(1.5,.26),tafelBild(ort,'#101214','#ffb52e',384,66),0,2.86,z,g).rotation.y=r;return g}
-function koerper(g,m,ha,he,zurueck=0){ // Fahrer in Sitzhaltung
-  const k=mesh(kapsel(.19,.42),m,0,1.42,.02-zurueck,g);k.rotation.x=.85-zurueck*2;mesh(new T.SphereGeometry(.125,16,12),ha,0,1.79,.40-zurueck*1.6,g);const h=mesh(new T.SphereGeometry(.165,18,12,0,7,0,1.75),he,0,1.84,.37-zurueck*1.6,g);h.scale.set(.9,.95,1.2);
-  for(const s of[-1,1]){const a=mesh(kapsel(.055,.46,8),m,s*.2,1.36,.40-zurueck,g);a.rotation.x=-.42}}
+  const g=new T.Group(),m=mat('#f5b800',{stoff:'lack'}),gl=mat('#18222b',{stoff:'glas'}),sw=mat('#1d1f22',{stoff:'plastik'}),rot=mat('#c21f26',{stoff:'lack'}),fu=mat('#0c0d0f'),we=mat('#e9e7e0',{stoff:'lack'}),hell=mat('#f3f6fa',{stoff:'glas'}),e=mat('#9ba0a5',{stoff:'metall'});welt.add(g);const M=(q,mm)=>mesh(q,mm,0,0,0,g);
+  const K=karosse([[-4.84,1.02,.52,2.72],[-4.80,1.12,.44,2.84],[-4.65,1.17,.40,2.92],[-4,1.19,.38,2.96],[0,1.195,.37,2.97],[4,1.19,.38,2.96],[4.55,1.17,.40,2.92],[4.76,1.12,.44,2.80],[4.86,1.02,.52,2.60]],8,52,3);M(K.netz,m);
+  for(const s of[-1,1]){const S=(E,mm,a=.006,nu=12)=>M(K.seite(E,s,a,nu,5),mm);S([[-4.55,1.56],[4.35,1.56],[4.35,2.64],[-4.55,2.64]],fu,.005,20);const tuer=s<0?[[3.35,4.32],[-.65,.75]]:[];
+    for(let i=0;i<6;i++){const a=-4.5+i*1.475,b=a+1.43;S([[a,1.60],[b,1.60],[b,2.60],[a,2.60]],gl,.013,6);if(i%2)S([[a+.03,2.30],[b-.03,2.30],[b-.03,2.325],[a+.03,2.325]],e,.018,4)}
+    S([[-4.7,1.15],[4.6,1.15],[4.6,1.27],[-4.7,1.27]],rot,.007,20);S([[-4.6,.42],[4.5,.42],[4.5,.50],[-4.6,.50]],sw,.010,20);for(const z of[-3.9,-1.5,-.8,1.9,4.05])S([[z,.54],[z+.012,.54],[z+.012,1.12],[z,1.12]],mat('#b98a00'),.005,1);
+    for(const[a,b]of tuer){S([[a,.46],[b,.46],[b,2.62],[a,2.62]],fu,.016,6);const c=(a+b)/2;for(const[u,v]of[[a+.04,c-.02],[c+.02,b-.04]])S([[u,.56],[v,.56],[v,2.54],[u,2.54]],gl,.026,4)} // Türen auf der rechten Seite
+    for(const z of[-2.7,2.9]){radhaus(g,1.203,.50,z,.58,sw,fu);rad(g,s*1.09,.485,z,1.42,8,1)}
+    const L=(E,z,mm,a)=>M(K.stirn(E,z,a,8,5),mm);L([[s*.62,.80],[s*1.04,.83],[s*1.07,1.05],[s*.66,1.05]],1,fu,.006);for(const[x,q]of[[.76,.075],[.94,.065]]){const a=mesh(new T.SphereGeometry(q,16,12),hell,s*x,.93,K.ende(s*x,.93,1),g);a.scale.z=.5}L([[s*.88,.80],[s*1.06,.80],[s*1.08,1.45],[s*.92,1.45]],-1,sw,.006);for(const[y,mm]of[[.92,'#a3161b'],[1.12,'#e87a1a'],[1.32,'#a3161b']]){const a=mesh(new T.SphereGeometry(.075,14,10),mat(mm,{stoff:'glas'}),s*.985,y,-4.80,g);a.scale.z=.5}
+    mesh(leib([[s*1.0,2.72,4.72,.02,.02],[s*1.28,2.76,4.98,.022,.022],[s*1.36,2.6,5.05,.02,.02]],8,3),sw,0,0,0,g);mesh(kasten(.22,.46,.10,.045,3),sw,s*1.36,2.32,5.05,g);mesh(new T.PlaneGeometry(.17,.38),gl,s*1.36,2.32,4.995,g).rotation.y=Math.PI}
+  M(K.stirn([[-1.02,1.38],[1.02,1.38],[.97,2.66],[-.97,2.66]],1,.006,14,10),fu);M(K.stirn([[-.98,1.43],[.98,1.43],[.94,2.38],[-.94,2.38]],1,.016,14,10),gl);M(K.stirn(viereck(-.92,.92,1.72,2.62),-1,.008,10,8),gl);M(K.stirn(viereck(-.75,.75,.86,1.42),-1,.008),mat('#d9a200',{stoff:'lack'}));for(let i=0;i<5;i++)M(K.stirn(viereck(-.62,.62,.95+i*.08,.97+i*.08),-1,.014,6,1),fu);
+  M(K.stirn(viereck(-1.0,1.0,.52,.66),1,.012),sw);M(K.stirn(viereck(-1.0,1.0,.52,.68),-1,.012),sw);for(const s of[-1,1]){const w=mesh(kasten(.02,.72,.02,.006,1),fu,s*.42,1.78,K.ende(s*.42,1.78,1)+.045,g);w.rotation.z=s*.75}
+  mesh(kasten(1.8,.28,2.9,.12,4),we,0,3.05,-.9,g);for(let i=0;i<4;i++)mesh(new T.CylinderGeometry(.22,.22,.03,20),sw,0,3.2,-1.95+i*.7,g);mesh(kasten(1.0,.14,.8,.06),we,0,3.0,2.4,g);backe(g,g);
+  for(const[z,q]of[[1,0],[-1,Math.PI]])mesh(new T.PlaneGeometry(1.5,.22),tafelBild(ort,'#101214','#ffb52e',384,56),0,z>0?2.52:2.56,K.ende(0,2.52,z)+z*.022,g).rotation.y=q;const n=nummer('CH','UR·990 041',true);mesh(new T.PlaneGeometry(.52,.11),n,0,.60,K.ende(0,.6,1)+.02,g);mesh(new T.PlaneGeometry(.52,.11),n,0,.60,K.ende(0,.6,-1)-.02,g).rotation.y=Math.PI;return g}
+function koerper(g,m,ha,he,zurueck=0,moto=false){ // Fahrer in Sitzhaltung: Rumpf, Arme, Kopf mit Helm
+  const z=-zurueck,L=(R,mm,n=14,f=3)=>mesh(leib(R,n,f),mm,0,0,0,g),sw=mat('#17181a',{stoff:'plastik'}),hy=zurueck?.05:0;
+  L([[0,1.0,-.20+z,.13,.11,.11],[0,1.10,-.16+z,.155,.13,.12],[0,1.27,-.03+z*.9,.15,.12,.115],[0,1.45,.13+z*.8,.185,.13,.13],[0,1.58,.25+z*.7,.165,.11,.11],[0,1.64,.31+z*.7,.065,.06,.06]],m,18);L([[0,1.60,.27+z*.7,.055,.055],[0,1.72,.38+z*.8,.052,.052]],ha,10);
+  const ky=1.80+hy,kz=.42+z*1.1;
+  if(moto){mesh(new T.SphereGeometry(.165,24,18),he,0,ky+.02,kz-.02,g).scale.set(.92,1.02,1.12);L([[0,ky-.09,kz-.02,.13,.06,.05],[0,ky-.08,kz+.1,.125,.05,.05],[0,ky-.07,kz+.17,.07,.035,.035]],he,14);const v=mesh(new T.SphereGeometry(.168,20,10,Math.PI*.5-1.15,2.3,1.22,.62),mat('#1a2630',{stoff:'glas'}),0,ky+.02,kz-.012,g);v.scale.set(.93,1.02,1.13)}
+  else{mesh(new T.SphereGeometry(.108,20,16),ha,0,ky-.01,kz+.01,g).scale.set(.86,1.12,1);mesh(new T.ConeGeometry(.02,.05,8).rotateX(Math.PI/2),ha,0,ky-.01,kz+.125,g);for(const s of[-1,1])mesh(new T.SphereGeometry(.024,8,6),ha,s*.094,ky-.01,kz-.0,g);
+    const h=mesh(new T.SphereGeometry(.15,22,12,0,7,0,1.6),he,0,ky+.02,kz-.02,g);h.scale.set(.86,.9,1.28);for(const x of[-.06,0,.06])mesh(kasten(.022,.02,.26,.008,1),sw,x,ky+.148-Math.abs(x)*.25,kz-.03,g);mesh(kasten(.17,.045,.03,.012),sw,0,ky+.012,kz+.105,g)} // Helm mit Rippen, Brille
+  for(const s of[-1,1]){L([[s*.165,1.56,.21+z*.7,.06,.06],[s*.215,1.42,.24+z*.6,.055,.052],[s*.235,1.27,.29+z*.4,.045,.042],[s*.215,1.18,.36+z*.2,.036,.034]],m,12);L([[s*.217,1.19,.35+z*.2,.036,.034],[s*.20,1.12,.41+z*.1,.032,.03]],moto?m:ha,10);L([[s*.20,1.13,.405+z*.1,.034,.03],[s*.195,1.07,.455,.042,.034],[s*.19,1.04,.49,.03,.026]],sw,10)}}
 function bauVelo(farbe){
-  const g=new T.Group(),f=new T.Group(),m=mat(farbe,{stoff:'lack'}),tr=mat(farbe,{stoff:'stoff'}),sw=mat('#17181a'),ha=mat('#d9a27c'),e=mat('#c5cad0',{stoff:'metall'});welt.add(g);g.add(f);
-  const r=[-.52,.52].map(z=>{const a=new T.Group();a.position.set(0,.43,z);g.add(a);mesh(veloRad,sw,0,0,0,a);mesh(new T.TorusGeometry(.365,.014,6,28).rotateY(Math.PI/2),e,0,0,0,a);for(let k=0;k<6;k++){const s=mesh(new T.CylinderGeometry(.005,.005,.74,3),e,0,0,0,a);s.rotation.x=k*Math.PI/6}return backe(a,a)});
-  const rohr=(a,b,d=.024)=>{const p=new T.Vector3(...a),q=new T.Vector3(...b),o=mesh(new T.CylinderGeometry(d,d,p.distanceTo(q),8),m,0,0,0,f);o.position.copy(p).add(q).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.sub(p).normalize())};
-  rohr([0,.95,-.18],[0,.92,.36]);rohr([0,.4,-.05],[0,.86,.4],.03);rohr([0,.4,-.05],[0,1.02,-.2]);rohr([0,.43,-.52],[0,.4,-.05],.016);rohr([0,.43,-.52],[0,.92,-.18],.014);rohr([0,.43,.52],[0,.98,.36],.022);
-  mesh(kasten(.14,.06,.26,.03),sw,0,1.05,-.2,f);mesh(new T.CylinderGeometry(.018,.018,.42,8).rotateZ(Math.PI/2),sw,0,1.02,.45,f);mesh(new T.TorusGeometry(.1,.012,6,18).rotateY(Math.PI/2),e,.05,.4,-.05,f);koerper(f,tr,ha,mat('#f4f4f2',{stoff:'plastik'}));backe(f,f);
-  const b=[-1,1].map(s=>{const o=new T.Group();o.position.set(s*.1,.88,.02);g.add(o);mesh(kapsel(.075,.34,10),sw,0,.12,0,o).rotation.x=-.5;mesh(kapsel(.052,.34,10),ha,0,-.24,.03,o).rotation.x=.18;mesh(kasten(.09,.07,.25,.03),mat('#ececec'),0,-.46,.06,o);return backe(o,o)});
+  const g=new T.Group(),f=new T.Group(),m=mat(farbe,{stoff:'lack'}),tr=mat(farbe,{stoff:'stoff'}),sw=mat('#17181a'),hose=mat('#17181a',{stoff:'stoff'}),ha=mat('#cf9a76'),e=mat('#c5cad0',{stoff:'metall'});welt.add(g);g.add(f);
+  const r=[-.52,.52].map(z=>{const a=new T.Group();a.position.set(0,.43,z);g.add(a);mesh(new T.TorusGeometry(.402,.024,10,44).rotateY(Math.PI/2),mat('#17181a',{stoff:'gummi'}),0,0,0,a);mesh(new T.TorusGeometry(.372,.013,6,40).rotateY(Math.PI/2).scale(1.3,1,1),e,0,0,0,a);mesh(new T.CylinderGeometry(.022,.022,.09,12).rotateZ(Math.PI/2),e,0,0,0,a);for(let k=0;k<9;k++){const s=mesh(new T.CylinderGeometry(.0035,.0035,.74,3),e,k%2?.012:-.012,0,0,a);s.rotation.x=k*Math.PI/9}return backe(a,a)});
+  const rohr=(a,b,d=.024,mm=m)=>{const p=new T.Vector3(...a),q=new T.Vector3(...b),o=mesh(new T.CylinderGeometry(d,d,p.distanceTo(q),10),mm,0,0,0,f);o.position.copy(p).add(q).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.sub(p).normalize())};
+  rohr([0,.93,-.17],[0,.93,.36],.021);rohr([0,.4,-.05],[0,.84,.39],.028);rohr([0,.4,-.05],[0,.96,-.19],.021);rohr([0,.95,-.187],[0,1.05,-.21],.015,e);for(const s of[-1,1]){rohr([s*.045,.43,-.52],[s*.02,.4,-.05],.012);rohr([s*.045,.43,-.52],[s*.015,.9,-.175],.010);rohr([s*.045,.43,.52],[s*.03,.80,.41],.014)}rohr([0,.80,.41],[0,1.0,.345],.024);
+  rohr([0,1.0,.345],[0,1.01,.44],.016,sw);rohr([-.21,1.02,.45],[.21,1.02,.45],.015,sw);for(const s of[-1,1])mesh(leib([[s*.21,1.02,.44,.016,.016],[s*.21,1.03,.53,.017,.017],[s*.21,.96,.57,.017,.017],[s*.21,.89,.52,.016,.016],[s*.21,.88,.44,.015,.015]],8,2),sw,0,0,0,f);
+  mesh(leib([[0,1.075,-.34,.07,.025,.02],[0,1.08,-.27,.075,.028,.03],[0,1.075,-.14,.035,.022,.03],[0,1.07,-.04,.018,.015,.02]],12,2),sw,0,0,0,f);mesh(new T.TorusGeometry(.1,.010,6,28).rotateY(Math.PI/2),e,.05,.4,-.05,f);mesh(new T.CylinderGeometry(.05,.05,.02,16).rotateZ(Math.PI/2),e,.05,.43,-.52,f);rohr([.05,.50,-.05],[.05,.475,-.52],.006,sw);rohr([.05,.30,-.05],[.05,.385,-.52],.006,sw);mesh(new T.CylinderGeometry(.034,.034,.18,12),mat('#e8e8e4',{stoff:'plastik'}),0,.6,.14,f).rotation.x=.75;
+  koerper(f,tr,ha,mat('#f4f4f2',{stoff:'plastik'}));backe(f,f);
+  const b=[-1,1].map(s=>{const o=new T.Group();o.position.set(s*.1,.88,.02);g.add(o);const L=(R,mm)=>mesh(leib(R,12,2),mm,0,0,0,o);L([[0,.22,-.19,.085,.09],[0,.13,-.04,.082,.085],[0,.05,.08,.064,.066]],hose);L([[0,.07,.05,.058,.06],[0,0,.11,.05,.052],[0,-.13,.09,.048,.045,.056],[0,-.29,.05,.034,.034],[0,-.38,.03,.028,.03]],ha);L([[0,-.33,.04,.032,.033],[0,-.40,.03,.033,.036]],mat('#f4f4f2',{stoff:'stoff'}));L([[0,-.40,-.03,.03,.03,.04],[0,-.42,.05,.038,.04,.035],[0,-.445,.14,.036,.024,.025],[0,-.45,.18,.014,.01,.012]],mat('#ececec',{stoff:'plastik'}));return backe(o,o)});
   return {g,r,b}}
 function bauToeff(farbe){
-  const g=new T.Group(),f=new T.Group(),m=mat(farbe,{stoff:'lack'}),sw=mat('#17181a'),l=mat('#202227',{stoff:'stoff'}),e=mat('#a9aeb4',{stoff:'metall'});welt.add(g);g.add(f);
-  const r=[-.68,.72].map(z=>{const a=new T.Group();a.position.set(0,.33,z);g.add(a);mesh(new T.TorusGeometry(.25,.085,12,28).rotateY(Math.PI/2),sw,0,0,0,a);mesh(new T.CylinderGeometry(.18,.18,.08,18).rotateZ(Math.PI/2),e,0,0,0,a);return backe(a,a)});
-  mesh(kasten(.36,.34,.52,.08),e,0,.5,0,f);mesh(profil([[-.3,.72],[.42,.74],[.5,.98],[.2,1.06],[-.25,.86]],.36,.1),m,0,0,0,f);mesh(kasten(.28,.1,.75,.05),sw,0,.88,-.42,f);mesh(kasten(.22,.16,.4,.06),m,0,.86,-.85,f);mesh(kasten(.42,.4,.2,.1),m,0,.98,.62,f);mesh(kasten(.3,.13,.06,.04),mat('#f6f8fb',{stoff:'glas'}),0,.98,.73,f);mesh(kasten(.36,.28,.05,.03),mat('#2b3a45',{stoff:'glas'}),0,1.28,.56,f).rotation.x=-.5;
-  for(const s of[-1,1]){const g2=mesh(new T.CylinderGeometry(.03,.03,.75,8),e,s*.12,.66,.64,f);g2.rotation.x=-.22}mesh(new T.CylinderGeometry(.06,.075,.7,14).rotateX(Math.PI/2),e,.2,.42,-.65,f);mesh(new T.CylinderGeometry(.018,.018,.68,8).rotateZ(Math.PI/2),sw,0,1.1,.45,f);mesh(kasten(.12,.07,.04,.02),mat('#a3161b',{stoff:'glas'}),0,.9,-1.07,f);
-  const h=new T.Group();h.position.y=-.02;f.add(h);koerper(h,l,l,m,.12);const b=[-1,1].map(s=>{const o=new T.Group();g.add(o);mesh(kapsel(.09,.34,10),l,s*.2,.86,-.02,f).rotation.x=-1.2;mesh(kapsel(.07,.34,10),l,s*.22,.58,.08,f).rotation.x=.5;return o});backe(f,f);return {g,r,b}}
+  const g=new T.Group(),f=new T.Group(),m=mat(farbe,{stoff:'lack'}),sw=mat('#17181a',{stoff:'plastik'}),gu=mat('#17181a',{stoff:'gummi'}),l=mat('#24262c',{stoff:'stoff'}),e=mat('#a9aeb4',{stoff:'metall'}),du=mat('#3b3f45',{stoff:'metall'}),gl=mat('#f6f8fb',{stoff:'glas'});welt.add(g);g.add(f);const L=(R,mm,n=16,q=3,o=f)=>mesh(leib(R,n,q),mm,0,0,0,o);
+  const r=[-.68,.72].map((z,i)=>{const a=new T.Group();a.position.set(0,.33,z);g.add(a);mesh(new T.TorusGeometry(.255,.075,14,36).rotateY(Math.PI/2).scale(i?1:1.25,1,1),gu,0,0,0,a);mesh(new T.TorusGeometry(.195,.02,8,30).rotateY(Math.PI/2).scale(2,1,1),du,0,0,0,a);mesh(new T.CylinderGeometry(.035,.035,.16,12).rotateZ(Math.PI/2),du,0,0,0,a);for(let k=0;k<5;k++)mesh(kasten(.045,.18,.035,.012,1).translate(0,.1,0),du,0,0,0,a).rotation.x=k*Math.PI*.4;for(const s of i?[-1,1]:[1]){const b=mesh(new T.RingGeometry(.07,.15,26),mat('#c5cad0',{stoff:'metall',side:T.DoubleSide}),s*.075,0,0,a);b.rotation.y=Math.PI/2}return backe(a,a)});
+  // Motor mit Rippen, Rahmen, Tank, Sitzbank, Heck
+  mesh(kasten(.34,.24,.44,.07),du,0,.42,-.02,f);for(let q=0;q<5;q++)mesh(kasten(.30,.018,.24,.006,1),e,0,.56+q*.033,.1+q*.008,f);for(const s of[-1,1]){mesh(new T.CylinderGeometry(.09,.09,.04,20).rotateZ(Math.PI/2),e,s*.18,.42,-.08,f);L([[s*.13,.80,.42,.03,.03],[s*.17,.66,.15,.03,.035],[s*.15,.50,-.22,.03,.04]],du,8,2)}
+  L([[0,.86,-.24,.08,.05,.05],[0,.90,-.14,.14,.09,.08],[0,.94,.08,.175,.13,.11],[0,.95,.28,.165,.12,.12],[0,.93,.42,.10,.07,.08]],m,20);L([[0,.85,-.78,.08,.03,.04],[0,.86,-.62,.12,.045,.05],[0,.83,-.38,.145,.045,.06],[0,.86,-.18,.09,.04,.05]],mat('#1c1d21',{stoff:'stoff'}),16);L([[0,.72,-.42,.09,.05,.06],[0,.78,-.7,.10,.06,.05],[0,.86,-.95,.075,.045,.035],[0,.89,-1.08,.03,.02,.015]],m,16);
+  // Verkleidung, Scheibe, Scheinwerfer, Gabel, Lenker, Spiegel
+  L([[0,.86,.44,.17,.14,.16],[0,.93,.58,.19,.15,.18],[0,.93,.72,.15,.11,.13],[0,.90,.83,.07,.05,.06]],m,20);for(const s of[-1,1]){L([[s*.14,.78,.46,.035,.12,.12],[s*.18,.66,.30,.03,.14,.13],[s*.17,.52,.08,.02,.08,.07]],m,12);const a=mesh(new T.SphereGeometry(.055,14,10),gl,s*.068,.945,.735,f);a.scale.set(1.15,.7,.9);a.rotation.y=s*.45;
+    L([[s*.115,.93,.52,.026,.026],[s*.115,.62,.62,.03,.03],[s*.115,.33,.72,.024,.024]],e,10,2);L([[s*.06,1.03,.47,.016,.016],[s*.2,1.055,.45,.016,.016],[s*.34,1.05,.38,.021,.021]],sw,8,2);L([[s*.24,1.06,.43,.008,.008],[s*.30,1.18,.47,.008,.008]],sw,6,1);mesh(new T.SphereGeometry(.052,12,8),sw,s*.32,1.21,.47,f).scale.set(1.15,.75,.35);L([[s*.05,.40,-.68,.02,.03],[s*.08,.44,-.4,.025,.04],[s*.08,.46,-.2,.025,.04]],du,8,1)}
+  L([[0,.63,.62,.05,.02,.02],[0,.665,.74,.065,.018,.02],[0,.60,.92,.055,.016,.018]],m,10,2);const wi=mesh(new T.SphereGeometry(.2,18,8,Math.PI*.5-.95,1.9,.5,.75),mat('#2b3a45',{stoff:'glas',side:T.DoubleSide}),0,1.03,.46,f);wi.scale.set(.85,1.15,1.05);wi.rotation.x=-.25;
+  L([[.13,.42,.28,.028,.028],[.16,.28,.12,.03,.03],[.18,.28,-.3,.032,.032],[.21,.42,-.6,.036,.036]],e,10);L([[.21,.41,-.55,.045,.055],[.225,.48,-.78,.052,.066],[.23,.54,-.98,.045,.058]],mat('#2a2c31',{stoff:'metall'}),14,2);mesh(kasten(.13,.05,.03,.012),mat('#a3161b',{stoff:'glas'}),0,.895,-1.075,f);L([[0,.80,-.9,.04,.01,.01],[0,.66,-1.02,.05,.01,.01]],sw,6,1);mesh(kasten(.17,.12,.012,.004,1),mat('#f2f2ee'),0,.66,-1.045,f);
+  const h=new T.Group();h.position.set(0,-.1,0);f.add(h);koerper(h,l,l,m,.16,true);
+  for(const s of[-1,1]){L([[s*.10,.95,-.34,.10,.10],[s*.18,.90,-.14,.09,.095],[s*.225,.86,.08,.072,.075]],l,14,2);L([[s*.225,.87,.05,.07,.07],[s*.23,.74,.06,.062,.066],[s*.215,.56,-.08,.058,.064],[s*.21,.42,-.18,.05,.055]],l,12,2);L([[s*.21,.42,-.24,.045,.05,.06],[s*.21,.37,-.14,.05,.055,.05],[s*.21,.35,-.02,.045,.035,.035],[s*.21,.35,.05,.02,.016,.02]],sw,10,2)}
+  const b=[0,1].map(()=>{const o=new T.Group();g.add(o);return o});backe(f,f);return {g,r,b}}
 function baueVerkehr(){
   const autos=['#23507f','#6e1f28','#3f5f49','#c9c5ba','#b55413','#2c343d','#5a8398'],str=['#f07a13','#23507f','#7d8288'],tri=['#c4264f','#1c86ad','#5f3bb8','#d79c10','#22875a','#e0631a'],V=ST.verkehr,L=ZIEL-160;
   // s = 1 fährt mit uns, s = -1 kommt entgegen. Gegenverkehr gibt es von allem, aber etwas weniger
@@ -872,9 +979,10 @@ function ramme(k,o,p,n){ // Kart k trifft Fahrzeug o am Teil n
   const vonHinten=vorn&&rel*laengs>0,q=seite*clamp((Math.abs(vq)*.9+wucht*.3+1.6)*stark*weich*2.2,.3,11),l=vonHinten?clamp(rel*1.5*stark*weich,-24,16)*o.s:0;
   schub(o,q,l,seite*(laengs>0?1:-1)*(n?-1:1)*clamp(wucht*.16*stark/M,.05,7),!k.fern);
   const schwer=o.s<0&&vorn&&rel>24&&M>1.5&&!(k.schild>0); // Postauto oder Gespann frontal: das gewinnt niemand
-  if(!schwer){k.v-=(vonHinten?rel:Math.sign(vl)*wucht*.35)*(1-weich)*(k.schild>0?.4:1)*(.5+.55*(1-weich)**2);k.stossT=.22;k.stossL=-seite*clamp(wucht*.12*M,.4,7);stoss(k,70)}
+  if(!schwer){k.v-=(vonHinten?rel:Math.sign(vl)*wucht*.35)*(1-weich)*(k.schild>0?.4:1)*(.5+.55*(1-weich)**2);k.stossT=.22;k.stossL=-seite*clamp(wucht*.12*M,.4,7);stoss(k,Math.round(clamp(35+wucht*7*(1.2-weich),40,190)))}
   if(!(solo&&k.pl&&Math.hypot(karts[0].x-k.x,karts[0].z-k.z)>60)){klang(wucht>12||schwer?'aufprall':'rempler',solo?null:k);klang(o.art==='bus'?'postauto':o.teile&&o.art!=='polizei'?'hupe':o.art==='velo'?'velo':'rempler',solo?null:k)}
   const ka=clamp(wucht/24,.12,1);beben(k,ka*(.45+.55*(1-weich)));if(o.art!=='velo')rumms((k.x*.35+p.x*.65),k.y+.95,(k.z*.35+p.z*.65),schwer?1:ka,farbeVon(o),Math.sin(k.va)*k.v*.6,Math.cos(k.va)*k.v*.6);
+  szene(k,.2+ka*.75+(schwer?.3:0),`${k.f.name} ${{bus:'trifft das Postauto',polizei:'rammt die Polizei',velo:'streift ein Velo',toeff:'trifft einen Töff',wagen:'trifft einen Wohnwagen'}[o.art]||'rammt ein Auto'}`);
   if(schwer&&!k.immun)treffer(k,o.art==='bus'?'Achtung, Postauto!':'Gegenverkehr!');
   else if(!k.msgT&&!k.ki)melde(k,o.art==='polizei'?'Hoppla, die Polizei!':o.art==='bus'?'Postauto geschubst!':o.art==='velo'?'Klingeling!':o.art==='toeff'?'Brumm!':wucht>14?'Weggeschubst!':'Tuuut!',1);
 }
@@ -901,7 +1009,7 @@ const stellen=[];
 function bewegeLeben(dt){
   if(modus!=='rennen')return;const menschen=karts.filter(k=>!k.ki&&!k.fern&&!k.fertig);
   if(zug){zug.eng=Math.max(0,zug.eng-dt);zug.rand=lerp(zug.rand,zug.eng?1:0,1-Math.exp(-2.5*dt));zug.i=clamp(zug.i0+zug.s*zeit*1.35/DS,60,ZIEL-60);const mitte=HALB*(.52+.22*zug.rand),br=HALB*(.2-.12*zug.rand);
-    const setz1=(g,ab,q,c)=>{const i=zug.i-zug.s*ab/DS,lat=zug.seite*(mitte+q*br),p=punkt(i,lat),n=punkt(i+zug.s,lat);g.position.set(p.x,p.y+.05+(c?Math.abs(Math.sin(zeit*3.1+ab))*.05+Math.sin(c.hops/.6*Math.PI)*1.2:0),p.z);g.rotation.order='YXZ';g.rotation.set(-Math.atan2(n.y-p.y,DS),Math.atan2(n.x-p.x,n.z-p.z)+Math.sin(zeit*.9+ab)*.05,c?Math.sin(zeit*3.1+ab)*.025:0);if(c)Object.assign(c,{x:p.x,z:p.z,i:ix(Math.round(i)),lat})};
+    const setz1=(g,ab,q,c)=>{const i=zug.i-zug.s*ab/DS,lat=zug.seite*(mitte+q*br),p=punkt(i,lat),n=punkt(i+zug.s,lat);g.position.set(p.x,p.y+.05+(c?Math.abs(Math.sin(zeit*3.1+ab))*.05+Math.sin(c.hops/.6*Math.PI)*1.2:0),p.z);g.rotation.order='YXZ';g.rotation.set(-Math.atan2(n.y-p.y,DS),Math.atan2(n.x-p.x,n.z-p.z)+Math.sin(zeit*.9+ab)*.05,c?Math.sin(zeit*3.1+ab)*.025:0);if(c)for(const b of g.userData.beine)b.o.rotation.x=Math.sin(zeit*3.1+ab+b.ph)*.3;if(c)Object.assign(c,{x:p.x,z:p.z,i:ix(Math.round(i)),lat})};
     herde.forEach((c,n)=>{c.hops=Math.max(0,c.hops-dt);setz1(c.g,3+n*2.9,n%2?1:-1,c)});leute.forEach((l,n)=>{setz1(l.g,n?31:0,.2);l.b.forEach((b,q)=>b.rotation.x=Math.sin(zeit*5.5+q*Math.PI+n)*.5)});
     for(const k of menschen){const d=(zug.i-k.hi)*DS;if(d>0&&d<115&&!zug.ruf.has(k)){zug.ruf.add(k);melde(k,'Alpabzug! Rücksicht nehmen',2.2)}}
     if((zug.t-=dt)<0){zug.t=.16+Math.random()*.3;const l=hoerbar(herde[4].x,herde[4].z,95);if(l>.015){klang('treichel',null,A,undefined,Math.min(1,l*1.5));if(Math.random()<.05)klang('kuh',null,A,undefined,Math.min(1,l*1.3))}}}
@@ -946,26 +1054,42 @@ function bauKart(f,nr){
   const rohr=(a,b,d=.04,mm=du)=>{const p=new T.Vector3(...a),q=new T.Vector3(...b),o=mesh(new T.CylinderGeometry(d,d,p.distanceTo(q),12),mm,0,0,0,st);o.position.copy(p).add(q).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.sub(p).normalize())};
   // Rahmen, Verschalung, Motor
   for(const s of[-1,1]){rohr([s*.42,.3,-1.25],[s*.42,.3,1.1]);rohr([s*.42,.3,1.1],[s*.24,.34,1.75]);rohr([s*.62,.36,-1.55],[s*.62,.36,-.9],.035)}rohr([-.62,.36,-1.55],[.62,.36,-1.55],.045);rohr([-.95,.36,-.95],[.95,.36,-.95],.05,e);rohr([-.92,.36,.98],[.92,.36,.98],.045,e);rohr([-.62,.62,-1.6],[.62,.62,-1.6],.045,m);for(const s of[-1,1])rohr([s*.62,.36,-1.55],[s*.62,.62,-1.6],.04,m);
-  mesh(kasten(.86,.05,1.9,.02),e,0,.26,.35,st);mesh(profil([[1,.26],[1.92,.24],[2,.36],[1.75,.5],[1.05,.62]],1.42,.12),m,0,0,0,st);mesh(profil([[.72,.5],[1.35,.5],[1.1,.92],[.82,1.02]],.44,.1),m,0,0,0,st).rotation.set(0,0,0);
-  for(const s of[-1,1]){mesh(profil([[-.6,.2],[.62,.2],[.7,.42],[.45,.58],[-.55,.6]],.36,.1),m,s*.78,0,0,st);mesh(kasten(.05,.1,1,.02),we,s*.98,.42,0,st)}
+  mesh(kasten(.86,.05,1.9,.02),e,0,.26,.35,st);const nase=karosse([[.98,.60,.27,.55],[1.03,.69,.25,.60],[1.25,.73,.235,.585],[1.55,.735,.225,.51],[1.82,.68,.225,.42],[1.97,.55,.24,.355],[2.04,.36,.27,.32]],3.6,36,4);mesh(nase.netz,m,0,0,0,st);
+  const kanzel=karosse([[.66,.13,.52,.93],[.70,.19,.50,1.0],[.82,.225,.48,1.02],[1.0,.235,.48,.95],[1.25,.235,.46,.78],[1.5,.22,.42,.60],[1.68,.15,.40,.48]],3.2,28,4);mesh(kanzel.netz,m,0,0,0,st);
+  for(const s of[-1,1]){mesh(nase.oben([[1.28,s*.34],[1.92,s*.28],[1.92,s*.40],[1.28,s*.52]],.005,8,3),we,0,0,0,st);mesh(nase.seite([[1.1,.33],[1.75,.31],[1.75,.345],[1.1,.375]],s,.005),sw,0,0,0,st)}mesh(nase.stirn(viereck(-.24,.24,.275,.325),1,.006),sw,0,0,0,st);
+  for(const s of[-1,1]){const kk_=karosse([[-.70,.10,.26,.50],[-.64,.165,.22,.575],[-.4,.19,.205,.60],[0,.195,.20,.585],[.35,.19,.205,.545],[.60,.165,.23,.47],[.70,.10,.28,.39]],3.4,28,4),q=mesh(kk_.netz,m,s*.78,0,0,st);mesh(kk_.seite([[-.50,.375],[.48,.345],[.48,.44],[-.50,.48]],s,.005,10,3),we,s*.78,0,0,st);mesh(kk_.seite([[-.58,.25],[.55,.25],[.55,.275],[-.58,.275]],s,.005,10,1),sw,s*.78,0,0,st)}
   mesh(kasten(.46,.42,.5,.06),du,.52,.62,-.92,st);for(let q=0;q<5;q++)mesh(new T.BoxGeometry(.52,.025,.44),e,.52,.86+q*.05,-.92,st);mesh(kasten(.2,.24,.3,.08),sw,.5,1.0,-.62,st);rohr([.35,.7,-1.1],[-.1,.55,-1.45],.05,e);mesh(new T.CylinderGeometry(.1,.1,.62,18).rotateZ(Math.PI/2),e,-.35,.56,-1.42,st);mesh(kasten(.3,.36,.12,.03),e,-.52,.62,-.7,st);
   mesh(profil([[-.62,.34],[.2,.32],[.24,.42],[-.4,.5],[-.72,1.12],[-.86,1.1]],.62,.06),sw,0,0,0,st);const lr=mesh(new T.TorusGeometry(.17,.024,10,28),sw,0,1.02,.62,st);lr.rotation.x=-.75;rohr([0,.98,.66],[0,.5,1.05],.025);
-  mesh(new T.CircleGeometry(.24,28),tafelBild(f.nr,'#ffffff','#17150f',128,128),0,.7,1.51,k).rotation.x=-.95;
+  mesh(new T.CircleGeometry(.165,28),tafelBild(f.nr,'#ffffff','#17150f',128,128),0,.80,1.262,k).rotation.x=-.92;
   mesh(kasten(.92,.235,.03,.012),sw,0,.49,-1.665,k);mesh(new T.PlaneGeometry(.88,.187),nummer('CH',f.schild,true),0,.49,-1.684,k).rotation.y=Math.PI; // Urner Nummer
   // Fahrer
-  mesh(kapsel(.27,.42,18),an,0,.92,-.32,st).rotation.x=-.18;for(const s of[-1,1]){const a=mesh(kapsel(.085,.52,12),an,s*.25,1.1,.1,st);a.rotation.set(-1.25,0,s*.16);mesh(new T.SphereGeometry(.09,12,10),mat('#17181a',{stoff:'stoff'}),s*.16,1.03,.56,st);const b=mesh(kapsel(.115,.75,12),an,s*.2,.58,.42,st);b.rotation.x=1.42;mesh(kasten(.15,.24,.14,.05),sw,s*.2,.5,1.02,st)}
+  const L=(R,mm,n=16,q=3,o=st)=>mesh(leib(R,n,q),mm,0,0,0,o),hs=mat('#17181a',{stoff:'stoff'});
+  L([[0,.44,-.22,.20,.15,.17],[0,.58,-.30,.225,.17,.18],[0,.82,-.36,.215,.17,.19],[0,1.06,-.38,.265,.18,.20],[0,1.22,-.36,.275,.155,.16],[0,1.32,-.32,.17,.12,.12],[0,1.42,-.30,.12,.11,.11],[0,1.52,-.29,.12,.11,.11]],an,24);L([[0,1.33,-.32,.15,.13,.14],[0,1.39,-.30,.145,.135,.14]],sw,18,1);
+  for(const s of[-1,1]){L([[s*.20,1.23,-.36,.10,.10],[s*.29,1.18,-.32,.10,.10],[s*.355,1.05,-.18,.082,.082],[s*.375,.95,.0,.070,.072],[s*.32,.96,.20,.060,.062],[s*.22,1.0,.43,.052,.052]],an,14);L([[s*.24,.995,.38,.062,.062],[s*.205,1.01,.46,.060,.058],[s*.18,1.03,.54,.070,.052],[s*.165,1.05,.62,.058,.045],[s*.15,1.04,.67,.03,.03]],hs,12,2);
+    L([[s*.12,.52,-.28,.13,.13],[s*.19,.60,-.05,.13,.125],[s*.25,.72,.22,.108,.108],[s*.26,.755,.40,.092,.095],[s*.235,.66,.58,.080,.085],[s*.21,.50,.78,.066,.072],[s*.20,.42,.88,.058,.062]],an,14);L([[s*.20,.45,.84,.072,.075],[s*.20,.38,.94,.072,.085],[s*.20,.40,1.04,.068,.05],[s*.20,.44,1.12,.045,.03]],hs,12,2);
+    L([[s*.13,1.30,-.21,.028,.008],[s*.12,1.12,-.155,.028,.008],[s*.09,.88,-.155,.028,.008],[s*.03,.66,-.12,.026,.008]],we,6,3)}mesh(kasten(.09,.07,.03,.01),e,0,.68,-.10,st); // Gurten
   const kopf=new T.Group(),kk=new T.Group();kopf.position.set(0,1.55,-.3);k.add(kopf);kopf.add(kk);
-  mesh(new T.SphereGeometry(.31,30,22),fe,0,.1,0,kk).scale.set(1,1.02,1.08);const sn=mat(f.schnauze,{stoff:nr?'fell':'matt'});mesh(kapsel(.15,.1,18).rotateX(Math.PI/2),sn,0,.0,.3,kk).scale.set(1.2,.95,1);
-  for(const x of[-.12,.12]){mesh(new T.SphereGeometry(.058,16,12),mat('#f7f7f5',{stoff:'glas'}),x,.17,.26,kk);mesh(new T.SphereGeometry(.036,12,10),mat('#0b0b0c',{stoff:'glas'}),x,.17,.297,kk)}
-  mesh(new T.TorusGeometry(.325,.028,10,36,Math.PI*1.05).rotateX(-Math.PI/2).rotateY(Math.PI*1.0),sw,0,.2,0,kk);
-  if(nr===2){for(const s of[-1,1]){for(let q=0;q<9;q++){const w=q*.24,h=mesh(new T.CylinderGeometry(.07-q*.005+(q%2)*.008,.075-q*.005+(q%2)*.008,.13,14),mat(q%2?'#5d5143':'#75675a'),s*(.13+q*.022),.33+.44*Math.sin(w),-.4+.44*Math.cos(w),kk);h.rotation.x=-w}
-      const o=mesh(new T.SphereGeometry(.085,12,8),fe,s*.35,.2,-.04,kk);o.scale.set(1.4,.5,.8);mesh(new T.SphereGeometry(.026,8,6),sw,s*.055,.04,.46,kk)}
-    const ba=mesh(new T.ConeGeometry(.085,.3,14),mat('#5a4a3a',{stoff:'fell'}),0,-.27,.3,kk);ba.rotation.x=Math.PI}
-  else if(nr===3){for(const s of[-1,1]){const o=mesh(new T.ConeGeometry(.12,.3,16),fe,s*.19,.46,-.02,kk);o.scale.z=.55;o.rotation.z=-s*.22;const i=mesh(new T.ConeGeometry(.055,.13,12),mat('#1c1714',{stoff:'fell'}),s*.213,.56,-.02,kk);i.scale.z=.7;i.rotation.z=-s*.22;mesh(new T.SphereGeometry(.13,14,10),sn,s*.17,-.02,.2,kk)}
-    mesh(new T.ConeGeometry(.11,.26,16).rotateX(Math.PI/2),sn,0,.02,.44,kk);mesh(new T.SphereGeometry(.045,12,8),sw,0,.03,.57,kk)}
-  else if(nr){for(const x of[-.22,.22])mesh(new T.SphereGeometry(.09,14,10),fe,x,.36,-.04,kk);mesh(new T.SphereGeometry(.05,12,8),sw,0,.05,.46,kk);mesh(kasten(.1,.1,.03,.01),mat('#f7f3e4'),0,-.13,.42,kk)}
-  else{for(const s of[-1,1]){for(let q=0;q<5;q++){const h=mesh(new T.CylinderGeometry(.055-q*.011,.065-q*.011,.12,14),mat(q<3?'#e6dcc0':'#3a3029'),s*(.3+q*.075),.27+q*q*.022+q*.03,.0,kk);h.rotation.z=-s*(1.25-q*.26)}const o=mesh(new T.SphereGeometry(.09,12,8),fe,s*.36,.12,-.02,kk);o.scale.set(1.4,.6,.8);mesh(new T.SphereGeometry(.028,8,6),sw,s*.06,.04,.46,kk)}
-    mesh(new T.TorusGeometry(.07,.016,8,20),mat('#d9a827',{stoff:'metall'}),0,-.08,.47,kk).rotation.x=.3}
+  const K=(R,mm,n=22,q=4)=>L(R,mm,n,q,kk),sn=mat(f.schnauze,{stoff:'fell'}),dk=mat('#17120f',{stoff:'fell'}),nass=mat('#15100e',{stoff:'glas'});
+  const auge=(x,y,z,R,iris,dreh=.5)=>{for(const s of[-1,1]){const o=new T.Group();o.position.set(s*x,y,z);o.rotation.y=s*dreh;kk.add(o);mesh(new T.SphereGeometry(R,20,14),mat(iris,{stoff:'glas'}),0,0,0,o);mesh(new T.SphereGeometry(R*.62,16,10),mat('#070606',{stoff:'glas'}),0,0,R*.46,o);const li=mesh(new T.SphereGeometry(R*1.16,18,8,0,7,0,1.05),fe,0,.002,-.004,o);li.rotation.x=.12;mesh(new T.SphereGeometry(R*1.1,18,6,0,7,2.3,.9),fe,0,0,-.002,o)}};
+  const ohr=(R,innen,mm=fe)=>{for(const s of[-1,1]){K(R.map(q=>[q[0]*s,...q.slice(1)]),mm,14,3);if(innen)K(R.map(q=>[q[0]*s,q[1]*.995-.002,q[2]+.016,q[3]*.66,q[4]*.8]),innen,10,3)}};
+  if(nr===2){ // Steinbock: schmaler Kopf, grosse Hörner mit Wülsten, Bart
+    K([[0,.06,-.24,.10,.10],[0,.12,-.17,.19,.17,.19],[0,.17,-.02,.215,.17,.23],[0,.14,.12,.19,.15,.21],[0,.05,.27,.135,.115,.155],[0,-.03,.41,.105,.085,.11],[0,-.075,.50,.095,.07,.075],[0,-.10,.55,.05,.035,.04]],fe,26);K([[0,-.07,.47,.10,.075,.08],[0,-.09,.52,.094,.066,.068],[0,-.11,.562,.045,.03,.03]],sn,18);for(const s of[-1,1])mesh(new T.SphereGeometry(.016,10,8),nass,s*.05,-.065,.545,kk).scale.set(1.3,.7,.8);
+    for(const s of[-1,1]){const H=[];for(let q=0;q<=26;q++){const w=q/26*2.1,d=(1-q/26*.82)*.078,b=1+(q%3===0&&q<24?.13:0);H.push([s*(.10+q*.0085),.26+.50*Math.sin(w),-.40+.44*Math.cos(w),d*b*.85,d*b])}K(H,mat('#6d5f4e',{stoff:'fell'}),14,2)}
+    ohr([[.17,.18,-.03,.03,.03],[.25,.17,-.04,.055,.03],[.35,.13,-.05,.05,.024],[.43,.09,-.05,.012,.01]],sn);auge(.155,.155,.155,.046,'#c08a2e',.75);K([[0,-.13,.36,.05,.05],[0,-.22,.36,.055,.05],[0,-.34,.33,.035,.03],[0,-.42,.30,.006,.006]],mat('#4a3b2d',{stoff:'fell'}),12);K([[0,.33,.02,.10,.035],[0,.29,.13,.085,.03],[0,.22,.19,.03,.02]],mat('#5b4a39',{stoff:'fell'}),12)}
+  else if(nr===3){ // Bergfuchs: spitze Schnauze, weisse Backen, grosse Ohren
+    K([[0,.06,-.25,.11,.11],[0,.11,-.18,.22,.20,.20],[0,.13,-.02,.265,.225,.235],[0,.10,.12,.235,.18,.20],[0,.035,.25,.13,.115,.12],[0,.0,.37,.078,.074,.06],[0,-.015,.47,.055,.05,.038],[0,-.02,.52,.03,.028,.022]],fe,26);K([[0,-.03,.16,.15,.10,.13],[0,-.035,.27,.098,.07,.085],[0,-.035,.38,.066,.05,.055],[0,-.04,.475,.048,.038,.034],[0,-.04,.51,.02,.02,.016]],sn,18);
+    for(const s of[-1,1])K([[s*.13,.03,-.02,.06,.10],[s*.20,.0,.06,.075,.13,.13],[s*.185,-.03,.15,.06,.10,.10],[s*.12,-.04,.23,.03,.05,.05]],sn,14);mesh(new T.SphereGeometry(.036,16,12),nass,0,.0,.525,kk).scale.set(1.15,.85,.9);
+    ohr([[.13,.28,-.04,.10,.045],[.175,.40,-.05,.095,.04],[.215,.53,-.06,.055,.028],[.235,.62,-.06,.008,.008]],sn);for(const s of[-1,1])K([[s*.203,.49,-.068,.073,.033],[s*.218,.54,-.068,.056,.03],[s*.237,.63,-.066,.008,.008]],dk,12);auge(.142,.178,.175,.042,'#c98a1e',.5);
+    for(const s of[-1,1])for(let q=0;q<3;q++)K([[s*.05,-.015-q*.012,.43,.0025,.0025],[s*.20,-.02-q*.03+.02,.42,.0015,.0015]],mat('#efe9dc'),4,1)}
+  else if(nr){ // Murmeli: runder Kopf, dunkler Scheitel, Nagezähne
+    K([[0,.04,-.27,.13,.13],[0,.09,-.19,.25,.22,.24],[0,.11,-.02,.30,.245,.28],[0,.08,.13,.285,.205,.26],[0,.03,.27,.215,.15,.19],[0,.0,.38,.14,.105,.125],[0,-.01,.44,.07,.055,.06]],fe,28);K([[0,.335,-.14,.12,.03],[0,.352,-.02,.16,.03],[0,.28,.14,.135,.03],[0,.17,.28,.075,.028],[0,.115,.36,.03,.015]],dk,16);
+    for(const s of[-1,1]){K([[s*.13,.0,.12,.08,.12],[s*.15,-.02,.24,.10,.115],[s*.09,-.025,.35,.085,.08],[s*.045,-.03,.41,.04,.04]],sn,16);mesh(kasten(.042,.085,.02,.008),mat('#f4ecd2',{stoff:'lack'}),s*.023,-.125,.405,kk);for(let q=0;q<3;q++)K([[s*.09,-.01-q*.018,.40,.0025,.0025],[s*.27,.0-q*.045,.38,.0015,.0015]],mat('#efe9dc'),4,1)}
+    K([[0,-.10,.22,.13,.05,.05],[0,-.115,.33,.085,.045,.05],[0,-.11,.39,.04,.03,.03]],sn,14);mesh(new T.SphereGeometry(.046,16,12),nass,0,.035,.44,kk).scale.set(1.2,.8,.8);ohr([[.20,.24,-.05,.05,.03],[.245,.30,-.05,.065,.03],[.27,.355,-.055,.045,.022],[.275,.385,-.055,.012,.01]],sn);auge(.168,.166,.228,.046,'#3a2414',.55)}
+  else{ // Uristier: breite Stirn, Hörner, Nasenring
+    K([[0,.04,-.26,.12,.12],[0,.10,-.18,.23,.21,.22],[0,.15,-.02,.265,.205,.25],[0,.13,.12,.245,.175,.235],[0,.05,.25,.185,.14,.18],[0,-.03,.36,.15,.115,.135],[0,-.07,.44,.13,.09,.10],[0,-.09,.48,.07,.05,.05]],fe,28);K([[0,-.045,.38,.155,.10,.115],[0,-.07,.44,.158,.10,.105],[0,-.09,.495,.135,.08,.085],[0,-.10,.53,.07,.04,.045]],sn,22);
+    for(const s of[-1,1]){mesh(new T.SphereGeometry(.027,12,8),dk,s*.068,-.055,.508,kk).scale.set(1.2,.85,.7);const hp=[[s*.17,.25,-.06,.066,.066],[s*.30,.29,-.07,.062,.062],[s*.44,.34,-.04,.052,.052],[s*.53,.46,.01,.040,.040],[s*.555,.60,.05,.026,.026]];K(hp,mat('#e6dcc0',{stoff:'lack'}),14,4);K([[s*.553,.575,.043,.030,.030],[s*.555,.66,.07,.019,.019],[s*.54,.75,.09,.003,.003]],mat('#2b231e',{stoff:'lack'}),12,3)}
+    ohr([[.22,.17,-.05,.03,.035],[.31,.14,-.05,.065,.04],[.40,.10,-.04,.055,.03],[.47,.07,-.03,.012,.01]],mat('#6b4a40',{stoff:'fell'}));auge(.198,.172,.168,.046,'#7a4a20',.65);for(let q=0;q<9;q++){const x=(q%3-1)*.06,z=.04+(q/3|0)*.045;K([[x*.8,.34-z*.2,z-.05,.05,.03],[x,.345-z*.35,z+.05,.05,.03],[x*1.2,.28-z*.5,z+.12,.025,.018],[x*1.3,.23-z*.5,z+.14,.004,.004]],dk,8,2)}
+    mesh(new T.TorusGeometry(.055,.012,10,26),mat('#d9a827',{stoff:'metall'}),0,-.145,.515,kk).rotation.x=.3}
   const v=kk.children.slice();backe(kk,kk);backe(st,st);
   const raeder=[[-.96,.36,.98,.3],[.96,.36,.98,.3],[-.95,.38,-.95,.42],[.95,.38,-.95,.42]].map(([x,y,z,b])=>{const w=new T.Group();w.position.set(x,y,z);k.add(w);mesh(kartReifen(b,y),gu,0,0,0,w).material=mat('#141516',{stoff:'gummi',side:T.DoubleSide});mesh(new T.CylinderGeometry(y*.6,y*.6,b*.7,24).rotateZ(Math.PI/2),e,0,0,0,w);for(let q=0;q<5;q++){const s=mesh(kasten(b*.78,y*.95,.06,.02),du,0,0,0,w);s.rotation.x=q*Math.PI/5}return backe(w,w)});
   const schatten=mesh(new T.CircleGeometry(1.35,24).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:'#000',transparent:true,opacity:.22,depthWrite:false}),0,.075,0,g);
@@ -997,6 +1121,7 @@ function bewegeFunken(dt){
   let tt=0;teilL.forEach((o,i)=>{if(o.t<=0&&o.aus!==false)return;o.t-=dt;tt=1;o.aus=o.t<=0;if(o.y>o.b||o.vy>0){o.vy-=17*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.z+=o.vz*dt;o.r+=o.w*dt;if(o.y<o.b){o.y=o.b;o.vy=o.vy<-2?-o.vy*.35:0;o.vx*=.55;o.vz*=.55;o.w*=.5}}
     teilD.position.set(o.x,o.y,o.z);teilD.rotation.set(o.r,o.r*.7,o.y>o.b+.05?o.r*.4:0);teilD.scale.setScalar(o.aus?0:o.s*clamp(o.t*2,0,1));teilD.updateMatrix();teilO.setMatrixAt(i,teilD.matrix)});if(tt)teilO.instanceMatrix.needsUpdate=true;teilO.visible=!!tt}
 function rumms(x,y,z,s,farbe,vx,vz){ // sichtbarer Teil eines Zusammenstosses, s von 0 bis 1
+  if(modus==='rennen')FILM.fx.push([zeit,x,y,z,s,farbe,vx,vz]);
   funken(x,y,z,6+s*34|0,vx,vz,3+s*6);if(s>.4&&farbe)blechteile(x,y,z,s*9|0,farbe,vx,vz);if(grafik>0)for(let q=0;q<s*6;q++)rauch(x,y,z,zf_(-2,2),zf_(.5,2),zf_(-2,2),.7,1.3,0)}
 const farbeVon=o=>o.farbe||{bus:'#f5b800',polizei:'#f4f6f8'}[o.art]||'#8f959b';
 const SPUR=900,spurG=new T.BufferGeometry();spurG.setAttribute('position',new T.BufferAttribute(new Float32Array(SPUR*18),3));const spurO=new T.Mesh(spurG,new T.MeshBasicMaterial({color:'#050505',transparent:true,opacity:.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));spurO.frustumCulled=false;scene.add(spurO);let spurI=0;
@@ -1071,8 +1196,9 @@ const ICON={turbo:'<svg viewBox="0 0 56 56"><path d="M31 3 10 32h14l-4 21 26-32H
  nebel:'<svg viewBox="0 0 56 56"><path d="M15 30a9 9 0 0 1 1-18 13 13 0 0 1 24 2 8 8 0 0 1 1 16z" fill="#e8eef3"/><path d="M8 38h34M15 46h33" stroke="#b9c7d3" stroke-width="5" stroke-linecap="round"/></svg>'};
 const laibe=[],laibG=new T.CylinderGeometry(.8,.8,.5,36).rotateZ(Math.PI/2),laibM=new T.MeshStandardMaterial({color:'#e2a02a',roughness:.55}),lochM=new T.MeshStandardMaterial({color:'#a86a14',roughness:.8}),lochG=new T.SphereGeometry(.13,10,8);
 const stossw=[...Array(4)].map(()=>{const o=new T.Mesh(new T.TorusGeometry(1,.05,8,40),new T.MeshBasicMaterial({color:'#fff3c4',transparent:true,opacity:0,depthWrite:false}));o.visible=false;scene.add(o);return{o,t:0}});
-function rolle(k,d_){const g=new T.Group(),d=new T.Group();g.add(d);mesh(laibG,laibM,0,0,0,d);for(let q=0;q<7;q++)for(const x of[-.22,.22]){const w=q*2.4,r=.18+q*.075;mesh(lochG,lochM,x,Math.sin(w)*r,Math.cos(w)*r,d)}
-  welt.add(g);laibe.push({g,d,von:k,i:k.i+3.4/DS,lat:k.lat,t:5,alt:0,...d_})}
+function bauLaib(){const g=new T.Group(),d=new T.Group();g.add(d);mesh(laibG,laibM,0,0,0,d);for(let q=0;q<7;q++)for(const x of[-.22,.22]){const w=q*2.4,r=.18+q*.075;mesh(lochG,lochM,x,Math.sin(w)*r,Math.cos(w)*r,d)}
+  return welt.add(g),{g,d}}
+function rolle(k,d_){const{g,d}=bauLaib();laibe.push({g,d,von:k,i:k.i+3.4/DS,lat:k.lat,t:5,alt:0,...d_})}
 function laibWeg(n,x){const o=laibe[n];if(x&&grafik>0)for(let q=0;q<10;q++)rauch(o.g.position.x,o.g.position.y,o.g.position.z,zf_(-3,3),zf_(1,4),zf_(-3,3),.8,1,1);o.g.removeFromParent();laibe.splice(n,1)}
 function bewegeLaibe(dt){
   for(let n=laibe.length;n--;){const o=laibe[n];o.t-=dt;o.alt+=dt;const ast=o.i>=Q0;o.i+=39*dt/DS;if(ast&&o.i>=Q0+DORF.m-1)o.i=DORF.b+1;if(o.t<0||OFFEN&&o.i<Q0&&o.i>N-4){laibWeg(n);continue}
@@ -1102,7 +1228,10 @@ const HANDY={seite:'https://mozilla0.github.io/game-ur-race/controller.html',ver
 const handy=[null,null,null,null];let funk=null,raum='',raumV=0,laeuft=false,notweg=null;const kanaele=new Map();
 const ladeSkript=([src,integrity])=>new Promise((ok,nein)=>{const s=document.createElement('script');Object.assign(s,{src,integrity,crossOrigin:'anonymous',onload:ok,onerror:()=>{s.remove();nein(Error('laden'))}});document.head.append(s)});
 const handyFuer=k=>handy[k.pl]||(solo&&!k.pl&&handy.find(Boolean))||null;
-function stoss(k,v){const h=handyFuer(k);if(h?.c.open&&!k.ki)try{h.c.send({t:'stoss',v})}catch(e){}}
+function stoss(k,v,boden){if(k.ki||k.fern)return;const h=handyFuer(k);if(h?.c.open)try{h.c.send(boden?{t:'stoss',v,b:1}:{t:'stoss',v})}catch(e){}}
+function ruettle(k,dt){ // Kies und Wiese rütteln unregelmässig, das Kopfsteinpflaster (Tremola, Andermatt) klopft im Takt der Steine
+  k.ruT=Math.max(0,(k.ruT||0)-dt);const v=Math.abs(k.v);if(k.ruT||v<2.5||k.dreh>0)return;const wild=Math.abs(k.lat)>HB[k.i]+.9,s=clamp(v/26,.15,1);if(!wild&&!(k.i>=Q0||k.i>TREMOLA))return;k.ruT=.27;
+  const m=[];for(let t=0;t<270;){const an=Math.round(wild?14+s*24+Math.random()*16:7+s*9),aus=Math.round(wild?16+Math.random()*34:62-s*30);m.push(an,aus);t+=an+aus}stoss(k,m,true)}
 function handyZeigen(t){
   if(t!==undefined)$('handytext').textContent=t;
   $('handys').replaceChildren(...wahl.map((d,i)=>{const f=FAHRER[d],l=document.createElement('li');l.className=handy[i]?'da':'';l.style.setProperty('--f',f.farbe);l.textContent=`${i+1}. ${f.name}: ${handy[i]?'verbunden':'frei'}`;return l}));
@@ -1163,7 +1292,7 @@ function handyKart(h){const f=FAHRER[wahl[handy.indexOf(h)]];h.stand='';if(h.c.o
 const tausche=(l,a,b)=>{[l[a],l[b]]=[l[b],l[a]]};
 function handyPlatz(h,ziel){const i=handy.indexOf(h);if(i===ziel)return;tausche(handy,i,ziel);tausche(wahl,i,ziel);handy.forEach(h=>h&&handyKart(h))} // Handy behält sein Kart
 function waehleKart(pl,d){ // Spieler pl nimmt Fahrer d, der bisherige Besitzer bekommt das alte Kart
-  if(netz)return netzKart(d);if(modus==='rennen'||wahl[pl]===d)return;cup=null;tausche(wahl,pl,wahl.indexOf(d));merke('wahl',wahl.join(''));
+  if(netz)return netzKart(d);if(modus==='rennen'||wahl[pl]===d)return;cup=null;FILM.b.length=0;$('nochmal').hidden=true;tausche(wahl,pl,wahl.indexOf(d));merke('wahl',wahl.join(''));
   if(!feier){besetze(karts.length);karts.forEach(k=>{start(k);k.v=15;k.ki=false;k.msgT=0});ansicht()}else $('weiter').hidden=true;handy.forEach(h=>h&&handyKart(h));handyZeigen();zeigeWahl()}
 function handyWeg(h){
   const nr=handy.indexOf(h);if(nr<0)return;const dabei=solo?handyFuer(karts[0])===h:nr<karts.length;handy[nr]=null;h.c.close();handyZeigen();
@@ -1174,6 +1303,7 @@ function handyDaten(h,m){
   if(Array.isArray(m.e)){if(!(m.n>h.nr))return;h.nr=m.n;const z=i=>Number.isFinite(m.e[i])?m.e[i]:0;h.e=[clamp(z(0),-1,1),clamp(z(1),0,1),clamp(z(2),0,1),z(3)>0,z(4)>0,z(5)>0];if(h.e[4])h.item=true;return}
   const imMenu=!$('menu').hidden;
   if(m.k==='pause'&&modus==='rennen'&&!angehalten)pause();
+  else if(m.k==='weiter'&&film)filmEnde();
   else if(m.k==='weiter'&&imMenu&&!$('weiter').hidden)weiterKlick();
   else if(netz&&!netz.chef&&m.k!=='kart')return;
   else if(m.k==='los'&&imMenu&&[1,2,3,4].includes(m.v))starte(m.v,h);
@@ -1185,7 +1315,7 @@ function handyDaten(h,m){
 setInterval(()=>handy.forEach((h,nr)=>{ // Stand ans Handy melden und stille Verbindungen lösen
   if(!h)return;h.leer=h.neu?0:h.leer+1;h.neu=false;if(h.leer>3)h.e=[0,0,0,0,0,0];if(h.leer>50)return handyWeg(h);
   const k=solo&&modus==='rennen'?karts[0]:ALLE[wahl[nr]],dabei=modus!=='rennen'||(solo?handyFuer(k)===h:karts.includes(k)),km=Math.round(Math.abs(k.v)*3.6/2)*2;
-  const s={t:'s',m:modus!=='rennen'?'menu':angehalten?'pause':dabei?'rennen':'zu',b:FAHRER.map((_,d)=>+!!handy[wahl.indexOf(d)]),ar:art,st:staerke,w:$('weiter').hidden?'':$('weiter').textContent,s:Object.keys(STRECKEN).find(n=>STRECKEN[n]===ST),ti:$('titel').hidden?'':$('titel').textContent,
+  const s={t:'s',m:modus!=='rennen'?'menu':angehalten?'pause':dabei?'rennen':'zu',b:FAHRER.map((_,d)=>+!!handy[wahl.indexOf(d)]),ar:art,st:staerke,w:film?'Wiederholung überspringen':$('weiter').hidden?'':$('weiter').textContent,s:Object.keys(STRECKEN).find(n=>STRECKEN[n]===ST),ti:film?'Wiederholung':$('titel').hidden?'':$('titel').textContent,
     i:k.item||'',p:dabei&&(netz||art!=='zeit')?platz(k):0,v:km,z:+k.h.t.classList.contains('schnell'),l:k.lad>F.stufe2?2:k.lad>F.stufe1?1:0},j=JSON.stringify(s);
   if((j!==h.stand||++h.ruhe>=10)&&h.c.open){h.stand=j;h.ruhe=0;try{h.c.send(s)}catch(e){}}
 }),100);
@@ -1193,7 +1323,7 @@ setInterval(()=>handy.forEach((h,nr)=>{ // Stand ans Handy melden und stille Ver
 /* ===== Eingabe ===== */
 const T_=new Set(),touch={};
 const TAB=[{g:'KeyW',b:'KeyS',l:'KeyA',r:'KeyD',d:['Space'],i:['KeyE'],h:'KeyQ'},{g:'ArrowUp',b:'ArrowDown',l:'ArrowLeft',r:'ArrowRight',d:['ShiftRight','Slash'],i:['Enter'],h:'Period'}];
-addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat)pause();if(modus==='rennen'&&!$('menu').hidden===false){if(/Arrow|Space|Slash|Enter/.test(e.code))e.preventDefault()}T_.add(e.code)});
+addEventListener('keydown',e=>{if(film){if(/Escape|Enter|Space/.test(e.code)){e.preventDefault();if(!e.repeat&&film.lauf>.8)filmEnde()}return}if(e.code==='Escape'&&!e.repeat)pause();if(modus==='rennen'&&!$('menu').hidden===false){if(/Arrow|Space|Slash|Enter/.test(e.code))e.preventDefault()}T_.add(e.code)});
 addEventListener('keyup',e=>T_.delete(e.code));addEventListener('blur',()=>T_.clear());
 document.querySelectorAll('#touch button').forEach(b=>{const s=v=>e=>{e.preventDefault();touch[b.dataset.t]=v};b.onpointerdown=s(true);b.onpointerup=b.onpointercancel=b.onpointerleave=s(false);b.oncontextmenu=e=>e.preventDefault()});
 let padFehler=false;
@@ -1374,7 +1504,7 @@ function musikNote(a,n,t){
 }
 /* ===== Einzelne Klänge ===== */
 function klang(n,k,a=A,t0,laut=1){
-  if(!a||(t0===undefined&&(!tonAn||modus==='demo')))return;const c=a.c,t=(t0??c.currentTime)+.005,p=c.createStereoPanner();p.pan.value=k&&!solo?(k.pl%2?.4:-.4):0;p.connect(laut<1?a.G(laut,a.fx):a.fx);if(k&&solo&&k.pl)return;
+  if(!a||(t0===undefined&&(!tonAn||modus==='demo'&&!film)))return;const c=a.c,t=(t0??c.currentTime)+.005,p=c.createStereoPanner();p.pan.value=k&&!solo?(k.pl%2?.4:-.4):0;p.connect(laut<1?a.G(laut,a.fx):a.fx);if(k&&solo&&k.pl)return;
   const h=(t,at,d,v,z=p)=>{const g=a.G(0,z);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);return g};
   const osz=(typ,f,t,d,z,f2)=>{const o=c.createOscillator();o.type=typ;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(z);o.start(t);o.stop(t+d+.05);return o};
   const ns=(t,d,z,rate=1)=>{const q=c.createBufferSource();q.buffer=a.rau;q.loop=true;q.playbackRate.value=rate;q.connect(z);q.start(t,Math.random()*2);q.stop(t+d+.05)};
@@ -1414,7 +1544,7 @@ function klang(n,k,a=A,t0,laut=1){
 /* ===== Rennen ===== */
 let remp=0,modus='demo',solo=false,touchAn=false,angehalten=false,zeit=0,cd=0,endeT=0,letzterCd=0;
 const melde=(k,t,s=1.4)=>{k.msg=t;k.msgT=s};
-function treffer(k,txt){if(k.fern||k.dreh>0||k.immun>0)return;if(k.schild>0){k.schild=0;k.immun=1;melde(k,'Schild weg');klang('schildweg',k);return}k.dreh=1.1;k.immun=2.4;k.drift=0;k.lad=0;k.boost=0;k.v*=.35;beben(k,.8);melde(k,txt);klang('aufprall',k);stoss(k,[140,50,90])}
+function treffer(k,txt){if(k.fern||k.dreh>0||k.immun>0)return;if(k.schild>0){k.schild=0;k.immun=1;melde(k,'Schild weg');klang('schildweg',k);return}k.dreh=1.1;k.immun=2.4;k.drift=0;k.lad=0;k.boost=0;k.v*=.35;beben(k,.8);melde(k,txt);szene(k,.88,`${k.f.name}: ${txt}`);klang('aufprall',k);stoss(k,[140,50,90])}
 function benutze(k){
   const it=k.item;if(!it)return;k.item=null;const d={id:k.nr+'-'+(++itemNr)};
   if(it==='oel'){d.x=k.x-Math.sin(k.a)*3.6;d.z=k.z-Math.cos(k.a)*3.6;d.i=k.i}
@@ -1476,7 +1606,7 @@ function fahre(k,e,dt){
   const RD=rand(l.i);
   if(Math.abs(l.lat)>RD){ // Zaun, Brückenmauer, Tunnelwand
     const p=punkt(l.i,Math.sign(l.lat)*RD),t=richtung(l.i),vor=Math.cos(wrapA(k.va-t))>=0?0:Math.PI,druck=Math.abs(Math.sin(wrapA(k.va-t))*k.v);
-    if(!(k.schramm>-.25)&&druck>4){beben(k,druck/16);klang(druck>10?'aufprall':'rempler',solo?null:k);funken(p.x,k.y+.5,p.z,8+druck,Math.sin(k.va)*k.v*.6,Math.cos(k.va)*k.v*.6)}
+    if(!(k.schramm>-.25)&&druck>4){beben(k,druck/16);stoss(k,Math.round(clamp(druck*9,40,170)));if(druck>9)szene(k,.25+druck/34,`${k.f.name} trifft die Leitplanke`);klang(druck>10?'aufprall':'rempler',solo?null:k);funken(p.x,k.y+.5,p.z,8+druck,Math.sin(k.va)*k.v*.6,Math.cos(k.va)*k.v*.6)}
     if(Math.abs(k.v)>5){k.schramm=.12;if(Math.random()<.5)funken(p.x+Math.cos(t)*Math.sign(l.lat)*.7,k.y+.4,p.z-Math.sin(t)*Math.sign(l.lat)*.7,2,Math.sin(k.va)*k.v*.5,Math.cos(k.va)*k.v*.5,2.5)}
     k.x=p.x;k.z=p.z;k.v*=Math.exp(-2.2*dt);k.va+=wrapA(t+vor-k.va)*Math.min(1,6*dt);k.a+=wrapA(t+vor-k.a)*Math.min(1,3*dt);l=lageK(k.x,k.z,l.i);
   }
@@ -1492,6 +1622,7 @@ function fahre(k,e,dt){
       else{melde(k,neu===F.runden-1?'Letzte Runde!':zf(k.runde.at(-1)),2);klang('runde',k)}}
     k.falsch=Math.cos(wrapA(k.a-richtung(k.i)))<-.3&&k.v>3?k.falsch+dt:0;
   }
+  if(modus==='rennen'&&!k.ki&&!k.fertig)ruettle(k,dt);
   const y=hoehe(k.x,k.z,l),vx=k.x+Math.sin(k.a)*1.6,vz=k.z+Math.cos(k.a)*1.6;
   k.y=lerp(k.y,y,1-Math.exp(-22*dt));if(k.y<y-.15)k.y=y-.15;
   k.nick=lerp(k.nick,Math.atan2(hoehe(vx,vz,lageK(vx,vz,k.i))-y,1.6),1-Math.exp(-9*dt));
@@ -1500,9 +1631,10 @@ function rempeln(a,b,dx,dz){ // Kart gegen Kart: wer mit mehr Schwung kommt, sch
   const r=richtung(a.i),cx=Math.cos(r),cz=-Math.sin(r),q=dx*cx+dz*cz,s=Math.abs(q)>.05?Math.sign(q):b.lat>=a.lat?1:-1,qa=Math.sin(a.va-r)*a.v*s+(a.stossT>0?a.stossL*s:0),qb=-Math.sin(b.va-r)*b.v*s-(b.stossT>0?b.stossL*s:0),kraft=(k,quer)=>(Math.max(0,quer)+Math.abs(k.v)*.05+(k.boost>0?5:0))*(k.schild>0?1.8:1);
   const A=kraft(a,qa)+(a.v>b.v?(a.v-b.v)*.35:0),B=kraft(b,qb)+(b.v>a.v?(b.v-a.v)*.35:0);if(A+B<2.2)return;a.rT_=b.rT_=zeit+.5;
   const weg=(k,l,staerke,von)=>{if(!k.fern)schubse(k,l*staerke);else if(!von.fern)netzEv({e:'rempel',nr:von.nr,ziel:k.nr,l:r2(l*staerke)})}; // fremde Karts bewegt nur ihr eigener Computer
-  weg(b,s,A*1.05+B*.2,a);weg(a,-s,B*1.05+A*.2,b);const w=clamp((A+B)/14,.15,.8);beben(a,w*.7);beben(b,w*.7);rumms((a.x+b.x)/2,(a.y+b.y)/2+.7,(a.z+b.z)/2,w*.7,b.f.farbe,Math.sin(a.va)*a.v*.7,Math.cos(a.va)*a.v*.7)}
-function schubse(k,l){if(k.immun>1.3||k.fertig)return;const f=Math.abs(l);k.stossT=.32;k.stossL=Math.sign(l)*clamp(f*(k.schild>0?.4:1),.8,11);if(f>6&&!k.ki)melde(k,'Weggeschubst!',.9);stoss(k,f>6?80:40)}
+  weg(b,s,A*1.05+B*.2,a);weg(a,-s,B*1.05+A*.2,b);const w=clamp((A+B)/14,.15,.8),[ta,tb]=A>=B?[a,b]:[b,a];szene(ta,.2+w*.8,`${ta.f.name} schubst ${tb.f.name}`,tb);beben(a,w*.7);beben(b,w*.7);rumms((a.x+b.x)/2,(a.y+b.y)/2+.7,(a.z+b.z)/2,w*.7,b.f.farbe,Math.sin(a.va)*a.v*.7,Math.cos(a.va)*a.v*.7)}
+function schubse(k,l){if(k.immun>1.3||k.fertig)return;const f=Math.abs(l);k.stossT=.32;k.stossL=Math.sign(l)*clamp(f*(k.schild>0?.4:1),.8,11);if(f>6&&!k.ki)melde(k,'Weggeschubst!',.9);stoss(k,Math.round(clamp(30+f*11,40,150)))}
 function schritt(dt){
+  if(film)return filmTakt(dt);
   if(modus==='rennen'&&cd>0){cd-=dt;const n=Math.ceil(cd);if(n!==letzterCd){letzterCd=n;klang(n>0?'start':'los')}}
   const los=modus==='demo'||cd<=0;if(los)zeit+=dt;
   const ps=pads();
@@ -1527,7 +1659,7 @@ function schritt(dt){
   }
   if(los)karts.forEach((a,i)=>{for(const b of karts.slice(i+1)){const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
     if(d<2.2&&d>.01){const u=(2.2-d)/2/d,m=(a.v+b.v)/2;if(!(a.rT_>zeit)&&!(b.rT_>zeit))rempeln(a,b,dx,dz);if(!a.fern){a.x-=dx*u;a.z-=dz*u;a.v=lerp(a.v,m,.3)}if(!b.fern){b.x+=dx*u;b.z+=dz*u;b.v=lerp(b.v,m,.3)}if(d<1.9&&zeit-remp>.4){remp=zeit;klang('rempler')}}}});
-  bewegeRauch(dt);bewegeFunken(dt);for(const k of karts)zeige(k,dt);bewegeWetter(dt);
+  bewegeRauch(dt);bewegeFunken(dt);for(const k of karts)zeige(k,dt);bewegeWetter(dt);if(modus==='rennen'&&los)filmNimm(dt);
   if(modus==='rennen'&&netz){if(netz.chef)netzEnde()}
   else if(modus==='rennen'){if(karts.every(k=>k.fertig)&&endeT>zeit+3)endeT=zeit+3;if(endeT&&zeit>endeT)ergebnis()}
   tonRegler();
@@ -1595,13 +1727,14 @@ function ansicht(){
 }
 function zeichne(){
   const H=innerHeight,W=innerWidth;U.uZeit.value=performance.now()/1000;for(const w of windraeder)w.r.rotation.z=-performance.now()/1000*w.v-w.p;
-  B.forEach((b,i)=>{const k=karts[i],y=H-b[1]-b[3];renderer.setViewport(b[0],y,b[2],b[3]);renderer.setScissor(b[0],y,b[2],b[3]);
+  B.forEach((b,i)=>{const k=film?film.k:karts[i],y=H-b[1]-b[3];renderer.setViewport(b[0],y,b[2],b[3]);renderer.setScissor(b[0],y,b[2],b[3]);
     let c=k.cam;c.aspect=b[2]/b[3];c.fov=c.aspect<1?k.fov+8:k.fov-4;
-    if(modus==='demo'){const p=c.position;c.fov=60;const t=performance.now()/9000;p.set(k.x+Math.sin(k.camA+2.6+Math.sin(t)*.5)*9,k.y+3.6,k.z+Math.cos(k.camA+2.6+Math.sin(t)*.5)*9);c.lookAt(k.x,k.y+1.2,k.z);
+    if(film){c.clearViewOffset();filmBlick(c,k)}
+    else if(modus==='demo'){const p=c.position;c.fov=60;const t=performance.now()/9000;p.set(k.x+Math.sin(k.camA+2.6+Math.sin(t)*.5)*9,k.y+3.6,k.z+Math.cos(k.camA+2.6+Math.sin(t)*.5)*9);c.lookAt(k.x,k.y+1.2,k.z);
       if(feier){p.set(feier.x+Math.sin(feier.a+Math.sin(t)*.4)*13,feier.y+3.4,feier.z+Math.cos(feier.a+Math.sin(t)*.4)*13);c.fov=46;c.lookAt(feier.x,feier.y+1.5,feier.z)}
       if(!$('menu').hidden){if(W>600)c.setViewOffset(W,H,-W*.16,0,W,H);else c.setViewOffset(W,H,0,H*.36,W,H)}}
     else c.clearViewOffset();
-    c.updateProjectionMatrix();zeigeGebiete(c.position);const f=62*2/sonne.shadow.mapSize.x*4,qx=Math.round((k.x+Math.sin(k.camA)*26)/f)*f,qz=Math.round((k.z+Math.cos(k.camA)*26)/f)*f,qy=Math.round(k.y/2)*2;sonne.target.position.set(qx,qy,qz);sonne.position.copy(SONNE).multiplyScalar(190).add(sonne.target.position);sonne.target.updateMatrixWorld();
+    c.updateProjectionMatrix();zeigeGebiete(c.position,Math.tan(c.fov/115)/.52);const f=62*2/sonne.shadow.mapSize.x*4,qx=Math.round((k.x+Math.sin(k.camA)*26)/f)*f,qz=Math.round((k.z+Math.cos(k.camA)*26)/f)*f,qy=Math.round(k.y/2)*2;sonne.target.position.set(qx,qy,qz);sonne.position.copy(SONNE).multiplyScalar(190).add(sonne.target.position);sonne.target.updateMatrixWorld();
     const nb=nebelDichte(k);scene.fog.density=WT.dicht+nb*.05;wetterBlick(k);renderer.render(scene,c);scene.fog.density=WT.dicht;if(k.h.n.style.opacity!=nb)k.h.n.style.opacity=nb});
   if(modus==='demo')return;
   karts.forEach((k,i)=>{const h=k.h;punkte[i].setAttribute('cx',-k.x);punkte[i].setAttribute('cy',-k.z);if(!B[i])return;
@@ -1618,11 +1751,11 @@ function zeichne(){
 /* ===== Ablauf ===== */
 function los(n,h,N){ // N: Startmeldung im Online-Rennen
  // // Anzahl Menschen: 1 fährt gegen den Computer, 2 bis 4 im Splitscreen. h: Handy, das gestartet hat
-  const s=n===1;feierEnde();if(!N)setzeWetter(wetterRennen());ALLE.forEach(k=>{k.fern=false;k.sp=undefined;k.netz=null});
+  filmEnde();const s=n===1;feierEnde();if(!N)setzeWetter(wetterRennen());ALLE.forEach(k=>{k.fern=false;k.sp=undefined;k.netz=null});
   if(N){const ich=netz.nr;besetze(4,[ich,...N.o.filter(d=>d!==ich)]);karts.forEach(k=>{k.sp=N.o.indexOf(k.nr);k.fern=k.nr!==ich&&!(netz.chef&&!N.m.includes(k.nr))})}
   else if(s){h=h||handy.find(Boolean);if(h)handyPlatz(h,0)}
   else handy.forEach((h,i)=>{const f=handy.indexOf(null);if(h&&i>=n&&f>=0&&f<n)handyPlatz(h,f)});
-  if(!N)besetze(s?(art==='zeit'?1:4):n);baueKarte();
+  if(!N)besetze(s?(art==='zeit'?1:4):n);baueKarte();filmNeu();
   MESS.ruhe=2500;solo=s;touchAn=s&&matchMedia('(pointer:coarse)').matches&&!pads().length&&!handy.some(Boolean);modus='rennen';angehalten=false;tonStart();finaleStopp();musikStopp();
   for(const o of oel)o.o.removeFromParent();oel.length=0;while(laibe.length)laibWeg(0);stossw.forEach(w=>w.t=0);kisten.forEach(b=>b.weg=0);kuehe.forEach(c=>c.ph=c.ph0??=c.ph);
   verkehr.forEach(o=>{o.i=o.i0;if(o.art==='polizei')Object.assign(o,{aus:true,letzt:0,wann:12+Math.random()*22});Object.assign(o,{sx:0,sv:0,sw:0,wv:0,sz:0,dv:0,schreck:0,um:0,sperre:null})});karts.forEach(k=>k.rT_=0);saat=N?N.sa>>>0:Math.random()*4e9>>>0;zeit=0;lebenNeu();if(BAHN){bahnNeu();radarNeu();if(art==='zeit'){BAHN.auf=1e9;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)})}if(N){BAHN.auf=N.auf;RADAR.forEach((r,i)=>{r.an=!!N.r[i];r.teile.forEach(o=>o.visible=r.an)})}}geistNeu();karts.forEach(k=>{k.ki=s&&k.pl>0&&!k.fern;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
@@ -1630,7 +1763,7 @@ function los(n,h,N){ // N: Startmeldung im Online-Rennen
 }
 function titel(t){$('titel').textContent=t;$('titel').hidden=t===NAME;$('logo').hidden=t!==NAME} // im Startmenü das Logo, sonst Text
 function menue(ueber,text,weiter,liste){titel(ueber);$('text').textContent=text;$('text').hidden=!text;$('weiter').hidden=!weiter;$('weiter').textContent=weiter||'';
-  $('rang').hidden=!liste;if(liste)$('rang').replaceChildren(...liste.map(([n,t])=>{const l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=t;l.append(b,s);return l}));zeigeWahl();$('menu').hidden=false;$('count').textContent='';(weiter?$('weiter'):$('start')).focus();$('menu').scrollTop=0}
+  $('rang').hidden=!liste;if(liste)$('rang').replaceChildren(...liste.map(([n,t])=>{const l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=t;l.append(b,s);return l}));$('nochmal').hidden=!liste||!!feier||!filmDa();zeigeWahl();$('menu').hidden=false;$('count').textContent='';(weiter?$('weiter'):$('start')).focus();$('menu').scrollTop=0}
 function pause(){if(modus!=='rennen')return;if(netz){if(!$('menu').hidden)return weiter();return menue('Menü','Das Rennen läuft weiter, online gibt es keine Pause.','Weiterfahren')}if(angehalten)return weiter();angehalten=true;schritt(0);menue('Pause','Kurz durchatmen, das Rennen wartet.','Weiterfahren')}
 function weiter(){angehalten=false;$('menu').hidden=true;document.activeElement?.blur()}
 const wo=()=>Object.keys(STRECKEN).find(n=>STRECKEN[n]===ST),ort=n=>$('s-'+n).textContent;
@@ -1643,9 +1776,59 @@ function ergebnis(){
   r.forEach((k,i)=>cup.p[k.nr]=(cup.p[k.nr]||0)+PUNKTE[i]);cup.et++;
   const st=[...r].sort((a,b)=>cup.p[b.nr]-cup.p[a.nr]),liste=st.map(k=>[name(k),`${cup.p[k.nr]} Punkte (+${PUNKTE[r.indexOf(k)]})`]),n=cup.folge[cup.et];
   if(n)return menue(`${r[0].f.name} gewinnt!`,`Alpen-Cup nach Etappe ${cup.et} von ${cup.folge.length} (${ort(wo())}):`,'Weiter: '+ort(n),liste);
-  cup=null;feiere(st);menue(`${st[0].f.name} ist Kehrenkönig!`,'Schlussrangliste im Alpen-Cup:',null,liste,st);
+  cup=null;menue(`${st[0].f.name} ist Kehrenkönig!`,'Schlussrangliste im Alpen-Cup:',null,liste,st);
 }
-function zeigeErgebnis(ti,tx,w,li,st){menue(ti,tx,w,li);if(netz?.chef){netz.phase='menu';onlineText(`Raum ${netz.code} ist offen. `+(w?'Weiter zur nächsten Etappe?':'Noch ein Rennen?'));netzAlle({t:'erg',ti,tx,w:w||'',li:li||null,f:st?st.map(k=>k.nr):null})}}
+function zeigeErgebnis(ti,tx,w,li,st){filmDann(()=>{if(st)feiere(st);menue(ti,tx,w,li)});if(netz?.chef){netz.phase='menu';onlineText(`Raum ${netz.code} ist offen. `+(w?'Weiter zur nächsten Etappe?':'Noch ein Rennen?'));netzAlle({t:'erg',ti,tx,w:w||'',li:li||null,f:st?st.map(k=>k.nr):null})}}
+/* ===== Wiederholung: das ganze Rennen wird 20-mal pro Sekunde mitgeschrieben, am Schluss laufen die besten Szenen aus Fernsehkameras ===== */
+const FELD=['x','y','z','v','nick','roll','fed','lenk','lat','camA','a','va','drift','dreh','boost','schild','lad','i','hi','gas'],RUND=9,STUFIG=12; // ab RUND Winkel, ab STUFIG ohne Übergang
+const FILM={b:[],s:[],fx:[],dinge:[],wer:[],t:0,vor:null},filmLaibe=[];let film=null;
+function filmNeu(){for(const n of['b','s','fx'])FILM[n].length=0;FILM.t=0;FILM.vor=null;FILM.wer=[...karts];FILM.dinge=[...verkehr.flatMap(o=>o.teile||[o.velo.g]),...kuehe.map(c=>c.g),...herde.map(c=>c.g),...leute.map(l=>l.g)]}
+function filmBild(){
+  const K=new Float32Array(FILM.wer.length*FELD.length),D=new Float32Array(FILM.dinge.length*7);let n=0;for(const k of FILM.wer)for(const f of FELD)K[n++]=k[f]||0;n=0;
+  for(const o of FILM.dinge){const p=o.position,w=o.rotation;D.set([p.x,p.y,p.z,w.x,w.y,w.z,o.visible?o.scale.x:0],n);n+=7}
+  return{t:zeit,K,D,b:BAHN&&[BAHN.t,BAHN.auf],st:steinO?.count?steinO.instanceMatrix.array.slice(0,steinO.count*16):null,la:laibe.slice(0,3).map(o=>[...o.g.position.toArray(),o.g.rotation.y])}}
+function filmNimm(dt){
+  if(art==='zeit'||(FILM.t-=dt)>0)return;FILM.t+=.05;if(FILM.t<0)FILM.t=0;FILM.b.push(filmBild());if(FILM.b.length>14000)FILM.b.splice(0,2000);
+  if(FILM.b.length%6)return;const l=[...karts].sort((a,b)=>platz(a)-platz(b)),v=FILM.vor;FILM.vor=l; // Überholmanöver aus der Nähe
+  if(v&&zeit>4)for(const k of l)for(const o of l)if(k!==o&&!k.fertig&&!o.fertig&&(!k.ki||!o.ki)&&k.v>10&&l.indexOf(k)<l.indexOf(o)&&v.indexOf(k)>v.indexOf(o)&&Math.hypot(k.x-o.x,k.z-o.z)<10)szene(k,.4,`${k.f.name} überholt ${o.f.name}`,o)}
+function szene(k,wert,text,mit){ // Vorschlag für die Wiederholung, Szenen mit Menschen zählen mehr
+  if(modus!=='rennen'||art==='zeit'||zeit<1.5)return;if(!k.ki||mit&&!mit.ki)wert+=.35;if(netz&&k.fern&&!(mit&&!mit.fern))wert-=.25;const l=FILM.s.at(-1);
+  if(l&&l.k===k&&zeit-l.t<1.2){if(wert>l.wert)Object.assign(l,{wert,text});return}FILM.s.push({t:zeit,k,wert,text})}
+function filmWahl(){
+  const B=FILM.b;if(B.length<60||FILM.wer.some(k=>!karts.includes(k)))return[];const von=B[0].t,bis=B.at(-1).t,l=[],erst=[...FILM.wer].filter(k=>k.fertig).sort((a,b)=>a.fertig-b.fertig)[0],z=erst?.fertig;
+  for(const s of[...FILM.s].sort((a,b)=>b.wert-a.wert))if(l.length<3&&s.wert>.5&&s.t-1.8>von&&s.t+1<bis&&l.every(o=>Math.abs(o.t-s.t)>6)&&!(z&&Math.abs(z-s.t)<3.4))l.push({...s,a:s.t-2,e:Math.min(bis,s.t+1.8)});
+  l.sort((a,b)=>a.t-b.t);if(erst&&z-2.4>von&&z+.4<bis)l.push({t:z,k:erst,ziel:true,text:`${erst.f.name} gewinnt!`,a:z-2.4,e:Math.min(bis,z+1.3)});return l}
+const filmDa=()=>FILM.b.length>0&&filmWahl().length>0;
+function filmDann(f){if(ruhig||!filmDa())return f();filmStart(f)}
+function filmStart(f){
+  const l=filmWahl();if(!l.length)return f?.();film={l,n:-1,t:0,k:l[0].k,f,lauf:0,jetzt:filmBild(),alt:FILM.wer.map(k=>[k,Object.fromEntries([...FELD,'camA','cy','fov','beb','slip','spA','blitz','nebel','msgT'].map(q=>[q,k[q]]))]),i:0,fx:0,p:new T.Vector3()};
+  while(filmLaibe.length<3){const o=bauLaib();scene.add(o.g);filmLaibe.push(o)}laibe.forEach(o=>o.g.visible=false);kisten.forEach(b=>b.o.visible=false);for(const k of FILM.wer)Object.assign(k,{spA:null,beb:0,blitz:0,nebel:0,msgT:0});$('menu').hidden=true;$('count').textContent='';$('film').hidden=false;document.activeElement?.blur();MESS.ruhe=1500;filmSzene()}
+function filmSzene(){
+  const F_=film,s=F_.l[++F_.n];if(!s)return filmEnde();F_.s=s;F_.k=s.k;F_.t=s.a;F_.i=Math.max(0,FILM.b.findIndex(b=>b.t>s.a)-1);F_.fx=FILM.fx.findIndex(x=>x[0]>=s.a);if(F_.fx<0)F_.fx=FILM.fx.length;for(const k of FILM.wer)k.spA=null;
+  const b=FILM.b.find(b=>b.t>=s.t)||FILM.b.at(-1),o=FILM.wer.indexOf(s.k)*FELD.length,i=b.K[o+17],lat=b.K[o+8],haupt_=i<Q0,ti=haupt_?ix(Math.round(i+(s.ziel?12:8.5)/DS)):i;
+  // Kamera am Strassenrand gegenüber, jede zweite Szene fährt sie mit
+  F_.mit=!s.ziel&&(F_.n%2===1||imTunnel(b.K[o+18]));const seite=lat>0?-1:1,p=punkt(ti,seite*Math.min(rand(ti)-.5,HB[ti]+(s.ziel?-.2:2.4)));p.y=Math.max(p.y,hoehe(p.x,p.z,lageK(p.x,p.z,ti)))+(s.ziel?1.3:1.9);F_.p.copy(p);F_.d=seite;F_.w=null;
+  const[k,t]=$('film').firstChild.children;k.textContent=`Wiederholung ${F_.n+1} von ${F_.l.length}`;t.textContent=s.text}
+function filmStell(a,b,f){ // stellt die Welt auf den Augenblick zwischen den Bildern a und b
+  let n=0;for(const k of FILM.wer)FELD.forEach((q,j)=>{const x=a.K[n],y=b.K[n++];k[q]=j>=STUFIG?(f<.5?x:y):j>=RUND?x+wrapA(y-x)*f:lerp(x,y,f)});
+  FILM.dinge.forEach((o,j)=>{const q=j*7,x=a.D,y=b.D,weit=Math.abs(x[q]-y[q])+Math.abs(x[q+2]-y[q+2])>12,g=weit?0:f;o.visible=x[q+6]>0;if(!o.visible)return;o.position.set(lerp(x[q],y[q],g),lerp(x[q+1],y[q+1],g),lerp(x[q+2],y[q+2],g));o.rotation.set(lerp(x[q+3],y[q+3],g),x[q+4]+wrapA(y[q+4]-x[q+4])*g,lerp(x[q+5],y[q+5],g));o.scale.setScalar(x[q+6])});
+  if(BAHN&&a.b){[BAHN.t,BAHN.auf]=a.b;if(b.b[1]===a.b[1])BAHN.t=lerp(a.b[0],b.b[0],f);bewegeBahn(0)}
+  if(steinO){steinO.count=a.st?a.st.length/16:0;if(a.st){const g=b.st?.length===a.st.length,m=steinO.instanceMatrix.array;for(let j=0;j<a.st.length;j++)m[j]=g?lerp(a.st[j],b.st[j],f):a.st[j];steinO.instanceMatrix.needsUpdate=true}}
+  filmLaibe.forEach((o,j)=>{const x=a.la[j],y=b.la[j]||x;o.g.visible=!!x;if(x){o.g.position.set(lerp(x[0],y[0],f),lerp(x[1],y[1],f),lerp(x[2],y[2],f));o.g.rotation.y=x[3]}})}
+function filmTakt(dt){
+  const F_=film,s=F_.s,d=dt*(F_.t>s.t-.35&&F_.t<s.t+.75?.32:1);F_.lauf+=dt;F_.t+=d;if(F_.t>=s.e)return filmSzene();
+  const B=FILM.b;while(F_.i<B.length-2&&B[F_.i+1].t<=F_.t)F_.i++;const a=B[F_.i],b=B[F_.i+1]||a;filmStell(a,b,clamp((F_.t-a.t)/Math.max(.001,b.t-a.t),0,1));
+  const w=F_.t;herde.forEach((c,n)=>{for(const q of c.g.userData.beine)q.o.rotation.x=Math.sin(w*3.1+n*2.9+q.ph)*.3});leute.forEach((l,n)=>l.b.forEach((q,j)=>q.rotation.x=Math.sin(w*5.5+j*Math.PI+n)*.5));for(const o of verkehr)if(o.velo){o.velo.r.forEach(q=>q.rotation.x+=d*18);if(o.art==='velo')o.velo.b.forEach((q,n)=>q.rotation.x=Math.sin(w*6+n*Math.PI)*.5)}filmLaibe.forEach(o=>o.d.rotation.x+=49*d);
+  for(let x;(x=FILM.fx[F_.fx])&&x[0]<=F_.t;F_.fx++){rumms(...x.slice(1));const l=clamp(1-Math.hypot(x[1]-F_.k.x,x[3]-F_.k.z)/50,0,1)*Math.min(1,x[4]+.3);if(l>.05)klang(x[4]>.45?'aufprall':'rempler',null,A,undefined,l)}
+  bewegeRauch(d);bewegeFunken(d);for(const k of FILM.wer)zeige(k,d);bewegeWetter(dt);tonRegler()}
+function filmBlick(c,k){
+  const F_=film,p=c.position,t=F_.t-F_.s.a;
+  if(F_.mit){const w=k.va+F_.d*(2.5-t*.42),x=k.x+Math.sin(w)*6.4,z=k.z+Math.cos(w)*6.4,tu=imTunnel(k.hi);if(tu)p.set(k.x-Math.sin(k.va)*5.5,k.y+2,k.z-Math.cos(k.va)*5.5);else p.set(x,Math.max(k.y+1.7,hoehe(x,z,lageK(x,z,k.i))+.9),z);c.fov=50}
+  else{p.copy(F_.p);c.fov=clamp(Math.atan(3.6/Math.max(1,Math.hypot(k.x-p.x,k.z-p.z)))*2*57.3,17,62)}
+  const v=c.aspect<1?1.35:1;c.fov=Math.min(80,c.fov*v);c.lookAt(k.x,k.y+.85,k.z)}
+function filmEnde(){
+  if(!film)return;const F_=film;filmStell(F_.jetzt,F_.jetzt,0);for(const[k,w]of F_.alt)Object.assign(k,w,{spA:null});filmLaibe.forEach(o=>o.g.visible=false);laibe.forEach(o=>o.g.visible=true);film=null;$('film').hidden=true;MESS.ruhe=1500;F_.f?.()}
+$('film').lastChild.onclick=()=>filmEnde();$('nochmal').onclick=()=>filmStart(()=>{$('menu').hidden=false;$('nochmal').focus()});
 /* ===== Alpen-Cup ===== */
 function starte(n,h){if(netz)return netzStarte();if(art==='zeit')n=1;anzahl=n;merke('spieler',n);cup=null;if(art==='cup'){cup={n,et:0,p:{},folge:Object.keys(STRECKEN)};stelleStrecke(cup.folge[0])}los(n,h)}
 function weiterKlick(){if(angehalten||netz&&modus==='rennen')weiter();else if(netz&&cup)netzLade(cup.folge[cup.et]);else if(cup){stelleStrecke(cup.folge[cup.et]);los(cup.n)}}
@@ -1723,7 +1906,7 @@ for(const b of $('anzahl').children)b.onclick=()=>{abgebrochen();setzeAnzahl(+b.
 $('spieler').replaceChildren(...[0,1,2,3].map(i=>{const b=document.createElement('button');b.className='zwei';b.textContent='Spieler '+(i+1);b.onclick=()=>{fuer=i;zeigeWahl()};return b}));
 function waehle(id){if(netz&&(!netz.chef||modus==='rennen'||netz.phase==='lade'))return;cup=null;stelleStrecke(id);netzLobby()}
 function stelleStrecke(id){
-  feierEnde();
+  filmEnde();FILM.b.length=0;$('nochmal').hidden=true;feierEnde();
   for(const n in STRECKEN)$('s-'+n).setAttribute('aria-pressed',n===id);
   MESS.ruhe=2500;modus='demo';angehalten=false;titel(NAME);$('text').hidden=true;$('streckentext').textContent=STRECKEN[id].text;$('rang').hidden=true;$('weiter').hidden=true;
   if(ST!==STRECKEN[id]){ST=STRECKEN[id];for(const o of oel)o.o.removeFromParent();oel.length=0;laibe.length=0;baueKurve();baueWelt();baueKarte();stelleGrafik();if(BAHN)bahnNeu()}
@@ -1739,7 +1922,8 @@ $('handyan').onclick=()=>{const auf=$('handy').hidden||!laeuft;$('handy').hidden
 let padAlt={};
 function padMenue(){ // Menü mit Controller bedienen
   const ps=pads(),druck={};for(const p of ps)for(const n of[0,9,12,13])if(p.buttons[n]?.pressed)druck[n]=true;const neu=n=>druck[n]&&!padAlt[n];
-  if(neu(9)&&modus==='rennen')pause();
+  if(film){if((neu(0)||neu(9))&&film.lauf>.8)filmEnde()}
+  else if(neu(9)&&modus==='rennen')pause();
   else if(!$('menu').hidden){const bs=[...document.querySelectorAll('#menu button')].filter(b=>b.offsetParent),i=bs.indexOf(document.activeElement);
     if(neu(13))bs[(i+1)%bs.length].focus();if(neu(12))bs[(i-1+bs.length)%bs.length].focus();if(neu(0)||neu(9))(bs[i]||bs[0]).click()}
   padAlt=druck;
@@ -1832,8 +2016,8 @@ function vomChef(m){
     zeigeRaum()}
   else if(m.t==='lade'&&Object.hasOwn(STRECKEN,m.s)){netz.phase='lade';stelleStrecke(m.s);setzeWetter(Object.hasOwn(WETTER,m.w)?m.w:'schoen');onlineText('Gleich geht es los …');netz.k.send({t:'bereit'})}
   else if(m.t==='los'&&netz.phase==='lade')netzLos(m);
-  else if(m.t==='erg'){if(modus==='rennen')karts.forEach(k=>{k.msgT=0;k.fern=false});modus='demo';netz.phase='menu';ansicht();if(Array.isArray(m.f)&&m.f.every(d=>FAHRER[d]))feiere(m.f.map(d=>ALLE[d]));
-    menue(String(m.ti),m.tx?String(m.tx):'',null,Array.isArray(m.li)?m.li.map(([a,b])=>[String(a),String(b)]):null);onlineText(m.w?'Der Gastgeber startet die nächste Etappe.':'Der Gastgeber startet das nächste Rennen.')}
+  else if(m.t==='erg'){if(modus==='rennen')karts.forEach(k=>{k.msgT=0;k.fern=false});modus='demo';netz.phase='menu';ansicht();filmDann(()=>{if(Array.isArray(m.f)&&m.f.every(d=>FAHRER[d]))feiere(m.f.map(d=>ALLE[d]));
+    menue(String(m.ti),m.tx?String(m.tx):'',null,Array.isArray(m.li)?m.li.map(([a,b])=>[String(a),String(b)]):null)});onlineText(m.w?'Der Gastgeber startet die nächste Etappe.':'Der Gastgeber startet das nächste Rennen.')}
   else if(modus!=='rennen')return;
   else if(m.t==='z'){for(const d in m.k){const k=ALLE[d];if(k?.fern)nimmStand(k,m.k[d])}if(m.w)nimmWelt(m.w)}
   else if(m.t==='ev')nimmEv(m);
@@ -1906,7 +2090,7 @@ let vor=0,manuell=false;
 function takt(t){if(manuell)return;if(vor&&!document.hidden)messe(t-vor);requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);vor=t;padMenue();
   if(!angehalten)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}netzUhr();zeichne()}
 requestAnimationFrame(takt);
-window.spiel={messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,setzeWetter,setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
+window.spiel={get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,setzeWetter,setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
 </script>
 </body>
 </html>

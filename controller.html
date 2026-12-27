@@ -81,6 +81,7 @@ input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;te
     <div class="drei" id="mehrere"><button data-n="2">2 Spieler</button><button data-n="3">3 Spieler</button><button data-n="4">4 Spieler</button></div>
     <button data-n="1" id="allein">Allein gegen den Computer</button>
     <div class="paar"><button class="zwei" id="art">Lenken: Daumen</button><button class="zwei" id="gasart">Gas: automatisch</button></div>
+    <button class="zwei" id="vib">Vibration: ein</button>
     <p id="tipp"></p>
   </div>
 </div></main>
@@ -158,18 +159,24 @@ function sende(m){if(leitung?.open)try{leitung.send(m)}catch(e){}}
 function empfange(m){
   if(!m||typeof m!=='object')return;zuletzt=performance.now();
   if(m.t==='voll'){trenne();stand=null;zeige();return melde('Es sind schon vier Handys verbunden.',true)}
-  if(m.t==='stoss')return navigator.vibrate?.(m.v);
+  if(m.t==='stoss')return ruettle(m.v,!!m.b);
   if(m.t==='da'){document.documentElement.style.setProperty('--kart',m.farbe);$('name').textContent=m.name;$('wer').textContent='Du fährst '+m.name+'. Verbindung: '+(uebers?'über Internet.':'direkt.');$('eingabe').hidden=true;
     $('strecken').replaceChildren(...m.strecken.map(([id,n])=>{const b=document.createElement('button');b.className='zwei';b.textContent=n;b.dataset.id=id;b.onclick=()=>sende({k:'strecke',v:id});return b}));
     $('karts').replaceChildren(...m.karts.map(([n,f],i)=>{const b=document.createElement('button'),p=document.createElement('i');b.className='zwei';p.style.background=f;b.append(p,n);b.setAttribute('aria-pressed',n===m.name);b.onclick=()=>sende({k:'kart',v:i});return b}))}
   if(m.t==='s'){versuche=0;stand=m;zeige()}
 }
+// Vibration: Stösse gehen vor, das Rütteln des Bodens (Kies, Pflaster) wartet, bis sie vorbei sind. Safari auf dem iPhone kennt keine Vibration, dort zuckt der Bildschirm
+const KANN=typeof navigator.vibrate==='function';let vibriert=lies('kk-vib')!=='0',stossBis=0;
+function ruettle(v,boden){
+  if(!vibriert||$('pult').hidden)return;const m=(Array.isArray(v)?v:[v]).filter(Number.isFinite).slice(0,24).map(x=>clamp(x,0,300)),t=performance.now(),l=m.reduce((a,b)=>a+b,0);if(!m.length||boden&&t<stossBis)return;if(!boden)stossBis=t+l+60;
+  if(KANN)return navigator.vibrate(m);if(boden||document.hidden)return;const s=clamp(l/25,3,9);$('pult').querySelectorAll('.t,#lenk').forEach(e=>e.animate?.([{translate:'0 0'},{translate:`${s}px ${-s/2}px`,background:'#8e1a1f'},{translate:`${-s}px ${s/2}px`},{translate:'0 0'}],{duration:180,iterations:l>200?2:1}))}
+const tipp=()=>{if(KANN&&vibriert&&performance.now()>stossBis)navigator.vibrate(12)};
 function zeige(){
   $('weg').hidden=true;const s=stand,faehrt=s?.m==='rennen';if($('pult').hidden===faehrt){$('pult').hidden=!faehrt;$('blatt').hidden=faehrt;zeiger.clear();lies_()}
   if(!s)return;
   if(faehrt){$('platz').textContent=s.p?s.p+'.':'';$('tempo').textContent=s.v+' km/h';$('tempo').classList.toggle('schnell',!!s.z);$('drift').dataset.l=s.l;
     if($('item').dataset.i!==s.i){$('item').dataset.i=s.i;$('item').innerHTML=(Object.hasOwn(ICON,s.i)?ICON[s.i]+'<span>'+ITEM[s.i]+'</span>':'Item')}}
-  else{$('menu').hidden=false;$('titel').textContent=s.ti||'Bereit';$('text').textContent=s.m==='pause'?'Das Rennen wartet.':s.m==='zu'?'Dieses Rennen läuft ohne dich. Beim nächsten bist du wieder dabei.':'Strecke wählen und losfahren.';$('weiter').hidden=!s.w;$('weiter').textContent=s.w;$('mehrere').hidden=$('staerken').hidden=s.ar==='zeit';$('allein').textContent=s.ar==='zeit'?'Zeitfahren starten':'Allein gegen den Computer';
+  else{$('menu').hidden=false;$('titel').textContent=s.ti||'Bereit';$('text').textContent=s.ti==='Wiederholung'?'Auf dem grossen Bildschirm laufen die besten Szenen.':s.m==='pause'?'Das Rennen wartet.':s.m==='zu'?'Dieses Rennen läuft ohne dich. Beim nächsten bist du wieder dabei.':'Strecke wählen und losfahren.';$('weiter').hidden=!s.w;$('weiter').textContent=s.w;$('mehrere').hidden=$('staerken').hidden=s.ar==='zeit';$('allein').textContent=s.ar==='zeit'?'Zeitfahren starten':'Allein gegen den Computer';
     for(const[id,v]of[['arten',s.ar],['staerken',s.st]])for(const b of $(id).children){b.setAttribute('aria-pressed',b.dataset.v===v);b.disabled=s.m!=='menu'}
     [...$('karts').children].forEach((b,i)=>b.disabled=!!s.b[i]&&b.getAttribute('aria-pressed')!=='true'||s.m!=='menu');for(const b of document.querySelectorAll('[data-n],#strecken button'))b.disabled=s.m==='zu';
     for(const b of $('strecken').children)b.setAttribute('aria-pressed',b.dataset.id===s.s)}
@@ -192,6 +199,7 @@ let gesendet=0,neigen=false,gasSelbst=lies('kk-gas')==='1',kipp=0,l=0,nr=0,letzt
 const zeiger=new Map(),TASTEN=['gas','bremse','drift','item','hupe'];
 const quer=()=>innerWidth>=innerHeight;
 function einstellung(){
+  $('vib').textContent=(KANN?'Vibration: ':'Bildschirm zuckt bei Stössen: ')+(vibriert?'ein':'aus');
   $('pult').classList.toggle('neigen',neigen);$('pult').classList.toggle('gas',gasSelbst);
   $('art').textContent='Lenken: '+(neigen?'Neigen':'Daumen');$('gasart').textContent='Gas: '+(gasSelbst?'selber':'automatisch');
   $('lenktext').textContent=neigen?'Handy neigen':'Daumen auflegen und ziehen';
@@ -207,6 +215,7 @@ async function setzeNeigen(v){
   else removeEventListener('deviceorientation',neigung);
   neigen=v;kipp=0;einstellung();
 }
+$('vib').onclick=()=>{vibriert=!vibriert;merke('kk-vib',vibriert?'1':'0');einstellung();if(KANN)navigator.vibrate(vibriert?[60,40,60]:0)};
 $('art').onclick=()=>setzeNeigen(!neigen);$('gasart').onclick=()=>{gasSelbst=!gasSelbst;merke('kk-gas',gasSelbst?'1':'0');einstellung()};
 const drin=(el,x,y,r=0)=>{const b=el.getBoundingClientRect();return b.width&&x>=b.left-r&&x<=b.right+r&&y>=b.top-r&&y<=b.bottom+r};
 const pult=$('pult'),laengs=e=>quer()?e.clientX:e.clientY;
@@ -216,7 +225,7 @@ for(const n of['pointerup','pointercancel'])pult.addEventListener(n,e=>{if(zeige
 const weite=()=>clamp(Math.max(innerWidth,innerHeight)*.11,55,110);
 function lies_(){ // ein Daumen darf zwei Tasten zugleich treffen, wenn er dazwischen liegt
   const neu={};let s=0;for(const z of zeiger.values()){if(z.lenk)s=-(z.w-z.o)/weite();else for(const t of TASTEN)if(drin($(t),z.x,z.y,9))neu[t]=true}
-  for(const t of TASTEN)if(!!neu[t]!==!!an[t]){$(t).classList.toggle('an',!!neu[t]);if(neu[t])navigator.vibrate?.(12)}
+  for(const t of TASTEN)if(!!neu[t]!==!!an[t]){$(t).classList.toggle('an',!!neu[t]);if(neu[t])tipp()}
   const neueTaste=TASTEN.some(t=>!!neu[t]!==!!an[t]);an=neu;l=Math.sign(s)*Math.pow(Math.min(1,Math.abs(s)),1.25);if(neueTaste)takt(); // Tasten sofort senden, damit auch ein kurzer Tipp ankommt
 }
 function takt(){
