@@ -2,7 +2,7 @@
 
 <h1 align="center">Kehrenkönig</h1>
 
-<p align="center">3D-Kartrennen über fünf Alpenpässe, für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
+<p align="center">3D-Kartrennen über sechs Alpenpässe, für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
 <p align="center"><img src="bilder/klausen.gif" alt="Überholmanöver neben dem Postauto am Klausenpass" width="640"></p>
 
@@ -19,7 +19,7 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 ## Modi
 
 - **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen.
-- **Alpen-Cup:** alle fünf Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung.
+- **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung.
 - **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Pass wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
 
 | Fahrer | Stärke | Schwäche |
@@ -44,6 +44,18 @@ Jeder Computer rechnet sein eigenes Kart, die Lenkung reagiert deshalb ohne Verz
 In beide Richtungen sind Autos, Wohnwagengespanne, Postautos, Velos und Töffs unterwegs. Wer hupt, bekommt Platz. Dazu kommt ab und zu ein Polizeiauto mit Blaulicht entgegen oder überholt von hinten, dann heisst es Platz machen.
 
 Wer im Weg steht, lässt sich wegschubsen. Dabei zählt das Gewicht: Velos und Töffs fliegen weit, Autos rutschen zur Seite, Gespanne geben wenig nach und ein Postauto bewegt sich kaum, bremst dafür das eigene Kart stark. Je mehr Tempo, desto stärker der Schubs, mit Turbo oder Schild noch mehr. Danach kehren die Fahrzeuge auf ihre Spur zurück. Nur wer frontal und schnell in ein entgegenkommendes Postauto oder Gespann fährt, dreht sich selbst. Auch die anderen Karts kann man von der Linie drängen.
+
+## Wetter
+
+Im Menü lässt sich das Wetter wählen: Schön, Regen, Nebel, Nacht, Gewitter oder Zufall. Online gilt die Wahl des Gastgebers, im Zeitfahren ist es immer schön.
+
+- **Regen und Gewitter:** Die Strasse ist rutschig, der Bremsweg länger und die Karts ziehen Gischt hinter sich her. Auch die Computergegner fahren vorsichtiger.
+- **Nebel:** Kurven und Gegenverkehr tauchen erst spät auf.
+- **Nacht:** Karts und Verkehr fahren mit Licht, in den Häusern brennen die Lampen.
+
+## Alpabzug und Steinschlag
+
+In jedem Rennen zieht irgendwo eine geschmückte Herde mit Treicheln über den Pass. Wer hupt, bekommt etwas mehr Platz. An steilen Stellen warnt eine Tafel mit Blinklicht vor Steinen, die über die Strasse rollen. Der Ort ist jedes Mal ein anderer, online sehen alle dasselbe. Im Zeitfahren ist die Strecke frei.
 
 ## Musik
 
@@ -76,6 +88,7 @@ Den Verbindungsaufbau vermittelt der öffentliche Server von [PeerJS](https://pe
 | Susten | Wassen – Innertkirchen | vier Tunnel, Steingletscher, viele Töffs |
 | Furka | Realp – Gletsch | Hotel in der Kehre, Rhonegletscher |
 | Oberalp | Andermatt – Sedrun | Oberalpsee mit Leuchtturm |
+| Grimsel | Gletsch – Guttannen | sechs Kehren zum Totensee, Hospiz, zwei Staumauern, Granittunnel |
 
 Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Kartendaten.
 
@@ -88,7 +101,9 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 | **Susten: Rampe zur Passhöhe** ![Susten](bilder/susten.jpg) | **Oberalp: Leuchtturm** ![Oberalp](bilder/oberalp.jpg) |
 | **Furka: hoch über dem Tal** ![Furka](bilder/furka.jpg) | **Siegerehrung im Alpen-Cup** ![Siegerehrung](bilder/cup.jpg) |
 | **Gegenverkehr am Susten** ![Gegenverkehr](bilder/gegenverkehr.jpg) | **Polizei im Einsatz** ![Polizei](bilder/polizei.jpg) |
-| **Windräder auf dem Gotthardpass** ![Windpark](bilder/windpark.jpg) | |
+| **Windräder auf dem Gotthardpass** ![Windpark](bilder/windpark.jpg) | **Grimsel: Stausee mit Staumauer** ![Grimsel](bilder/grimsel.jpg) |
+| **Alpabzug** ![Alpabzug](bilder/alpabzug.jpg) | **Regen in Göschenen** ![Regen](bilder/regen.jpg) |
+| **Nachtfahrt am Susten** ![Nacht](bilder/nacht.jpg) | |
 | **Nebel für alle vor dir** ![Nebel](bilder/nebel.jpg) | **Zeitfahren mit Geist** ![Geist](bilder/geist.jpg) |
 
 ## Steuerung
@@ -113,6 +128,8 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
+- `WETTER`: Licht, Nebel, Nässe und Regen pro Wetter
+- `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
 - `FAHRER`: Namen, Farben, Kontrollschilder und Stärken der vier Karts
 - `KI`: Stärke der Computergegner
 - `HANDY`: Adresse der Handy-Steuerung und Vermittlungsserver
