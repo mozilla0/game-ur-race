@@ -2,13 +2,13 @@
 
 <h1 align="center">Kehrenkönig</h1>
 
-<p align="center">3D-Kartrennen über sechs Alpenpässe, für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
+<p align="center">3D-Kartrennen über sechs Alpenpässe, für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
-<p align="center"><img src="bilder/klausen.gif" alt="Überholmanöver neben dem Postauto am Klausenpass" width="640"></p>
+<p align="center"><img src="bilder/klausen.gif" alt="Zwei Karts überholen am Klausenpass ein Postauto, die Polizei kommt entgegen" width="640"></p>
 
 | Dorfumfahrung in Andermatt | Kopfsteinpflaster in der Tremola |
 |---|---|
-| ![Zwei Karts im Splitscreen in Andermatt](bilder/gotthard.gif) | ![Kart überholt einen Wohnwagen in der Tremola](bilder/tremola.gif) |
+| ![Zwei Karts im Splitscreen in Andermatt](bilder/gotthard.gif) | ![Kart fährt an Wohnwagengespannen vorbei durch die Tremola](bilder/tremola.gif) |
 
 ## Starten
 
@@ -16,9 +16,18 @@ Am einfachsten online unter [mozilla0.github.io/game-ur-race](https://mozilla0.g
 
 Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` im Ordner und dann `http://localhost:8000`. Wer `index.html` direkt öffnet, spielt ohne Aufnahmen und Fototexturen: Der Browser sperrt dann den Zugriff auf die Dateien, und das Spiel nimmt berechnete Klänge und Muster.
 
+## Menü
+
+<img src="bilder/menu.jpg" alt="Startmenü mit Anzahl Spieler, Modus, Kart und Steuerung, Strecke und Wetter" width="640">
+
+1. **Wer fährt?** Anzahl Spieler wählen, dazu Handys verbinden oder online spielen.
+2. **Was fahrt ihr?** Rennen, Alpen-Cup oder Zeitfahren und die Stärke der Computergegner.
+3. **Kart und Steuerung:** Jeder Spieler wählt sein Kart und sieht, womit er lenkt.
+4. **Strecke und Wetter**, dann auf den Startknopf.
+
 ## Modi
 
-- **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen.
+- **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen. Das Spiel merkt sich, wie viele zuletzt gefahren sind.
 - **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung.
 - **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Pass wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
 
@@ -33,7 +42,7 @@ Items: Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hint
 
 ## Online spielen
 
-1. Im Menü auf **Online spielen** und **Raum eröffnen** klicken, dann den Link oder den Code verschicken.
+1. Im Menü unter **Wer fährt?** auf **Online spielen** und **Raum eröffnen** klicken, dann den Link oder den Code verschicken.
 2. Wer den Link öffnet, ist im Raum. Bis zu vier Spieler, freie Karts fährt der Computer.
 3. Der Gastgeber wählt Strecke, Modus und Stärke und startet. Das geht für einzelne Rennen und für den Alpen-Cup.
 
@@ -69,7 +78,7 @@ Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. Es besteht aus f�
 
 <img src="bilder/handy.jpg" alt="Steuerung auf dem Handy mit Lenkrad, Hupe, Turbo, Bremse und Drift" width="480">
 
-1. Im Menü auf **Handy als Controller** klicken und den QR-Code mit dem Handy scannen. Bis zu vier Handys gehen gleichzeitig.
+1. Im Menü unter **Wer fährt?** auf **Handy als Controller** klicken und den QR-Code mit dem Handy scannen. Bis zu vier Handys gehen gleichzeitig, die Anzahl Spieler wächst von selbst mit.
 2. Kart wählen und losfahren, zu mehreren oder mit **Allein gegen den Computer**. Allein fährt das Handy, das startet. Strecke, Start und Pause lassen sich auch vom Handy aus bedienen.
 3. Gelenkt wird mit dem Daumen oder durch Neigen, Gas gibt das Handy automatisch oder per Taste.
 
@@ -96,15 +105,16 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 
 | | |
 |---|---|
-| **Zu viert am Oberalp** ![Vier Karts im Splitscreen](bilder/vier.jpg) | **Splitscreen auf dem Urnerboden** ![Splitscreen](bilder/splitscreen.jpg) |
-| **Gotthard: Kopfsteinpflaster in der Tremola** ![Gotthard](bilder/gotthard.jpg) | **Klausen: mit Schild unterwegs** ![Klausen](bilder/klausen.jpg) |
-| **Susten: Rampe zur Passhöhe** ![Susten](bilder/susten.jpg) | **Oberalp: Leuchtturm** ![Oberalp](bilder/oberalp.jpg) |
-| **Furka: hoch über dem Tal** ![Furka](bilder/furka.jpg) | **Siegerehrung im Alpen-Cup** ![Siegerehrung](bilder/cup.jpg) |
-| **Gegenverkehr am Susten** ![Gegenverkehr](bilder/gegenverkehr.jpg) | **Polizei im Einsatz** ![Polizei](bilder/polizei.jpg) |
-| **Windräder auf dem Gotthardpass** ![Windpark](bilder/windpark.jpg) | **Grimsel: Stausee mit Staumauer** ![Grimsel](bilder/grimsel.jpg) |
-| **Alpabzug** ![Alpabzug](bilder/alpabzug.jpg) | **Regen in Göschenen** ![Regen](bilder/regen.jpg) |
-| **Nachtfahrt am Susten** ![Nacht](bilder/nacht.jpg) | |
-| **Nebel für alle vor dir** ![Nebel](bilder/nebel.jpg) | **Zeitfahren mit Geist** ![Geist](bilder/geist.jpg) |
+| **Gotthard: Teufelsbrücke** ![Karts auf der Teufelsbrücke](bilder/teufelsbruecke.jpg) | **Gotthard: Kopfsteinpflaster in der Tremola** ![Kart auf dem Pflaster der Tremola](bilder/gotthard.jpg) |
+| **Klausen: am Postauto vorbei** ![Karts hinter einem Postauto](bilder/klausen.jpg) | **Susten: unter dem Steingletscher** ![Kart vor dem Gletscher am Susten](bilder/susten.jpg) |
+| **Furka: Hotel und Rhonegletscher** ![Kart vor dem Hotel an der Furka](bilder/furka.jpg) | **Oberalp: Leuchtturm** ![Karts vor dem Leuchtturm am Oberalp](bilder/oberalp.jpg) |
+| **Grimsel: Stausee mit Staumauer** ![Kart am Grimselsee](bilder/grimsel.jpg) | **Windräder auf dem Gotthardpass** ![Windpark am Gotthard](bilder/windpark.jpg) |
+| **Regen in der Schöllenen** ![Karts auf nasser Strasse](bilder/regen.jpg) | **Nebel am Klausen** ![Karts im Nebel](bilder/nebel.jpg) |
+| **Nachtfahrt am Susten** ![Karts und Verkehr mit Licht in der Nacht](bilder/nacht.jpg) | **Gewitter an der Grimsel** ![Karts und Polizei im Gewitter](bilder/gewitter.jpg) |
+| **Alpabzug am Susten** ![Geschmückte Kühe ziehen durch die Kehre](bilder/alpabzug.jpg) | **Vom Steinschlag getroffen** ![Kart dreht sich nach einem Steinschlag](bilder/steinschlag.jpg) |
+| **Gegenverkehr an der Furka** ![Auto mit Wohnwagen kommt entgegen](bilder/gegenverkehr.jpg) | **Polizei im Einsatz** ![Polizeiauto neben einem Kart](bilder/polizei.jpg) |
+| **Splitscreen am Klausen** ![Zwei Spieler im Splitscreen](bilder/splitscreen.jpg) | **Zu viert am Oberalp** ![Vier Spieler im Splitscreen](bilder/vier.jpg) |
+| **Zeitfahren mit Geist** ![Durchsichtiger Geist neben dem Kart](bilder/geist.jpg) | **Siegerehrung im Alpen-Cup** ![Podest mit vier Karts](bilder/cup.jpg) |
 
 ## Steuerung
 
