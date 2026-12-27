@@ -45,6 +45,14 @@ In beide Richtungen sind Autos, Wohnwagengespanne, Postautos, Velos und Töffs u
 
 Wer im Weg steht, lässt sich wegschubsen. Dabei zählt das Gewicht: Velos und Töffs fliegen weit, Autos rutschen zur Seite, Gespanne geben wenig nach und ein Postauto bewegt sich kaum, bremst dafür das eigene Kart stark. Je mehr Tempo, desto stärker der Schubs, mit Turbo oder Schild noch mehr. Danach kehren die Fahrzeuge auf ihre Spur zurück. Nur wer frontal und schnell in ein entgegenkommendes Postauto oder Gespann fährt, dreht sich selbst. Auch die anderen Karts kann man von der Linie drängen.
 
+## Musik
+
+Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. Es besteht aus fünf Spuren, die gleichzeitig laufen:
+
+- Bass und leichte Perkussion sind immer da. Schlagzeug, Gitarren und Melodie kommen dazu, je schneller du fährst.
+- Bei Turbo und im Zweikampf setzen Streicher, Bläser und Pauken ein.
+- Kurz vor dem Ziel wird das Stück schneller und einen Halbton höher. Wer gewinnt, hört das Alphorn-Finale.
+
 ## Handy als Controller
 
 <img src="bilder/handy.jpg" alt="Steuerung auf dem Handy mit Lenkrad, Hupe, Turbo, Bremse und Drift" width="480">
@@ -101,7 +109,7 @@ Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
 ## Aufbau
 
-Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr und Umgebung liegen in `sounds`, die Texturen für Asphalt, Pflaster, Wiese, Fels und Kies in `texturen`. Musik und übrige Geräusche werden im Browser berechnet. Der Ordner `bilder` ist nur für dieses README.
+Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr und Umgebung liegen in `sounds`, die Texturen für Asphalt, Pflaster, Wiese, Fels und Kies in `texturen`. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Die übrigen Geräusche berechnet der Browser. Der Ordner `bilder` ist nur für dieses README.
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
@@ -110,7 +118,8 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `HANDY`: Adresse der Handy-Steuerung und Vermittlungsserver
 - `STOFF`: Materialien
 - `AUFNAHME` und `MOTORTON`: Tondateien, Schlaufenlänge und Drehzahl der Motoraufnahmen
-- `TEILE` und `ABLAUF`: Musik
+- `MUSIK` und `musikMischung`: Musikstücke und wann welche Spur zu hören ist
+- `TEILE` und `ABLAUF`: berechnete Ersatzmusik, falls die Dateien fehlen
 - `NAME`: Name des Spiels im Menü
 
 Die Grafik hat vier Stufen (sparsam, mittel, hoch, ultra) und schaltet von selbst herunter, wenn das Gerät nicht nachkommt.
@@ -133,6 +142,15 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 | `kuh1` | [ambience-Blaafarveverket](https://freesound.org/people/ra_gun/sounds/81269/) von ra_gun |
 | `kuh2` | [Cow mooing in south of France](https://freesound.org/people/felix.blume/sounds/163727/) von felix.blume |
 | `hupe` | [car-horn](https://freesound.org/people/krissyeliot/sounds/125520/) von krissyeliot |
+| `blech1`, `blech2` | [Metal Impact Sounds](https://opengameart.org/content/metal-impact-sounds) von BMacZero, [Crash Collision](https://opengameart.org/content/crash-collision) und [Metal clang, explosions, zing](https://opengameart.org/content/metal-clang-explosions-zing) von qubodup |
+| `schramm` | [Scrapes](https://opengameart.org/content/scrapes) von AntumDeluge |
+| `regen` | [AMB Rain Loop 1](https://opengameart.org/content/amb-rain-loop-1) von Kresiek The Furry |
+| `donner1`, `donner2` | [Lightening](https://freesound.org/people/chrscrwfrd18/sounds/156999/) und [Thunder](https://freesound.org/people/chrscrwfrd18/sounds/156993/) von chrscrwfrd18 |
+| `stein`, `rumpeln` | [Breaking Rock](https://opengameart.org/content/breaking-rock) von themightyglider, [Stone Door](https://opengameart.org/content/stone-door) von bonebrah |
+| Musik: Bläser, Streicher, Klarinette, Pauken | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) von Versilian Studios |
+| Musik: Schlagzeug | [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) von Versilian Studios und Karoryfer Samples |
+| Musik: Gitarren, Bass | [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), [Black And Blue Basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses) von Karoryfer Samples |
+| Musik: Zither | [Hungarian Zither](https://github.com/sfzinstruments/hungarian_zither) |
 | `asphalt`, `fels`, `kies`, `pflaster` | [Poly Haven](https://polyhaven.com): Tarred Gravel, Rock Boulder Dry, Gray Rocks, Cobblestone Square |
 | `wiese` | [ambientCG](https://ambientcg.com): Grass004 |
 
