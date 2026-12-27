@@ -19,12 +19,12 @@ button.zwei{background:#fff;color:var(--ink)}
 button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.tafel{opacity:.999;position:fixed;left:0;top:0;bottom:0;width:min(440px,100%);background:var(--gelb);padding:28px;display:flex;flex-direction:column;gap:16px;overflow:auto;touch-action:pan-y;z-index:5}
+.tafel{opacity:.999;position:fixed;left:0;top:0;bottom:0;width:min(440px,100%);background:var(--gelb);--innen:28px;padding:var(--innen);scroll-padding-bottom:96px;display:flex;flex-direction:column;gap:16px;overflow:auto;touch-action:pan-y;z-index:5}
 .tafel h1{font-size:clamp(44px,9vw,64px)}
 #logo svg{display:block;width:100%;max-width:390px;margin:0 auto}
 @media(max-width:600px){#logo svg{max-width:270px}}
 .tafel p{margin:0}
-.knoepfe{display:grid;gap:10px}
+.knoepfe{display:grid;gap:22px}
 .wahl{display:flex;flex-wrap:wrap;gap:8px}
 .wahl button{flex:1 1 28%;min-height:46px}
 .reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -35,7 +35,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 .tasten th,.tasten td{text-align:left;padding:5px 6px 5px 0;border-bottom:2px solid #17150f22}
 .tasten th{font-weight:800}
 .hinweis{background:#fff;border-radius:12px;padding:10px 14px;font-size:15px}
-@media(max-width:600px){.tafel{top:auto;height:78%;padding:20px;gap:12px}}
+@media(max-width:600px){.tafel{top:auto;height:78%;--innen:20px;gap:12px}}
 .hud{position:fixed;pointer-events:none;color:#fff;text-shadow:0 2px 0 #0009,0 0 6px #0006;z-index:2;overflow:hidden}
 .hud .platz{position:absolute;left:16px;bottom:10px;font-size:clamp(48px,8vw,84px)}
 .hud.r .platz{left:auto;right:16px}
@@ -67,9 +67,9 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #rang b{flex:1}#rang span{text-align:right;font-variant-numeric:tabular-nums}
 .klein{font-size:15px}.wahl.drei button{flex-basis:28%;font-size:16px}.wahl.paar button{flex-basis:44%;display:flex;gap:9px;align-items:center;justify-content:center;font-size:16px}
 #fahrer i{flex:none;width:17px;height:17px;border-radius:50%;border:3px solid var(--ink);background:var(--f)}#fahrer small{font:800 13px/1 Nunito,sans-serif;opacity:.8}
-#wertezeile{display:flex;gap:12px;align-items:center}#fuer{font-size:15px;min-height:46px;padding:10px 12px}
-#werte{flex:1;margin:0;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px 8px;align-items:center;font-size:14px}#werte dd{margin:0;height:9px;border-radius:5px;background:linear-gradient(var(--ink),var(--ink)) 0/calc(var(--n)*20%) 100% no-repeat #0002}
-.reihe.start{grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;bottom:0;z-index:2;background:var(--gelb);padding:8px 0 12px;margin-bottom:-6px}
+#werte{margin:0;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px 8px;align-items:center;font-size:14px}#werte dd{margin:0;height:9px;border-radius:5px;background:linear-gradient(var(--ink),var(--ink)) 0/calc(var(--n)*20%) 100% no-repeat #0002}
+#start{position:sticky;bottom:calc(var(--innen)*-1);z-index:2;background:var(--rot);font-size:21px;min-height:58px;box-shadow:0 0 0 10px var(--gelb)}
+.teil{display:grid;gap:10px;min-width:0}.teil h2{font-size:22px}.wahl.vierer button{flex:1 1 20%;font-size:15px;padding:10px 4px}.teil .paarweise button{font-size:15px;min-height:46px;padding:10px 6px}
 .hud .nebel{position:absolute;inset:0;background:radial-gradient(#c9d3dc55,#c9d3dcdd);opacity:0;z-index:-1}
 #handy{background:#fff;border-radius:12px;padding:14px;display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start;font-size:15px}
 #qr svg{display:block;width:132px;height:132px}
@@ -79,7 +79,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #raumfrei{display:grid;gap:10px}#beitritt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.paarweise{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #raumcode{min-width:0;font:800 20px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding:10px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}#raumcode:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #online b.gross{font-size:26px;letter-spacing:.08em}
-.netz #fuer,.netz [data-v=zeit],.netz #zwei,.netz #drei,.netz #vier,.gast .strecken,.gast #modi,.gast #modustext,.gast #staerken,.gast #wetter,.gast .start,.gast #weiter.nurchef{display:none!important}
+.netz #anzahl,.netz #spieler,.netz [data-v=zeit],.gast .strecken,.gast .teil.nurchef,.gast #wetter,.gast #start,.gast #weiter.nurchef{display:none!important}
 #handy b.gross{font-size:30px;letter-spacing:.08em}
 #handy ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
 #handy li::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px}
@@ -101,27 +101,37 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
   <p id="text"></p>
   <ol id="rang" hidden></ol>
   <button id="weiter" hidden>Weiterfahren</button>
-  <p class="hinweis" id="pads">Grafik wird geladen …</p>
   <div class="knoepfe">
-    <div class="wahl strecken" role="group" aria-label="Strecke"><button id="s-gotthard" class="zwei">Gotthard</button><button id="s-klausen" class="zwei">Klausen</button><button id="s-susten" class="zwei">Susten</button><button id="s-furka" class="zwei">Furka</button><button id="s-oberalp" class="zwei">Oberalp</button><button id="s-grimsel" class="zwei">Grimsel</button></div>
-    <div class="wahl drei" id="modi" role="group" aria-label="Modus"><button class="zwei" data-v="rennen">Rennen</button><button class="zwei" data-v="cup">Alpen-Cup</button><button class="zwei" data-v="zeit">Zeitfahren</button></div>
-    <p id="modustext" class="klein"></p>
-    <div class="wahl paar" id="fahrer" role="group" aria-label="Kart"></div>
-    <div id="wertezeile"><button id="fuer" class="zwei">Spieler 1</button><dl id="werte"></dl></div>
-    <div class="wahl drei" id="staerken" role="group" aria-label="Stärke des Computers"><button class="zwei" data-v="leicht">Leicht</button><button class="zwei" data-v="mittel">Mittel</button><button class="zwei" data-v="schwer">Schwer</button></div>
-    <div class="wahl drei" id="wetter" role="group" aria-label="Wetter"><button class="zwei" data-v="schoen">Schön</button><button class="zwei" data-v="regen">Regen</button><button class="zwei" data-v="nebel">Nebel</button><button class="zwei" data-v="nacht">Nacht</button><button class="zwei" data-v="gewitter">Gewitter</button><button class="zwei" data-v="zufall">Zufall</button></div>
-    <div class="reihe start"><button id="solo">1 Spieler</button><button id="zwei">2 Spieler</button><button id="drei">3 Spieler</button><button id="vier">4 Spieler</button></div>
-    <button id="handyan" class="zwei" aria-expanded="false" aria-controls="handy">Handy als Controller</button>
-    <button id="onlinean" class="zwei" aria-expanded="false" aria-controls="online">Online spielen</button>
-    <div id="online" hidden>
-      <p id="onlinetext" role="status">Bis zu vier Spieler, jeder am eigenen Bildschirm. Einer eröffnet den Raum und schickt den anderen den Link.</p>
-      <ul id="onlinewer"></ul>
-      <div id="raumfrei"><button id="raumauf">Raum eröffnen</button><form id="beitritt"><input id="raumcode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code des Raums"><button>Beitreten</button></form></div>
-      <div id="raumda" class="paarweise" hidden><button id="raumlink">Link kopieren</button><button id="raumweg" class="rand">Raum verlassen</button></div>
-    </div>
-    <div id="handy" hidden><div id="qr"></div><div><span id="handytext" role="status"></span><ul id="handys"></ul></div></div>
-    <div class="reihe"><button id="ton" class="zwei">Ton: ein</button><button id="musik" class="zwei">Musik: ein</button><button id="grafik" class="zwei">Grafik: hoch</button></div>
+    <section class="teil" aria-labelledby="t-wer"><h2 id="t-wer">Wer fährt?</h2>
+      <div class="wahl vierer" id="anzahl" role="group" aria-label="Anzahl Spieler"><button class="zwei" data-v="1">1 Spieler</button><button class="zwei" data-v="2">2 Spieler</button><button class="zwei" data-v="3">3 Spieler</button><button class="zwei" data-v="4">4 Spieler</button></div>
+      <div class="paarweise"><button id="handyan" class="zwei" aria-expanded="false" aria-controls="handy">Handy als Controller</button><button id="onlinean" class="zwei" aria-expanded="false" aria-controls="online">Online spielen</button></div>
+      <div id="handy" hidden><div id="qr"></div><div><span id="handytext" role="status"></span><ul id="handys"></ul></div></div>
+      <div id="online" hidden>
+        <p id="onlinetext" role="status">Bis zu vier Spieler, jeder am eigenen Bildschirm. Einer eröffnet den Raum und schickt den anderen den Link.</p>
+        <ul id="onlinewer"></ul>
+        <div id="raumfrei"><button id="raumauf">Raum eröffnen</button><form id="beitritt"><input id="raumcode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code des Raums"><button>Beitreten</button></form></div>
+        <div id="raumda" class="paarweise" hidden><button id="raumlink">Link kopieren</button><button id="raumweg" class="rand">Raum verlassen</button></div>
+      </div>
+    </section>
+    <section class="teil nurchef" aria-labelledby="t-modus"><h2 id="t-modus">Was fahrt ihr?</h2>
+      <div class="wahl drei" id="modi" role="group" aria-label="Modus"><button class="zwei" data-v="rennen">Rennen</button><button class="zwei" data-v="cup">Alpen-Cup</button><button class="zwei" data-v="zeit">Zeitfahren</button></div>
+      <p id="modustext" class="klein"></p>
+      <div class="wahl drei" id="staerken" role="group" aria-label="Stärke des Computers"><button class="zwei" data-v="leicht">Leicht</button><button class="zwei" data-v="mittel">Mittel</button><button class="zwei" data-v="schwer">Schwer</button></div>
+    </section>
+    <section class="teil" aria-labelledby="t-kart"><h2 id="t-kart">Kart und Steuerung</h2>
+      <div class="wahl vierer" id="spieler" role="group" aria-label="Einstellungen für"></div>
+      <div class="wahl paar" id="fahrer" role="group" aria-label="Kart"></div>
+      <dl id="werte"></dl>
+      <p class="hinweis" id="pads">Grafik wird geladen …</p>
+    </section>
+    <section class="teil" aria-labelledby="t-strecke"><h2 id="t-strecke">Strecke und Wetter</h2>
+      <div class="wahl strecken" role="group" aria-label="Strecke"><button id="s-gotthard" class="zwei">Gotthard</button><button id="s-klausen" class="zwei">Klausen</button><button id="s-susten" class="zwei">Susten</button><button id="s-furka" class="zwei">Furka</button><button id="s-oberalp" class="zwei">Oberalp</button><button id="s-grimsel" class="zwei">Grimsel</button></div>
+      <p id="streckentext" class="klein"></p>
+      <div class="wahl drei" id="wetter" role="group" aria-label="Wetter"><button class="zwei" data-v="schoen">Schön</button><button class="zwei" data-v="regen">Regen</button><button class="zwei" data-v="nebel">Nebel</button><button class="zwei" data-v="nacht">Nacht</button><button class="zwei" data-v="gewitter">Gewitter</button><button class="zwei" data-v="zufall">Zufall</button></div>
+    </section>
+    <button id="start">Rennen starten</button>
   </div>
+  <div class="reihe"><button id="ton" class="zwei">Ton: ein</button><button id="musik" class="zwei">Musik: ein</button><button id="grafik" class="zwei">Grafik: hoch</button></div>
   <table class="tasten">
     <tr><th></th><th>Spieler 1</th><th>Spieler 2</th><th>Controller</th></tr>
     <tr><td>Gas</td><td>W</td><td>↑</td><td>RT/R2, A/✕</td></tr>
@@ -982,7 +992,7 @@ const SPUR=900,spurG=new T.BufferGeometry();spurG.setAttribute('position',new T.
 function spur(a,b,br){const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.02||l>3)return;const nx=-dz/l*br,nz=dx/l*br,p=spurG.attributes.position,o=spurI*6,h=.035;[[a.x+nx,a.y,a.z+nz],[a.x-nx,a.y,a.z-nz],[b.x+nx,b.y,b.z+nz],[a.x-nx,a.y,a.z-nz],[b.x-nx,b.y,b.z-nz],[b.x+nx,b.y,b.z+nz]].forEach((v,i)=>p.setXYZ(o+i,v[0],v[1]+h,v[2]));p.needsUpdate=true;spurI=(spurI+1)%SPUR}
 const ALLE=FAHRER.map((f,nr)=>({nr,f,m:bauKart(f,nr),cam:new T.PerspectiveCamera(64,1,.35,2600)}));let karts; // karts: wer gerade mitfährt. k.nr = Fahrer, k.pl = Platz des Spielers (0 bis 3)
 const lies=(k,std)=>{try{return localStorage.getItem(k)??std}catch(e){return std}},merke=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
-let wahl=[0,1,2,3],fuer=0,art=lies('art','rennen'),staerke=lies('staerke','mittel'),cup=null,feier=null; // wahl[Spieler] = Fahrer
+let wahl=[0,1,2,3],fuer=0,anzahl=clamp(+lies('spieler','1')|0,1,4),art=lies('art','rennen'),staerke=lies('staerke','mittel'),cup=null,feier=null;if(art==='zeit')anzahl=1; // wahl[Spieler] = Fahrer
 {const w=lies('wahl','');if(/^[0-3]{4}$/.test(w)&&new Set(w).size===4)wahl=[...w].map(Number);if(!['rennen','cup','zeit'].includes(art))art='rennen';if(!Object.hasOwn(KI,staerke))staerke='mittel'}
 function besetze(n,liste){karts=(liste||wahl.slice(0,n)).map(i=>ALLE[i]);ALLE.forEach(k=>{k.pl=karts.indexOf(k);k.m.g.visible=k.pl>=0})}besetze(2);
 const platz=k=>k.fertig?1+karts.filter(o=>o!==k&&o.fertig&&(o.fertig<k.fertig||o.fertig===k.fertig&&o.nr<k.nr)).length:1+karts.filter(o=>o!==k&&(o.fertig||o.prog>k.prog||o.prog===k.prog&&o.pl<k.pl)).length;
@@ -1135,7 +1145,7 @@ function handyDa(c){
     let nr=handy.findIndex(h=>h&&id&&h.id===id);if(nr<0)nr=handy.indexOf(null);
     if(nr<0){c.send({t:'voll'});setTimeout(()=>c.close(),500);return}
     const alt=handy[nr],h=handy[nr]={c,id,nr:0,e:[0,0,0,0,0,0],item:false,leer:0,neu:true,stand:'',ruhe:0};alt?.c.close();
-    handyKart(h);c.on('data',m=>{if(handy.includes(h))handyDaten(h,m)});c.on('close',()=>handyWeg(h));
+    if(!netz&&!cup&&modus!=='rennen'&&art!=='zeit'){const n=handy.filter(Boolean).length;if(n>anzahl)setzeAnzahl(n)}handyKart(h);c.on('data',m=>{if(handy.includes(h))handyDaten(h,m)});c.on('close',()=>handyWeg(h));
   });
 }
 function handyKart(h){const f=FAHRER[wahl[handy.indexOf(h)]];h.stand='';if(h.c.open)h.c.send({t:'da',name:f.name,farbe:f.farbe,karts:FAHRER.map(f=>[f.name,f.farbe]),strecken:Object.keys(STRECKEN).map(n=>[n,$('s-'+n).textContent])});handyZeigen()}
@@ -1178,7 +1188,8 @@ document.querySelectorAll('#touch button').forEach(b=>{const s=v=>e=>{e.preventD
 let padFehler=false;
 function pads(){try{return[...navigator.getGamepads()].filter(p=>p&&p.connected&&p.buttons.length>5)}catch(e){padFehler=true;return[]}}
 // Handys sitzen fest auf ihrem Kart. Controller übernehmen die freien, zuerst Kart 3 und 4, weil dort keine Tastatur ist.
-function padFuer(k,ps){if(solo)return ps[k.pl];if(handy[k.pl])return null;const frei=karts.filter(o=>!handy[o.pl]).map(o=>o.pl),dran=[...frei.filter(n=>n>1),...frei.filter(n=>n<2)].slice(0,ps.length).sort();return ps[dran.indexOf(k.pl)]}
+function padFuer(k,ps){return ps[solo?k.pl:padNr(k.pl,karts.map(o=>o.pl),ps)]}
+function padNr(pl,alle,ps){if(handy[pl])return -1;const frei=alle.filter(n=>!handy[n]),dran=[...frei.filter(n=>n>1),...frei.filter(n=>n<2)].slice(0,ps.length).sort();return dran.indexOf(pl)}
 const KEINE={d:[],i:[]};
 function eingabe(k,ps){
   const t=TAB[k.pl]||KEINE,h=c=>T_.has(c),e={gas:+h(t.g),br:+h(t.b),l:(+h(t.l))-(+h(t.r)),d:t.d.some(h),i:t.i.some(h),h:h(t.h)};
@@ -1598,7 +1609,7 @@ function los(n,h,N){ // N: Startmeldung im Online-Rennen
 }
 function titel(t){$('titel').textContent=t;$('titel').hidden=t===NAME;$('logo').hidden=t!==NAME} // im Startmenü das Logo, sonst Text
 function menue(ueber,text,weiter,liste){titel(ueber);$('text').textContent=text;$('text').hidden=!text;$('weiter').hidden=!weiter;$('weiter').textContent=weiter||'';
-  $('rang').hidden=!liste;if(liste)$('rang').replaceChildren(...liste.map(([n,t])=>{const l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=t;l.append(b,s);return l}));zeigeWahl();$('menu').hidden=false;$('count').textContent='';(weiter?$('weiter'):$('solo')).focus();$('menu').scrollTop=0}
+  $('rang').hidden=!liste;if(liste)$('rang').replaceChildren(...liste.map(([n,t])=>{const l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=t;l.append(b,s);return l}));zeigeWahl();$('menu').hidden=false;$('count').textContent='';(weiter?$('weiter'):$('start')).focus();$('menu').scrollTop=0}
 function pause(){if(modus!=='rennen')return;if(netz){if(!$('menu').hidden)return weiter();return menue('Menü','Das Rennen läuft weiter, online gibt es keine Pause.','Weiterfahren')}if(angehalten)return weiter();angehalten=true;schritt(0);menue('Pause','Kurz durchatmen, das Rennen wartet.','Weiterfahren')}
 function weiter(){angehalten=false;$('menu').hidden=true;document.activeElement?.blur()}
 const wo=()=>Object.keys(STRECKEN).find(n=>STRECKEN[n]===ST),ort=n=>$('s-'+n).textContent;
@@ -1615,7 +1626,7 @@ function ergebnis(){
 }
 function zeigeErgebnis(ti,tx,w,li,st){menue(ti,tx,w,li);if(netz?.chef){netz.phase='menu';onlineText(`Raum ${netz.code} ist offen. `+(w?'Weiter zur nächsten Etappe?':'Noch ein Rennen?'));netzAlle({t:'erg',ti,tx,w:w||'',li:li||null,f:st?st.map(k=>k.nr):null})}}
 /* ===== Alpen-Cup ===== */
-function starte(n,h){if(netz)return netzStarte();if(art==='zeit')n=1;cup=null;if(art==='cup'){cup={n,et:0,p:{},folge:Object.keys(STRECKEN)};stelleStrecke(cup.folge[0])}los(n,h)}
+function starte(n,h){if(netz)return netzStarte();if(art==='zeit')n=1;anzahl=n;merke('spieler',n);cup=null;if(art==='cup'){cup={n,et:0,p:{},folge:Object.keys(STRECKEN)};stelleStrecke(cup.folge[0])}los(n,h)}
 function weiterKlick(){if(angehalten||netz&&modus==='rennen')weiter();else if(netz&&cup)netzLade(cup.folge[cup.et]);else if(cup){stelleStrecke(cup.folge[cup.et]);los(cup.n)}}
 const KONF=260,konf=new T.InstancedMesh(new T.PlaneGeometry(.16,.1),new T.MeshBasicMaterial({side:T.DoubleSide}),KONF);konf.frustumCulled=false;konf.visible=false;scene.add(konf);
 {const c=new T.Color();for(let i=0;i<KONF;i++)konf.setColorAt(i,c.set(['#ffd21f','#d8232a','#1f7fd1','#2fa84f','#ffffff'][i%5]))}
@@ -1662,12 +1673,23 @@ function zeitErgebnis(k){
 function zeigeWahl(){
   for(const[id,w]of[['modi',art],['staerken',staerke],['wetter',wetter]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===w);
   $('menu').classList.toggle('netz',!!netz);$('menu').classList.toggle('gast',!!netz&&!netz.chef);
-  [...$('fahrer').children].forEach((b,d)=>{if(netz){const p=netz.wer.indexOf(d);b.setAttribute('aria-pressed',d===netz.nr);b.lastChild.textContent=d===netz.nr?'Du':p>=0?`Sp. ${p+1}`:'';return}const pl=wahl.indexOf(d);b.setAttribute('aria-pressed',pl===fuer);b.lastChild.textContent=art==='zeit'&&pl!==0?'':`Sp. ${pl+1}`});
-  $('fuer').textContent=`Spieler ${fuer+1} wählt`;$('fuer').hidden=art==='zeit';const z=FAHRER[netz?netz.nr:wahl[fuer]].w.z;$('werte').innerHTML=['Tempo','Antritt','Lenkung','Gelände'].map((n,i)=>`<dt>${n}</dt><dd style="--n:${z[i]}" aria-label="${z[i]} von 5"></dd>`).join('');
-  const zf1=art==='zeit',g=zf1&&ST?ladeGeist(wo()):null;for(const n of['zwei','drei','vier'])$(n).hidden=zf1;$('solo').textContent=netz?'Online-Rennen starten':zf1?'Zeitfahren starten':'1 Spieler';$('solo').style.gridColumn=zf1||netz?'1/-1':'';$('staerken').hidden=$('wetter').hidden=zf1;
-  $('modustext').textContent=zf1?(g?`Bestzeit ${zf(g.z)} mit ${FAHRER[g.nr].name}. Dein Geist fährt mit.`:'Allein gegen die Uhr. Deine beste Fahrt kommt beim nächsten Mal als Geist mit.'):art==='cup'?'Alle sechs Pässe nacheinander, mit 10, 7, 5 und 3 Punkten.':netz?'Freie Karts fährt der Computer.':'Allein fährst du gegen drei Computergegner.';
+  [...$('fahrer').children].forEach((b,d)=>{if(netz){const p=netz.wer.indexOf(d);b.setAttribute('aria-pressed',d===netz.nr);b.lastChild.textContent=d===netz.nr?'Du':p>=0?`Sp. ${p+1}`:'';return}const pl=wahl.indexOf(d);b.setAttribute('aria-pressed',pl===fuer);b.lastChild.textContent=pl<anzahl?anzahl>1?`Sp. ${pl+1}`:'Du':''});
+  for(const b of $('anzahl').children)b.setAttribute('aria-pressed',+b.dataset.v===anzahl);[...$('spieler').children].forEach((b,i)=>{b.hidden=i>=anzahl;b.setAttribute('aria-pressed',i===fuer)});$('spieler').hidden=anzahl<2;const z=FAHRER[netz?netz.nr:wahl[fuer]].w.z;$('werte').innerHTML=['Tempo','Antritt','Lenkung','Gelände'].map((n,i)=>`<dt>${n}</dt><dd style="--n:${z[i]}" aria-label="${z[i]} von 5"></dd>`).join('');
+  const zf1=art==='zeit',g=zf1&&ST?ladeGeist(wo()):null;$('modi').lastElementChild.hidden=anzahl>1;$('start').textContent=angehalten?'Neu starten':art==='cup'?'Alpen-Cup starten':zf1?'Zeitfahren starten':netz?'Online-Rennen starten':'Rennen starten';$('wetter').hidden=zf1;$('staerken').hidden=zf1||anzahl===2&&!netz;
+  $('t-modus').textContent=anzahl>1||netz?'Was fahrt ihr?':'Was fährst du?';$('t-strecke').textContent=zf1||netz&&!netz.chef?'Strecke':'Strecke und Wetter';
+  $('modustext').textContent=zf1?(g?`Bestzeit ${zf(g.z)} mit ${FAHRER[g.nr].name}. Dein Geist fährt mit.`:'Allein gegen die Uhr. Deine beste Fahrt kommt beim nächsten Mal als Geist mit.'):art==='cup'?'Alle sechs Pässe nacheinander, mit 10, 7, 5 und 3 Punkten.':netz?'Freie Karts fährt der Computer.':anzahl===1?'Du fährst gegen drei Computergegner.':anzahl===2?'Zu zweit im Splitscreen, ohne Computergegner.':`Zu ${anzahl===3?'dritt':'viert'} im Splitscreen.`;zeigeSteuerung();
 }
-function setzeArt(v){if(netz&&(!netz.chef||v==='zeit'||modus==='rennen'))return;art=v;cup=null;fuer=0;merke('art',v);if(!angehalten)$('weiter').hidden=true;zeigeWahl();netzLobby()}
+function setzeArt(v){if(netz&&(!netz.chef||v==='zeit'||modus==='rennen'))return;art=v;if(v==='zeit')anzahl=1;cup=null;fuer=0;merke('art',v);if(!angehalten)$('weiter').hidden=true;zeigeWahl();netzLobby()}
+function setzeAnzahl(n){if(netz)return;anzahl=n;fuer=Math.min(fuer,n-1);merke('spieler',n);if(n>1&&art==='zeit')return setzeArt('rennen');cup=null;if(!angehalten)$('weiter').hidden=true;zeigeWahl()}
+function steuerung(pl,ps){ // Womit lenkt dieser Spieler? Gleiche Verteilung wie im Rennen
+  if(netz)pl=0;const wer=anzahl>1&&!netz?`Spieler ${pl+1} fährt`:'Du fährst',einer=anzahl===1||netz;
+  if(einer?handy.some(Boolean):handy[pl])return wer+' mit dem Handy.';
+  if(einer?ps[0]:ps[padNr(pl,[...Array(anzahl).keys()],ps)])return wer+' mit dem Controller.'+(pl<2?' Die Tastatur geht auch.':'');
+  if(pl>1)return`Spieler ${pl+1} braucht ein Handy oder einen Controller. Sonst fährt der Computer.`;
+  if(einer&&matchMedia('(pointer:coarse)').matches)return'Du fährst mit den Tasten auf dem Bildschirm.';
+  return wer+(einer?' mit der Tastatur: W A S D oder Pfeiltasten.':pl?' mit den Pfeiltasten.':' mit W A S D.')+' Handy oder Controller gehen auch.'}
+function zeigeSteuerung(ps=pads()){let zu=padFehler;try{zu=zu||(document.featurePolicy&&!document.featurePolicy.allowsFeature('gamepad'))}catch(e){}
+  setz($('pads'),steuerung(fuer,ps)+(zu&&!handy.some(Boolean)?' Controller sind in dieser Ansicht gesperrt, öffne dafür das Spiel direkt im Browser.':''))}
 function setzeStaerke(v){if(netz&&!netz.chef)return;staerke=v;merke('staerke',v);zeigeWahl()}
 $('fahrer').replaceChildren(...FAHRER.map((f,d)=>{const b=document.createElement('button');b.className='zwei';b.style.setProperty('--f',f.farbe);b.append(document.createElement('i'),f.name,document.createElement('small'));b.onclick=()=>{if(netz)return netzKart(d);if(abgebrochen())waehleKart(fuer,d)};return b}));
 // Wer in der Pause etwas umstellt, beendet das laufende Rennen
@@ -1676,17 +1698,18 @@ for(const b of $('modi').children)b.onclick=()=>{abgebrochen();setzeArt(b.datase
 function setzeWetterwahl(v){if(netz&&!netz.chef)return;wetter=v;merke('wetter',v);if(modus!=='rennen'&&v!=='zufall')setzeWetter(v);zeigeWahl()}
 for(const b of $('wetter').children)b.onclick=()=>setzeWetterwahl(b.dataset.v);
 for(const b of $('staerken').children)b.onclick=()=>setzeStaerke(b.dataset.v);
-$('fuer').onclick=()=>{fuer=(fuer+1)%4;zeigeWahl()};
+for(const b of $('anzahl').children)b.onclick=()=>{abgebrochen();setzeAnzahl(+b.dataset.v)};
+$('spieler').replaceChildren(...[0,1,2,3].map(i=>{const b=document.createElement('button');b.className='zwei';b.textContent='Spieler '+(i+1);b.onclick=()=>{fuer=i;zeigeWahl()};return b}));
 function waehle(id){if(netz&&(!netz.chef||modus==='rennen'||netz.phase==='lade'))return;cup=null;stelleStrecke(id);netzLobby()}
 function stelleStrecke(id){
   feierEnde();
   for(const n in STRECKEN)$('s-'+n).setAttribute('aria-pressed',n===id);
-  modus='demo';angehalten=false;titel(NAME);$('text').textContent=STRECKEN[id].text;$('text').hidden=false;$('rang').hidden=true;$('weiter').hidden=true;
+  modus='demo';angehalten=false;titel(NAME);$('text').hidden=true;$('streckentext').textContent=STRECKEN[id].text;$('rang').hidden=true;$('weiter').hidden=true;
   if(ST!==STRECKEN[id]){ST=STRECKEN[id];for(const o of oel)o.o.removeFromParent();oel.length=0;laibe.length=0;baueKurve();baueWelt();baueKarte();stelleGrafik();if(BAHN)bahnNeu()}
   karts.forEach(k=>{start(k);k.v=15;k.ki=false;k.msgT=0});ansicht();merke('strecke',id);zeigeWahl()
 }
 for(const n in STRECKEN)$('s-'+n).onclick=()=>waehle(n);
-['solo','zwei','drei','vier'].forEach((n,i)=>$(n).onclick=()=>starte(i+1));$('weiter').onclick=weiterKlick;
+$('start').onclick=()=>starte(anzahl);$('weiter').onclick=weiterKlick;
 $('ton').onclick=()=>{tonAn=!tonAn;$('ton').textContent='Ton: '+(tonAn?'ein':'aus')};
 $('musik').textContent='Musik: '+(musikAn?'ein':'aus');$('musik').onclick=()=>{musikAn=!musikAn;$('musik').textContent='Musik: '+(musikAn?'ein':'aus');try{localStorage.setItem('musik',musikAn?'ein':'aus')}catch(e){}};
 $('grafik').onclick=()=>{grafik=(grafik+3)%4;vonHand=true;try{localStorage.setItem('grafik',grafik)}catch(e){}stelleGrafik();ansicht()};
@@ -1698,8 +1721,7 @@ function padMenue(){ // Menü mit Controller bedienen
   else if(!$('menu').hidden){const bs=[...document.querySelectorAll('#menu button')].filter(b=>b.offsetParent),i=bs.indexOf(document.activeElement);
     if(neu(13))bs[(i+1)%bs.length].focus();if(neu(12))bs[(i-1+bs.length)%bs.length].focus();if(neu(0)||neu(9))(bs[i]||bs[0]).click()}
   padAlt=druck;
-  if(!$('menu').hidden){let gesperrt=padFehler;try{gesperrt=gesperrt||(document.featurePolicy&&!document.featurePolicy.allowsFeature('gamepad'))}catch(e){}
-    const hz=handy.filter(Boolean).length,da=[hz&&(hz>1?hz+' Handys':'1 Handy'),ps.length&&ps.length+' Controller'].filter(Boolean).join(' und ');setz($('pads'),da?`Bereit: ${da}. Spieler 1 und 2 können auch die Tastatur nehmen. Ohne Gerät fährt der Computer für Spieler 3 und 4.`:gesperrt?'Controller sind in dieser Ansicht gesperrt. Öffne dafür die HTML-Datei direkt im Browser. Tastatur und Touch gehen auch hier.':'Zu zweit geht es an der Tastatur. Sonst Controller verbinden und eine Taste drücken, oder das Handy als Controller nehmen.')}
+  if(!$('menu').hidden)zeigeSteuerung(ps)
 }
 addEventListener('resize',ansicht);
 document.addEventListener('visibilitychange',()=>{lang=bilder=0;if(document.hidden&&modus==='rennen'&&!angehalten&&!netz)pause()});
@@ -1748,7 +1770,7 @@ async function raumRein(code){
 }
 function raumWeg(t){
   const n=netz,w=netzWartet;netz=netzWartet=null;w?.();if(n){if(n.chef){for(const g of n.gaeste.values()){g.k.weg=null;g.k.send({t:'raus',x:'Der Gastgeber hat den Raum geschlossen.'})}setTimeout(()=>n.raum.zu(),400)}else{n.k.weg=null;n.k.close()}
-    cup=null;ALLE.forEach(k=>{k.fern=false;k.sp=undefined});stelleStrecke(wo());if($('menu').hidden)menue(NAME,STRECKEN[wo()].text)}
+    cup=null;ALLE.forEach(k=>{k.fern=false;k.sp=undefined});stelleStrecke(wo());if($('menu').hidden)menue(NAME,'')}
   onlineText(t||'Bis zu vier Spieler, jeder am eigenen Bildschirm. Einer eröffnet den Raum und schickt den anderen den Link.');$('online').hidden=false;zeigeRaum();if(location.hash.startsWith('#online='))history.replaceState(null,'',location.pathname+location.search);
 }
 const freiesKart=w=>[w,0,1,2,3].find(d=>Number.isInteger(d)&&d>=0&&d<4&&!netz.wer.includes(d));
@@ -1862,7 +1884,7 @@ let vor=0,manuell=false,lang=0,bilder=0;
 function takt(t){if(manuell)return;if(!vonHand&&!document.hidden&&vor){lang+=Math.min(200,t-vor);if(++bilder>=80){if(lang/bilder>30&&grafik>0){grafik--;stelleGrafik();ansicht()}lang=bilder=0}}requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);vor=t;padMenue();
   if(!angehalten)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}netzUhr();zeichne()}
 requestAnimationFrame(takt);
-window.spiel={herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,setzeWetter,setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
+window.spiel={setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,setzeWetter,setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
 </script>
 </body>
 </html>
