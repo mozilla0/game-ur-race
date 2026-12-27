@@ -4,11 +4,11 @@
 
 <p align="center">3D-Kartrennen über sechs Alpenpässe, für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
-<p align="center"><img src="bilder/klausen.gif" alt="Zwei Karts überholen am Klausenpass ein Postauto, die Polizei kommt entgegen" width="640"></p>
+<p align="center"><img src="bilder/klausen.gif" alt="Karts drängeln sich am Klausenpass an einem Postauto vorbei" width="640"></p>
 
 | Dorfumfahrung in Andermatt | Kopfsteinpflaster in der Tremola |
 |---|---|
-| ![Zwei Karts im Splitscreen in Andermatt](bilder/gotthard.gif) | ![Kart fährt an Wohnwagengespannen vorbei durch die Tremola](bilder/tremola.gif) |
+| ![Zwei Karts im Splitscreen in Andermatt](bilder/gotthard.gif) | ![Uristier und Bergfuchs fahren nebeneinander durch die Tremola](bilder/tremola.gif) |
 
 ## Starten
 
@@ -38,7 +38,15 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 | Steinbock | neben der Strasse und am Berg | leicht weniger Tempo |
 | Bergfuchs | Lenkung, Drift | neben der Strasse |
 
-Items: Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hinten liegt, bekommt eher Aufholhilfen.
+## Wiederholung
+
+Nach dem Ziel laufen die besten Szenen des Rennens nochmals aus Fernsehkameras: die heftigsten Zusammenstösse, Überholmanöver und die Zieleinfahrt, das Wichtigste in Zeitlupe. Mit Enter, Leertaste, dem Knopf **Überspringen**, dem Controller oder dem Handy geht es direkt zur Rangliste. Dort lässt sich die Wiederholung nochmals ansehen. Online sieht jeder seine eigene Auswahl, im Zeitfahren gibt es keine.
+
+<img src="bilder/wiederholung.gif" alt="Wiederholung: Der Steinbock stösst mit einer Kuh zusammen" width="480">
+
+## Items
+
+Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hinten liegt, bekommt eher Aufholhilfen.
 
 ## Online spielen
 
@@ -82,6 +90,8 @@ Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. Es besteht aus f�
 2. Kart wählen und losfahren, zu mehreren oder mit **Allein gegen den Computer**. Allein fährt das Handy, das startet. Strecke, Start und Pause lassen sich auch vom Handy aus bedienen.
 3. Gelenkt wird mit dem Daumen oder durch Neigen, Gas gibt das Handy automatisch oder per Taste.
 
+Das Handy vibriert bei Zusammenstössen, auf Kies und Wiese und auf dem Kopfsteinpflaster der Tremola und in Andermatt. Das geht auf Android-Handys, zum Beispiel mit Chrome. Safari auf dem iPhone kennt keine Vibration, dort zuckt bei Stössen stattdessen der Bildschirm. Beides lässt sich auf dem Handy ausschalten.
+
 Eine Website kann ein Handy nicht als Bluetooth-Controller anmelden, deshalb läuft die Verbindung über WebRTC. Am besten sind Handy und Computer im gleichen WLAN. Blockiert eine Firewall oder das WLAN die direkte Verbindung, wechselt das Handy nach ein paar Sekunden von selbst auf einen Umweg über das Internet.
 
 Der QR-Code zeigt auf `controller.html` bei GitHub Pages. Dafür muss Pages im Repo eingeschaltet sein (Settings, Pages, Branch `main`, Ordner `/`). Eine andere Adresse kommt in `HANDY.seite` in `index.html`.
@@ -106,13 +116,13 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 | | |
 |---|---|
 | **Gotthard: Teufelsbrücke** ![Karts auf der Teufelsbrücke](bilder/teufelsbruecke.jpg) | **Gotthard: Kopfsteinpflaster in der Tremola** ![Kart auf dem Pflaster der Tremola](bilder/gotthard.jpg) |
-| **Klausen: am Postauto vorbei** ![Karts hinter einem Postauto](bilder/klausen.jpg) | **Susten: unter dem Steingletscher** ![Kart vor dem Gletscher am Susten](bilder/susten.jpg) |
-| **Furka: Hotel und Rhonegletscher** ![Kart vor dem Hotel an der Furka](bilder/furka.jpg) | **Oberalp: Leuchtturm** ![Karts vor dem Leuchtturm am Oberalp](bilder/oberalp.jpg) |
+| **Klausen: am Postauto vorbei** ![Kart fährt neben einem Postauto](bilder/klausen.jpg) | **Susten: unter dem Steingletscher** ![Kart vor dem Gletscher am Susten](bilder/susten.jpg) |
+| **Furka: Hotel und Rhonegletscher** ![Kart vor dem Hotel an der Furka](bilder/furka.jpg) | **Oberalp: Leuchtturm** ![Kart vor dem Leuchtturm am Oberalp](bilder/oberalp.jpg) |
 | **Grimsel: Stausee mit Staumauer** ![Kart am Grimselsee](bilder/grimsel.jpg) | **Windräder auf dem Gotthardpass** ![Windpark am Gotthard](bilder/windpark.jpg) |
 | **Regen in der Schöllenen** ![Karts auf nasser Strasse](bilder/regen.jpg) | **Nebel am Klausen** ![Karts im Nebel](bilder/nebel.jpg) |
 | **Nachtfahrt am Susten** ![Karts und Verkehr mit Licht in der Nacht](bilder/nacht.jpg) | **Gewitter an der Grimsel** ![Karts und Polizei im Gewitter](bilder/gewitter.jpg) |
-| **Alpabzug am Susten** ![Geschmückte Kühe ziehen durch die Kehre](bilder/alpabzug.jpg) | **Vom Steinschlag getroffen** ![Kart dreht sich nach einem Steinschlag](bilder/steinschlag.jpg) |
-| **Gegenverkehr an der Furka** ![Auto mit Wohnwagen kommt entgegen](bilder/gegenverkehr.jpg) | **Polizei im Einsatz** ![Polizeiauto neben einem Kart](bilder/polizei.jpg) |
+| **Alpabzug an der Grimsel** ![Kühe ziehen auf der Strasse am Kart vorbei](bilder/alpabzug.jpg) | **Vom Steinschlag getroffen** ![Kart dreht sich nach einem Steinschlag](bilder/steinschlag.jpg) |
+| **Gegenverkehr am Oberalp** ![Auto mit Wohnwagen kommt entgegen](bilder/gegenverkehr.jpg) | **Polizei im Einsatz** ![Polizeiauto neben einem Kart](bilder/polizei.jpg) |
 | **Splitscreen am Klausen** ![Zwei Spieler im Splitscreen](bilder/splitscreen.jpg) | **Zu viert am Oberalp** ![Vier Spieler im Splitscreen](bilder/vier.jpg) |
 | **Zeitfahren mit Geist** ![Durchsichtiger Geist neben dem Kart](bilder/geist.jpg) | **Siegerehrung im Alpen-Cup** ![Podest mit vier Karts](bilder/cup.jpg) |
 
@@ -140,6 +150,8 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
 - `WETTER`: Licht, Nebel, Nässe und Regen pro Wetter
 - `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
+- `szene`, `filmWahl`, `filmBlick`: Auswahl und Kameras der Wiederholung
+- `leib`, `karosse`: Formen für Tiere, Fahrer und Fahrzeuge
 - `FAHRER`: Namen, Farben, Kontrollschilder und Stärken der vier Karts
 - `KI`: Stärke der Computergegner
 - `HANDY`: Adresse der Handy-Steuerung und Vermittlungsserver
