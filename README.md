@@ -144,12 +144,13 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `KI`: Stärke der Computergegner
 - `HANDY`: Adresse der Handy-Steuerung und Vermittlungsserver
 - `STOFF`: Materialien
+- `STUFE`, `LEITER` und `messe`: Grafikstufen und Automatik
 - `AUFNAHME` und `MOTORTON`: Tondateien, Schlaufenlänge und Drehzahl der Motoraufnahmen
 - `MUSIK` und `musikMischung`: Musikstücke und wann welche Spur zu hören ist
 - `TEILE` und `ABLAUF`: berechnete Ersatzmusik, falls die Dateien fehlen
 - `NAME`: Name des Spiels im Menü
 
-Die Grafik hat vier Stufen (sparsam, mittel, hoch, ultra) und schaltet von selbst herunter, wenn das Gerät nicht nachkommt.
+Die Grafik steht auf «auto»: Das Spiel misst die Bildrate und stellt Schärfe, Schatten und Gras laufend so ein, dass es flüssig bleibt. Im Menü lässt sich stattdessen eine feste Stufe wählen (ultra, hoch, mittel, sparsam).
 
 Die Kontrollschilder im Spiel sind erfunden.
 
