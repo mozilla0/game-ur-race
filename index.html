@@ -796,9 +796,10 @@ function baueVerkehr(){
   verkehr.forEach(o=>o.i=o.i0);
 }
 /* Wegschubsen: sx, sv = Versatz quer zur Strasse und sein Tempo, dv = Tempoänderung in Fahrtrichtung, sw, wv = Schleudern */
-const MASSE={bus:3.6,wagen:2.1,auto:1,polizei:1,toeff:.4,velo:.3};
+const MASSE={bus:12,wagen:3,auto:1.3,polizei:1.5,toeff:.3,velo:.1}; // in Tonnen, das Kart zählt als 1
 function schub(o,q,l,w,netzweit){ // q: quer (+ nach links), l: längs in Fahrtrichtung des Fahrzeugs, w: Drehung
-  o.sv=clamp((o.sv||0)+q,-11,11);o.dv=clamp((o.dv||0)+l,-24,20);o.wv=clamp((o.wv||0)+w,-9,9);o.schreck=1.4;o.hops=Math.max(o.hops,.45);if(netzweit)netzEv({e:'schub',n:verkehr.indexOf(o),q:r2(q),l:r2(l),w:r2(w)})}
+  const dazu=(a=0,b)=>a*b>0?Math.sign(b)*Math.max(Math.abs(a),Math.abs(b)):a+b; // Nachschieben macht nicht immer schneller
+  o.sv=clamp(dazu(o.sv,q),-11,11);o.dv=clamp(dazu(o.dv,l),-24,20);o.wv=clamp((o.wv||0)+w,-9,9);o.schreck=1.4;o.hops=Math.max(o.hops,.45);if(netzweit)netzEv({e:'schub',n:verkehr.indexOf(o),q:r2(q),l:r2(l),w:r2(w)})}
 function rolleAus(o,dt){ // nach dem Schubs ausrollen und zurück auf die Spur
   o.dv=(o.dv||0)*Math.exp(-(o.schreck?.9:2.2)*dt);if(!o.sv&&!o.sx&&!o.sw&&!o.wv&&!o.schreck){o.sz=0;return}
   o.schreck=Math.max(0,(o.schreck||0)-dt);o.sv=(o.sv||0)*Math.exp(-2.6*dt);let x=(o.sx||0)+o.sv*dt;
@@ -814,12 +815,12 @@ function ramme(k,o,p,n){ // Kart k trifft Fahrzeug o am Teil n
   const M=MASSE[o.art],weich=1/(1+M),ueber=nah-d;if(ueber<=0)return;
   const seite=Math.abs(quer)>.25?Math.sign(quer):Math.sign(o.lat+(o.sx||0)-k.lat)||1,eng=ueber*.55;
   k.x-=cx*seite*eng*(1-weich)*.8;k.z-=cz*seite*eng*(1-weich)*.8;o.sx=(o.sx||0)+seite*eng*weich;if(!o.schreck)o.schreck=.3; // nicht ineinander stecken
-  if(o.sperre?.[k.nr]>zeit)return;(o.sperre=o.sperre||[])[k.nr]=zeit+.45;
+  if(o.sperre?.[k.nr]>zeit)return;(o.sperre=o.sperre||[])[k.nr]=zeit+.45+M*.15;
   const w=k.va-r,vl=k.v*Math.cos(w),vq=k.v*Math.sin(w),vo=o.s*(o.vi||0),rel=vl-vo,vorn=Math.abs(laengs)>Math.abs(quer),stark=(k.boost>0?1.35:1)*(k.schild>0?1.4:1),wucht=Math.hypot(vorn?rel:rel*.35,vq);
-  const vonHinten=vorn&&rel*laengs>0,q=seite*clamp((Math.abs(vq)*.9+wucht*.30+1.6)*stark/Math.sqrt(M),1.5,10.5),l=vonHinten?clamp(rel*.75*stark/(1+M*.6),-24,16)*o.s:0;
-  schub(o,q,l,seite*(laengs>0?1:-1)*(n?-1:1)*clamp(wucht*.16*stark/M,.3,7),!k.fern);
+  const vonHinten=vorn&&rel*laengs>0,q=seite*clamp((Math.abs(vq)*.9+wucht*.3+1.6)*stark*weich*2.2,.3,11),l=vonHinten?clamp(rel*1.5*stark*weich,-24,16)*o.s:0;
+  schub(o,q,l,seite*(laengs>0?1:-1)*(n?-1:1)*clamp(wucht*.16*stark/M,.05,7),!k.fern);
   const schwer=o.s<0&&vorn&&rel>24&&M>1.5&&!(k.schild>0); // Postauto oder Gespann frontal: das gewinnt niemand
-  if(!schwer){k.v-=(vonHinten?rel:Math.sign(vl)*wucht*.35)*M/(1+M)*(k.schild>0?.25:.62);k.stossT=.22;k.stossL=-seite*clamp(wucht*.12*M,.6,5);stoss(k,70)}
+  if(!schwer){k.v-=(vonHinten?rel:Math.sign(vl)*wucht*.35)*(1-weich)*(k.schild>0?.4:1)*(.5+.55*(1-weich)**2);k.stossT=.22;k.stossL=-seite*clamp(wucht*.12*M,.4,7);stoss(k,70)}
   if(!(solo&&k.pl&&Math.hypot(karts[0].x-k.x,karts[0].z-k.z)>60)){klang(wucht>12||schwer?'aufprall':'rempler',solo?null:k);klang(o.art==='bus'?'postauto':o.teile&&o.art!=='polizei'?'hupe':o.art==='velo'?'velo':'rempler',solo?null:k)}
   if(schwer&&!k.immun)treffer(k,o.art==='bus'?'Achtung, Postauto!':'Gegenverkehr!');
   else if(!k.msgT&&!k.ki)melde(k,o.art==='polizei'?'Hoppla, die Polizei!':o.art==='bus'?'Postauto geschubst!':o.art==='velo'?'Klingeling!':o.art==='toeff'?'Brumm!':wucht>14?'Weggeschubst!':'Tuuut!',1);
@@ -832,9 +833,9 @@ function bewegeVerkehr(dt){
     if(o.s<0&&HALB<4.7&&o.teile&&!o.platz&&karts.some(k=>{const d=(o.i-k.hi)*DS;return d>-6&&d<50}))o.platz=.3;
     let frei=true;
     if(BAHN&&BAHN.warnt&&BAHN.zu>.05){const h=BAHN.i-o.s*9/DS,d=(h-o.i)*o.s;if(d>-1.5&&d<45){let davor=0;for(const q of verkehr)if(q!==o&&q.s===o.s&&q.lat===o.lat&&(h-q.i)*o.s>-1.5&&(h-q.i)*o.s<d)davor+=(q.len||2)+1.5;if(d*DS<davor+1)frei=false}}
-    if(!frei)v=0;if(o.schreck)v*=.55;v=Math.max(-9,v+(o.dv||0));if(!frei&&o.dv)v=Math.min(v,0);o.vi=v;o.i+=o.s*v*dt/DS;if(o.i>ZIEL-10)o.i=40;if(o.i<40)o.i=ZIEL-10;o.hops=Math.max(0,o.hops-dt);o.platz=Math.max(0,(o.platz||0)-dt);o.weg=lerp(o.weg||0,o.platz?HALB*(o.teile?.2:.06):0,1-Math.exp(-3*dt));
+    if(!frei)v=0;if(o.schreck)v*=1-.55/(1+MASSE[o.art]*.25);v=Math.max(-9,v+(o.dv||0));if(!frei&&o.dv)v=Math.min(v,0);o.vi=v;o.i+=o.s*v*dt/DS;if(o.i>ZIEL-10)o.i=40;if(o.i<40)o.i=ZIEL-10;o.hops=Math.max(0,o.hops-dt);o.platz=Math.max(0,(o.platz||0)-dt);o.weg=lerp(o.weg||0,o.platz?HALB*(o.teile?.2:.06):0,1-Math.exp(-3*dt));
     const setz3=(g,i,n=0)=>{const la=j=>o.lat+(n?o.sz||0:o.sx||0)-o.s*(o.weg||0)-o.s*kreisel(j)*(o.teile?9.4:8.6),p=aufWiese(punkt(i,la(i)),i,la(i)),q=aufWiese(punkt(i+o.s*1.2,la(i+o.s*1.2)),i+o.s*1.2,la(i+o.s*1.2));g.position.set(p.x,p.y+.05,p.z);g.scale.setScalar(clamp(Math.min(o.i-40,ZIEL-10-o.i)*DS/9,.01,1));g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z)+(o.sw||0)*(n?-.45:1),0);return p};
-    if(o.teile){o.k=o.teile.map((g,n)=>{const p=setz3(g,o.i-o.s*n*(o.abst||5.9)/DS,n);if(o.hops)g.position.y+=Math.abs(Math.sin(o.hops*9))*.35;return p})}
+    if(o.teile){o.k=o.teile.map((g,n)=>{const p=setz3(g,o.i-o.s*n*(o.abst||5.9)/DS,n);if(o.hops)g.position.y+=Math.abs(Math.sin(o.hops*9))*.7/(1+MASSE[o.art]);return p})}
     else{const p=setz3(o.velo.g,o.i);o.k=[p];o.ph=(o.ph||0)+v*dt;o.velo.r.forEach(r=>r.rotation.x=o.ph/.45);o.velo.b.forEach((b,n)=>{if(o.art==='toeff')return;b.rotation.x=Math.sin(o.ph*1.1+n*Math.PI)*.5;b.position.y=.88+Math.cos(o.ph*1.1+n*Math.PI)*.1});
       {const kr=wrapA(richtung(o.i+6)-richtung(o.i-2));o.velo.g.rotation.z=o.hops?Math.sin(o.hops*16)*.35:o.art==='toeff'?clamp(-kr*1.6,-.6,.6)*o.s:Math.sin(o.ph*1.1)*.04}}
   }
@@ -921,7 +922,7 @@ function bewegeLaibe(dt){
     const p=punkt(o.i,o.lat);o.g.position.set(p.x,p.y+.82+Math.abs(Math.sin(o.alt*7))*.12,p.z);o.g.rotation.y=richtung(o.i);o.d.rotation.x+=39/.8*dt;
     const nah=(x,z,r)=>(x-p.x)**2+(z-p.z)**2<r;let k=karts.find(k=>!k.fern&&(k!==o.von||o.alt>1.2)&&nah(k.x,k.z,4.4));
     if(k){if(!k.immun){klang('kaese',k);treffer(k,'Vom Käse überrollt!')}netzEv({e:'laibweg',id:o.id});laibWeg(n,true);continue}
-    const v=verkehr.find(v=>v.k&&v.k.some(q=>nah(q.x,q.z,v.teile?5:2)));if(v){v.hops=.9;schub(v,(v.lat+(v.sx||0)>=o.lat?1:-1)*6/Math.sqrt(MASSE[v.art]),0,2);klang('rempler',o.von);laibWeg(n,true)}}
+    const v=verkehr.find(v=>v.k&&v.k.some(q=>nah(q.x,q.z,v.teile?5:2)));if(v){v.hops=.9;schub(v,(v.lat+(v.sx||0)>=o.lat?1:-1)*9/(1+MASSE[v.art]),0,2);klang('rempler',o.von);laibWeg(n,true)}}
   for(const w of stossw){w.t=Math.max(0,w.t-dt);w.o.visible=w.t>0&&w.t<.8;if(w.o.visible){const u=1-w.t/.8;w.o.position.set(w.x+w.dx*u*26,w.y+1.1,w.z+w.dz*u*26);w.o.scale.setScalar(.8+u*5);w.o.material.opacity=(1-u)*.75}}
 }
 const vorne=k=>karts.filter(o=>o!==k&&!o.fertig&&o.prog>k.prog);
