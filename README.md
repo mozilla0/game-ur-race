@@ -43,6 +43,8 @@ Jeder Computer rechnet sein eigenes Kart, die Lenkung reagiert deshalb ohne Verz
 
 In beide Richtungen sind Autos, Wohnwagengespanne, Postautos, Velos und Töffs unterwegs. Wer hupt, bekommt Platz. Dazu kommt ab und zu ein Polizeiauto mit Blaulicht entgegen oder überholt von hinten, dann heisst es Platz machen.
 
+Wer im Weg steht, lässt sich wegschubsen. Autos, Velos und Töffs fliegen am weitesten, Gespanne und Postautos sind schwer. Je mehr Tempo, desto stärker der Schubs, mit Turbo oder Schild noch mehr. Danach kehren die Fahrzeuge auf ihre Spur zurück. Nur wer frontal und schnell in ein entgegenkommendes Postauto oder Gespann fährt, dreht sich selbst. Auch die anderen Karts kann man von der Linie drängen.
+
 ## Handy als Controller
 
 <img src="bilder/handy.jpg" alt="Steuerung auf dem Handy mit Lenkrad, Hupe, Turbo, Bremse und Drift" width="480">

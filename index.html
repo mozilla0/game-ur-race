@@ -743,8 +743,8 @@ function bewegePolizei(o,dt){
   o.lat+=clamp(ziel-o.lat,-7.5*dt,7.5*dt);let v=s>0?clamp(VK[ix(Math.round(o.i))]*1.45,15,39):clamp(VK[ix(Math.round(o.i))]*1.1,10,25);
   if(best<-7)for(const[a,d]of hin)if(Math.abs(a-o.lat)<2&&d>0&&d<14)v=Math.min(v,Math.max(7,d*1.2)); // kein Platz: kurz bremsen statt rammen
   if(BAHN&&BAHN.zu>.05){const d=((BAHN.i-s*9/DS)-o.i)*s*DS;if(d>-1&&d<40)v=Math.min(v,Math.max(0,d)*.9)}
-  o.vi=v;o.i+=s*v*dt/DS;o.hops=Math.max(0,o.hops-dt);
-  const p=punkt(o.i,o.lat-s*kreisel(o.i)*7.6),q=punkt(o.i+s*1.2,o.lat+(ziel-o.lat)*.06-s*kreisel(o.i+s*1.2)*7.6),g=o.teile[0];g.visible=true;g.position.set(p.x,p.y+.05+(o.hops?Math.abs(Math.sin(o.hops*9))*.3:0),p.z);g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z),0);g.scale.setScalar(clamp(Math.min(o.i-40,ZIEL-10-o.i)*DS/9,.01,1));o.k=[p];
+  if(o.schreck)v*=.6;v=Math.max(-9,v+(o.dv||0));o.vi=v;o.i+=s*v*dt/DS;o.hops=Math.max(0,o.hops-dt);
+  const sx=o.sx||0,p=aufWiese(punkt(o.i,o.lat+sx-s*kreisel(o.i)*7.6),o.i,o.lat+sx),q=aufWiese(punkt(o.i+s*1.2,o.lat+sx+(ziel-o.lat)*.06-s*kreisel(o.i+s*1.2)*7.6),o.i,o.lat+sx),g=o.teile[0];g.visible=true;g.position.set(p.x,p.y+.05+(o.hops?Math.abs(Math.sin(o.hops*9))*.3:0),p.z);g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z)+(o.sw||0),0);g.scale.setScalar(clamp(Math.min(o.i-40,ZIEL-10-o.i)*DS/9,.01,1));o.k=[p];
   o.licht.forEach((l,n)=>{const an=(o.t*2.2+n*.5)%1<.5&&(ruhig||(o.t*11)%1<.62);l.m.color.set(an?'#9cc2ff':'#0d2a99');l.sp.visible=an});
   if(modus==='rennen'&&(o.klang-=dt)<=0){o.klang=1.3;const l=hoerbar(p.x,p.z,150);if(l>.012)klang('sirene',null,A,undefined,Math.min(1,l*1.15))}
   if(modus==='rennen'&&!o.gesagt)for(const k of karts)if(!k.ki&&!k.fern&&!k.fertig){const d=(k.hi-o.i)*s*DS;if(d>0&&d<(s>0?55:110)){melde(k,s>0?'Polizei! Platz machen!':'Achtung, Polizei!',1.8);if(solo)o.gesagt=true;else o.gesagt=k.pl===karts.length-1||o.gesagt}}
@@ -795,17 +795,46 @@ function baueVerkehr(){
   bauPolizei();
   verkehr.forEach(o=>o.i=o.i0);
 }
+/* Wegschubsen: sx, sv = Versatz quer zur Strasse und sein Tempo, dv = Tempoänderung in Fahrtrichtung, sw, wv = Schleudern */
+const MASSE={bus:3.6,wagen:2.1,auto:1,polizei:1,toeff:.4,velo:.3};
+function schub(o,q,l,w,netzweit){ // q: quer (+ nach links), l: längs in Fahrtrichtung des Fahrzeugs, w: Drehung
+  o.sv=clamp((o.sv||0)+q,-11,11);o.dv=clamp((o.dv||0)+l,-24,20);o.wv=clamp((o.wv||0)+w,-9,9);o.schreck=1.4;o.hops=Math.max(o.hops,.45);if(netzweit)netzEv({e:'schub',n:verkehr.indexOf(o),q:r2(q),l:r2(l),w:r2(w)})}
+function rolleAus(o,dt){ // nach dem Schubs ausrollen und zurück auf die Spur
+  o.dv=(o.dv||0)*Math.exp(-(o.schreck?.9:2.2)*dt);if(!o.sv&&!o.sx&&!o.sw&&!o.wv&&!o.schreck){o.sz=0;return}
+  o.schreck=Math.max(0,(o.schreck||0)-dt);o.sv=(o.sv||0)*Math.exp(-2.6*dt);let x=(o.sx||0)+o.sv*dt;
+  const g=Math.max(.5,rand(ix(Math.round(o.i)))-(o.art==='velo'||o.art==='toeff'?.5:1.1)),bl=Math.min(-g,o.lat),br=Math.max(g,o.lat);if(o.lat+x<bl||o.lat+x>br){x=clamp(o.lat+x,bl,br)-o.lat;if(Math.abs(o.sv)>3){o.wv=(o.wv||0)-o.sv*.35;o.dv-=3}o.sv*=-.3}
+  if(!o.schreck){o.sv*=Math.exp(-6*dt);x-=Math.sign(x)*Math.min(Math.abs(x),3.2*dt)}o.sx=x;
+  o.wv=((o.wv||0)-(o.sw||0)*16*dt)*Math.exp(-2.4*dt);o.sw=clamp((o.sw||0)+o.wv*dt,-1.5,1.5);o.sz=lerp(o.sz||0,o.sx,1-Math.exp(-3.5*dt));
+  if(!o.schreck&&Math.abs(o.sx)<.01&&Math.abs(o.sw)<.01&&Math.abs(o.wv)<.03&&Math.abs(o.sz)<.02)o.sx=o.sv=o.sw=o.wv=o.sz=0;
+  if(Math.abs(o.sv)>2.5&&o.k)for(const q of verkehr)if(q!==o&&q.k&&!q.schreck&&q.k.some(a=>o.k.some(b=>(a.x-b.x)**2+(a.z-b.z)**2<5.2))){const m=MASSE[o.art]/(MASSE[o.art]+MASSE[q.art]);schub(q,o.sv*m*1.2,0,o.sv*.2);o.sv*=.4;break} // Kettenreaktion
+}
+const aufWiese=(p,i,lat)=>{if(Math.abs(lat)>HALB+.4)p.y=hoehe(p.x,p.z,lageK(p.x,p.z,ix(Math.round(i))));return p};
+function ramme(k,o,p,n){ // Kart k trifft Fahrzeug o am Teil n
+  const r=richtung(k.i),cx=Math.cos(r),cz=-Math.sin(r),dx=p.x-k.x,dz=p.z-k.z,quer=dx*cx+dz*cz,laengs=-dx*cz+dz*cx,nah=o.teile?2.35:1.55,d=Math.hypot(dx,dz)||.01;
+  const M=MASSE[o.art],weich=1/(1+M),ueber=nah-d;if(ueber<=0)return;
+  const seite=Math.abs(quer)>.25?Math.sign(quer):Math.sign(o.lat+(o.sx||0)-k.lat)||1,eng=ueber*.55;
+  k.x-=cx*seite*eng*(1-weich)*.8;k.z-=cz*seite*eng*(1-weich)*.8;o.sx=(o.sx||0)+seite*eng*weich;if(!o.schreck)o.schreck=.3; // nicht ineinander stecken
+  if(o.sperre?.[k.nr]>zeit)return;(o.sperre=o.sperre||[])[k.nr]=zeit+.45;
+  const w=k.va-r,vl=k.v*Math.cos(w),vq=k.v*Math.sin(w),vo=o.s*(o.vi||0),rel=vl-vo,vorn=Math.abs(laengs)>Math.abs(quer),stark=(k.boost>0?1.35:1)*(k.schild>0?1.4:1),wucht=Math.hypot(vorn?rel:rel*.35,vq);
+  const vonHinten=vorn&&rel*laengs>0,q=seite*clamp((Math.abs(vq)*.9+wucht*.30+1.6)*stark/Math.sqrt(M),1.5,10.5),l=vonHinten?clamp(rel*.75*stark/(1+M*.6),-24,16)*o.s:0;
+  schub(o,q,l,seite*(laengs>0?1:-1)*(n?-1:1)*clamp(wucht*.16*stark/M,.3,7),!k.fern);
+  const schwer=o.s<0&&vorn&&rel>24&&M>1.5&&!(k.schild>0); // Postauto oder Gespann frontal: das gewinnt niemand
+  if(!schwer){k.v-=(vonHinten?rel:Math.sign(vl)*wucht*.35)*M/(1+M)*(k.schild>0?.25:.62);k.stossT=.22;k.stossL=-seite*clamp(wucht*.12*M,.6,5);stoss(k,70)}
+  if(!(solo&&k.pl&&Math.hypot(karts[0].x-k.x,karts[0].z-k.z)>60)){klang(wucht>12||schwer?'aufprall':'rempler',solo?null:k);klang(o.art==='bus'?'postauto':o.teile&&o.art!=='polizei'?'hupe':o.art==='velo'?'velo':'rempler',solo?null:k)}
+  if(schwer&&!k.immun)treffer(k,o.art==='bus'?'Achtung, Postauto!':'Gegenverkehr!');
+  else if(!k.msgT&&!k.ki)melde(k,o.art==='polizei'?'Hoppla, die Polizei!':o.art==='bus'?'Postauto geschubst!':o.art==='velo'?'Klingeling!':o.art==='toeff'?'Brumm!':wucht>14?'Weggeschubst!':'Tuuut!',1);
+}
 function bewegeVerkehr(dt){
-  for(const o of verkehr){
+  for(const o of verkehr){rolleAus(o,dt);
     if(o.art==='polizei'){bewegePolizei(o,dt);continue}
     const a=Math.round(o.i),steig=(S[ix(a+4)].y-S[ix(a-4)].y)/(8*DS)*o.s;let v=o.v||clamp(6.5-steig*28,4.2,11);if(o.art==='toeff')v=clamp(VK[ix(a)]*.8,8,o.s>0?17:14);if(o.art==='auto')v=Math.min(v,clamp(VK[ix(a)]*.75,6,99));
-    if(o.len)for(const q of verkehr)if(q!==o&&q.s===o.s&&q.len&&Math.abs(q.lat-o.lat)<1){const d=(q.i-o.i)*o.s*DS;if(d>0&&d<q.len+16)v=Math.min(v,(q.vi??8)*clamp((d-q.len-2)/7,0,1.15))}
+    if(o.len)for(const q of verkehr)if(q!==o&&q.s===o.s&&q.len&&Math.abs(q.lat-o.lat)<1){const d=(q.i-o.i)*o.s*DS;if(d>0&&d<q.len+16)v=Math.min(v,Math.max(0,q.vi??8)*clamp((d-q.len-2)/7,0,1.15))}
     if(o.s<0&&HALB<4.7&&o.teile&&!o.platz&&karts.some(k=>{const d=(o.i-k.hi)*DS;return d>-6&&d<50}))o.platz=.3;
     let frei=true;
     if(BAHN&&BAHN.warnt&&BAHN.zu>.05){const h=BAHN.i-o.s*9/DS,d=(h-o.i)*o.s;if(d>-1.5&&d<45){let davor=0;for(const q of verkehr)if(q!==o&&q.s===o.s&&q.lat===o.lat&&(h-q.i)*o.s>-1.5&&(h-q.i)*o.s<d)davor+=(q.len||2)+1.5;if(d*DS<davor+1)frei=false}}
-    if(!frei)v=0;o.vi=v;o.i+=o.s*v*dt/DS;if(o.i>ZIEL-10)o.i=40;if(o.i<40)o.i=ZIEL-10;o.hops=Math.max(0,o.hops-dt);o.platz=Math.max(0,(o.platz||0)-dt);o.weg=lerp(o.weg||0,o.platz?HALB*(o.teile?.2:.06):0,1-Math.exp(-3*dt));
-    const setz3=(g,i)=>{const la=j=>o.lat-o.s*(o.weg||0)-o.s*kreisel(j)*(o.teile?9.4:8.6),p=punkt(i,la(i)),q=punkt(i+o.s*1.2,la(i+o.s*1.2));g.position.set(p.x,p.y+.05,p.z);g.scale.setScalar(clamp(Math.min(o.i-40,ZIEL-10-o.i)*DS/9,.01,1));g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z),0);return p};
-    if(o.teile){o.k=o.teile.map((g,n)=>{const p=setz3(g,o.i-o.s*n*(o.abst||5.9)/DS);if(o.hops)g.position.y+=Math.abs(Math.sin(o.hops*9))*.35;return p})}
+    if(!frei)v=0;if(o.schreck)v*=.55;v=Math.max(-9,v+(o.dv||0));if(!frei&&o.dv)v=Math.min(v,0);o.vi=v;o.i+=o.s*v*dt/DS;if(o.i>ZIEL-10)o.i=40;if(o.i<40)o.i=ZIEL-10;o.hops=Math.max(0,o.hops-dt);o.platz=Math.max(0,(o.platz||0)-dt);o.weg=lerp(o.weg||0,o.platz?HALB*(o.teile?.2:.06):0,1-Math.exp(-3*dt));
+    const setz3=(g,i,n=0)=>{const la=j=>o.lat+(n?o.sz||0:o.sx||0)-o.s*(o.weg||0)-o.s*kreisel(j)*(o.teile?9.4:8.6),p=aufWiese(punkt(i,la(i)),i,la(i)),q=aufWiese(punkt(i+o.s*1.2,la(i+o.s*1.2)),i+o.s*1.2,la(i+o.s*1.2));g.position.set(p.x,p.y+.05,p.z);g.scale.setScalar(clamp(Math.min(o.i-40,ZIEL-10-o.i)*DS/9,.01,1));g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z)+(o.sw||0)*(n?-.45:1),0);return p};
+    if(o.teile){o.k=o.teile.map((g,n)=>{const p=setz3(g,o.i-o.s*n*(o.abst||5.9)/DS,n);if(o.hops)g.position.y+=Math.abs(Math.sin(o.hops*9))*.35;return p})}
     else{const p=setz3(o.velo.g,o.i);o.k=[p];o.ph=(o.ph||0)+v*dt;o.velo.r.forEach(r=>r.rotation.x=o.ph/.45);o.velo.b.forEach((b,n)=>{if(o.art==='toeff')return;b.rotation.x=Math.sin(o.ph*1.1+n*Math.PI)*.5;b.position.y=.88+Math.cos(o.ph*1.1+n*Math.PI)*.1});
       {const kr=wrapA(richtung(o.i+6)-richtung(o.i-2));o.velo.g.rotation.z=o.hops?Math.sin(o.hops*16)*.35:o.art==='toeff'?clamp(-kr*1.6,-.6,.6)*o.s:Math.sin(o.ph*1.1)*.04}}
   }
@@ -892,7 +921,7 @@ function bewegeLaibe(dt){
     const p=punkt(o.i,o.lat);o.g.position.set(p.x,p.y+.82+Math.abs(Math.sin(o.alt*7))*.12,p.z);o.g.rotation.y=richtung(o.i);o.d.rotation.x+=39/.8*dt;
     const nah=(x,z,r)=>(x-p.x)**2+(z-p.z)**2<r;let k=karts.find(k=>!k.fern&&(k!==o.von||o.alt>1.2)&&nah(k.x,k.z,4.4));
     if(k){if(!k.immun){klang('kaese',k);treffer(k,'Vom Käse überrollt!')}netzEv({e:'laibweg',id:o.id});laibWeg(n,true);continue}
-    const v=verkehr.find(v=>v.k&&v.k.some(q=>nah(q.x,q.z,v.teile?5:2)));if(v){v.hops=.9;klang('rempler',o.von);laibWeg(n,true)}}
+    const v=verkehr.find(v=>v.k&&v.k.some(q=>nah(q.x,q.z,v.teile?5:2)));if(v){v.hops=.9;schub(v,(v.lat+(v.sx||0)>=o.lat?1:-1)*6/Math.sqrt(MASSE[v.art]),0,2);klang('rempler',o.von);laibWeg(n,true)}}
   for(const w of stossw){w.t=Math.max(0,w.t-dt);w.o.visible=w.t>0&&w.t<.8;if(w.o.visible){const u=1-w.t/.8;w.o.position.set(w.x+w.dx*u*26,w.y+1.1,w.z+w.dz*u*26);w.o.scale.setScalar(.8+u*5);w.o.material.opacity=(1-u)*.75}}
 }
 const vorne=k=>karts.filter(o=>o!==k&&!o.fertig&&o.prog>k.prog);
@@ -1029,7 +1058,7 @@ function computer(k,dt){
   // Hindernisse voraus sammeln und die freieste Linie wählen
   const hin=[],vor=(i,lat,m,b=1.9)=>{if((i>=Q0)!==(k.i>=Q0))return;const d=OFFEN?i-k.i:(i-k.i+N)%N;if(d*DS>-3&&d*DS<m)hin.push([lat,b])};
   for(const c of kuehe)vor(c.i,c.lat+Math.cos(c.ph)*2,36);for(const o of oel)vor(o.i,o.lat,28);
-  for(const o of verkehr)vor(o.i-(o.s>0&&o.art==='wagen'?6/DS:0),o.lat,o.s<0?62:34,o.art==='auto'?2.5:o.teile?2.9:2);
+  for(const o of verkehr)vor(o.i-(o.s>0&&o.art==='wagen'?6/DS:0),o.lat+(o.sx||0),o.s<0?62:34,o.art==='auto'?2.5:o.teile?2.9:2);
   if(BAHN){ // vor der Gabelung entscheiden
     if(k.i<DORF.a-3)k.dorf=BAHN.warnt||BAHN.auf-BAHN.t>0&&BAHN.auf-BAHN.t<4||k.laune<.25?1:0;
   }
@@ -1277,6 +1306,12 @@ function fahre(k,e,dt){
   k.y=lerp(k.y,y,1-Math.exp(-22*dt));if(k.y<y-.15)k.y=y-.15;
   k.nick=lerp(k.nick,Math.atan2(hoehe(vx,vz,lageK(vx,vz,k.i))-y,1.6),1-Math.exp(-9*dt));
 }
+function rempeln(a,b,dx,dz){ // Kart gegen Kart: wer mit mehr Schwung kommt, schubst den anderen weg
+  const r=richtung(a.i),cx=Math.cos(r),cz=-Math.sin(r),q=dx*cx+dz*cz,s=Math.abs(q)>.05?Math.sign(q):b.lat>=a.lat?1:-1,qa=Math.sin(a.va-r)*a.v*s+(a.stossT>0?a.stossL*s:0),qb=-Math.sin(b.va-r)*b.v*s-(b.stossT>0?b.stossL*s:0),kraft=(k,quer)=>(Math.max(0,quer)+Math.abs(k.v)*.05+(k.boost>0?5:0))*(k.schild>0?1.8:1);
+  const A=kraft(a,qa)+(a.v>b.v?(a.v-b.v)*.35:0),B=kraft(b,qb)+(b.v>a.v?(b.v-a.v)*.35:0);if(A+B<2.2)return;a.rT_=b.rT_=zeit+.5;
+  const weg=(k,l,staerke,von)=>{if(!k.fern)schubse(k,l*staerke);else if(!von.fern)netzEv({e:'rempel',nr:von.nr,ziel:k.nr,l:r2(l*staerke)})}; // fremde Karts bewegt nur ihr eigener Computer
+  weg(b,s,A*1.05+B*.2,a);weg(a,-s,B*1.05+A*.2,b)}
+function schubse(k,l){if(k.immun>1.3||k.fertig)return;const f=Math.abs(l);k.stossT=.32;k.stossL=Math.sign(l)*clamp(f*(k.schild>0?.4:1),.8,11);if(f>6&&!k.ki)melde(k,'Weggeschubst!',.9);stoss(k,f>6?80:40)}
 function schritt(dt){
   if(modus==='rennen'&&cd>0){cd-=dt;const n=Math.ceil(cd);if(n!==letzterCd){letzterCd=n;klang(n>0?'start':'los')}}
   const los=modus==='demo'||cd<=0;if(los)zeit+=dt;
@@ -1296,11 +1331,11 @@ function schritt(dt){
     for(const b of kisten)if(!b.weg&&(b.x-k.x)**2+(b.z-k.z)**2<4.6){b.weg=4;netzEv({e:'kiste',n:kisten.indexOf(b)});if(!k.item){k.item=zieh(k);klang('kiste',k)}}
     for(let i=oel.length;i--;){const o=oel[i];if((o.x-k.x)**2+(o.z-k.z)**2<4.4&&!k.immun){o.o.removeFromParent();oel.splice(i,1);netzEv({e:'oelweg',id:o.id});treffer(k,'Ausgerutscht!')}}
     for(const c of kuehe)if((c.x-k.x)**2+(c.z-k.z)**2<4.6&&!k.immun){c.hops=.6;klang('kuh',k);treffer(k,'Muuuh!')}
-    if(!k.immun)for(const o of verkehr)for(const p of o.k)if(!k.immun&&(p.x-k.x)**2+(p.z-k.z)**2<(o.teile?5.6:2.4)){o.hops=.9;klang(o.art==='polizei'?'rempler':o.art==='bus'?'postauto':o.teile?'hupe':o.art==='toeff'?'aufprall':'velo',k);treffer(k,o.art==='polizei'?'Platz für die Polizei!':o.art==='bus'?'Achtung, Postauto!':o.s<0&&o.teile?'Gegenverkehr!':o.teile?'Tuuut!':o.art==='toeff'?'Brumm!':'Klingeling!')}
+    for(const o of verkehr)if(o.k)o.k.forEach((p,n)=>{if((p.x-k.x)**2+(p.z-k.z)**2<(o.teile?5.52:2.4))ramme(k,o,p,n)});
     if(modus==='demo'&&OFFEN&&k.hi>ZIEL-20){start(k);k.v=15}
   }
   if(los)karts.forEach((a,i)=>{for(const b of karts.slice(i+1)){const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
-    if(d<2.2&&d>.01){const u=(2.2-d)/2/d,m=(a.v+b.v)/2;if(!a.fern){a.x-=dx*u;a.z-=dz*u;a.v=lerp(a.v,m,.3)}if(!b.fern){b.x+=dx*u;b.z+=dz*u;b.v=lerp(b.v,m,.3)}if(d<1.9&&zeit-remp>.4){remp=zeit;klang('rempler')}}}});
+    if(d<2.2&&d>.01){const u=(2.2-d)/2/d,m=(a.v+b.v)/2;if(!(a.rT_>zeit)&&!(b.rT_>zeit))rempeln(a,b,dx,dz);if(!a.fern){a.x-=dx*u;a.z-=dz*u;a.v=lerp(a.v,m,.3)}if(!b.fern){b.x+=dx*u;b.z+=dz*u;b.v=lerp(b.v,m,.3)}if(d<1.9&&zeit-remp>.4){remp=zeit;klang('rempler')}}}});
   bewegeRauch(dt);for(const k of karts)zeige(k,dt);
   if(modus==='rennen'&&netz){if(netz.chef)netzEnde()}
   else if(modus==='rennen'){if(karts.every(k=>k.fertig)&&endeT>zeit+3)endeT=zeit+3;if(endeT&&zeit>endeT)ergebnis()}
@@ -1388,7 +1423,7 @@ function los(n,h,N){ // N: Startmeldung im Online-Rennen
   if(!N)besetze(s?(art==='zeit'?1:4):n);baueKarte();
   solo=s;touchAn=s&&matchMedia('(pointer:coarse)').matches&&!pads().length&&!handy.some(Boolean);modus='rennen';angehalten=false;tonStart();
   for(const o of oel)o.o.removeFromParent();oel.length=0;while(laibe.length)laibWeg(0);stossw.forEach(w=>w.t=0);kisten.forEach(b=>b.weg=0);kuehe.forEach(c=>c.ph=c.ph0??=c.ph);
-  verkehr.forEach(o=>{o.i=o.i0;if(o.art==='polizei')Object.assign(o,{aus:true,letzt:0,wann:12+Math.random()*22})});if(BAHN){bahnNeu();radarNeu();if(art==='zeit'){BAHN.auf=1e9;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)})}if(N){BAHN.auf=N.auf;RADAR.forEach((r,i)=>{r.an=!!N.r[i];r.teile.forEach(o=>o.visible=r.an)})}}geistNeu();karts.forEach(k=>{k.ki=s&&k.pl>0&&!k.fern;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
+  verkehr.forEach(o=>{o.i=o.i0;if(o.art==='polizei')Object.assign(o,{aus:true,letzt:0,wann:12+Math.random()*22});Object.assign(o,{sx:0,sv:0,sw:0,wv:0,sz:0,dv:0,schreck:0,sperre:null})});karts.forEach(k=>k.rT_=0);if(BAHN){bahnNeu();radarNeu();if(art==='zeit'){BAHN.auf=1e9;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)})}if(N){BAHN.auf=N.auf;RADAR.forEach((r,i)=>{r.an=!!N.r[i];r.teile.forEach(o=>o.visible=r.an)})}}geistNeu();karts.forEach(k=>{k.ki=s&&k.pl>0&&!k.fern;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
   zeit=0;remp=0;cd=N?(N.st-uhr())/1000:3.6;letzterCd=4;endeT=0;$('menu').hidden=true;document.activeElement?.blur();ansicht();
 }
 function titel(t){$('titel').textContent=t;$('titel').hidden=t===NAME;$('logo').hidden=t!==NAME} // im Startmenü das Logo, sonst Text
@@ -1626,6 +1661,8 @@ function nimmEv(m){
   else if(m.e==='oelweg'){const n=oel.findIndex(o=>o.id===id);if(n>=0){oel[n].o.removeFromParent();oel.splice(n,1)}}
   else if(m.e==='laibweg'){const n=laibe.findIndex(o=>o.id===id);if(n>=0)laibWeg(n,true)}
   else if(m.e==='hupe'&&k?.fern)k.hupN=.3;
+  else if(m.e==='rempel'){const z=ALLE[m.ziel];if(karts.includes(z)&&!z.fern&&!(z.rT_>zeit)&&Number.isFinite(m.l)){z.rT_=zeit+.5;schubse(z,clamp(m.l,-20,20));klang('rempler')}}
+  else if(m.e==='schub'&&verkehr[m.n]&&[m.q,m.l,m.w].every(Number.isFinite))schub(verkehr[m.n],clamp(m.q,-11,11),clamp(m.l,-24,16),clamp(m.w,-9,9));
   else if(m.e==='item'&&k?.fern&&ITEMS.includes(m.it)&&m.d&&typeof m.d==='object'){const d={id:String(m.d.id)};
     if(m.it==='oel'){if(![m.d.x,m.d.z,m.d.i].every(Number.isFinite)||oel.length>60)return;Object.assign(d,{x:m.d.x,z:m.d.z,i:ix(m.d.i)})}
     if(m.it==='kaese'){if(![m.d.i,m.d.lat].every(Number.isFinite)||laibe.length>20)return;Object.assign(d,{i:m.d.i,lat:m.d.lat})}
@@ -1653,7 +1690,7 @@ let vor=0,manuell=false,lang=0,bilder=0;
 function takt(t){if(manuell)return;if(!vonHand&&!document.hidden&&vor){lang+=Math.min(200,t-vor);if(++bilder>=80){if(lang/bilder>30&&grafik>0){grafik--;stelleGrafik();ansicht()}lang=bilder=0}}requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);vor=t;padMenue();
   if(!angehalten)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}netzUhr();zeichne()}
 requestAnimationFrame(takt);
-window.spiel={polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
+window.spiel={schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
 </script>
 </body>
 </html>
