@@ -144,7 +144,7 @@ Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
 ## Aufbau
 
-Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr und Umgebung liegen in `sounds`, die Texturen für Asphalt, Pflaster, Wiese, Fels und Kies in `texturen`. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Die übrigen Geräusche berechnet der Browser. Der Ordner `bilder` ist nur für dieses README.
+Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr, Umgebung, Hupen, Glocken, Items und Signale liegen in `sounds`, die Texturen für Asphalt, Pflaster, Wiese, Fels und Kies in `texturen`. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Hupen, Glocken, Items und Signale schneidet `werkzeug/klaenge.py` aus den Aufnahmen. Der Browser berechnet nur noch Zusätze wie Fahrtwind, Rollgeräusch und Reifenquietschen sowie Ersatzklänge, falls Dateien fehlen. Der Ordner `bilder` ist nur für dieses README.
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
@@ -186,6 +186,24 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 | `schramm` | [Scrapes](https://opengameart.org/content/scrapes) von AntumDeluge |
 | `regen` | [AMB Rain Loop 1](https://opengameart.org/content/amb-rain-loop-1) von Kresiek The Furry |
 | `donner1`, `donner2` | [Lightening](https://freesound.org/people/chrscrwfrd18/sounds/156999/) und [Thunder](https://freesound.org/people/chrscrwfrd18/sounds/156993/) von chrscrwfrd18 |
+| `treichel1` bis `treichel3` | Kuhglocke aus [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), tiefer gespielt |
+| `glocke1`, `glocke2`, `bahn` | [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) von PWL |
+| `alphorn` | Waldhorn aus [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) |
+| `postauto`, `start`, `los`, `runde`, `ziel` | Trompete und Pauke aus [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), bei `los` auch die Kuhglocke aus [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) |
+| `sirene` | [car horn 2](https://freesound.org/people/toiletrolltube/sounds/179865/) von toiletrolltube, auf den Schweizer Zweiklang gestimmt |
+| `horn0` | [horn](https://freesound.org/people/guitarguy1985/sounds/54086/) von guitarguy1985 |
+| `horn1` | [Bicycle Sounds](https://opengameart.org/content/bicycle-sounds) von AntumDeluge |
+| `horn2`, `horn3` | [car horn (2)](https://freesound.org/people/toiletrolltube/sounds/175855/) von toiletrolltube und [car horn 4](https://freesound.org/people/toiletrolltube/sounds/179868/) von toiletrolltube |
+| `zughorn` | [140619_Bike_06_R](https://freesound.org/people/blaukreuz/sounds/243726/) von blaukreuz, tiefer gespielt |
+| `velo` | [Rotating Bicycle Bell](https://opengameart.org/content/rotating-bicycle-bell) von AntumDeluge |
+| `kiste`, `schild` | Agogo, Triangel und Glockenbaum aus [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) |
+| `turbo` | [Rocket launch](https://opengameart.org/content/rocket-launch) von qubodup und [Moving Boulder](https://opengameart.org/content/moving-boulder) von themightyglider |
+| `schildweg` | [glass-shattering_02](https://freesound.org/people/C_Rogers/sounds/203374/) von C_Rogers |
+| `oel` | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) von rubberduck |
+| `kaese` | [Bowling Ball Rolling](https://opengameart.org/content/bowling-ball-rolling) von qubodup, dazu die Pauke aus [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) |
+| `nebel` | [Steam release sounds](https://opengameart.org/content/steam-release-sounds) von bart |
+| `blitz` | [Camera](https://opengameart.org/content/camera) von themightyglider |
+| `knall1` bis `knall3` | [Gunshots](https://opengameart.org/content/gunshots) von kurt, tiefer und dumpfer |
 | `stein`, `rumpeln` | [Breaking Rock](https://opengameart.org/content/breaking-rock) von themightyglider, [Stone Door](https://opengameart.org/content/stone-door) von bonebrah |
 | Musik: Bläser, Streicher, Klarinette, Pauken | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) von Versilian Studios |
 | Musik: Schlagzeug | [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) von Versilian Studios und Karoryfer Samples |
