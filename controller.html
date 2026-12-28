@@ -9,8 +9,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
 <link rel="icon" href="bilder/logo.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
+@font-face{font-family:"Lilita One";font-display:swap;src:url(bibliothek/lilita-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(bibliothek/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(bibliothek/nunito-latin-800-normal.woff2) format("woff2")}
 :root{color-scheme:light;--gelb:#ffd21f;--ink:#17150f;--rot:#d8232a;--kart:#ffd21f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -95,7 +97,7 @@ input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;te
   <button class="t" id="gas" tabindex="-1">Gas</button>
   <div id="weg" hidden>Verbindung unterbrochen.<br>Ich verbinde neu …</div>
 </section>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
+<script src="bibliothek/peerjs-1.5.5.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
 <script>
 'use strict';
 const ERSATZ='wss://broker.hivemq.com:8884/mqtt'; // MQTT-Server, falls die direkte Verbindung blockiert ist, gleich wie HANDY.ersatz in index.html. Leer = aus

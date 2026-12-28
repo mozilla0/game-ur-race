@@ -12,9 +12,17 @@
 
 ## Starten
 
-Am einfachsten online unter [mozilla0.github.io/game-ur-race](https://mozilla0.github.io/game-ur-race/). Es braucht keine Installation, aber eine Internetverbindung: Three.js und die Schriften werden online geladen.
+Am einfachsten online unter [mozilla0.github.io/game-ur-race](https://mozilla0.github.io/game-ur-race/). Es braucht keine Installation. Alles Nötige liegt im Repo, auch Three.js und die Schriften.
 
-Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` im Ordner und dann `http://localhost:8000`. Wer `index.html` direkt öffnet, spielt ohne Aufnahmen und Fototexturen: Der Browser sperrt dann den Zugriff auf die Dateien, und das Spiel nimmt berechnete Klänge und Muster.
+Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` im Ordner und dann `http://localhost:8000`. Wer `index.html` direkt öffnet, spielt ohne Aufnahmen und Fototexturen: Der Browser sperrt dann den Zugriff auf die Dateien, und das Spiel nimmt berechnete Klänge und Muster. Three.js lädt es dann aus dem Internet.
+
+## Als App auf Android
+
+**Aus dem Browser:** Die Seite in Chrome öffnen und im Menü ganz unten auf **Als App installieren** tippen, oder im Chrome-Menü auf «Zum Startbildschirm hinzufügen». Das Spiel startet dann im Vollbild. Nach dem ersten Start mit Internet läuft es auch offline, die Musik (13 MB) wird dabei im Hintergrund geladen. Neuerungen kommen von selbst.
+
+**Als APK:** `android/bauen.sh` packt das Spiel in eine Android-App (ab Android 8), die ohne Play Store installiert wird und von Anfang an offline läuft. Sie erscheint auch auf Android TV und Google TV, dort braucht es einen Controller oder ein Handy zum Lenken. Was das Skript braucht, steht zuoberst in der Datei. Für ein Update die Zahl bei `versionCode` in `android/AndroidManifest.xml` erhöhen und mit dem gleichen Schlüssel unterschreiben.
+
+Internet brauchen nur das Handy als Controller und Online-Rennen. Die Zurück-Taste macht im Rennen Pause.
 
 ## Menü
 
@@ -140,11 +148,13 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 
 Spieler 3 und 4 fahren mit Handy oder Controller. Fehlt das Gerät, übernimmt der Computer. Controller belegen bei drei oder vier Spielern zuerst diese beiden Plätze, damit die Tastatur für die ersten zwei frei bleibt.
 
+Auf Handy und Tablet gibt es Tasten auf dem Bildschirm: links lenken, rechts Bremse, Drift, Item und Hupe, oben links Pause. Gas gibt das Kart von selbst.
+
 Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
 ## Aufbau
 
-Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr, Umgebung, Hupen, Glocken, Items und Signale liegen in `sounds`, die Texturen für Asphalt, Pflaster, Wiese, Fels und Kies in `texturen`. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Hupen, Glocken, Items und Signale schneidet `werkzeug/klaenge.py` aus den Aufnahmen. Der Browser berechnet nur noch Zusätze wie Fahrtwind, Rollgeräusch und Reifenquietschen sowie Ersatzklänge, falls Dateien fehlen. Der Ordner `bilder` ist nur für dieses README.
+Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr, Umgebung, Hupen, Glocken, Items und Signale liegen in `sounds`, die Texturen für Asphalt, Pflaster, Wiese, Fels und Kies in `texturen`. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Hupen, Glocken, Items und Signale schneidet `werkzeug/klaenge.py` aus den Aufnahmen. Der Browser berechnet nur noch Zusätze wie Fahrtwind, Rollgeräusch und Reifenquietschen sowie Ersatzklänge, falls Dateien fehlen. Der Ordner `bilder` ist nur für dieses README. Three.js, PeerJS, der QR-Code und die Schriften liegen in `bibliothek`, `sw.js` hält alles fürs Offline-Spielen bereit und `android` enthält die Android-App. Neue Dateien in `sounds`, `texturen` oder `musik` gehören auch in die Listen in `sw.js`.
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
@@ -214,4 +224,4 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 
 ## Lizenz
 
-[MIT](LICENSE). Verwendet [Three.js](https://threejs.org), [PeerJS](https://peerjs.com) und [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (alle MIT).
+[MIT](LICENSE). Verwendet [Three.js](https://threejs.org), [PeerJS](https://peerjs.com) und [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (alle MIT), dazu die Schriften [Lilita One](https://fonts.google.com/specimen/Lilita+One) und [Nunito](https://fonts.google.com/specimen/Nunito) (SIL Open Font License). Die Lizenztexte stehen in `bibliothek/LIZENZEN.txt`.
