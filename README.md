@@ -2,7 +2,7 @@
 
 <h1 align="center">Kehrenkönig</h1>
 
-<p align="center">3D-Kartrennen über sechs Alpenpässe und durch die Linthebene, für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
+<p align="center">3D-Kartrennen über sechs Alpenpässe und durch die Linthebene, dazu freie Fahrt durch die offene Schweiz von Rapperswil bis Airolo. Für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
 <p align="center"><img src="bilder/klausen.gif" alt="Karts fahren auf der Passstrasse bei Urigen am Klausen" width="640"></p>
 
@@ -28,7 +28,7 @@ Internet brauchen nur das Handy als Controller und Online-Rennen. Die Zurück-Ta
 
 <img src="bilder/menu.jpg" alt="Startmenü in der Bildschirmmitte mit Spielern, Modus, Strecke und eingeklappten Einstellungen" width="640">
 
-Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?** (Rennen, Alpen-Cup oder Zeitfahren), **Welche Strecke?** und der Startknopf. Alles andere ist eingeklappt und zeigt an, was gerade eingestellt ist:
+Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?** (Rennen, Alpen-Cup, Zeitfahren oder Freie Fahrt), **Welche Strecke?** oder **Wo geht es los?** und der Startknopf. Alles andere ist eingeklappt und zeigt an, was gerade eingestellt ist:
 
 - **Kart:** Jeder Spieler wählt sein Kart und sieht, womit er lenkt.
 - **Gegner und Wetter:** Stärke der Computergegner und Wetter.
@@ -42,6 +42,7 @@ In der Pause und nach dem Rennen liegen auch Spieler und Strecke in einem Fach.
 - **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen. Das Spiel merkt sich, wie viele zuletzt gefahren sind.
 - **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung. Die Linthebene ist kein Pass und zählt nicht zum Cup.
 - **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
+- **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz, allein oder zu viert im Splitscreen. Online gibt es diesen Modus nicht.
 
 | Fahrer | Stärke | Schwäche |
 |---|---|---|
@@ -49,6 +50,25 @@ In der Pause und nach dem Rennen liegen auch Spieler und Strecke in einem Fach.
 | Murmeli | Antritt | leicht weniger Tempo |
 | Steinbock | neben der Strasse und am Berg | leicht weniger Tempo |
 | Bergfuchs | Lenkung, Drift | neben der Strasse |
+
+## Offene Schweiz
+
+<img src="bilder/schweiz-axenstrasse.jpg" alt="Kart auf der Axenstrasse bei Sisikon mit Blick auf den Urnersee" width="640">
+
+Ein zusammenhängendes Netz von rund 75 km Strasse im Spiel, ohne Ladepause: Linthebene, Autobahn nach Rapperswil und Pfäffikon, Einsiedeln, Schwyz, Axenstrasse, Gotthard mit Strassentunnel und Passstrasse bis Airolo. Dazu kommen Klausen, Pragel, Sattelegg, Ibergeregg, Oberalp und Furka.
+
+- **Start:** acht Orte zur Auswahl, von Maseltrangen bis zum Gotthardpass.
+- **Karte:** `M` öffnet die Übersicht. Einen Ort anklicken, dann die Route anzeigen lassen oder direkt hinspringen. 57 Orte lassen sich entdecken, das Spiel merkt sie sich.
+- **Kreisel und Wegweiser:** An jeder Verzweigung steht eine Tafel mit den Zielen, grün für die Autobahn, blau für alles andere.
+- **Abseits der Strasse:** Die Wiese ist befahrbar, sehr steile Hänge nicht. `R` stellt das Kart von Spieler 1 zurück auf die Strasse. Im See, am Kartenrand oder wenn ein Kart feststeckt, geschieht das von selbst.
+- **Verkehr:** Auf Landstrassen und Pässen fahren Traktoren, zum Teil mit Heuballen. Auf der Autobahn halten sich Lastwagen rechts und werden von den schnelleren Autos überholt.
+
+Lage und Höhen stammen aus echten Kartendaten, in der Länge etwa 1:6 und in der Höhe 1:5 verkleinert. Kehren sind grösser gezeichnet, damit sie fahrbar bleiben, und Häuser stehen nur ungefähr dort, wo es Siedlungen gibt.
+
+| | |
+|---|---|
+| **Lastwagen auf der Autobahn** ![Kart hinter einem Lastwagen auf der Autobahn](bilder/schweiz-autobahn.jpg) | **Traktor mit Heuballen** ![Kart hinter einem Traktor mit Anhänger](bilder/schweiz-traktor.jpg) |
+| **Furkapass** ![Kart auf der Passstrasse zur Furka](bilder/schweiz-furka.jpg) | **Karte mit Route** ![Übersichtskarte mit Strassennetz und Orten](bilder/schweiz-karte.jpg) |
 
 ## Wiederholung
 
@@ -132,7 +152,7 @@ Den Verbindungsaufbau vermittelt der öffentliche Server von [PeerJS](https://pe
 
 Auf der Autobahn zwischen Tuggen und Eschenbach fährt der Gegenverkehr hinter der Leitplanke, danach geht es bis Jona auf der Autostrasse mit Gegenverkehr weiter. Der Verkehr ist dort schneller, und Velos hat es keine.
 
-Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Kartendaten.
+Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Kartendaten, im Gegensatz zur offenen Schweiz.
 
 ### Bilder
 
@@ -161,8 +181,10 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 | Item | E | Enter | X/□ |
 | Hupe | Q | Punkt | Y/△ |
 | Pause | Esc | Esc | Menu/Options |
+| Karte (Freie Fahrt) | M | | |
+| Zurück auf die Strasse (Freie Fahrt) | R | | |
 
-Spieler 3 und 4 fahren mit Handy oder Controller. Fehlt das Gerät, übernimmt der Computer. Controller belegen bei drei oder vier Spielern zuerst diese beiden Plätze, damit die Tastatur für die ersten zwei frei bleibt.
+Spieler 3 und 4 fahren mit Handy oder Controller. Fehlt das Gerät, übernimmt der Computer, in der freien Fahrt bleibt das Kart stehen. Controller belegen bei drei oder vier Spielern zuerst diese beiden Plätze, damit die Tastatur für die ersten zwei frei bleibt.
 
 Auf Handy und Tablet gibt es Tasten auf dem Bildschirm: links lenken, rechts Bremse, Drift, Item und Hupe, oben links Pause. Gas gibt das Kart von selbst.
 
@@ -174,6 +196,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
+- `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
 - `WETTER`: Licht, Nebel, Nässe und Regen pro Wetter
 - `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
 - `szene`, `filmWahl`, `filmBlick`: Auswahl und Kameras der Wiederholung
@@ -251,6 +274,13 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 | `tannen`, `tannen-richtung` | [Poly Haven: fir_sapling_medium](https://polyhaven.com/a/fir_sapling_medium), als Bild aus drei Richtungen |
 | `gras`, `gras-richtung` | [Poly Haven: grass_medium_01](https://polyhaven.com/a/grass_medium_01), als Bild |
 
+## Quellen der Karte
+
+Die Dateien im Ordner `welt` sind aus offenen Daten berechnet und stehen nicht unter MIT:
+
+- **Strassen, Seen, Wald und Siedlungen:** © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende, bezogen über [Overture Maps](https://overturemaps.org). `welt/schweiz.json` und `welt/schweiz.bin` stehen deshalb unter der [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Höhen:** [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) von Mapzen auf AWS, darin EU-DEM: hergestellt mit Copernicus-Daten und -Informationen, finanziert durch die Europäische Union.
+
 ## Lizenz
 
-[MIT](LICENSE). Verwendet [Three.js](https://threejs.org), [PeerJS](https://peerjs.com) und [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (alle MIT), dazu die Schriften [Lilita One](https://fonts.google.com/specimen/Lilita+One) und [Nunito](https://fonts.google.com/specimen/Nunito) (SIL Open Font License). Die Lizenztexte stehen in `bibliothek/LIZENZEN.txt`.
+[MIT](LICENSE), ausser dem Ordner `welt` (ODbL, siehe oben). Verwendet [Three.js](https://threejs.org), [PeerJS](https://peerjs.com) und [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (alle MIT), dazu die Schriften [Lilita One](https://fonts.google.com/specimen/Lilita+One) und [Nunito](https://fonts.google.com/specimen/Nunito) (SIL Open Font License). Die Lizenztexte stehen in `bibliothek/LIZENZEN.txt`.

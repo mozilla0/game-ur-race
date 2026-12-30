@@ -1,5 +1,5 @@
-// Macht das Spiel offline spielbar. Neue Dateien in sounds, texturen oder musik hier eintragen, sonst fehlen sie offline, bis sie einmal geladen wurden.
-const LAGER='kehrenkoenig-4',je=(ordner,endung,namen)=>namen.split(' ').map(n=>`${ordner}/${n}.${endung}`);
+// Macht das Spiel offline spielbar. Neue Dateien in sounds, texturen, musik oder welt hier eintragen, sonst fehlen sie offline, bis sie einmal geladen wurden.
+const LAGER='kehrenkoenig-5',je=(ordner,endung,namen)=>namen.split(' ').map(n=>`${ordner}/${n}.${endung}`);
 const KERN=['./',
   'controller.html',
   'manifest.webmanifest',
@@ -11,6 +11,8 @@ const KERN=['./',
   'bibliothek/peerjs-1.5.5.min.js',
   'bibliothek/qrcode-2.0.4.js',
   'bibliothek/three-0.160.0.min.js',
+  'welt/schweiz.json',
+  'welt/schweiz.bin',
   ...je('texturen','webp','asphalt fels gras gras-richtung himmel-grau himmel-schoen kies pflaster tannen tannen-richtung wiese'),
   ...je('sounds','mp3','alphorn bahn blech1 blech2 blitz diesel donner1 donner2 fahrtwind glocke1 glocke2 horn0 horn1 horn2 horn3 hupe kaese kies kiste knall1 knall2 knall3 kuh1 kuh2 los motor-hoch motor-leerlauf motor-mittel motor-tief motor-voll nebel oel pflaster postauto regen reifen rollen rumpeln runde schild schildweg schramm sirene start stein toeff treichel1 treichel2 treichel3 turbo velo voegel vorbei wind ziel zug zughorn')];
 const MUSIK=je('musik','mp3','finale furka-basis furka-git furka-hitze furka-lead furka-schlag gotthard-basis gotthard-git gotthard-hitze gotthard-lead gotthard-schlag grimsel-basis grimsel-git grimsel-hitze grimsel-lead grimsel-schlag klausen-basis klausen-git klausen-hitze klausen-lead klausen-schlag oberalp-basis oberalp-git oberalp-hitze oberalp-lead oberalp-schlag susten-basis susten-git susten-hitze susten-lead susten-schlag');
