@@ -46,7 +46,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 - **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen. Das Spiel merkt sich, wie viele zuletzt gefahren sind.
 - **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung. Die Linthebene ist kein Pass und zählt nicht zum Cup.
 - **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
-- **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz, durch Süditalien oder durch Venedig, allein oder zu viert im Splitscreen. Online gibt es sie nur als Capture the Flag.
+- **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz, durch Süditalien oder durch Venedig, allein oder zu viert im Splitscreen. Auch [online zusammen](#freie-fahrt-online).
 - **Capture the Flag:** Rot gegen Blau in der freien Fahrt, zwei gegen zwei. Mehr dazu [weiter unten](#capture-the-flag).
 - **Feste Häuser, fällbare Bäume:** An Häusern, Kirchen und Felsen prallt man ab. Bäume brechen, wenn der Schwung reicht: ein dünner ab etwa 18 km/h, ein dicker ab etwa 52 km/h. Im Boost und mit Schild geht es leichter. Beim nächsten Start steht der Wald wieder. In den Rennen stehen Bäume und Häuser hinter der Leitplanke.
 - **Neigung am Hang:** Wer quer zum Berg fährt, liegt schräg am Hang. Ab etwa 8° zieht es das Fahrzeug talwärts, bei Schnee und Nässe früher. Im Stand hält es bis etwa 30°.
@@ -247,9 +247,21 @@ Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn, Nebel, Kanonenkugel und B
 
 1. Im Menü auf **Online spielen** und **Raum eröffnen** klicken, dann den Link oder den Code verschicken.
 2. Wer den Link öffnet, ist im Raum. Bis zu vier Spieler, freie Karts fährt der Computer.
-3. Der Gastgeber wählt Strecke, Modus und Stärke und startet. Das geht für einzelne Rennen, für den Alpen-Cup und für [Capture the Flag](#capture-the-flag).
+3. Der Gastgeber wählt Strecke, Modus und Stärke und startet. Das geht für einzelne Rennen, für den Alpen-Cup, für die [Freie Fahrt](#freie-fahrt-online) und für [Capture the Flag](#capture-the-flag).
 
 Jeder Computer rechnet sein eigenes Kart, die Lenkung reagiert deshalb ohne Verzögerung. Verbunden wird direkt über WebRTC, sonst über den gleichen Umweg wie beim Handy. Eine Pause gibt es online nicht. Das Spielfenster muss sichtbar bleiben, vor allem beim Gastgeber: Im Hintergrund bremst der Browser das Spiel.
+
+### Freie Fahrt online
+
+<img src="bilder/freie-fahrt-online.jpg" width="100%" alt="Freie Fahrt online: Namen über den Freunden in Schwyz und Tropea, die Polizei verfolgt ein Postauto, ein Freund auf der Karte">
+
+Raum eröffnen, **Freie Fahrt**, **Frei herumfahren** und den Ort wählen, dann losfahren. Es fahren nur Menschen, ohne Uhr und ohne Computergegner.
+
+- **Später dazukommen:** Wer den Link während der Fahrt öffnet, erscheint neben dem Gastgeber. Wer geht, stört die anderen nicht.
+- **Freunde finden:** Über jedem Freund steht sein Name, weiter weg mit Pfeil und Distanz. Auf der Karte (`M`) lässt er sich anklicken: Route anzeigen oder hinspringen.
+- **Für alle gleich:** Verkehr, Wetter, gesprengte Häuser und Brücken, Polizei und Fahrzeuge aus der Garage. Tiere, Wanderer und Traktoren auf den Feldern sieht jeder für sich.
+- **Sammelalbum und Polizei** gelten auch online, jeder sammelt und flieht für sich. Missionen gibt es nur offline.
+- **Ende:** Der Gastgeber beendet die Fahrt für alle im Menü und wählt den nächsten Ort.
 
 ## Verkehr
 
@@ -388,6 +400,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `MOTIV`, `BAUART`, `ALBUM`, `knipse`: Sammelalbum mit Motiven, Modellen, Standorten und Fotos
 - `STERNE`, `JAGD`, `tat`, `fahndungTakt`, `stelleSperre`: Verfolgungsjagd mit Fahndungssternen, Verfolgern, Sperren und Helikopter
 - `CTF`, `fahnenTakt`, `fahnenFahrer`: Capture the Flag mit Basen, Fahnen und Computerfahrern
+- `freiNetz`, `freiDazu`, `freiWeg`, `nimmStandWelt`, `zeigeFreunde`: Freie Fahrt online, dazukommen während der Fahrt, Namen über den Freunden
 - `netzLadeWelt`, `nimmFahnen`, `packeVerkehr`, `fremderVerkehr`, `knalle`: Capture the Flag online, gemeinsamer Verkehr und gemeinsame Zerstörung
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
 - `WETTER`: Licht, Nebel, Nässe, Regen und Schnee pro Wetter
