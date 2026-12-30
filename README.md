@@ -145,12 +145,27 @@ Wer in der freien Fahrt zu viel in die Luft sprengt, wird von der Polizei gesuch
 - **Sterne:** einer bis fünf, je nach Schaden. Häuser und Polizeiautos zählen am meisten, Bäume am wenigsten. Mehr Sterne heisst mehr und schnellere Verfolger.
 - **Sperren:** ab zwei Sternen stehen Streifenwagen und Latten quer auf der Strasse. Durch die Latten kann man durchbrechen, das kostet etwas Tempo.
 - **Helikopter:** ab vier Sternen, oder wenn man selbst fliegt oder surft. Nachts sucht er mit dem Scheinwerfer. In Venedig gibt es keinen.
-- **Entkommen:** 11 bis 19 Sekunden ausser Sicht bleiben, je nach Sternen. Dann blinken die Sterne. Unter Wasser sieht einen niemand.
+- **Entkommen:** 11 bis 19 Sekunden ausser Sicht bleiben, je nach Sternen. Dann blinken die Sterne. Oder ab ins [Spritzwerk](#spritzwerk). Unter Wasser sieht einen niemand.
 - **Erwischt:** wer stehen bleibt und Polizei neben sich hat, sitzt 10 Sekunden im Gefängnis und bekommt 100 Franken Busse pro Stern. In Venedig sind es 50 Euro pro Stern ohne Gefängnis. Münzen kostet es keine.
 
 In Italien fahren die Carabinieri im schwarzen Alfa Romeo und im alten Fiat 500, beide mit weissem Dach. In Venedig kommen Polizeiboote und Kanalsperren. Solange man gesucht wird, geht kein Sprung auf der Karte. Bei Capture the Flag gibt es keine Fahndung.
 
 <img src="bilder/carabinieri.jpg" alt="Alfa Romeo und Fiat 500 der Carabinieri in Tropea, oben am Tag, unten nachts mit Blaulicht und Scheinwerfern" width="100%">
+
+## Spritzwerk
+
+<img src="bilder/spritzwerk.jpg" alt="Spritzwerk bei Schattdorf, ein Postauto kommt pink heraus, Halle in Sorrento und schwimmendes Spritzwerk mit Wassertaxi in Venedig" width="100%">
+
+Wer Fahndungssterne hat, fährt ins Spritzwerk: Tor zu, Farbe drauf, Tor auf, und die Polizei erkennt einen nicht mehr. Das klappt auch, wenn sie gerade zuschaut.
+
+- **Finden:** 25 Hallen in der Schweiz, 18 in Süditalien, 15 schwimmende in Venedig. Ein rosa Pfeil unter den Sternen zeigt zur nächsten, auf beiden Karten sind sie rosa.
+- **Preis:** 10 Münzen pro Stern. Wer weniger hat, zahlt, was da ist. Ohne Sterne ist die neue Farbe gratis.
+- **Farbe:** gilt bis zum Ende der Fahrt oder bis zur nächsten Wahl in der Garage.
+- **Ausgeliehenes:** lässt sich auch umspritzen, vom Velo bis zum Postauto. Mit Anhänger und mit dem Vaporetto passt man nicht hinein.
+- **Kindermodus:** Spritzwerk auf der Karte wählen, die letzten Meter lenkt das Auto selbst hinein.
+- **Online:** Tor, Nebel und Farbe sehen alle.
+
+Bei Capture the Flag, Räuber und Polizist und in der ersten Fahrt ist es geschlossen.
 
 ## Garage
 
@@ -475,6 +490,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
 - `explodiere`, `einsturz`, `raeumeAb`, `SPRENG`: Bomben, Kanonenkugeln und alles, was davon kaputtgeht
 - `MOTIV`, `BAUART`, `ALBUM`, `knipse`: Sammelalbum mit Motiven, Modellen, Standorten und Fotos
+- `spritzOrte`, `spritzTakt`, `umspritzen`: Spritzwerke, `imSpritz` hält ihren Platz frei von Häusern und Bäumen
 - `STERNE`, `JAGD`, `tat`, `fahndungTakt`, `stelleSperre`: Verfolgungsjagd mit Fahndungssternen, Verfolgern, Sperren und Helikopter
 - `CTF`, `fahnenTakt`, `fahnenFahrer`: Capture the Flag mit Basen, Fahnen und Computerfahrern
 - `freiNetz`, `freiDazu`, `freiWeg`, `nimmStandWelt`, `zeigeFreunde`: Freie Fahrt online, dazukommen während der Fahrt, Namen über den Freunden
