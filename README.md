@@ -152,12 +152,14 @@ In Venedig gibt es keine Strassen, gefahren wird auf dem Wasser. Das Boot wähls
 - **Wassertöff:** schmal und wendig, passt durch jeden Seitenkanal.
 - **Stadt:** 398 Kanäle, 6061 Häuser und 423 Brücken nach Overture und OpenStreetMap, dazu Rialto, Accademia, Markusplatz mit Campanile, Dogenpalast, Salute, San Giorgio und Redentore. Viele Kanäle und Gassen sind sehr eng, der schmalste Kanal misst im Spiel rund 2,5 Meter.
 - **Verkehr:** Gondeln, Wassertaxis, Lastkähne, Vaporetti, Ambulanz und Wassertöffs. Die Polizei kommt im Boot und auf dem Wassertöff. Wer in engen Kanälen rast oder ein Polizeiboot rammt, wird verfolgt: abhängen oder 50 Euro Busse.
+- **Wasser:** Häuser, Brücken und nachts die beleuchteten Fenster spiegeln sich, gebrochen von Wellen, die in der Lagune höher sind als im Kanal. Jedes Boot zieht Schaum und eine Bugwelle, die an den Mauern zurückläuft, Bomben schlagen Ringe, Regen tüpfelt die Oberfläche. Auf Stufe «sparsam» spiegelt sich nur der Himmel, auf «mittel» fehlen kleine Dinge im Spiegelbild.
 - **Tiere und Hindernisse:** Wale in der Lagune, Delfine, Enten mit Küken, die ausweichen, und Treibholz, das bremst.
 
 | | |
 |---|---|
 | **Enger Kanal** ![Wassertöff zwischen Hausmauern und Gasse](bilder/venedig-gasse.jpg) | **Polizei** ![Polizeiboot mit Blaulicht kommt entgegen](bilder/venedig-polizei.jpg) |
 | **Wal vor San Marco** ![Wal neben einem Polizei-Wassertöff in der Lagune](bilder/venedig-wal.jpg) | **Karte** ![Karte von Venedig mit allen Kanälen](bilder/venedig-karte.jpg) |
+| **Nacht am Rialto** ![Gondel bei Nacht, die Fenster spiegeln sich im Canal Grande](bilder/venedig-nacht.jpg) | |
 
 ## Freche Sprüche
 
@@ -310,6 +312,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
 - `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
+- `WASSER`: Wasser in Venedig. Spiegelbild aus einer gespiegelten Kamera, Wellenfeld rund um jeden Spieler auf der Grafikkarte, Schaum und Farbe im Material
 - `VENEDIG`, `BOOT`, `bootFahrt`, `baueStadt`, `baueBruecken`, `baueWahrzeichen`, `venedigVerkehr`, `jage`, `HOLZ`, `TIERE`: Venedig, die drei Boote, Bootsverkehr, Verfolgungsjagd, Treibholz und Tiere. Die Daten macht `werkzeug/venedig.py`. Ufer und Kanalbreite stehen als Abstandsraster in `welt/venedig.bin`, `sdV(x,z)` liest den Abstand zum Ufer in Metern
 - `koerperVon`, `KOLL`, `kollBei`, `prallt`: feste Körper. Häuser werden aus ihren Bauteilen in `fest` abgelesen, neue Gebäude sind darum von selbst fest
 - `HANG`, `neigeQuer`, `rutsche`: Neigung quer zum Hang und wie stark es das Fahrzeug talwärts zieht
