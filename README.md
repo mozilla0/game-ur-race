@@ -35,7 +35,7 @@ Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?
 - **Handy als Controller** und **Online spielen**
 - **Ton und Grafik** und **Tasten**
 
-In der Pause und nach dem Rennen liegen auch Spieler und Strecke in einem Fach.
+In der Pause und nach dem Rennen liegen auch Spieler und Strecke in einem Fach. Von dort führt **Zum Startbildschirm** immer zuerst zurück an den Anfang, die letzten Einstellungen bleiben dort vorgewählt.
 
 Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu ist.
 
