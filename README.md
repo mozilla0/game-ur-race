@@ -78,6 +78,8 @@ Nach dem Ziel laufen die besten Szenen des Rennens nochmals aus Fernsehkameras: 
 
 ## Items
 
+Jedes Kart trägt bis zu drei Items, und du entscheidest, welches du wann einsetzt. Die Taste `E` nimmt das gelb umrandete, mit `F` wechselst du zum nächsten, und `1`, `2` und `3` setzen ein Fach direkt ein. Auf dem Bildschirm genügt ein Tipp auf das Fach, auf dem Handy als Controller ist jedes Item eine eigene Taste.
+
 Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hinten liegt, bekommt eher Aufholhilfen. Den Ölfleck erkennst du am Regenbogenschimmer und an der umgekippten Öldose.
 
 ## Online spielen
@@ -178,7 +180,9 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 | Bremse | S | ↓ | LT/L2, B/○ |
 | Lenken | A, D | ←, → | Stick |
 | Drift | Leertaste | Shift rechts | RB/R1 |
-| Item | E | Enter | X/□ |
+| Item einsetzen | E | Enter | X/□ |
+| Item wählen | F | Komma | Steuerkreuz ↑↓ |
+| Item direkt einsetzen | 1, 2, 3 | | |
 | Hupe | Q | Punkt | Y/△ |
 | Pause | Esc | Esc | Menu/Options |
 | Karte (Freie Fahrt) | M | | |
@@ -186,7 +190,7 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 
 Spieler 3 und 4 fahren mit Handy oder Controller. Fehlt das Gerät, übernimmt der Computer, in der freien Fahrt bleibt das Kart stehen. Controller belegen bei drei oder vier Spielern zuerst diese beiden Plätze, damit die Tastatur für die ersten zwei frei bleibt.
 
-Auf Handy und Tablet gibt es Tasten auf dem Bildschirm: links lenken, rechts Bremse, Drift, Item und Hupe, oben links Pause. Gas gibt das Kart von selbst.
+Auf Handy und Tablet gibt es Tasten auf dem Bildschirm: links lenken, rechts Bremse, Drift, Item und Hupe, oben links Pause. Die drei Fächer oben rechts lassen sich direkt antippen. Gas gibt das Kart von selbst.
 
 Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 

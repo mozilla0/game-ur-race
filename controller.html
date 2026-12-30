@@ -39,6 +39,7 @@ input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;te
 #pult{position:fixed;left:0;top:0;width:100vw;height:100vh;width:100dvw;height:100dvh;background:var(--ink);color:#fff;display:grid;gap:10px;touch-action:none;
   --rand:max(12px,env(safe-area-inset-left),env(safe-area-inset-right),env(safe-area-inset-top));padding:10px var(--rand) max(12px,env(safe-area-inset-bottom));
   grid-template-rows:48px minmax(0,1fr) minmax(0,1.25fr);grid-template-columns:1.25fr .5fr .5fr;grid-template-areas:"kopf kopf kopf" "lenk hupe item" "lenk bremse drift"}
+#item{display:flex;flex-direction:column;gap:6px;background:none;padding:0}#item>i{flex:1;min-height:0;width:100%;border-radius:16px;background:#37332a;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;font-style:normal;overflow:hidden}#item>i svg{height:min(44px,70%);width:auto;flex:none;aspect-ratio:1}#item.viele>i{font-size:15px}#item>i.an{background:#6a624f}
 #pult.gas{grid-template-columns:1.1fr .42fr .42fr .5fr;grid-template-areas:"kopf kopf kopf kopf" "lenk hupe item gas" "lenk bremse drift gas"}
 #pult.neigen{grid-template-columns:.8fr .8fr .5fr .5fr;grid-template-areas:"kopf kopf kopf kopf" "bremse lenk hupe item" "bremse lenk drift drift"}
 #pult.neigen.gas{grid-template-areas:"kopf kopf kopf kopf" "bremse lenk hupe item" "bremse lenk drift gas"}
@@ -177,7 +178,8 @@ function zeige(){
   $('weg').hidden=true;const s=stand,faehrt=s?.m==='rennen';if($('pult').hidden===faehrt){$('pult').hidden=!faehrt;$('blatt').hidden=faehrt;zeiger.clear();lies_()}
   if(!s)return;
   if(faehrt){$('platz').textContent=s.p?s.p+'.':'';$('tempo').textContent=s.v+' km/h';$('tempo').classList.toggle('schnell',!!s.z);$('drift').dataset.l=s.l;
-    if($('item').dataset.i!==s.i){$('item').dataset.i=s.i;$('item').innerHTML=(Object.hasOwn(ICON,s.i)?ICON[s.i]+'<span>'+ITEM[s.i]+'</span>':'Item')}}
+    const il=(Array.isArray(s.il)?s.il:[s.i]).filter(i=>Object.hasOwn(ICON,i)).slice(0,3),ij=il.join(); // jedes Item ist eine eigene Taste
+    if($('item').dataset.i!==ij){$('item').dataset.i=ij;$('item').classList.toggle('viele',il.length>1);$('item').innerHTML=il.map((i,n)=>`<i data-n="${n}" data-i="${i}">${ICON[i]}<span>${ITEM[i]}</span></i>`).join('')||'<i>Item</i>'}}
   else{$('menu').hidden=false;$('titel').textContent=s.ti||'Bereit';$('text').textContent=s.ti==='Wiederholung'?'Auf dem grossen Bildschirm laufen die besten Szenen.':s.m==='pause'?'Das Rennen wartet.':s.m==='zu'?'Dieses Rennen läuft ohne dich. Beim nächsten bist du wieder dabei.':'Strecke wählen und losfahren.';$('weiter').hidden=!s.w;$('weiter').textContent=s.w;$('mehrere').hidden=$('staerken').hidden=s.ar==='zeit';$('allein').textContent=s.ar==='zeit'?'Zeitfahren starten':'Allein gegen den Computer';
     for(const[id,v]of[['arten',s.ar],['staerken',s.st]])for(const b of $(id).children){b.setAttribute('aria-pressed',b.dataset.v===v);b.disabled=s.m!=='menu'}
     [...$('karts').children].forEach((b,i)=>b.disabled=!!s.b[i]&&b.getAttribute('aria-pressed')!=='true'||s.m!=='menu');for(const b of document.querySelectorAll('[data-n],#strecken button'))b.disabled=s.m==='zu';
@@ -221,7 +223,7 @@ $('vib').onclick=()=>{vibriert=!vibriert;merke('kk-vib',vibriert?'1':'0');einste
 $('art').onclick=()=>setzeNeigen(!neigen);$('gasart').onclick=()=>{gasSelbst=!gasSelbst;merke('kk-gas',gasSelbst?'1':'0');einstellung()};
 const drin=(el,x,y,r=0)=>{const b=el.getBoundingClientRect();return b.width&&x>=b.left-r&&x<=b.right+r&&y>=b.top-r&&y<=b.bottom+r};
 const pult=$('pult'),laengs=e=>quer()?e.clientX:e.clientY;
-pult.addEventListener('pointerdown',e=>{if(e.target.closest('#pause'))return;e.preventDefault();wachhalten();const z={x:e.clientX,y:e.clientY,lenk:!neigen&&drin($('lenk'),e.clientX,e.clientY),o:laengs(e),w:laengs(e)};zeiger.set(e.pointerId,z);try{pult.setPointerCapture(e.pointerId)}catch(x){}lies_()});
+pult.addEventListener('pointerdown',e=>{if(e.target.closest('#pause'))return;e.preventDefault();wachhalten();const z={x:e.clientX,y:e.clientY,lenk:!neigen&&drin($('lenk'),e.clientX,e.clientY),o:laengs(e),w:laengs(e)};zeiger.set(e.pointerId,z);if(!z.lenk)for(const i of $('item').querySelectorAll('[data-n]'))if(drin(i,z.x,z.y,3)){i.classList.add('an');sende({k:'item',v:+i.dataset.n,it:i.dataset.i});break}try{pult.setPointerCapture(e.pointerId)}catch(x){}lies_()});
 pult.addEventListener('pointermove',e=>{const z=zeiger.get(e.pointerId);if(!z)return;z.x=e.clientX;z.y=e.clientY;z.w=laengs(e);const R=weite();z.o=clamp(z.o,z.w-R,z.w+R);lies_()});
 for(const n of['pointerup','pointercancel'])pult.addEventListener(n,e=>{if(zeiger.delete(e.pointerId))lies_()});
 const weite=()=>clamp(Math.max(innerWidth,innerHeight)*.11,55,110);
@@ -233,7 +235,7 @@ function lies_(){ // ein Daumen darf zwei Tasten zugleich treffen, wenn er dazwi
 function takt(){
   const w=neigen?kipp:l,faehrt=!$('pult').hidden;if(faehrt)$('rad').setAttribute('transform',`rotate(${(-w*75).toFixed(1)})`);
   if(leitung&&performance.now()-zuletzt>8000)return abgebrochen();if(!leitung?.open)return;
-  const m=faehrt?[+w.toFixed(3),gasSelbst?+!!an.gas:+!an.bremse,+!!an.bremse,+!!an.drift,+!!an.item,+!!an.hupe]:[0,0,0,0,0,0],j=m.join();
+  const m=faehrt?[+w.toFixed(3),gasSelbst?+!!an.gas:+!an.bremse,+!!an.bremse,+!!an.drift,0,+!!an.hupe]:[0,0,0,0,0,0],j=m.join();
   if(j!==letzte&&(!uebers||performance.now()-gesendet>38||j.slice(j.indexOf(','))!==letzte.slice(letzte.indexOf(',')))||++still>=4){gesendet=performance.now();letzte=j;still=0;sende({n:++nr,e:m})}
 }
 setInterval(takt,25);

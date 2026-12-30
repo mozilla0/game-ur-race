@@ -62,8 +62,10 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 .hud.r .platz{left:auto;right:16px}
 .hud .runde{position:absolute;left:18px;top:14px;font-size:24px;line-height:1.2}
 .hud .runde small{display:block;font:800 16px Nunito,sans-serif}
-.hud .item{position:absolute;right:16px;top:14px;width:84px;height:84px;border-radius:18px;background:#17150fb0;border:4px solid #fff;display:grid;place-items:center}
-.hud .item svg{width:56px;height:56px}
+.hud .item{position:absolute;right:16px;top:14px;display:flex;gap:7px;align-items:flex-start}
+.hud .fach{position:relative;width:64px;height:64px;padding:0;min-height:0;border-radius:15px;background:#17150f8c;border:3px solid #ffffff80;display:grid;place-items:center;pointer-events:none}
+.hud .fach.voll{pointer-events:auto;border-color:#fff;background:#17150fb0}.hud .fach.dran{border-color:var(--gelb);box-shadow:0 0 0 3px var(--gelb)}
+.hud .fach svg{width:44px;height:44px}.hud .fach b{position:absolute;right:-4px;bottom:-7px;min-width:20px;border-radius:7px;background:#fff;color:#17150f;font:800 13px/20px Nunito,sans-serif;text-align:center}
 .hud .meldung{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:clamp(30px,5vw,56px)}
 .hud .tempo{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);font-size:30px;white-space:nowrap;display:flex;align-items:center;gap:10px}
 .hud .tempo b{font:900 20px Arial,sans-serif;width:46px;height:46px;border-radius:50%;border:7px solid var(--rot);background:#fff;color:var(--ink);text-shadow:none;display:none;place-items:center}
@@ -76,7 +78,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #film p{position:absolute;left:18px;bottom:14px;right:180px;margin:0;text-shadow:0 2px 0 #0009,0 0 6px #0006}#film b{display:block;font-size:clamp(24px,4vw,44px)}#film small{font:800 16px Nunito,sans-serif}
 #film button{position:absolute;right:18px;bottom:14px;pointer-events:auto}
 #trenn{position:fixed;inset:0;pointer-events:none;z-index:3}
-.vier .platz{font-size:clamp(34px,5vw,60px)}.vier .runde{font-size:19px;top:10px}.vier .runde small{font-size:14px}.vier .item{width:62px;height:62px;top:10px;right:12px;border-width:3px;border-radius:14px}.vier .item svg{width:42px;height:42px}.vier .meldung{font-size:clamp(20px,3vw,36px);top:26%}.vier .tempo{font-size:23px;bottom:28px}.vier .tempo b{width:36px;height:36px;border-width:5px;font-size:16px}.vier .ladung{bottom:14px;height:9px}
+.vier .platz{font-size:clamp(34px,5vw,60px)}.vier .runde{font-size:19px;top:10px}.vier .runde small{font-size:14px}.vier .item{top:10px;right:12px;gap:5px}.vier .fach{width:46px;height:46px;border-radius:12px}.vier .fach svg{width:32px;height:32px}.vier .meldung{font-size:clamp(20px,3vw,36px);top:26%}.vier .tempo{font-size:23px;bottom:28px}.vier .tempo b{width:36px;height:36px;border-width:5px;font-size:16px}.vier .ladung{bottom:14px;height:9px}
 #count{position:fixed;inset:0;display:grid;place-items:center;font-size:clamp(110px,24vw,240px);color:var(--gelb);-webkit-text-stroke:6px var(--ink);paint-order:stroke;pointer-events:none;z-index:4}
 #karte{position:fixed;left:50%;bottom:12px;width:150px;height:112px;margin-left:-75px;pointer-events:none;z-index:4}
 #karte.breit{width:260px;height:70px;margin-left:-130px;bottom:auto;top:8px}
@@ -188,6 +190,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
     <tr><td>Lenken</td><td>A, D</td><td>←, →</td><td>Stick</td></tr>
     <tr><td>Drift</td><td>Leertaste</td><td>Shift rechts</td><td>RB/R1</td></tr>
     <tr><td>Item</td><td>E</td><td>Enter</td><td>X/□</td></tr>
+    <tr><td>Item wählen</td><td>F</td><td>Komma</td><td>Steuerkreuz ↑↓</td></tr><tr><td>Item direkt</td><td>1, 2, 3</td><td></td><td></td></tr>
     <tr><td>Hupe</td><td>Q</td><td>Punkt</td><td>Y/△</td></tr>
     <tr><td>Pause</td><td colspan="2">Esc</td><td>Menu/Options</td></tr><tr><td>Karte (Freie Fahrt)</td><td>M</td><td></td><td></td></tr><tr><td>Zurück auf die Strasse</td><td>R</td><td></td><td></td></tr>
   </table></div>
@@ -1577,9 +1580,11 @@ function bewegeWetter(dt){
   blitzHell=Math.max(0,blitzHell-dt*1.7);const f=blitzHell*(blitzHell>.55&&blitzHell<.72?.25:1)*(ruhig?.15:1);U.uBlitz.value=f;himmelslicht.intensity=WT.hi+f*2.6}
 let donnerL=1;
 /* ===== Items, Ölflecken, Kühe ===== */
+const VORRAT=3; // so viele Items trägt ein Kart, k.iw ist das gewählte
+for(const k of ALLE){k.items=[];k.iw=0;Object.defineProperty(k,'item',{get:()=>k.items[k.iw]||null,set(v){k.items=v?[v]:[];k.iw=0}})}
 const ITEMS=['turbo','oel','schild','kaese','alphorn','nebel'];
 function zieh(k){ // wer hinten liegt, bekommt eher Aufholhilfen
-  if(art==='zeit'||WELT&&karts.length<2)return'turbo';const r=karts.length>1?(platz(k)-1)/(karts.length-1):0,g=[2+2*r,2.2-1.6*r,2-r,r?1.9:.3,.2+1.6*r,.1+1.4*r];let u=Math.random()*g.reduce((a,b)=>a+b);return ITEMS[g.findIndex(x=>(u-=x)<0)]||'turbo'}
+  if(art==='zeit')return'turbo';if(WELT&&karts.length<2)return['turbo','turbo','schild','oel'][Math.random()*4|0];const r=karts.length>1?(platz(k)-1)/(karts.length-1):0,g=[2+2*r,2.2-1.6*r,2-r,r?1.9:.3,.2+1.6*r,.1+1.4*r];let u=Math.random()*g.reduce((a,b)=>a+b);return ITEMS[g.findIndex(x=>(u-=x)<0)]||'turbo'}
 const ICON={turbo:'<svg viewBox="0 0 56 56"><path d="M31 3 10 32h14l-4 21 26-32H31z" fill="#ffd21f"/></svg>',
  oel:'<svg viewBox="0 0 56 56"><path d="M28 5c9 14 16 21 16 30a16 16 0 0 1-32 0c0-9 7-16 16-30z" fill="#6b4bd8"/><path d="M20 35a8 8 0 0 0 7 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
  schild:'<svg viewBox="0 0 56 56"><path d="M28 4 48 11v16c0 13-9 21-20 26C17 48 8 40 8 27V11z" fill="#7fe0ff"/><path d="M25 17h6v8h8v6h-8v8h-6v-8h-8v-6h8z" fill="#fff"/></svg>',
@@ -1610,7 +1615,7 @@ function blase(k){ // Alphorn: wer davor steht, fliegt zur Seite. Verkehr und K�
 }
 function neble(k){const v=vorne(k);for(const o of v.length?v:karts.filter(o=>o!==k&&!o.fertig&&(k.prog-o.prog)*DS<60)){if(o.fern)continue;if(o.schild>0){o.schild=0;melde(o,'Schild weg');klang('schildweg',o)}else{o.nebel=5.5;melde(o,'Nebel!');klang('nebel',o)}}}
 const nebelDichte=k=>clamp(Math.min(k.nebel/1.2,(5.5-k.nebel)*2.5),0,1);
-const nuetzlich=k=>{const v=vorne(k);return k.item==='kaese'||k.item==='alphorn'?v.some(o=>(o.prog-k.prog)*DS<34):k.item==='nebel'?v.length>0:true}; // für den Computer
+const nuetzlich=(k,it)=>{const v=vorne(k);return it==='kaese'||it==='alphorn'?v.some(o=>(o.prog-k.prog)*DS<34):it==='nebel'?v.length>0:true}; // für den Computer
 const oel=[],OELR=2.25;
 // Öllache: unregelmässiger Rand mit Spritzern, spiegelnde Oberfläche und Regenbogenfilm, dessen Farben mit Dicke und Blickwinkel wechseln
 const oelM=new T.MeshStandardMaterial({color:'#050406',roughness:.05,metalness:0,envMapIntensity:2.4,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});
@@ -1724,6 +1729,7 @@ function handyDaten(h,m){
   if(Array.isArray(m.e)){if(!(m.n>h.nr))return;h.nr=m.n;const z=i=>Number.isFinite(m.e[i])?m.e[i]:0;h.e=[clamp(z(0),-1,1),clamp(z(1),0,1),clamp(z(2),0,1),z(3)>0,z(4)>0,z(5)>0];if(h.e[4])h.item=true;return}
   const imMenu=!$('menu').hidden;
   if(m.k==='pause'&&modus==='rennen'&&!angehalten)pause();
+  else if(m.k==='item'){if([0,1,2].includes(m.v)&&ITEMS.includes(m.it))h.wurf=[m.v,m.it]}
   else if(m.k==='weiter'&&film)filmEnde();
   else if(m.k==='weiter'&&imMenu&&!$('weiter').hidden)weiterKlick();
   else if(netz&&!netz.chef&&m.k!=='kart')return;
@@ -1737,13 +1743,13 @@ setInterval(()=>handy.forEach((h,nr)=>{ // Stand ans Handy melden und stille Ver
   if(!h)return;h.leer=h.neu?0:h.leer+1;h.neu=false;if(h.leer>3)h.e=[0,0,0,0,0,0];if(h.leer>50)return handyWeg(h);
   const k=solo&&modus==='rennen'?karts[0]:ALLE[wahl[nr]],dabei=modus!=='rennen'||(solo?handyFuer(k)===h:karts.includes(k)),km=Math.round(Math.abs(k.v)*3.6/2)*2;
   const s={t:'s',m:modus!=='rennen'?'menu':angehalten?'pause':dabei?'rennen':'zu',b:FAHRER.map((_,d)=>+!!handy[wahl.indexOf(d)]),ar:art,st:staerke,w:film?'Wiederholung überspringen':$('weiter').hidden?'':$('weiter').textContent,s:Object.keys(STRECKEN).find(n=>STRECKEN[n]===ST),ti:film?'Wiederholung':$('titel').hidden?'':$('titel').textContent,
-    i:k.item||'',p:dabei&&(netz||art!=='zeit')?platz(k):0,v:km,z:+k.h.t.classList.contains('schnell'),l:k.lad>F.stufe2?2:k.lad>F.stufe1?1:0},j=JSON.stringify(s);
+    i:k.item||'',il:k.items,p:dabei&&(netz||art!=='zeit')?platz(k):0,v:km,z:+k.h.t.classList.contains('schnell'),l:k.lad>F.stufe2?2:k.lad>F.stufe1?1:0},j=JSON.stringify(s);
   if((j!==h.stand||++h.ruhe>=10)&&h.c.open){h.stand=j;h.ruhe=0;try{h.c.send(s)}catch(e){}}
 }),100);
 
 /* ===== Eingabe ===== */
 const T_=new Set(),touch={};
-const TAB=[{g:'KeyW',b:'KeyS',l:'KeyA',r:'KeyD',d:['Space'],i:['KeyE'],h:'KeyQ'},{g:'ArrowUp',b:'ArrowDown',l:'ArrowLeft',r:'ArrowRight',d:['ShiftRight','Slash'],i:['Enter'],h:'Period'}];
+const TAB=[{g:'KeyW',b:'KeyS',l:'KeyA',r:'KeyD',d:['Space'],i:['KeyE'],w:'KeyF',n:['Digit1','Digit2','Digit3'],h:'KeyQ'},{g:'ArrowUp',b:'ArrowDown',l:'ArrowLeft',r:'ArrowRight',d:['ShiftRight','Slash'],i:['Enter'],w:'Comma',h:'Period'}];
 addEventListener('keydown',e=>{if(film){if(/Escape|Enter|Space/.test(e.code)){e.preventDefault();if(!e.repeat&&film.lauf>.8)filmEnde()}return}if(e.code==='Escape'&&!e.repeat)pause();if(WELT&&modus==='rennen'&&!e.repeat){if(e.code==='KeyM')weltkarte();if(e.code==='KeyR'&&!angehalten)aufStrasse(karts[0])}if(modus==='rennen'&&!$('menu').hidden===false){if(/Arrow|Space|Slash|Enter/.test(e.code))e.preventDefault()}T_.add(e.code)});
 addEventListener('keyup',e=>T_.delete(e.code));addEventListener('blur',()=>T_.clear());
 document.querySelectorAll('#touch button').forEach(b=>{const s=v=>e=>{e.preventDefault();touch[b.dataset.t]=v};b.onpointerdown=s(true);b.onpointerup=b.onpointercancel=b.onpointerleave=s(false);b.oncontextmenu=e=>e.preventDefault()});
@@ -1755,16 +1761,18 @@ function padFuer(k,ps){return ps[solo?k.pl:padNr(k.pl,karts.map(o=>o.pl),ps)]}
 function padNr(pl,alle,ps){if(handy[pl])return -1;const frei=alle.filter(n=>!handy[n]),dran=[...frei.filter(n=>n>1),...frei.filter(n=>n<2)].slice(0,ps.length).sort();return dran.indexOf(pl)}
 const KEINE={d:[],i:[]};
 function eingabe(k,ps){
-  const t=TAB[k.pl]||KEINE,h=c=>T_.has(c),e={gas:+h(t.g),br:+h(t.b),l:(+h(t.l))-(+h(t.r)),d:t.d.some(h),i:t.i.some(h),h:h(t.h)};
+  const t=TAB[k.pl]||KEINE,h=c=>T_.has(c),e={gas:+h(t.g),br:+h(t.b),l:(+h(t.l))-(+h(t.r)),d:t.d.some(h),i:t.i.some(h),w:+h(t.w),n:t.n?t.n.findIndex(h):-1,h:h(t.h)};
+  if(k.tipp>=0){e.n=k.tipp;k.tipp=-1}
   if(k.pl===0&&solo){e.gas=Math.max(e.gas,+h('ArrowUp'));e.br=Math.max(e.br,+h('ArrowDown'));e.l=e.l||(+h('ArrowLeft'))-(+h('ArrowRight'))}
   const y=handyFuer(k),p=padFuer(k,ps);
-  if(y){const m=y.e;e.l+=m[0];e.gas=Math.max(e.gas,m[1]);e.br=Math.max(e.br,m[2]);e.d=e.d||m[3];e.i=e.i||m[4]||y.item;e.h=e.h||m[5];y.item=false}
+  if(y){const m=y.e;e.l+=m[0];e.gas=Math.max(e.gas,m[1]);e.br=Math.max(e.br,m[2]);e.d=e.d||m[3];e.i=e.i||m[4]||y.item;e.h=e.h||m[5];y.item=false;if(y.wurf){const n=k.items[y.wurf[0]]===y.wurf[1]?y.wurf[0]:k.items.indexOf(y.wurf[1]);if(n>=0)e.n=n;y.wurf=null}}
   if(p){const b=n=>p.buttons[n]?.value||0,x=p.axes[0]||0;
     e.gas=Math.max(e.gas,b(7),b(0));e.br=Math.max(e.br,b(6),b(1));if(Math.abs(x)>.14)e.l=-Math.sign(x)*Math.pow((Math.abs(x)-.14)/.86,1.3);e.l+=b(14)-b(15);
-    e.d=e.d||b(5)>.4||b(4)>.4;e.i=e.i||b(2)>.4;e.h=e.h||b(3)>.4}
+    e.d=e.d||b(5)>.4||b(4)>.4;e.i=e.i||b(2)>.4;e.h=e.h||b(3)>.4;e.w=e.w||(b(13)>.4?1:b(12)>.4?-1:0)}
   if(k.pl===0&&touchAn){e.gas=touch.bremse?0:1;e.br=touch.bremse?1:e.br;e.l+=(touch.l?1:0)-(touch.r?1:0);e.d=e.d||touch.drift;e.i=e.i||touch.item;e.h=e.h||touch.hupe}
   e.l=clamp(e.l,-1,1);return e;
 }
+function setztEin(k){if(!k.nutz||k.itemAlt)return false;const n=k.items.findIndex(it=>nuetzlich(k,it));if(n<0)return false;k.iw=n;k.nutz=false;return true} // höchstens eines, bis der Computer neu überlegt
 function computer(k,dt){
   k.kt=(k.kt||0)-dt;if(k.kt<0){k.kt=1.5+Math.random()*2;k.spur=(Math.random()-.5)*8;k.nutz=Math.random()<.5}
   if(OFFEN&&k.i<Q0&&k.i>N-32)return {gas:0,br:k.v>1.5?1:0,l:0,d:false,i:false};
@@ -1782,7 +1790,7 @@ function computer(k,dt){
   if(WT.nass&&griff(k)<1)ziel*=1-WT.nass*.12;
   if(BAHN&&BAHN.zu>.2&&k.i<Q0){const m=(BAHN.i-k.i)*DS-9;if(m>-1&&m<45)ziel=Math.min(ziel,Math.sqrt(Math.max(0,2*17*(m-1))))}
   RADAR.forEach((r,n)=>{if(r.an&&k.brav?.[n]&&(r.i>=Q0)===(k.i>=Q0)){const m=(r.i-k.i)*DS;if(m>-2&&m<45)ziel=Math.min(ziel,Math.sqrt(11.5**2+2*12*Math.max(0,m-3)))}});
-  return {gas:k.v>ziel||(Math.abs(w)>.55&&k.v>19)?0:1,br:k.v>ziel+2.5||(Math.abs(w)>1&&k.v>15)?.6:0,l:clamp(w*2.6,-1,1),d:false,i:!!k.nutz&&!k.itemAlt&&nuetzlich(k)};
+  return {gas:k.v>ziel||(Math.abs(w)>.55&&k.v>19)?0:1,br:k.v>ziel+2.5||(Math.abs(w)>1&&k.v>15)?.6:0,l:clamp(w*2.6,-1,1),d:false,i:setztEin(k)};
 }
 
 /* ===== Ton: Aufnahmen aus dem Ordner sounds, dazu berechnete Klänge. Fehlen die Dateien, klingt alles berechnet ===== */
@@ -2007,8 +2015,8 @@ function klang(n,k,a=A,t0,laut=1,wo){ // wo=[x,z]: Ort des Klangs in der Welt
 let remp=0,modus='demo',solo=false,touchAn=false,angehalten=false,zeit=0,cd=0,endeT=0,letzterCd=0;
 const melde=(k,t,s=1.4)=>{k.msg=t;k.msgT=s};
 function treffer(k,txt){if(k.fern||k.dreh>0||k.immun>0)return;if(k.schild>0){k.schild=0;k.immun=1;melde(k,'Schild weg');klang('schildweg',k);return}k.dreh=1.1;k.immun=2.4;k.drift=0;k.lad=0;k.boost=0;k.v*=.35;beben(k,.8);melde(k,txt);szene(k,.88,`${k.f.name}: ${txt}`);klang('aufprall',k);stoss(k,[140,50,90])}
-function benutze(k){
-  const it=k.item;if(!it)return;k.item=null;const d={id:k.nr+'-'+(++itemNr)};
+function benutze(k,n=k.iw){
+  const it=k.items[n];if(!it)return;k.items.splice(n,1);if(n<k.iw||k.iw>=k.items.length)k.iw=Math.max(0,k.iw-1);const d={id:k.nr+'-'+(++itemNr)};
   if(it==='oel'){d.x=k.x-Math.sin(k.a)*3.6;d.z=k.z-Math.cos(k.a)*3.6;d.i=k.i}
   if(it==='kaese'){d.i=k.i+3.4/DS;d.lat=k.lat}
   if(it==='turbo')stoss(k,60);it==='schild'?klang(it,k):klangBei(it,k);wirke(k,it,d);netzEv({e:'item',it,nr:k.nr,d});
@@ -2030,7 +2038,7 @@ function hupen(k,an,dt){ // wer hupt, bekommt Platz: Verkehr rückt nach rechts,
 }
 function fahre(k,e,dt){
   for(const n of['boost','dreh','schild','immun','msgT','limit','blitz','kmsg','nebel','stossT'])k[n]=Math.max(0,(k[n]||0)-dt);
-  if(e.i&&!k.itemAlt&&k.dreh<=0)benutze(k);k.itemAlt=e.i;hupen(k,!!e.h,dt);
+  if(e.w&&!k.wAlt&&k.items.length)k.iw=(k.iw+e.w+k.items.length)%k.items.length;k.wAlt=e.w;if(k.dreh<=0){if(e.n>=0){if(e.n!==k.nAlt)benutze(k,e.n)}else if(e.i&&!k.itemAlt)benutze(k)}k.nAlt=e.n;k.itemAlt=e.i;hupen(k,!!e.h,dt);
   k.schramm=Math.max(-1,(k.schramm??-1)-dt);if(k.dreh>0)e={gas:0,br:0,l:0,d:false};k.gas=e.gas;
   const wiese=abseits(k),W=k.f.w,K=KI[staerke],rest=solo&&k.pl?(k.prog-(netz?Math.max(...karts.filter(o=>!o.ki).map(o=>o.prog)):karts[0].prog))*DS:0,
     ki=k.ki&&modus!=='demo'?K.t*(rest>60?K.g[0]:rest<-60?K.g[1]:1)*(k.nebel?.8:1):1;
@@ -2114,7 +2122,7 @@ function schritt(dt){
     if(k.fern){netzFahre(k,dt);continue}
     if(modus==='rennen'&&!WELT&&!solo&&k.pl>1)k.ki=!handy[k.pl]&&!padFuer(k,ps); // Kart 3 und 4 ohne Gerät fährt der Computer
     fahre(k,k.ki||k.fertig||modus==='demo'?computer(k,dt):eingabe(k,ps),dt);
-    for(const b of kisten)if(!b.weg&&(b.x-k.x)**2+(b.z-k.z)**2<4.6){b.weg=4;netzEv({e:'kiste',n:kisten.indexOf(b)});if(!k.item){k.item=zieh(k);klang('kiste',k)}}
+    for(const b of kisten)if(!b.weg&&(b.x-k.x)**2+(b.z-k.z)**2<4.6){b.weg=4;netzEv({e:'kiste',n:kisten.indexOf(b)});if(k.items.length<VORRAT){k.items.push(zieh(k));klang('kiste',k)}}
     for(let i=oel.length;i--;){const o=oel[i];if((o.x-k.x)**2+(o.z-k.z)**2<4.4&&!k.immun){oelWeg(i);netzEv({e:'oelweg',id:o.id});treffer(k,'Ausgerutscht!')}}
     for(const c of kuehe)if((c.x-k.x)**2+(c.z-k.z)**2<4.6&&!k.immun){c.hops=.6;klang('kuh',k);treffer(k,'Muuuh!')}
     for(const o of verkehr)if(o.k)o.k.forEach((p,n)=>{if((p.x-k.x)**2+(p.z-k.z)**2<(o.teile?5.52:2.4))ramme(k,o,p,n)});
@@ -2207,8 +2215,8 @@ const NACH=(()=>{
 })();
 
 /* ===== Anzeige ===== */
-$('huds').innerHTML=ALLE.map(()=>'<div class="hud" hidden><div class="runde gross"><span></span><small></small></div><div class="item"></div><div class="meldung gross"></div><div class="platz gross"></div><div class="ladung"><i></i></div><div class="tempo gross"><b></b><span></span></div><div class="blitz"></div><div class="nebel"></div></div>').join('');
-ALLE.forEach((k,i)=>{const h=$('huds').children[i],q=s=>h.querySelector(s);k.h={h,r:q('.runde span'),z:q('small'),i:q('.item'),m:q('.meldung'),p:q('.platz'),l:q('.ladung'),b:q('.ladung i'),t:q('.tempo'),v:q('.tempo span'),f:q('.blitz'),n:q('.nebel')};k.h.t.firstChild.textContent='50'});
+$('huds').innerHTML=ALLE.map(()=>'<div class="hud" hidden><div class="runde gross"><span></span><small></small></div><div class="item">'+'<button class="fach" tabindex="-1"></button>'.repeat(VORRAT)+'</div><div class="meldung gross"></div><div class="platz gross"></div><div class="ladung"><i></i></div><div class="tempo gross"><b></b><span></span></div><div class="blitz"></div><div class="nebel"></div></div>').join('');
+ALLE.forEach((k,i)=>{const h=$('huds').children[i],q=s=>h.querySelector(s);k.h={h,r:q('.runde span'),z:q('small'),i:q('.item'),fa:[...h.querySelectorAll('.fach')],m:q('.meldung'),p:q('.platz'),l:q('.ladung'),b:q('.ladung i'),t:q('.tempo'),v:q('.tempo span'),f:q('.blitz'),n:q('.nebel')};k.h.t.firstChild.textContent='50';k.h.fa.forEach((b,n)=>b.onpointerdown=e=>{e.preventDefault();if(modus==='rennen'&&!angehalten&&!k.ki&&!k.fern)k.tipp=n})});
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;let punkte=[];const setz=(e,t)=>{if(e.textContent!==t)e.textContent=t};
 function baueKarte(){
   if(WELT)return karteWelt($('karte'));$('karte').classList.remove('frei');
@@ -2263,7 +2271,7 @@ function zeichne(){
     setz(h.p,art==='zeit'||WELT?'':platz(k)+'.');
     const km=Math.round(Math.abs(k.v)*3.6),zo=RADAR.some(r=>r.an&&(r.i>=Q0)===(k.i>=Q0)&&k.i<r.i&&(r.i-k.i)*DS<66);setz(h.v,km+' km/h');h.t.classList.toggle('zone',zo);h.t.classList.toggle('schnell',zo&&km>LIMIT+TOLERANZ);
     h.f.style.opacity=ruhig?Math.min(.2,k.blitz):Math.max(0,(k.blitz-.55)*1.9);
-    const it=k.item||'';if(h.i.dataset.i!==it){h.i.dataset.i=it;h.i.innerHTML=ICON[it]||''}
+    const it=k.items+'/'+k.iw+(k.pl===0&&!touchAn&&!handyFuer(k));if(h.i.dataset.i!==it){h.i.dataset.i=it;h.fa.forEach((b,n)=>{const x=k.items[n];b.className='fach'+(x?' voll':'')+(x&&n===k.iw&&k.items.length>1?' dran':'');b.innerHTML=x?ICON[x]+(it.endsWith('true')?`<b>${n+1}</b>`:''):'';b.setAttribute('aria-label',x?`Item ${n+1} einsetzen`:'Leeres Fach')})}
     setz(h.m,k.falsch>.9?'Falsche Richtung':k.msgT>0?k.msg:'');
     h.b.style.width=clamp(k.lad/F.stufe2,0,1)*100+'%';h.b.style.background=k.lad>F.stufe2?'#ff7a1a':k.lad>F.stufe1?'#3fb4ff':'#fff';h.l.style.opacity=k.lad>0?1:0});
   setz($('count'),cd>0&&cd<=3?String(Math.ceil(cd)):cd<=0&&zeit<.8?'Los!':'');
