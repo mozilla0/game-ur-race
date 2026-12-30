@@ -18,7 +18,7 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 
 ## Als App auf Android
 
-**Aus dem Browser:** Die Seite in Chrome öffnen und im Menü ganz unten auf **Als App installieren** tippen, oder im Chrome-Menü auf «Zum Startbildschirm hinzufügen». Das Spiel startet dann im Vollbild. Nach dem ersten Start mit Internet läuft es auch offline, die Musik (13 MB) wird dabei im Hintergrund geladen. Neuerungen kommen von selbst.
+**Aus dem Browser:** Die Seite in Chrome öffnen und im Menü unter **Ton und Grafik** auf **Als App installieren** tippen, oder im Chrome-Menü auf «Zum Startbildschirm hinzufügen». Das Spiel startet dann im Vollbild. Nach dem ersten Start mit Internet läuft es auch offline, die Musik (13 MB) wird dabei im Hintergrund geladen. Neuerungen kommen von selbst.
 
 **Als APK:** `android/bauen.sh` packt das Spiel in eine Android-App (ab Android 8), die ohne Play Store installiert wird und von Anfang an offline läuft. Sie erscheint auch auf Android TV und Google TV, dort braucht es einen Controller oder ein Handy zum Lenken. Was das Skript braucht, steht zuoberst in der Datei. Für ein Update die Zahl bei `versionCode` in `android/AndroidManifest.xml` erhöhen und mit dem gleichen Schlüssel unterschreiben.
 
@@ -26,12 +26,16 @@ Internet brauchen nur das Handy als Controller und Online-Rennen. Die Zurück-Ta
 
 ## Menü
 
-<img src="bilder/menu.jpg" alt="Startmenü mit Anzahl Spieler, Modus, Kart und Steuerung, Strecke und Wetter" width="640">
+<img src="bilder/menu.jpg" alt="Startmenü in der Bildschirmmitte mit Spielern, Modus, Pass und eingeklappten Einstellungen" width="640">
 
-1. **Wer fährt?** Anzahl Spieler wählen, dazu Handys verbinden oder online spielen.
-2. **Was fahrt ihr?** Rennen, Alpen-Cup oder Zeitfahren und die Stärke der Computergegner.
-3. **Kart und Steuerung:** Jeder Spieler wählt sein Kart und sieht, womit er lenkt.
-4. **Strecke und Wetter**, dann auf den Startknopf.
+Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?** (Rennen, Alpen-Cup oder Zeitfahren), **Welcher Pass?** und der Startknopf. Alles andere ist eingeklappt und zeigt an, was gerade eingestellt ist:
+
+- **Kart:** Jeder Spieler wählt sein Kart und sieht, womit er lenkt.
+- **Gegner und Wetter:** Stärke der Computergegner und Wetter.
+- **Handy als Controller** und **Online spielen**
+- **Ton und Grafik** und **Tasten**
+
+In der Pause und nach dem Rennen liegen auch Spieler und Pass in einem Fach.
 
 ## Modi
 
@@ -50,7 +54,7 @@ Internet brauchen nur das Handy als Controller und Online-Rennen. Die Zurück-Ta
 
 Nach dem Ziel laufen die besten Szenen des Rennens nochmals aus Fernsehkameras: die heftigsten Zusammenstösse, Überholmanöver und die Zieleinfahrt, das Wichtigste in Zeitlupe. Mit Enter, Leertaste, dem Knopf **Überspringen**, dem Controller oder dem Handy geht es direkt zur Rangliste. Dort lässt sich die Wiederholung nochmals ansehen. Online sieht jeder seine eigene Auswahl, im Zeitfahren gibt es keine.
 
-<img src="bilder/wiederholung.gif" alt="Wiederholung: Der Steinbock stösst mit einer Kuh zusammen" width="480">
+<img src="bilder/wiederholung.gif" alt="Wiederholung: Der Steinbock stösst mit einem Wohnwagen zusammen" width="480">
 
 ## Items
 
@@ -58,7 +62,7 @@ Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hinten lieg
 
 ## Online spielen
 
-1. Im Menü unter **Wer fährt?** auf **Online spielen** und **Raum eröffnen** klicken, dann den Link oder den Code verschicken.
+1. Im Menü auf **Online spielen** und **Raum eröffnen** klicken, dann den Link oder den Code verschicken.
 2. Wer den Link öffnet, ist im Raum. Bis zu vier Spieler, freie Karts fährt der Computer.
 3. Der Gastgeber wählt Strecke, Modus und Stärke und startet. Das geht für einzelne Rennen und für den Alpen-Cup.
 
@@ -72,7 +76,7 @@ Wer im Weg steht, lässt sich wegschubsen. Dabei zählt das Gewicht: Velos und T
 
 ## Wetter
 
-Im Menü lässt sich das Wetter wählen: Schön, Regen, Nebel, Nacht, Gewitter oder Zufall. Online gilt die Wahl des Gastgebers, im Zeitfahren ist es immer schön.
+Im Menü lässt sich unter **Gegner und Wetter** das Wetter wählen: Schön, Regen, Nebel, Nacht, Gewitter oder Zufall. Online gilt die Wahl des Gastgebers, im Zeitfahren ist es immer schön.
 
 - **Regen und Gewitter:** Die Strasse ist rutschig, der Bremsweg länger und die Karts ziehen Gischt hinter sich her. Auch die Computergegner fahren vorsichtiger.
 - **Nebel:** Kurven und Gegenverkehr tauchen erst spät auf.
@@ -94,7 +98,7 @@ Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. Es besteht aus f�
 
 <img src="bilder/handy.jpg" alt="Steuerung auf dem Handy mit Lenkrad, Hupe, Turbo, Bremse und Drift" width="480">
 
-1. Im Menü unter **Wer fährt?** auf **Handy als Controller** klicken und den QR-Code mit dem Handy scannen. Bis zu vier Handys gehen gleichzeitig, die Anzahl Spieler wächst von selbst mit.
+1. Im Menü auf **Handy als Controller** klicken und den QR-Code mit dem Handy scannen. Bis zu vier Handys gehen gleichzeitig, die Anzahl Spieler wächst von selbst mit.
 2. Kart wählen und losfahren, zu mehreren oder mit **Allein gegen den Computer**. Allein fährt das Handy, das startet. Strecke, Start und Pause lassen sich auch vom Handy aus bedienen.
 3. Gelenkt wird mit dem Daumen oder durch Neigen, Gas gibt das Handy automatisch oder per Taste.
 

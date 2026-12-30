@@ -25,12 +25,24 @@ button.zwei{background:#fff;color:var(--ink)}
 button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.tafel{opacity:.999;position:fixed;left:0;top:0;bottom:0;width:min(440px,100%);background:var(--gelb);--innen:28px;padding:var(--innen);scroll-padding-bottom:96px;display:flex;flex-direction:column;gap:16px;overflow:auto;touch-action:pan-y;z-index:5}
-.tafel h1{font-size:clamp(44px,9vw,64px)}
-#logo svg{display:block;width:100%;max-width:390px;margin:0 auto}
-@media(max-width:600px){#logo svg{max-width:270px}}
+.tafel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(940px,100% - 32px);max-height:calc(100% - 24px);display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:#12151ab8;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:0 18px 60px #0008,inset 0 0 0 1px #ffffff2b;color:#fff;z-index:5}
+#rolle{flex:1 1 auto;min-height:0;overflow:auto;touch-action:pan-y;padding:18px 28px 6px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:#fff6 transparent}
+#fuss{flex:none;display:flex;gap:10px;padding:12px 28px 22px}#fuss button{flex:1 1 0}
+.tafel h1{font-size:clamp(36px,6vw,54px);text-align:center;color:var(--gelb)}
+.tafel h2{color:var(--gelb)}
+.tafel button:focus-visible{outline-color:var(--gelb)}
+#text{text-align:center}
+#logo svg{display:block;width:100%;max-width:min(300px,34vh);margin:0 auto}
 .tafel p{margin:0}
-.knoepfe{display:grid;gap:22px}
+.knoepfe{display:grid;gap:14px}
+#haupt{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;align-items:start}#haupt .ort{grid-column:2;grid-row:1/3}
+#laden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lade{display:grid;gap:3px;align-content:center;text-align:left;font-size:15px;min-height:50px;padding:8px 34px 8px 14px;background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e;position:relative}
+.lade small{font:600 13px/1.2 Nunito,sans-serif;opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lade small:empty{display:none}
+.lade::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.lade[aria-expanded=true]{background:#fff;color:var(--ink)}.lade[aria-expanded=true]::after{border-color:var(--ink);transform:rotate(225deg);margin-top:-2px}
+.lade:hover{background:#ffffff36}.lade[aria-expanded=true]:hover{background:#fff}
+.fach{display:grid;gap:10px;padding:14px;border-radius:14px;background:#0000004d}
 .wahl{display:flex;flex-wrap:wrap;gap:8px}
 .wahl button{flex:1 1 28%;min-height:46px}
 .reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -38,10 +50,13 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 .wahl button{padding:12px 8px}
 .wahl button[aria-pressed=true]{background:var(--rot);color:#fff}
 .tasten{border-collapse:collapse;width:100%;font-size:15px}
-.tasten th,.tasten td{text-align:left;padding:5px 6px 5px 0;border-bottom:2px solid #17150f22}
+.tasten th,.tasten td{text-align:left;padding:5px 6px 5px 0;border-bottom:1px solid #fff3}
 .tasten th{font-weight:800}
-.hinweis{background:#fff;border-radius:12px;padding:10px 14px;font-size:15px}
-@media(max-width:600px){.tafel{top:auto;height:78%;--innen:20px;gap:12px}}
+.hinweis{background:#ffffff1f;border-radius:12px;padding:10px 14px;font-size:15px}
+@media(min-width:601px){.wahl.paar button{flex-basis:20%!important}#l-rennen .wahl button{flex-basis:14%}}
+@media(max-width:600px){.tafel{top:auto;bottom:0;transform:translateX(-50%);width:100%;max-height:88%;border-radius:22px 22px 0 0}#rolle{padding:14px 16px 4px;gap:12px}#fuss{padding:10px 16px max(14px,env(safe-area-inset-bottom));flex-wrap:wrap}#fuss button{padding:10px 12px}#haupt{grid-template-columns:minmax(0,1fr);gap:12px}#haupt .ort{grid-column:auto;grid-row:auto}#laden{grid-template-columns:1fr 1fr}.lade{padding-left:11px;font-size:14px}#logo svg{max-width:168px}#streckentext,#modustext{display:none}.tafel .wahl button{min-height:42px;padding:9px 6px}}
+@media(max-height:560px) and (min-width:601px){#logo svg{max-width:150px}#rolle{padding-top:10px;gap:8px}.knoepfe,#haupt{gap:8px 20px}#fuss{padding:8px 28px 12px}#fuss button{min-height:46px}.tafel .wahl button{min-height:40px;padding:8px 6px}#streckentext,#modustext{display:none}.teil{gap:6px}.lade{min-height:42px;padding-top:5px;padding-bottom:5px}}
+@media(max-height:430px) and (min-width:601px){#logo,#modustext,.lade small{display:none}.lade{min-height:36px}#rolle{padding-top:12px}.tafel h2{font-size:18px}#laden{grid-template-columns:repeat(6,minmax(0,1fr))}.lade{font-size:13px;padding:4px 20px 4px 8px}.lade::after{right:8px}}
 .hud{position:fixed;pointer-events:none;color:#fff;text-shadow:0 2px 0 #0009,0 0 6px #0006;z-index:2;overflow:hidden}
 .hud .platz{position:absolute;left:16px;bottom:10px;font-size:clamp(48px,8vw,84px)}
 .hud.r .platz{left:auto;right:16px}
@@ -71,25 +86,25 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #touch div{display:flex;gap:10px}
 #halt{position:fixed;z-index:4;left:max(16px,env(safe-area-inset-left));top:84px;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;background:#17150fa8;display:grid;place-items:center}
 #touch button{width:min(68px,15vw);height:min(68px,15vw);padding:0;border-radius:50%;background:#17150fa8;font-size:15px;touch-action:none}
-#rang{list-style:none;margin:0;padding:6px 14px;background:#fff;border-radius:12px;counter-reset:r}
-#rang li{display:flex;gap:10px;align-items:baseline;padding:7px 0;counter-increment:r}#rang li+li{border-top:2px solid #0001}
+#rang{list-style:none;margin:0;padding:6px 14px;background:#ffffff1f;border-radius:12px;counter-reset:r}
+#rang li{display:flex;gap:10px;align-items:baseline;padding:7px 0;counter-increment:r}#rang li+li{border-top:1px solid #fff3}
 #rang li::before{content:counter(r) ".";font-family:"Lilita One",sans-serif;font-weight:400;width:1.3em}
 #rang b{flex:1}#rang span{text-align:right;font-variant-numeric:tabular-nums}
 .klein{font-size:15px}.wahl.drei button{flex-basis:28%;font-size:16px}.wahl.paar button{flex-basis:44%;display:flex;gap:9px;align-items:center;justify-content:center;font-size:16px}
 #fahrer i{flex:none;width:17px;height:17px;border-radius:50%;border:3px solid var(--ink);background:var(--f)}#fahrer small{font:800 13px/1 Nunito,sans-serif;opacity:.8}
-#werte{margin:0;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px 8px;align-items:center;font-size:14px}#werte dd{margin:0;height:9px;border-radius:5px;background:linear-gradient(var(--ink),var(--ink)) 0/calc(var(--n)*20%) 100% no-repeat #0002}
-#start{position:sticky;bottom:calc(var(--innen)*-1);z-index:2;background:var(--rot);font-size:21px;min-height:58px;box-shadow:0 0 0 10px var(--gelb)}
+#werte{margin:0;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px 8px;align-items:center;font-size:14px}#werte dd{margin:0;height:9px;border-radius:5px;background:linear-gradient(var(--gelb),var(--gelb)) 0/calc(var(--n)*20%) 100% no-repeat #fff3}
+#start,#weiter{background:var(--rot);font-size:21px;min-height:58px}#weiter:not([hidden])~#start{background:#ffffff2b}
 .teil{display:grid;gap:10px;min-width:0}.teil h2{font-size:22px}.wahl.vierer button{flex:1 1 20%;font-size:15px;padding:10px 4px}.teil .paarweise button{font-size:15px;min-height:46px;padding:10px 6px}
 .hud .nebel{position:absolute;inset:0;background:radial-gradient(#c9d3dc55,#c9d3dcdd);opacity:0;z-index:-1}
-#handy{background:#fff;border-radius:12px;padding:14px;display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start;font-size:15px}
+#handy{background:#fff;color:var(--ink);border-radius:12px;padding:14px;display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start;font-size:15px}
 #qr svg{display:block;width:132px;height:132px}
-#online{background:#fff;border-radius:12px;padding:14px;display:grid;gap:10px;font-size:15px}
+#online{background:#fff;color:var(--ink);border-radius:12px;padding:14px;display:grid;gap:10px;font-size:15px}
 #online ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}#online li{display:flex;gap:8px;align-items:center}#online li::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:var(--f)}
 #online button{font-size:15px;min-height:46px;padding:10px 12px}#online .rand{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 #raumfrei{display:grid;gap:10px}#beitritt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.paarweise{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #raumcode{min-width:0;font:800 20px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding:10px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}#raumcode:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #online b.gross{font-size:26px;letter-spacing:.08em}
-.netz #anzahl,.netz #spieler,.netz [data-v=zeit],.gast .strecken,.gast .teil.nurchef,.gast #wetter,.gast #start,.gast #weiter.nurchef{display:none!important}
+.netz #anzahl,.netz #spieler,.netz [data-v=zeit],.gast .strecken,.gast .teil.nurchef,.netz .teil.wer,.gast #a-rennen,.gast #l-rennen,.gast #start,.gast #weiter.nurchef{display:none!important}
 #handy b.gross{font-size:30px;letter-spacing:.08em}
 #handy ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
 #handy li::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px}
@@ -107,45 +122,53 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
   <div><button data-t="bremse">Bremse</button><button data-t="drift">Drift</button><button data-t="item">Item</button><button data-t="hupe">Hupe</button></div>
 </div>
 <section class="tafel" id="menu">
+  <div id="rolle">
   <div id="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-128 -52 1456 744" role="img" aria-label="Kehrenkönig"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset=".5" stop-color="#ffd21f"/><stop offset="1" stop-color="#f59a0e"/></linearGradient><linearGradient id="kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa3c4"/><stop offset="1" stop-color="#2f5378"/></linearGradient><path id="kw" d="M-31 613.8Q-30.6 617 -50.4 619.2L-62.3 619.9Q-72.9 620.3 -73.1 618.2L-89.3 476.9Q-89.7 473.3 -68.6 470.9Q-47.6 468.5 -47.2 472L-41 526L-21.5 469.1Q-20.3 466 -5 464.2Q23 461 25.1 465.7Q25.1 466.1 25 466.6L-4.1 536.9L45.1 590.8Q45.2 591.2 41.5 594.8Q32.8 604.4 20.3 610.7Q16.5 612.6 12.5 613.1L7.4 613.2Q0.4 612.3 -4.1 605.8L-33.4 562.6L-36.8 563ZM117.9 511.6Q121.9 511.2 123.2 526Q123.6 530.4 123.3 536.5Q122.9 542.6 120.3 542.9L93.5 545.4L95.5 566.5L134.3 562.9Q137.9 562.5 140 571.7Q141 575.7 141.5 580.2Q141.9 584.7 141.3 592Q140.7 599.3 137.7 599.6L65.5 606.3Q57.5 607 56.9 600.5L44.3 464.8Q43.8 459.3 48.7 458.8L124.2 451.8Q128.7 451.4 130.4 470.1Q132.1 488.8 127.7 489.2L88.6 492.8L90.6 514.1ZM275.8 585.8Q276 589.4 254.7 590.9Q233.3 592.4 233.1 588.8L229.6 540.2L200 542.3L203.4 590.9Q203.7 594.5 182.3 596Q161 597.5 160.7 593.9L150.8 453.7Q150.5 449.3 171.9 447.8Q193.2 446.3 193.6 450.7L197.1 500.4L226.7 498.3L223.2 449Q223 446.1 233.5 444Q238.9 443.2 244.2 442.9L255 442.5Q265.7 443 265.9 446ZM336.7 583.4Q336.9 586.8 316.8 587.7Q296.4 588.7 296.3 585.5L289.9 447.4Q289.5 440 297.4 439.7L337.8 437.8Q393.5 435.2 395.5 478.6Q396.1 491.7 391.5 502.7Q387 513.6 377.9 520.4L406.7 563.6Q405.2 568.8 396.2 575.8Q383.9 585.5 375.7 585.9Q367.4 586.2 363.1 580.5L341.1 535L334.5 535.4ZM331.7 475.6 333.2 507.4 334.3 507.3Q354.4 506.4 353.6 489.7Q353.2 482.1 349.1 478.5Q345.1 475 336.2 475.4ZM487.1 491.6Q491.1 491.5 491.5 506.4Q491.6 510.8 490.8 516.9Q490 522.9 487.4 523L460.5 523.7L461.1 544.9L500.1 543.9Q503.7 543.8 505.2 553.1Q505.9 557.1 506 561.7Q506.1 566.2 505.1 573.4Q504 580.7 501 580.8L428.5 582.6Q420.5 582.8 420.3 576.3L416.8 440Q416.7 434.5 421.5 434.3L497.4 432.4Q501.9 432.3 502.3 451Q502.8 469.8 498.4 469.9L459.2 470.9L459.7 492.3ZM640.1 575.2Q640.1 579.6 620.2 579.7Q600.3 579.8 598.6 576.6L563 510.6L563.2 576.5Q563.2 580.3 543.6 580.4Q524 580.4 524 576.6L523.5 434.8Q523.5 431.6 540.2 431.6Q546.8 431.5 555.6 432.7Q564.4 433.8 566.3 437L600.4 502.2L600.2 435.6Q600.2 431.6 619.9 431.5Q639.6 431.4 639.7 435.5ZM702.8 578Q702.7 581.2 682.8 580.8L671 579.9Q660.4 578.8 660.4 576.7L663.5 434.4Q663.5 430.8 684.7 431.3Q705.9 431.7 705.8 435.4L704.7 489.6L731.7 435.9Q733.2 433 748.7 433.3Q776.9 433.9 778.3 438.8Q778.3 439.2 778.1 439.6L739.8 505.4L781.3 565.5Q781.3 565.9 777.2 569Q767.3 577.2 754 581.8Q750 583.2 746 583.2L740.9 582.6Q734.1 580.8 730.5 573.7L707.3 527L703.9 526.9ZM853.8 588.1Q824 586.7 806.2 566.3Q788.3 546 790.1 508.6Q791.8 471.2 811.7 452.8Q831.6 434.4 861.5 435.8Q891.5 437.2 909 457.1Q926.6 476.9 924.8 515.3Q923 553.8 903.2 571.6Q883.5 589.5 853.8 588.1ZM859.1 476.5Q848.9 476 841.6 485Q834.3 494 833.5 510.8Q832.7 527.7 838.9 537Q845 546.3 855.7 546.8Q866.4 547.3 873.5 538.5Q880.6 529.7 881.4 512.8Q882.2 495.8 875.7 486.4Q869.3 477 859.1 476.5ZM1053.7 594Q1053.4 598.5 1033.5 597Q1013.6 595.6 1012.2 592.3L981.7 523.7L976.9 589.5Q976.6 593.3 957 591.9Q937.5 590.4 937.8 586.6L948.1 445.2Q948.3 442 965 443.2Q971.6 443.7 980.3 445.5Q988.9 447.3 990.6 450.6L1019.7 518.2L1024.5 451.8Q1024.8 447.8 1044.5 449.2Q1064.2 450.7 1063.9 454.7ZM1091.2 565.6 1098.3 490.5 1083.3 489.1Q1079.7 488.8 1079.1 479.5Q1078.8 475.1 1079.3 470.4Q1079.7 465.8 1080.8 461.4Q1083.1 452.5 1086.7 452.8L1157.6 459.5Q1161.2 459.8 1161.6 469Q1162 473.5 1161.6 478.1Q1161.2 482.8 1159.9 487.1Q1157.8 496.1 1154.2 495.8L1140.1 494.4L1133 569.6L1147.8 571Q1151.4 571.3 1152 580.5Q1152.4 585 1152 589.7Q1151.5 594.3 1150.3 598.7Q1147.9 607.6 1144.4 607.3L1073.2 600.6Q1069.6 600.2 1069.2 591.1Q1068.8 586.5 1069.2 581.9Q1069.7 577.3 1070.9 572.9Q1073.1 563.9 1076.6 564.3ZM1247 574 1250.7 545.4Q1251 542.5 1257.2 542.2Q1263.4 542 1267.4 542.4L1275.6 544Q1283.4 546.2 1283.1 549.3L1274.7 615.2Q1270.2 617.6 1257.1 619Q1244 620.4 1227.6 618.5Q1197.1 615 1180.6 593.1Q1164.1 571.2 1168.5 532.8Q1172.2 500.2 1192.9 481.8Q1213.5 463.5 1246 467.2Q1260.7 468.9 1272.3 473.1Q1283.9 477.3 1287.7 482.6Q1287.7 484.4 1287.2 489Q1286.7 493.6 1282.5 501.8Q1278.4 510 1273.9 513.7Q1269.4 517.5 1267.7 517.3Q1265.9 517.1 1264 515.3Q1262.2 513.4 1256.5 511Q1250.8 508.5 1245.4 507.9Q1232.3 506.4 1223.2 513.9Q1214.2 521.4 1212.1 539.1Q1210.1 556.8 1217.4 566.9Q1224.7 577 1235.5 578.2Q1246.4 579.5 1247 574Z"/><clipPath id="kc"><path d="M326 262L286 128L402 200L462 84L530 170L600 18L670 170L738 84L798 200L914 128L874 262Z"/></clipPath></defs><g fill="#fff" stroke="#fff" stroke-linejoin="round"><use href="#kw" y="15" stroke-width="56"/><use href="#kw" stroke-width="40"/><circle cx="835" cy="413" r="36" stroke="none"/><circle cx="888" cy="415" r="36" stroke="none"/><g transform="translate(-150 -20) scale(1.25)"><path d="M326 262L286 128L402 200L462 84L530 170L600 18L670 170L738 84L798 200L914 128L874 262Z" stroke-width="38"/><rect x="318" y="256" width="564" height="54" rx="14" stroke-width="36"/><g transform="translate(600 0) scale(1 1)"><path d="M272 288C372 300 432 236 412 118C402 176 366 214 268 226Z" fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"/><path d="M412 118C417 150 415 178 408 200C396 192 390 180 389 168C402 152 408 138 412 118Z" fill="#fff"/></g><g transform="translate(600 0) scale(-1 1)"><path d="M272 288C372 300 432 236 412 118C402 176 366 214 268 226Z" fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"/><path d="M412 118C417 150 415 178 408 200C396 192 390 180 389 168C402 152 408 138 412 118Z" fill="#fff"/></g></g></g><g transform="translate(-150 -20) scale(1.25)"><g transform="translate(600 0) scale(1 1)"><path d="M272 288C372 300 432 236 412 118C402 176 366 214 268 226Z" fill="#f3e8c9" stroke="#17150f" stroke-width="12" stroke-linejoin="round"/><path d="M412 118C417 150 415 178 408 200C396 192 390 180 389 168C402 152 408 138 412 118Z" fill="#3a3029"/></g><g transform="translate(600 0) scale(-1 1)"><path d="M272 288C372 300 432 236 412 118C402 176 366 214 268 226Z" fill="#f3e8c9" stroke="#17150f" stroke-width="12" stroke-linejoin="round"/><path d="M412 118C417 150 415 178 408 200C396 192 390 180 389 168C402 152 408 138 412 118Z" fill="#3a3029"/></g><path d="M326 262L286 128L402 200L462 84L530 170L600 18L670 170L738 84L798 200L914 128L874 262Z" fill="url(#kb)" stroke="#17150f" stroke-width="16" stroke-linejoin="round"/><path d="M286 128L402 200L298 262ZM462 84L530 170L474 262ZM600 18L670 170L612 262ZM738 84L798 200L750 262ZM914 128L874 262L894 262Z" fill="#17324f" opacity=".45" clip-path="url(#kc)"/><path d="M286 128L300 176L307 157L312 177L317 151L322 167L328 154ZM462 84L440 126L452 109L460 131L468 107L477 126L486 115ZM600 18L575 73L587 59L596 83L605 61L615 82L625 73ZM738 84L714 115L725 104L733 129L741 109L750 133L760 126ZM914 128L872 154L879 146L884 173L889 155L894 181L900 176Z" fill="#fff"/><path d="M452 252L728 244Q768 238 730 222L508 212Q476 204 508 190L676 180Q704 172 674 160L560 150Q538 142 562 132L604 122" fill="none" stroke="#17150f" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M452 252L728 244Q768 238 730 222L508 212Q476 204 508 190L676 180Q704 172 674 160L560 150Q538 142 562 132L604 122" fill="none" stroke="#565b63" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M452 252L728 244Q768 238 730 222L508 212Q476 204 508 190L676 180Q704 172 674 160L560 150Q538 142 562 132L604 122" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="11 9"/><rect x="318" y="256" width="564" height="54" rx="14" fill="#d8232a" stroke="#17150f" stroke-width="14"/><rect x="338" y="270" width="524" height="26" fill="#fff"/><rect x="338.0" y="270" width="26.2" height="13" fill="#17150f"/><rect x="364.2" y="283" width="26.2" height="13" fill="#17150f"/><rect x="390.4" y="270" width="26.2" height="13" fill="#17150f"/><rect x="416.6" y="283" width="26.2" height="13" fill="#17150f"/><rect x="442.8" y="270" width="26.2" height="13" fill="#17150f"/><rect x="469.0" y="283" width="26.2" height="13" fill="#17150f"/><rect x="495.2" y="270" width="26.2" height="13" fill="#17150f"/><rect x="521.4" y="283" width="26.2" height="13" fill="#17150f"/><rect x="547.6" y="270" width="26.2" height="13" fill="#17150f"/><rect x="573.8" y="283" width="26.2" height="13" fill="#17150f"/><rect x="600.0" y="270" width="26.2" height="13" fill="#17150f"/><rect x="626.2" y="283" width="26.2" height="13" fill="#17150f"/><rect x="652.4" y="270" width="26.2" height="13" fill="#17150f"/><rect x="678.6" y="283" width="26.2" height="13" fill="#17150f"/><rect x="704.8" y="270" width="26.2" height="13" fill="#17150f"/><rect x="731.0" y="283" width="26.2" height="13" fill="#17150f"/><rect x="757.2" y="270" width="26.2" height="13" fill="#17150f"/><rect x="783.4" y="283" width="26.2" height="13" fill="#17150f"/><rect x="809.6" y="270" width="26.2" height="13" fill="#17150f"/><rect x="835.8" y="283" width="26.2" height="13" fill="#17150f"/></g><use href="#kw" y="15" fill="#17150f" stroke="#17150f" stroke-width="34" stroke-linejoin="round"/><use href="#kw" y="13" fill="#d8232a" stroke="#d8232a" stroke-width="12" stroke-linejoin="round"/><use href="#kw" fill="#17150f" stroke="#17150f" stroke-width="13" stroke-linejoin="round"/><use href="#kw" fill="url(#kg)"/><g transform="translate(834.5 412.9)"><circle r="25" fill="#17150f"/><circle r="17" fill="none" stroke="#4a4d52" stroke-width="3" stroke-dasharray="4 4"/><circle r="11" fill="#e3e6e9"/><path d="M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5" stroke="#17150f" stroke-width="3"/></g><g transform="translate(888.5 415.4)"><circle r="25" fill="#17150f"/><circle r="17" fill="none" stroke="#4a4d52" stroke-width="3" stroke-dasharray="4 4"/><circle r="11" fill="#e3e6e9"/><path d="M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5" stroke="#17150f" stroke-width="3"/></g></svg></div>
   <h1 id="titel" hidden>Kehrenkönig</h1>
   <p id="text"></p>
   <ol id="rang" hidden></ol>
-  <button id="weiter" hidden>Weiterfahren</button>
-  <button id="nochmal" class="zwei" hidden>Wiederholung ansehen</button>
   <div class="knoepfe">
-    <section class="teil" aria-labelledby="t-wer"><h2 id="t-wer">Wer fährt?</h2>
-      <div class="wahl vierer" id="anzahl" role="group" aria-label="Anzahl Spieler"><button class="zwei" data-v="1">1 Spieler</button><button class="zwei" data-v="2">2 Spieler</button><button class="zwei" data-v="3">3 Spieler</button><button class="zwei" data-v="4">4 Spieler</button></div>
-      <div class="paarweise"><button id="handyan" class="zwei" aria-expanded="false" aria-controls="handy">Handy als Controller</button><button id="onlinean" class="zwei" aria-expanded="false" aria-controls="online">Online spielen</button></div>
-      <div id="handy" hidden><div id="qr"></div><div><span id="handytext" role="status"></span><ul id="handys"></ul></div></div>
-      <div id="online" hidden>
+    <div id="haupt">
+      <section class="teil wer" aria-labelledby="t-wer"><h2 id="t-wer">Wer fährt?</h2>
+        <div class="wahl vierer" id="anzahl" role="group" aria-label="Anzahl Spieler"><button class="zwei" data-v="1">1 Spieler</button><button class="zwei" data-v="2">2 Spieler</button><button class="zwei" data-v="3">3 Spieler</button><button class="zwei" data-v="4">4 Spieler</button></div>
+      </section>
+      <section class="teil nurchef" aria-labelledby="t-modus"><h2 id="t-modus">Was fahrt ihr?</h2>
+        <div class="wahl drei" id="modi" role="group" aria-label="Modus"><button class="zwei" data-v="rennen">Rennen</button><button class="zwei" data-v="cup">Alpen-Cup</button><button class="zwei" data-v="zeit">Zeitfahren</button></div>
+        <p id="modustext" class="klein"></p>
+      </section>
+      <section class="teil ort" aria-labelledby="t-strecke"><h2 id="t-strecke">Welcher Pass?</h2>
+        <div class="wahl strecken" role="group" aria-label="Strecke"><button id="s-gotthard" class="zwei">Gotthard</button><button id="s-klausen" class="zwei">Klausen</button><button id="s-susten" class="zwei">Susten</button><button id="s-furka" class="zwei">Furka</button><button id="s-oberalp" class="zwei">Oberalp</button><button id="s-grimsel" class="zwei">Grimsel</button></div>
+        <p id="streckentext" class="klein"></p>
+      </section>
+    </div>
+    <div id="laden" role="group" aria-label="Einstellungen">
+      <button class="lade" hidden id="a-haupt" aria-expanded="false" aria-controls="haupt"><b>Spieler und Pass</b><small></small></button>
+      <button class="lade" id="a-kart" aria-expanded="false" aria-controls="l-kart"><b>Kart</b><small></small></button>
+      <button class="lade" id="a-rennen" aria-expanded="false" aria-controls="l-rennen"><b>Gegner und Wetter</b><small></small></button>
+      <button class="lade" id="handyan" aria-expanded="false" aria-controls="handy"><b>Handy als Controller</b><small></small></button>
+      <button class="lade" id="onlinean" aria-expanded="false" aria-controls="online"><b>Online spielen</b><small></small></button>
+      <button class="lade" id="a-technik" aria-expanded="false" aria-controls="l-technik"><b>Ton und Grafik</b><small></small></button>
+      <button class="lade" id="a-tasten" aria-expanded="false" aria-controls="l-tasten"><b>Tasten</b><small></small></button>
+    </div>
+    <div id="l-kart" class="fach" hidden>
+      <div class="wahl vierer" id="spieler" role="group" aria-label="Einstellungen für"></div>
+      <div class="wahl paar" id="fahrer" role="group" aria-label="Kart"></div>
+      <dl id="werte"></dl>
+      <p class="hinweis" id="pads">Grafik wird geladen …</p>
+    </div>
+    <div id="l-rennen" class="fach" hidden>
+      <div class="wahl drei" id="staerken" role="group" aria-label="Stärke des Computers"><button class="zwei" data-v="leicht">Leicht</button><button class="zwei" data-v="mittel">Mittel</button><button class="zwei" data-v="schwer">Schwer</button></div>
+      <div class="wahl drei" id="wetter" role="group" aria-label="Wetter"><button class="zwei" data-v="schoen">Schön</button><button class="zwei" data-v="regen">Regen</button><button class="zwei" data-v="nebel">Nebel</button><button class="zwei" data-v="nacht">Nacht</button><button class="zwei" data-v="gewitter">Gewitter</button><button class="zwei" data-v="zufall">Zufall</button></div>
+    </div>
+    <div id="handy" hidden><div id="qr"></div><div><span id="handytext" role="status"></span><ul id="handys"></ul></div></div>
+    <div id="online" hidden>
         <p id="onlinetext" role="status">Bis zu vier Spieler, jeder am eigenen Bildschirm. Einer eröffnet den Raum und schickt den anderen den Link.</p>
         <ul id="onlinewer"></ul>
         <div id="raumfrei"><button id="raumauf">Raum eröffnen</button><form id="beitritt"><input id="raumcode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code des Raums"><button>Beitreten</button></form></div>
         <div id="raumda" class="paarweise" hidden><button id="raumlink">Link kopieren</button><button id="raumweg" class="rand">Raum verlassen</button></div>
       </div>
-    </section>
-    <section class="teil nurchef" aria-labelledby="t-modus"><h2 id="t-modus">Was fahrt ihr?</h2>
-      <div class="wahl drei" id="modi" role="group" aria-label="Modus"><button class="zwei" data-v="rennen">Rennen</button><button class="zwei" data-v="cup">Alpen-Cup</button><button class="zwei" data-v="zeit">Zeitfahren</button></div>
-      <p id="modustext" class="klein"></p>
-      <div class="wahl drei" id="staerken" role="group" aria-label="Stärke des Computers"><button class="zwei" data-v="leicht">Leicht</button><button class="zwei" data-v="mittel">Mittel</button><button class="zwei" data-v="schwer">Schwer</button></div>
-    </section>
-    <section class="teil" aria-labelledby="t-kart"><h2 id="t-kart">Kart und Steuerung</h2>
-      <div class="wahl vierer" id="spieler" role="group" aria-label="Einstellungen für"></div>
-      <div class="wahl paar" id="fahrer" role="group" aria-label="Kart"></div>
-      <dl id="werte"></dl>
-      <p class="hinweis" id="pads">Grafik wird geladen …</p>
-    </section>
-    <section class="teil" aria-labelledby="t-strecke"><h2 id="t-strecke">Strecke und Wetter</h2>
-      <div class="wahl strecken" role="group" aria-label="Strecke"><button id="s-gotthard" class="zwei">Gotthard</button><button id="s-klausen" class="zwei">Klausen</button><button id="s-susten" class="zwei">Susten</button><button id="s-furka" class="zwei">Furka</button><button id="s-oberalp" class="zwei">Oberalp</button><button id="s-grimsel" class="zwei">Grimsel</button></div>
-      <p id="streckentext" class="klein"></p>
-      <div class="wahl drei" id="wetter" role="group" aria-label="Wetter"><button class="zwei" data-v="schoen">Schön</button><button class="zwei" data-v="regen">Regen</button><button class="zwei" data-v="nebel">Nebel</button><button class="zwei" data-v="nacht">Nacht</button><button class="zwei" data-v="gewitter">Gewitter</button><button class="zwei" data-v="zufall">Zufall</button></div>
-    </section>
-    <button id="start">Rennen starten</button>
-  </div>
-  <div class="reihe"><button id="ton" class="zwei">Ton: ein</button><button id="musik" class="zwei">Musik: ein</button><button id="grafik" class="zwei">Grafik: hoch</button></div>
-  <button id="einbau" class="zwei" hidden>Als App installieren</button>
-  <table class="tasten">
+    <div id="l-technik" class="fach" hidden><div class="reihe"><button id="ton" class="zwei">Ton: ein</button><button id="musik" class="zwei">Musik: ein</button><button id="grafik" class="zwei">Grafik: hoch</button></div><button id="einbau" class="zwei" hidden>Als App installieren</button></div>
+    <div id="l-tasten" class="fach" hidden><table class="tasten">
     <tr><th></th><th>Spieler 1</th><th>Spieler 2</th><th>Controller</th></tr>
     <tr><td>Gas</td><td>W</td><td>↑</td><td>RT/R2, A/✕</td></tr>
     <tr><td>Bremse</td><td>S</td><td>↓</td><td>LT/L2, B/○</td></tr>
@@ -154,7 +177,10 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
     <tr><td>Item</td><td>E</td><td>Enter</td><td>X/□</td></tr>
     <tr><td>Hupe</td><td>Q</td><td>Punkt</td><td>Y/△</td></tr>
     <tr><td>Pause</td><td colspan="2">Esc</td><td>Menu/Options</td></tr>
-  </table>
+  </table></div>
+  </div>
+  </div>
+  <div id="fuss"><button id="nochmal" class="zwei" hidden>Wiederholung ansehen</button><button id="weiter" hidden>Weiterfahren</button><button id="start">Rennen starten</button></div>
 </section>
 
 <script>
@@ -1843,7 +1869,7 @@ function zeichne(){
     if(film){c.clearViewOffset();filmBlick(c,k)}
     else if(modus==='demo'){const p=c.position;c.fov=60;const t=performance.now()/9000;p.set(k.x+Math.sin(k.camA+2.6+Math.sin(t)*.5)*9,k.y+3.6,k.z+Math.cos(k.camA+2.6+Math.sin(t)*.5)*9);c.lookAt(k.x,k.y+1.2,k.z);
       if(feier){p.set(feier.x+Math.sin(feier.a+Math.sin(t)*.4)*13,feier.y+3.4,feier.z+Math.cos(feier.a+Math.sin(t)*.4)*13);c.fov=46;c.lookAt(feier.x,feier.y+1.5,feier.z)}
-      if(!$('menu').hidden){if(W>600)c.setViewOffset(W,H,-W*.16,0,W,H);else c.setViewOffset(W,H,0,H*.36,W,H)}}
+      if(!$('menu').hidden){if(W>600){const m=(W-$('menu').offsetWidth)/2;if(m>230)c.setViewOffset(W,H,-(W-m)/2,0,W,H);else c.clearViewOffset()}else c.setViewOffset(W,H,0,H*.36,W,H)}}
     else c.clearViewOffset();
     c.updateProjectionMatrix();zeigeGebiete(c.position,Math.tan(c.fov/115)/.52);const f=62*2/sonne.shadow.mapSize.x*4,qx=Math.round((k.x+Math.sin(k.camA)*26)/f)*f,qz=Math.round((k.z+Math.cos(k.camA)*26)/f)*f,qy=Math.round(k.y/2)*2;sonne.target.position.set(qx,qy,qz);sonne.position.copy(SONNE).multiplyScalar(190).add(sonne.target.position);sonne.target.updateMatrixWorld();
     const nb=nebelDichte(k);scene.fog.density=WT.dicht+nb*.05;wetterBlick(k);if(NACH&&STUFE[grafik].nach)NACH.male(c,k,b,y,STUFE[grafik].nach);else renderer.render(scene,c);scene.fog.density=WT.dicht;if(k.h.n.style.opacity!=nb)k.h.n.style.opacity=nb});
@@ -1872,9 +1898,9 @@ function los(n,h,N){ // N: Startmeldung im Online-Rennen
   verkehr.forEach(o=>{o.i=o.i0;if(o.art==='polizei')Object.assign(o,{aus:true,letzt:0,wann:12+Math.random()*22});Object.assign(o,{sx:0,sv:0,sw:0,wv:0,sz:0,dv:0,schreck:0,um:0,sperre:null})});karts.forEach(k=>k.rT_=0);saat=N?N.sa>>>0:Math.random()*4e9>>>0;zeit=0;lebenNeu();if(BAHN){bahnNeu();radarNeu();if(art==='zeit'){BAHN.auf=1e9;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)})}if(N){BAHN.auf=N.auf;RADAR.forEach((r,i)=>{r.an=!!N.r[i];r.teile.forEach(o=>o.visible=r.an)})}}geistNeu();karts.forEach(k=>{k.ki=s&&k.pl>0&&!k.fern;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
   zeit=0;remp=0;cd=N?(N.st-uhr())/1000:3.6;letzterCd=4;endeT=0;$('menu').hidden=true;document.activeElement?.blur();ansicht();wachhalten();
 }
-function titel(t){$('titel').textContent=t;$('titel').hidden=t===NAME;$('logo').hidden=t!==NAME} // im Startmenü das Logo, sonst Text
+function titel(t){$('titel').textContent=t;$('titel').hidden=t===NAME;$('logo').hidden=t!==NAME;$('a-haupt').hidden=t===NAME;$('haupt').hidden=t!==NAME;if(t!==NAME)klappe()} // im Startmenü das Logo, sonst Text
 function menue(ueber,text,weiter,liste){titel(ueber);$('text').textContent=text;$('text').hidden=!text;$('weiter').hidden=!weiter;$('weiter').textContent=weiter||'';
-  $('rang').hidden=!liste;if(liste)$('rang').replaceChildren(...liste.map(([n,t])=>{const l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=t;l.append(b,s);return l}));$('nochmal').hidden=!liste||!!feier||!filmDa();zeigeWahl();$('menu').hidden=false;$('count').textContent='';(weiter?$('weiter'):$('start')).focus();$('menu').scrollTop=0}
+  $('rang').hidden=!liste;if(liste)$('rang').replaceChildren(...liste.map(([n,t])=>{const l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=t;l.append(b,s);return l}));$('nochmal').hidden=!liste||!!feier||!filmDa();zeigeWahl();$('menu').hidden=false;$('count').textContent='';(weiter?$('weiter'):$('start')).focus();$('rolle').scrollTop=0}
 function pause(){if(modus!=='rennen')return;if(netz){if(!$('menu').hidden)return weiter();return menue('Menü','Das Rennen läuft weiter, online gibt es keine Pause.','Weiterfahren')}if(angehalten)return weiter();angehalten=true;schritt(0);menue('Pause','Kurz durchatmen, das Rennen wartet.','Weiterfahren')}
 function weiter(){angehalten=false;$('menu').hidden=true;document.activeElement?.blur()}
 const wo=()=>Object.keys(STRECKEN).find(n=>STRECKEN[n]===ST),ort=n=>$('s-'+n).textContent;
@@ -1985,14 +2011,20 @@ function zeitErgebnis(k){
   menue(neu?'Neue Bestzeit!':'Im Ziel',t);
 }
 /* ===== Auswahl im Menü ===== */
+// Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
+function klappe(id,auf=true){for(const b of $('laden').children){const f=b.getAttribute('aria-controls');if(f==='haupt'&&b.hidden)continue;const o=auf&&f===id;$(f).hidden=!o;b.setAttribute('aria-expanded',o)}if(auf&&id)$(id).scrollIntoView({block:'nearest'})}
+const neben=(id,t)=>setz($(id).lastChild,t);
 function zeigeWahl(){
   for(const[id,w]of[['modi',art],['staerken',staerke],['wetter',wetter]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===w);
   $('menu').classList.toggle('netz',!!netz);$('menu').classList.toggle('gast',!!netz&&!netz.chef);
   [...$('fahrer').children].forEach((b,d)=>{if(netz){const p=netz.wer.indexOf(d);b.setAttribute('aria-pressed',d===netz.nr);b.lastChild.textContent=d===netz.nr?'Du':p>=0?`Sp. ${p+1}`:'';return}const pl=wahl.indexOf(d);b.setAttribute('aria-pressed',pl===fuer);b.lastChild.textContent=pl<anzahl?anzahl>1?`Sp. ${pl+1}`:'Du':''});
   for(const b of $('anzahl').children)b.setAttribute('aria-pressed',+b.dataset.v===anzahl);[...$('spieler').children].forEach((b,i)=>{b.hidden=i>=anzahl;b.setAttribute('aria-pressed',i===fuer)});$('spieler').hidden=anzahl<2;const z=FAHRER[netz?netz.nr:wahl[fuer]].w.z;$('werte').innerHTML=['Tempo','Antritt','Lenkung','Gelände'].map((n,i)=>`<dt>${n}</dt><dd style="--n:${z[i]}" aria-label="${z[i]} von 5"></dd>`).join('');
   const zf1=art==='zeit',g=zf1&&ST?ladeGeist(wo()):null;$('modi').lastElementChild.hidden=anzahl>1;$('start').textContent=angehalten?'Neu starten':art==='cup'?'Alpen-Cup starten':zf1?'Zeitfahren starten':netz?'Online-Rennen starten':'Rennen starten';$('wetter').hidden=zf1;$('staerken').hidden=zf1||anzahl===2&&!netz;
-  $('t-modus').textContent=anzahl>1||netz?'Was fahrt ihr?':'Was fährst du?';$('t-strecke').textContent=zf1||netz&&!netz.chef?'Strecke':'Strecke und Wetter';
-  $('modustext').textContent=zf1?(g?`Bestzeit ${zf(g.z)} mit ${FAHRER[g.nr].name}. Dein Geist fährt mit.`:'Allein gegen die Uhr. Deine beste Fahrt kommt beim nächsten Mal als Geist mit.'):art==='cup'?'Alle sechs Pässe nacheinander, mit 10, 7, 5 und 3 Punkten.':netz?'Freie Karts fährt der Computer.':anzahl===1?'Du fährst gegen drei Computergegner.':anzahl===2?'Zu zweit im Splitscreen, ohne Computergegner.':`Zu ${anzahl===3?'dritt':'viert'} im Splitscreen.`;zeigeSteuerung();
+  $('t-modus').textContent=anzahl>1||netz?'Was fahrt ihr?':'Was fährst du?';
+  $('modustext').textContent=zf1?(g?`Bestzeit ${zf(g.z)} mit ${FAHRER[g.nr].name}. Dein Geist fährt mit.`:'Allein gegen die Uhr. Deine beste Fahrt kommt beim nächsten Mal als Geist mit.'):art==='cup'?'Alle sechs Pässe nacheinander, mit 10, 7, 5 und 3 Punkten.':netz?'Freie Karts fährt der Computer.':anzahl===1?'Du fährst gegen drei Computergegner.':anzahl===2?'Zu zweit im Splitscreen, ohne Computergegner.':`Zu ${anzahl===3?'dritt':'viert'} im Splitscreen.`;
+  neben('a-kart',netz||anzahl===1?FAHRER[netz?netz.nr:wahl[0]].name:wahl.slice(0,anzahl).map(d=>FAHRER[d].name).join(', '));$('a-rennen').hidden=zf1;if(zf1)$('l-rennen').hidden=true;
+  const wt=[...$('wetter').children].find(b=>b.dataset.v===wetter).textContent;neben('a-rennen',$('staerken').hidden?wt:[...$('staerken').children].find(b=>b.dataset.v===staerke).textContent+', Wetter: '+wt);$('a-rennen').firstChild.textContent=$('staerken').hidden?'Wetter':'Gegner und Wetter';
+  neben('a-haupt',(anzahl>1?anzahl+' Spieler, ':'')+STRECKEN[wo()]?.name);neben('onlinean',netz?'Raum '+(netz.code||'verbunden'):'Freunde einladen');zeigeTechnik();zeigeSteuerung();
 }
 function setzeArt(v){if(netz&&(!netz.chef||v==='zeit'||modus==='rennen'))return;art=v;if(v==='zeit')anzahl=1;cup=null;fuer=0;merke('art',v);if(!angehalten)$('weiter').hidden=true;zeigeWahl();netzLobby()}
 function setzeAnzahl(n){if(netz)return;anzahl=n;fuer=Math.min(fuer,n-1);merke('spieler',n);if(n>1&&art==='zeit')return setzeArt('rennen');cup=null;if(!angehalten)$('weiter').hidden=true;zeigeWahl()}
@@ -2003,7 +2035,8 @@ function steuerung(pl,ps){ // Womit lenkt dieser Spieler? Gleiche Verteilung wie
   if(pl>1)return`Spieler ${pl+1} braucht ein Handy oder einen Controller. Sonst fährt der Computer.`;
   if(einer&&matchMedia('(pointer:coarse)').matches)return'Du fährst mit den Tasten auf dem Bildschirm.';
   return wer+(einer?' mit der Tastatur: W A S D oder Pfeiltasten.':pl?' mit den Pfeiltasten.':' mit W A S D.')+' Handy oder Controller gehen auch.'}
-function zeigeSteuerung(ps=pads()){let zu=padFehler;try{zu=zu||(document.featurePolicy&&!document.featurePolicy.allowsFeature('gamepad'))}catch(e){}
+function zeigeTechnik(){neben('a-technik',['ton','musik','grafik'].map(n=>$(n).textContent).join(', '));neben('a-tasten','Tastatur und Controller')}
+function zeigeSteuerung(ps=pads()){const hz=handy.filter(Boolean).length;neben('handyan',hz?hz+' verbunden':'QR-Code scannen');let zu=padFehler;try{zu=zu||(document.featurePolicy&&!document.featurePolicy.allowsFeature('gamepad'))}catch(e){}
   setz($('pads'),steuerung(fuer,ps)+(zu&&!handy.some(Boolean)?' Controller sind in dieser Ansicht gesperrt, öffne dafür das Spiel direkt im Browser.':''))}
 function setzeStaerke(v){if(netz&&!netz.chef)return;staerke=v;merke('staerke',v);zeigeWahl()}
 $('fahrer').replaceChildren(...FAHRER.map((f,d)=>{const b=document.createElement('button');b.className='zwei';b.style.setProperty('--f',f.farbe);b.append(document.createElement('i'),f.name,document.createElement('small'));b.onclick=()=>{if(netz)return netzKart(d);if(abgebrochen())waehleKart(fuer,d)};return b}));
@@ -2025,11 +2058,12 @@ function stelleStrecke(id){
 }
 for(const n in STRECKEN)$('s-'+n).onclick=()=>waehle(n);
 $('start').onclick=()=>starte(anzahl);$('weiter').onclick=weiterKlick;
-$('ton').onclick=()=>{tonAn=!tonAn;$('ton').textContent='Ton: '+(tonAn?'ein':'aus')};
-$('musik').textContent='Musik: '+(musikAn?'ein':'aus');$('musik').onclick=()=>{musikAn=!musikAn;$('musik').textContent='Musik: '+(musikAn?'ein':'aus');try{localStorage.setItem('musik',musikAn?'ein':'aus')}catch(e){}};
+$('ton').onclick=()=>{tonAn=!tonAn;$('ton').textContent='Ton: '+(tonAn?'ein':'aus');zeigeTechnik()};
+$('musik').textContent='Musik: '+(musikAn?'ein':'aus');$('musik').onclick=()=>{musikAn=!musikAn;$('musik').textContent='Musik: '+(musikAn?'ein':'aus');zeigeTechnik();try{localStorage.setItem('musik',musikAn?'ein':'aus')}catch(e){}};
 $('grafik').onclick=()=>{ // auto, ultra, hoch, mittel, sparsam
-  if(!vonHand){vonHand=true;grafik=3}else if(grafik)grafik--;else{vonHand=false;[grafik,fein]=LEITER[sprosse];MESS.oben=7}merke('grafik',vonHand?grafik:'auto');stelleGrafik();ansicht()};
-$('handyan').onclick=()=>{const auf=$('handy').hidden||!laeuft;$('handy').hidden=!auf;$('handyan').setAttribute('aria-expanded',auf);if(auf){handyStart();$('handy').scrollIntoView({block:'nearest'})}};
+  if(!vonHand){vonHand=true;grafik=3}else if(grafik)grafik--;else{vonHand=false;[grafik,fein]=LEITER[sprosse];MESS.oben=7}merke('grafik',vonHand?grafik:'auto');stelleGrafik();ansicht();zeigeTechnik()};
+for(const b of $('laden').children)b.onclick=()=>klappe(b.getAttribute('aria-controls'),b.getAttribute('aria-expanded')!=='true');
+$('handyan').onclick=()=>{const auf=$('handy').hidden||!laeuft;if(auf)handyStart();klappe('handy',auf)};
 let padAlt={};
 function padMenue(){ // Menü mit Controller bedienen
   const ps=pads(),druck={};for(const p of ps)for(const n of[0,9,12,13])if(p.buttons[n]?.pressed)druck[n]=true;const neu=n=>druck[n]&&!padAlt[n];
@@ -2095,7 +2129,7 @@ async function raumRein(code){
 function raumWeg(t){
   const n=netz,w=netzWartet;netz=netzWartet=null;w?.();if(n){if(n.chef){for(const g of n.gaeste.values()){g.k.weg=null;g.k.send({t:'raus',x:'Der Gastgeber hat den Raum geschlossen.'})}setTimeout(()=>n.raum.zu(),400)}else{n.k.weg=null;n.k.close()}
     cup=null;ALLE.forEach(k=>{k.fern=false;k.sp=undefined});stelleStrecke(wo());if($('menu').hidden)menue(NAME,'')}
-  onlineText(t||'Bis zu vier Spieler, jeder am eigenen Bildschirm. Einer eröffnet den Raum und schickt den anderen den Link.');$('online').hidden=false;zeigeRaum();if(location.hash.startsWith('#online='))history.replaceState(null,'',location.pathname+location.search);
+  onlineText(t||'Bis zu vier Spieler, jeder am eigenen Bildschirm. Einer eröffnet den Raum und schickt den anderen den Link.');klappe('online');zeigeRaum();if(location.hash.startsWith('#online='))history.replaceState(null,'',location.pathname+location.search);
 }
 const freiesKart=w=>[w,0,1,2,3].find(d=>Number.isInteger(d)&&d>=0&&d<4&&!netz.wer.includes(d));
 function netzKart(d){
@@ -2196,14 +2230,14 @@ setInterval(()=>{
   const w=netz.tick%10===0?{v:verkehr.map(o=>r2(o.i)),k:kuehe.map(c=>r2(c.ph)),b:BAHN?[r2(BAHN.t),r2(BAHN.auf)]:null}:undefined;
   for(const g of netz.gaeste.values())if(netz.m.includes(g.nr)&&(g.k.direkt||netz.tick%2===0)){const k={...alle};delete k[g.nr];const x={t:'z',k};if(w)x.w=w;g.k.send(x)}
 },50);
-$('onlinean').onclick=()=>{const auf=$('online').hidden;$('online').hidden=!auf;$('onlinean').setAttribute('aria-expanded',auf);if(auf)$('online').scrollIntoView({block:'nearest'})};
+$('onlinean').onclick=()=>klappe('online',$('online').hidden);
 $('raumauf').onclick=raumAuf;$('raumweg').onclick=()=>raumWeg();
 $('beitritt').onsubmit=e=>{e.preventDefault();const c=$('raumcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6)return onlineText('Der Code hat sechs Zeichen.');raumRein(c)};
 $('raumlink').onclick=async()=>{const u=(location.protocol==='https:'&&location.hostname.endsWith('.github.io')?location.origin+location.pathname:HANDY.seite.replace('controller.html',''))+'#online='+netz.code;let t='Link kopiert';try{await navigator.clipboard.writeText(u)}catch(e){t='Link: '+u}$('raumlink').textContent=t;setTimeout(()=>$('raumlink').textContent='Link kopieren',t.length>20?15000:2500)};
 addEventListener('pagehide',()=>{if(netz&&!netz.chef)netz.k.close();else if(netz)netzAlle({t:'raus',x:'Der Gastgeber hat das Spiel geschlossen.'})});
 let gemerkt;try{gemerkt=localStorage.getItem('strecke')}catch(e){}waehle(gemerkt in STRECKEN?gemerkt:'gotthard');
-try{if(sessionStorage.getItem('raum')){$('handy').hidden=false;$('handyan').setAttribute('aria-expanded',true);handyStart()}}catch(e){}
-{const c=(location.hash.match(/^#online=([A-Za-z0-9]{6})$/)||[])[1];if(c){$('online').hidden=false;$('onlinean').setAttribute('aria-expanded',true);raumRein(c.toUpperCase())}}
+try{if(sessionStorage.getItem('raum')){klappe('handy');handyStart()}}catch(e){}
+{const c=(location.hash.match(/^#online=([A-Za-z0-9]{6})$/)||[])[1];if(c){klappe('online');raumRein(c.toUpperCase())}}
 let vor=0,manuell=false;
 function takt(t){if(manuell)return;if(vor&&!document.hidden)messe(t-vor);requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);vor=t;padMenue();
   if(!angehalten)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}netzUhr();zeichne()}
