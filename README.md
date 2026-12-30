@@ -31,6 +31,7 @@ Internet brauchen nur das Handy als Controller und Online-Rennen. Die Zurück-Ta
 Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?** (Rennen, Alpen-Cup, Zeitfahren oder Freie Fahrt), **Welche Strecke?** oder **Wo geht es los?** und der Startknopf. Alles andere ist eingeklappt und zeigt an, was gerade eingestellt ist:
 
 - **Kart:** Jeder Spieler wählt sein Kart und sieht, womit er lenkt.
+- **Garage:** Fahrzeuge, Lackierungen und Hupen für Münzen, siehe [Garage](#garage).
 - **Gegner und Wetter:** Stärke der Computergegner und Wetter.
 - **Handy als Controller** und **Online spielen**
 - **Ton und Grafik** und **Tasten**
@@ -83,6 +84,26 @@ In der freien Fahrt (ohne Capture the Flag, nicht online) warten Missionen. Gold
 - **Gondelfahrt für zwei:** in Venedig ab Rialto. Wer nirgends anstösst, bekommt mehr Trinkgeld.
 
 Dafür gibt es **Münzen**, dazu einen Tempobonus. Scheitern kann man nicht. Im Splitscreen spielen alle zusammen in das gleiche Konto. Es wird im Browser gespeichert und gilt für dieses Gerät.
+
+## Garage
+
+<img src="bilder/garage.jpg" alt="Die Garage mit Postauto, Traktor, Pistenfahrzeug und goldenem Kart auf der Drehscheibe" width="100%">
+
+Im Menü und in der Pause führt **Garage** in den Laden. Antippen zeigt die Ware auf der Drehscheibe und spielt die Hupe vor, bezahlt wird mit den Münzen aus den Missionen.
+
+| Fahrzeug | Münzen | Eigenheit |
+|---|---|---|
+| Kart | gratis | schnell und wendig |
+| Fiat 500 | 300 | sehr wendig, etwas langsamer |
+| Traktor | 450 | gemütlich auf der Strasse, stark auf der Wiese |
+| Postauto | 700 | gross und schwer, mit Dreiklanghorn |
+| Pistenfahrzeug | 900 | rutscht auf Schnee nicht und pflügt durch jede Verwehung |
+
+Dazu kommen zwölf Lackierungen (80 bis 600 Münzen), von Kuhflecken und Alpkäse bis Gold, und zehn Hupen (60 bis 320 Münzen), von der Veloglocke bis zum Jodel.
+
+- Gekauftes gehört allen Spielern am Gerät, jeder wählt für sich. Gespeichert wird im Browser.
+- In der freien Fahrt gilt die Wahl sofort, in Rennen ab dem nächsten Start. Online sehen die anderen dein Fahrzeug, eingekauft wird vor der Fahrt.
+- Im Zeitfahren fahren alle das Kart, damit die Bestzeiten vergleichbar bleiben. In Venedig gilt die Lackierung für das Boot.
 
 ## Capture the Flag
 
