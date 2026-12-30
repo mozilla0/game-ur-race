@@ -1193,7 +1193,7 @@ const SCHWEIZ={name:'Offene Schweiz',frei:true,tal:true,musik:'gotthard',halb:5,
 const STARTORTE=['Maseltrangen','Rapperswil','Einsiedeln','Schwyz','Sisikon','Altdorf','Göschenen','Gotthardpass'];
 let WELT=null,schweizDaten=null;
 const KACHEL=256,KREISEL=17,INSEL=5.5; // Kantenlänge einer Kachel, Radius der Kreisel und ihrer Insel
-const ladeSchweiz=()=>schweizDaten??=Promise.all([fetch('welt/schweiz.json').then(r=>r.ok?r.json():Promise.reject()),fetch('welt/schweiz.bin').then(r=>r.ok?r.arrayBuffer():Promise.reject())]).then(([j,b])=>{const n=j.raster[2]*j.raster[3];return{j,h:new Int16Array(b,0,n),art:new Uint8Array(b,n*2,n)}}).catch(e=>{schweizDaten=null;throw e});
+const ladeSchweiz=()=>schweizDaten??=Promise.all([fetch('welt/strassen.json').then(r=>r.ok?r.json():Promise.reject()),fetch('welt/gelaende.bin').then(r=>r.ok?r.arrayBuffer():Promise.reject())]).then(([j,b])=>{const n=j.raster[2]*j.raster[3];return{j,h:new Int16Array(b,0,n),art:new Uint8Array(b,n*2,n)}}).catch(e=>{schweizDaten=null;throw e});
 function basisHoehe(x,z){ // Gelände aus dem Raster, weich über neun Nachbarn
   const{r,h}=WELT,u=clamp((-x-r[0])/r[4],1,r[2]-2.01),v=clamp((z-r[1])/r[4],1,r[3]-2.01),a=Math.round(u),b=Math.round(v),s=u-a,t=v-b,X=[.5*(.5-s)**2,.75-s*s,.5*(.5+s)**2],Y=[.5*(.5-t)**2,.75-t*t,.5*(.5+t)**2];let q=0;
   for(let j=0;j<3;j++){const o=(b+j-1)*r[2]+a-1;q+=Y[j]*(X[0]*h[o]+X[1]*h[o+1]+X[2]*h[o+2])}return q/50}

@@ -1,7 +1,7 @@
 """Bereitet die Landschaft für den Open-World-Modus auf: echtes Gelände und echte Strassen, verkleinert.
 
 Aufruf: python3 werkzeug/schweiz.py [Arbeitsordner]    (braucht numpy, scipy, pillow, shapely, pyarrow, requests)
-Ergebnis: welt/schweiz.json (Strassen, Knoten, Orte, Seen) und welt/schweiz.bin (Höhen und Bodenart im Raster)
+Ergebnis: welt/strassen.json (Strassen, Knoten, Orte, Seen) und welt/gelaende.bin (Höhen und Bodenart im Raster)
 
 Quellen: Overture Maps (Strassen, Seen, Wald, Siedlungen; aus OpenStreetMap, Lizenz ODbL) und
 AWS Terrain Tiles (Höhen, unter anderem Copernicus EU-DEM). Beide liegen offen auf Amazon S3.
@@ -188,6 +188,28 @@ def kehren(p,t):
         ln.append(p[b]-u*2);aus+=list(p[wo:a]);ga+=[0]*(a-wo);T_+=list(t[wo:a]);aus+=ln;ga+=[0]*2+[1]*(len(ln)-4)+[0]*2;T_+=[0]*len(ln);wo=b+1
     aus+=list(p[wo:]);ga+=[0]*(n-wo);T_+=list(t[wo:]);return np.array(aus),np.array(T_,float),np.array(ga,float)
 ABSTAND={'schwyz':215,'sattel':130,'einsiedeln':170,'glarus':170} # so weit um den Knoten beginnen die Strassen neu, weil sie in echt gemeinsam in den Ort führen
+def entwirre(L,knoten,weit=70):
+    """Laufen zwei Strassen vom gleichen Knoten aus nebeneinander und kreuzen sich, tauschen sie bis zur Kreuzung den Weg."""
+    for k in knoten:
+        e=[(i,s) for i,q in enumerate(L) for s in(0,1) if q[1+s]==k]
+        for x in range(len(e)):
+            for y in range(x):
+                (i,s),(j,u)=e[x],e[y];A,B=(L[i][3][::1-2*s],L[j][3][::1-2*u]);m=min(130,len(A),len(B));d,w=cKDTree(B[:m]).query(A[:m]);eng=np.nonzero(d<10)[0];a=int(eng[-1]) if len(eng) else 0;b=int(w[a])
+                if a>20 and (d[:a]<14).mean()>.9 and a+12<len(A) and b+12<len(B): # gemeinsames Stück: nebeneinander legen, jede auf der Seite, auf der sie nachher weitergeht
+                    r=np.gradient(A[:a+1],axis=0);r=gaussian_filter1d(r,3,axis=0,mode='nearest');r/=np.hypot(*r.T)[:,None]+1e-9;q=np.c_[-r[:,1],r[:,0]];v=A[a+12]-B[b+12];g=1 if v@q[-1]>0 else -1;M=A[:a+1].copy();print('nebeneinander',L[i][1:3],L[j][1:3],a,b)
+                    A[1:a+1]=(M+q*g*13)[1:];n=np.linspace(0,a,b+1);B[1:b+1]=np.c_[[np.interp(n,np.arange(a+1),(M-q*g*13)[:,c]) for c in(0,1)]].T[1:];continue
+                for _ in range(8):
+                    (i,s),(j,u)=e[x],e[y];A,B=(L[i][3][::1-2*s],L[j][3][::1-2*u]);best=None
+                    for a in range(2,min(weit,len(A)-8)):
+                        r=A[a+1]-A[a];o=B[2:weit+1]-A[a];w=B[3:weit+2]-B[2:weit+1][:len(B[3:weit+2])];o=o[:len(w)];det=r[0]*w[:,1]-r[1]*w[:,0]
+                        with np.errstate(all='ignore'):f=(o[:,0]*w[:,1]-o[:,1]*w[:,0])/det;g=(o[:,0]*r[1]-o[:,1]*r[0])/det
+                        m=np.nonzero((f>=0)&(f<1)&(g>=0)&(g<1))[0]
+                        if len(m):best=(a,2+int(m[-1]))
+                    if not best:break
+                    a,b=best;print('entwirrt',L[i][1:3],L[j][1:3],a,b);neu=[]
+                    for q,s_,Z,W,c,d in((L[i],s,A,B,a,b),(L[j],u,B,A,b,a)):
+                        t,g=q[4][::1-2*s_],q[5][::1-2*s_];n=np.linspace(0,c,d+1);neu.append((q,s_,np.vstack([W[:d+1],Z[c+1:]]),np.r_[np.interp(n,np.arange(c+1),t[:c+1]),t[c+1:]],np.r_[np.zeros(d+1),g[c+1:]]))
+                    for q,s_,P_,t,g in neu:q[3],q[4],q[5]=P_[::1-2*s_].copy(),t[::1-2*s_].copy(),g[::1-2*s_].copy()
 def loese(K,knoten,runden=700):
     """Glättet alle Strassen und schiebt sie auseinander, wo sie sich näher als nötig kommen."""
     L=[]
@@ -198,6 +220,7 @@ def loese(K,knoten,runden=700):
             if ende==0:i=max(np.nonzero(d[:n//3]<r)[0],default=0);p,t,g=p[i:],t[i:],g[i:]
             else:i=min(np.nonzero(d[-(n//3):]<r)[0],default=n//3-1)+n-n//3;p,t,g=p[:i+1],t[:i+1],g[:i+1]
         p=np.vstack([A,p,B]);t=np.r_[t[0],t,t[-1]];g=np.r_[0,g,0];p,t,g=gleichmaessig(p,SCHRITT,t,g);p=np.where(g[:,None]>.3,p,gaussian_filter1d(p,2.2,axis=0,mode='nearest'));p[0],p[-1]=A,B;L.append([art,a,b,p,t,g])
+    entwirre(L,knoten)
     # an jedem Knoten mindestens 62 Grad zwischen den Strassen
     for k,z in knoten.items():
         e=[(i,s) for i,q in enumerate(L) for s in(0,1) if q[1+s]==k];w=[]
@@ -210,7 +233,7 @@ def loese(K,knoten,runden=700):
                     if abs(d)<mind:s=(mind-abs(d))/2*(1 if d>=0 else -1)*.5;w[i]+=s;w[j]-=s
         for(i,s),a in zip(e,w):
             p=L[i][3];r=np.array([math.cos(a),math.sin(a)]);stu=z+r*np.arange(6)[:,None]*SCHRITT;L[i][3]=np.vstack([stu,p[6:]]) if s==0 else np.vstack([p[:-6],stu[::-1]])
-    fest=6
+    fest=6 # in der Formel unten bi höchstens mit .2 gewichten: darüber schaukelt sich jeder zweite Punkt auf, und gerade Strassen werden wellig
     for rd in range(runden):
         if rd%25==0:
             for q in L:
@@ -226,8 +249,9 @@ def loese(K,knoten,runden=700):
         i,j,v,d,soll=i[w],j[w],v[w],d[w],soll[w];f=v/d[:,None]*(soll-d)[:,None]*.16;F=np.zeros_like(P);Z=np.zeros(len(P));np.add.at(F,i,f);np.add.at(F,j,-f);np.add.at(Z,i,1);np.add.at(Z,j,1);F/=np.maximum(1,Z)[:,None]**.5
         lap=np.zeros_like(P);lap[1:-1]=(P[2:]+P[:-2])/2-P[1:-1];bi=np.zeros_like(P);bi[2:-2]=-(lap[1:-3]+lap[3:-1]-2*lap[2:-2])*.5
         kr=np.hypot(*lap.T);eng=np.clip((kr-SCHRITT**2/2/15)*2,0,1)[:,None] # enger als 15 m Radius: stärker glätten
-        F+=(lap*(.10+.45*eng)+bi*.5+(U-P)*.004)*(1-G)+lap*G*.5*np.clip((kr-SCHRITT**2/2/11.5)*2,0,1)[:,None];l=np.hypot(*F.T);F*=np.minimum(1,1.6/np.maximum(l,1e-6))[:,None];P=P+F*frei[:,None];o=0
+        F+=(lap*(.10+.35*eng)+bi*.16+(U-P)*.004)*(1-G)+lap*G*.5*np.clip((kr-SCHRITT**2/2/11.5)*2,0,1)[:,None];l=np.hypot(*F.T);F*=np.minimum(1,1.6/np.maximum(l,1e-6))[:,None];P=P+F*frei[:,None];o=0
         for q in L:q[3]=P[o:o+len(q[3])];o+=len(q[3])
+    for q in L:w=np.convolve(q[5]<.3,np.ones(5),'same')[:,None]/5*np.clip(np.minimum(np.arange(len(q[3])),np.arange(len(q[3]))[::-1])-3,0,4)[:,None]/4;q[3]=q[3]+(gaussian_filter1d(q[3],1.6,axis=0,mode='nearest')-q[3])*w
     return L
 
 def pruefe(L):
@@ -292,8 +316,8 @@ def welt(L,knoten):
         h=gaussian_filter1d(h,1.5,mode='nearest');h[:3]=kh[a];h[-3:]=kh[b];print(a_,a,b,'Höhe',round(h.min()),round(h.max()),'steilste',round(100*np.abs(np.diff(h)).max()/SCHRITT),'% Tunnel',iv)
         kanten.append(dict(a=list(knoten).index(a),b=list(knoten).index(b),art=a_,t=iv,p=np.round(np.c_[p,h]*10).astype(int).ravel().tolist()))
     J=dict(raster=[float(x0),float(y0),nx,ny,RASTER],knoten=[[ORTE[k][0],round(float(z[0]),1),round(float(z[1]),1),round(kh[k],1)] for k,z in knoten.items()],orte=[[n,*map(float,np.round(XY(a,b),0))] for n,a,b in ORTE.values()],kanten=kanten,seen=seen)
-    json.dump(J,open(os.path.join(ZIEL,'schweiz.json'),'w'),ensure_ascii=False,separators=(',',':'))
-    with open(os.path.join(ZIEL,'schweiz.bin'),'wb') as f:f.write(np.round(np.clip(A,-600,650)*50).astype('<i2').tobytes());f.write(art.tobytes())
+    json.dump(J,open(os.path.join(ZIEL,'strassen.json'),'w'),ensure_ascii=False,separators=(',',':'))
+    with open(os.path.join(ZIEL,'gelaende.bin'),'wb') as f:f.write(np.round(np.clip(A,-600,650)*50).astype('<i2').tobytes());f.write(art.tobytes())
     print('Raster',nx,ny,'Höhen',round(float(A.min())),round(float(A.max())),'Wald',round(float(wald.mean()),2),'Orte',round(float(ort.mean()),3),'Seen',len(seen))
     Image.fromarray((np.clip((A-A.min())/(A.max()-A.min()),0,1)*255).astype(np.uint8)[::-1]).save(os.path.join(ORDNER,'hoehen.png'))
 

@@ -55,7 +55,7 @@ In der Pause und nach dem Rennen liegen auch Spieler und Strecke in einem Fach.
 
 <img src="bilder/schweiz-axenstrasse.jpg" alt="Kart auf der Axenstrasse bei Sisikon mit Blick auf den Urnersee" width="640">
 
-Ein zusammenhängendes Netz von rund 75 km Strasse im Spiel, ohne Ladepause: Linthebene, Autobahn nach Rapperswil und Pfäffikon, Einsiedeln, Schwyz, Axenstrasse, Gotthard mit Strassentunnel und Passstrasse bis Airolo. Dazu kommen Klausen, Pragel, Sattelegg, Ibergeregg, Oberalp und Furka.
+Ein zusammenhängendes Netz von rund 66 km Strasse im Spiel, ohne Ladepause: Linthebene, Autobahn nach Rapperswil und Pfäffikon, Einsiedeln, Schwyz, Axenstrasse, Gotthard mit Strassentunnel und Passstrasse bis Airolo. Dazu kommen Klausen, Pragel, Sattelegg, Ibergeregg, Oberalp und Furka.
 
 - **Start:** acht Orte zur Auswahl, von Maseltrangen bis zum Gotthardpass.
 - **Karte:** `M` öffnet die Übersicht. Einen Ort anklicken, dann die Route anzeigen lassen oder direkt hinspringen. 57 Orte lassen sich entdecken, das Spiel merkt sie sich.
@@ -278,7 +278,7 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 
 Die Dateien im Ordner `welt` sind aus offenen Daten berechnet und stehen nicht unter MIT:
 
-- **Strassen, Seen, Wald und Siedlungen:** © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende, bezogen über [Overture Maps](https://overturemaps.org). `welt/schweiz.json` und `welt/schweiz.bin` stehen deshalb unter der [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Strassen, Seen, Wald und Siedlungen:** © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende, bezogen über [Overture Maps](https://overturemaps.org). `welt/strassen.json` und `welt/gelaende.bin` stehen deshalb unter der [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Höhen:** [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) von Mapzen auf AWS, darin EU-DEM: hergestellt mit Copernicus-Daten und -Informationen, finanziert durch die Europäische Union.
 
 ## Lizenz
