@@ -123,6 +123,19 @@ In der freien Fahrt (ohne Capture the Flag) warten Missionen, in der Schweiz, in
 
 Dafür gibt es **Münzen**, dazu einen Tempobonus. Scheitern kann man nicht. Im Splitscreen spielen alle zusammen in das gleiche Konto. Es wird im Browser gespeichert und gilt für dieses Gerät.
 
+## Stunts
+
+<img src="bilder/stunts.jpg" alt="Rückwärtssalto mit dem Kart über einem Schweizer Dorf, eine Stuntrampe am Strassenrand und ein Speedboot im Sprung über einem Kanal in Venedig" width="100%">
+
+In der freien Fahrt (auch online, aber nicht bei Capture the Flag, Räuber und Polizist und auf der ersten Fahrt) stehen Rampen am Strassenrand und schwimmen auf den Kanälen: 20 in der Schweiz, 20 in Italien, 8 in Venedig. Die Karte (`M`) zeigt sie in Orange, geschaffte in Grau. Die gelben Pfeile davor geben Schub.
+
+- **In der Luft:** Lenken dreht das Fahrzeug, Leertaste oder Drift macht einen Rückwärtssalto, Bremse einen Vorwärtssalto. Wer rechtzeitig loslässt, landet sauber. Wer kopfüber aufkommt, verliert die Punkte.
+- **Zeitlupe:** Allein läuft beim Sprung die ganze Welt langsamer, im Splitscreen nur das springende Fahrzeug, online niemand.
+- **Punkte:** für Weite, Drehungen, Salti, saubere Landungen, überflogene Fahrzeuge und knappes Überholen, am Gegenverkehr mehr. Velos und Gondeln zählen nicht, die brauchen Abstand. Stunts kurz nacheinander erhöhen den Faktor bis auf fünf.
+- **Münzen:** eine pro 100 Punkte, 20 für jede neue Rampe und 300 für alle Rampen einer Region.
+- **Fahrzeuge:** Auch geliehene springen, vom Velo bis zum Postauto. Mit Anhänger und mit dem Vaporetto geht es nicht. Zu Fuss kommt man von vorne auf die Rampe.
+- **Kindermodus:** Wer zur Rampe hin lenkt, wird auf ihre Mitte geführt. In der Luft macht die grosse Taste einen Salto.
+
 ## Sammelalbum
 
 <img src="bilder/sammelalbum.jpg" alt="Das Sammelalbum mit zwölf Fotos aus Italien, von der faulen Katze bis zur roten Zwiebel" width="100%">
@@ -507,6 +520,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `MOTIV`, `BAUART`, `ALBUM`, `knipse`: Sammelalbum mit Motiven, Modellen, Standorten und Fotos
 - `spritzOrte`, `spritzTakt`, `umspritzen`: Spritzwerke, `imSpritz` hält ihren Platz frei von Häusern und Bäumen
 - `STERNE`, `JAGD`, `tat`, `fahndungTakt`, `stelleSperre`: Verfolgungsjagd mit Fahndungssternen, Verfolgern, Sperren und Helikopter
+- `rampen`, `rampenFahrt`, `luftFahrt`, `landen`, `stuntTakt`, `knappVorbei`: Stuntrampen, Flug mit Zeitlupe, Landung, Punkte und Combos. Die Plätze folgen allein aus den Kartendaten
 - `CTF`, `fahnenTakt`, `fahnenFahrer`: Capture the Flag mit Basen, Fahnen und Computerfahrern
 - `freiNetz`, `freiDazu`, `freiWeg`, `nimmStandWelt`, `zeigeFreunde`: Freie Fahrt online, dazukommen während der Fahrt, Namen über den Freunden
 - `raubRichter`, `nimmRaub`, `raubTakt`, `zeigeRaub`, `raubSicht`: Räuber und Polizist online. Der Gastgeber zählt Beute, Verhaftung und Punkte.
