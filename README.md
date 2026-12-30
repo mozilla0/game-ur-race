@@ -138,6 +138,12 @@ In Venedig gibt es keine Strassen, gefahren wird auf dem Wasser. Das Boot wähls
 | **Enger Kanal** ![Wassertöff zwischen Hausmauern und Gasse](bilder/venedig-gasse.jpg) | **Polizei** ![Polizeiboot mit Blaulicht kommt entgegen](bilder/venedig-polizei.jpg) |
 | **Wal vor San Marco** ![Wal neben einem Polizei-Wassertöff in der Lagune](bilder/venedig-wal.jpg) | **Karte** ![Karte von Venedig mit allen Kanälen](bilder/venedig-karte.jpg) |
 
+## Freche Sprüche
+
+<img src="bilder/schimpfen.jpg" alt="Gerammtes Auto mit Sprechblase und frechem Spruch in der Bildmitte" width="640">
+
+Wer gerammt wird, ruft aus: Autofahrer, Lastwagen, Postauto, Traktor, Velos, Bootsführer in Venedig, Wanderer und die Gegner. Über dem Fahrzeug erscheint eine Sprechblase, dazu gibt es Gemecker ohne Worte und den passenden Spruch als Meldung. Gegner necken dich ausserdem beim Überholen, und auch Mauern, Bäume und Kühe werden kommentiert. Die Sprüche stehen in `index.html` in den Listen `FRECH`, `SCHIMPF` und `SCHREI`, neue lassen sich dort einfach dazuschreiben.
+
 ## Wiederholung
 
 Nach dem Ziel laufen die besten Szenen des Rennens nochmals aus Fernsehkameras: die heftigsten Zusammenstösse, Überholmanöver und die Zieleinfahrt, das Wichtigste in Zeitlupe. Mit Enter, Leertaste, dem Knopf **Überspringen**, dem Controller oder dem Handy geht es direkt zur Rangliste. Dort lässt sich die Wiederholung nochmals ansehen. Online sieht jeder seine eigene Auswahl, im Zeitfahren gibt es keine.
@@ -284,6 +290,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `VENEDIG`, `BOOT`, `bootFahrt`, `baueStadt`, `baueBruecken`, `baueWahrzeichen`, `venedigVerkehr`, `jage`, `HOLZ`, `TIERE`: Venedig, die drei Boote, Bootsverkehr, Verfolgungsjagd, Treibholz und Tiere. Die Daten macht `werkzeug/venedig.py`. Ufer und Kanalbreite stehen als Abstandsraster in `welt/venedig.bin`, `sdV(x,z)` liest den Abstand zum Ufer in Metern
 - `koerperVon`, `KOLL`, `kollBei`, `prallt`: feste Körper. Häuser werden aus ihren Bauteilen in `fest` abgelesen, neue Gebäude sind darum von selbst fest
 - `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
+- `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
 - `WETTER`: Licht, Nebel, Nässe, Regen und Schnee pro Wetter
 - `planeWetter`, `wechsleWetter`, `wetterTakt`: Wetterwechsel während der Fahrt. `ohneSchnee` bei einer Strecke hält den Schnee aus «Wechselhaft» heraus

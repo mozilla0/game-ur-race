@@ -72,7 +72,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 .hud .fach{position:relative;width:64px;height:64px;padding:0;min-height:0;border-radius:15px;background:#17150f8c;border:3px solid #ffffff80;display:grid;place-items:center;pointer-events:none}
 .hud .fach.voll{pointer-events:auto;border-color:#fff;background:#17150fb0}.hud .fach.dran{border-color:var(--gelb);box-shadow:0 0 0 3px var(--gelb)}
 .hud .fach svg{width:44px;height:44px}.hud .fach b{position:absolute;right:-4px;bottom:-7px;min-width:20px;border-radius:7px;background:#fff;color:#17150f;font:800 13px/20px Nunito,sans-serif;text-align:center}
-.hud .meldung{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:clamp(30px,5vw,56px)}
+.hud .meldung{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:clamp(30px,5vw,56px)}.hud .meldung.lang{font-size:clamp(19px,3.3vw,38px);padding:0 10%}
 .hud .tempo{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);font-size:30px;white-space:nowrap;display:flex;align-items:center;gap:10px}
 .hud .tempo b{font:900 20px Arial,sans-serif;width:46px;height:46px;border-radius:50%;border:7px solid var(--rot);background:#fff;color:var(--ink);text-shadow:none;display:none;place-items:center}
 .hud .tempo.zone b{display:grid}
@@ -84,7 +84,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #film p{position:absolute;left:18px;bottom:14px;right:180px;margin:0;text-shadow:0 2px 0 #0009,0 0 6px #0006}#film b{display:block;font-size:clamp(24px,4vw,44px)}#film small{font:800 16px Nunito,sans-serif}
 #film button{position:absolute;right:18px;bottom:14px;pointer-events:auto}
 #trenn{position:fixed;inset:0;pointer-events:none;z-index:3}
-.vier .platz{font-size:clamp(34px,5vw,60px)}.vier .runde{font-size:19px;top:10px}.vier .runde small{font-size:14px}.vier .item{top:10px;right:12px;gap:5px}.vier .fach{width:46px;height:46px;border-radius:12px}.vier .fach svg{width:32px;height:32px}.vier .meldung{font-size:clamp(20px,3vw,36px);top:26%}.vier .tempo{font-size:23px;bottom:28px}.vier .tempo b{width:36px;height:36px;border-width:5px;font-size:16px}.vier .ladung{bottom:14px;height:9px}
+.vier .platz{font-size:clamp(34px,5vw,60px)}.vier .runde{font-size:19px;top:10px}.vier .runde small{font-size:14px}.vier .item{top:10px;right:12px;gap:5px}.vier .fach{width:46px;height:46px;border-radius:12px}.vier .fach svg{width:32px;height:32px}.vier .meldung{font-size:clamp(20px,3vw,36px);top:26%}.vier .meldung.lang{font-size:clamp(14px,2vw,25px)}.vier .tempo{font-size:23px;bottom:28px}.vier .tempo b{width:36px;height:36px;border-width:5px;font-size:16px}.vier .ladung{bottom:14px;height:9px}
 #count{position:fixed;inset:0;display:grid;place-items:center;font-size:clamp(110px,24vw,240px);color:var(--gelb);-webkit-text-stroke:6px var(--ink);paint-order:stroke;pointer-events:none;z-index:4}
 #karte{position:fixed;left:50%;bottom:12px;width:150px;height:112px;margin-left:-75px;pointer-events:none;z-index:4}
 #karte.breit{width:260px;height:70px;margin-left:-130px;bottom:auto;top:8px}
@@ -1168,7 +1168,7 @@ function ramme(k,o,p,n){if(Math.abs(k.v)<3)k.schubT=zeit; // wer steht und gesch
   const ka=clamp(wucht/24,.12,1);beben(k,ka*(.45+.55*(1-weich)));if(o.art!=='velo')rumms((k.x*.35+p.x*.65),k.y+.95,(k.z*.35+p.z*.65),schwer?1:ka,farbeVon(o),Math.sin(k.va)*k.v*.6,Math.cos(k.va)*k.v*.6);
   szene(k,.2+ka*.75+(schwer?.3:0),`${k.f.name} ${{bus:ST.italien?'trifft den Bus':'trifft das Postauto',lkw:'trifft einen Lastwagen',traktor:'trifft einen Traktor',pflug:'trifft das Räumfahrzeug',polizei:'rammt die Polizei',velo:'streift ein Velo',toeff:ST.italien?'streift eine Vespa':'trifft einen Töff',wagen:'trifft einen Wohnwagen'}[o.art]||'rammt ein Auto'}`);
   if(schwer&&!k.immun)treffer(k,o.art==='bus'?ST.italien?'Achtung, Bus!':'Achtung, Postauto!':o.art==='pflug'?'Achtung, Schneepflug!':'Gegenverkehr!');
-  else if(!k.msgT&&!k.ki)melde(k,o.art==='polizei'?'Hoppla, die Polizei!':o.art==='bus'?'Postauto geschubst!':o.art==='lkw'?'Uff, ein Lastwagen!':o.art==='traktor'?'Traktor geschubst!':o.art==='pflug'?'Rumms, der Schneepflug!':o.art==='velo'?'Klingeling!':o.art==='toeff'?'Brumm!':wucht>14?'Weggeschubst!':'Tuuut!',1);
+  if(!schwer||k.immun)schimpfe(k,o,wucht);else rufe(o,ziehe(SCHREI[ST.italien?'it':'ch']),o.art,true);
 }
 /* ===== Alpabzug und Steinschlag: Ort und Ablauf folgen aus der Saat und der Rennzeit, online sehen darum alle dasselbe ===== */
 let saat=1;const wuerfel=n=>{let a=(saat^Math.imul(n+1,2654435761))>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -1710,7 +1710,7 @@ function feldWanderer(g,dt,gr){
   const gruss=d<26&&Math.abs(k.v)<14||d<16;if(!g.ziel&&g.t<0&&!gruss){for(let v=0;v<6&&!g.ziel;v++){const a=v0.a+(Math.random()-.5)*(v<3?1.6:6.2),r=14+Math.random()*26,x=v0.x+Math.sin(a)*r,z=v0.z+Math.cos(a)*r;if(freieBahn(w,v0.x,v0.z,x,z,1.3))g.ziel=[x,z]}if(!g.ziel)g.t=2}
   if(g.ziel&&Math.hypot(g.ziel[0]-v0.x,g.ziel[1]-v0.z)<1.2){g.ziel=null;g.t=Math.random()<.35?4+Math.random()*5:0}
   g.l.forEach((q,n)=>{const dx=q.x-k.x,dz=q.z-k.z,e=Math.hypot(dx,dz)||.01,s=Math.sin(k.va),c=Math.cos(k.va),vor=dx*s+dz*c,quer=dx*c-dz*s;q.hops=Math.max(0,(q.hops||0)-dt);q.ruf=Math.max(0,(q.ruf||0)-dt);
-    let ziel=null,tempo=w.geh;if(Math.abs(k.v)>3&&Math.abs(k.y-q.y)<5&&vor>-1&&vor<Math.max(7,k.v*.9)&&Math.abs(quer)<2.6)q.weg=[(quer>=0?1:-1),.55,c,s,vor<8];if(q.weg&&(q.weg[1]-=dt)>0){const u=q.weg[0];ziel=[q.x+q.weg[2]*u*4,q.z-q.weg[3]*u*4];tempo=w.lauf;if(!q.hops&&q.weg[4]){q.hops=.5;q.weg[4]=false}if(!(g.ruf>zeit)&&!k.ki&&e<12){g.ruf=zeit+6;melde(k,['He, Achtung!','Hier ist ein Wanderweg!','Langsam, bitte!'][Math.random()*3|0],1.6)}}
+    let ziel=null,tempo=w.geh;if(Math.abs(k.v)>3&&Math.abs(k.y-q.y)<5&&vor>-1&&vor<Math.max(7,k.v*.9)&&Math.abs(quer)<2.6)q.weg=[(quer>=0?1:-1),.55,c,s,vor<8];if(q.weg&&(q.weg[1]-=dt)>0){const u=q.weg[0];ziel=[q.x+q.weg[2]*u*4,q.z-q.weg[3]*u*4];tempo=w.lauf;if(!q.hops&&q.weg[4]){q.hops=.5;q.weg[4]=false}if(!(g.ruf>zeit)&&!k.ki&&e<12){g.ruf=zeit+6;rufe(q,ziehe(SCHREI[ST.italien?'it':'ch']),'wanderer');melde(k,`«${ziehe(SCHIMPF.wanderer)}»`,1.8)}}
     else{q.weg=null;if(!gruss){if(!n)ziel=g.ziel;else{const a=v0.a,h=1.5*Math.ceil(n/2),b=n%2?.9:-.9,x=v0.x-Math.sin(a)*h+Math.cos(a)*b,z=v0.z-Math.cos(a)*h-Math.sin(a)*b,f=Math.hypot(x-q.x,z-q.z);if(f>.5){ziel=[x,z];tempo=w.geh*clamp(.7+f*.35,.7,2)}}}}
     schritt1(g,q,dt,ziel,tempo,q.weg?14:3.5);if(gruss&&!q.weg)q.a+=clamp(wrapA(Math.atan2(k.x-q.x,k.z-q.z)-q.a),-3*dt,3*dt);
     if(e<1.7&&Math.abs(k.y-q.y)<3&&!(k.haft>0)){q.x=k.x+dx/e*1.7;q.z=k.z+dz/e*1.7;if(Math.abs(k.v)>6)k.v*=Math.exp(-3*dt)} // niemand kommt unter die Räder
@@ -1726,7 +1726,7 @@ function feldTraktor(g,dt,gr){ // fährt die Bahnen ab, der Heuwagen folgt an de
   if(grafik>0&&q.v>1&&(g.staub=(g.staub||0)+dt*5)>1){g.staub=0;const s=Math.random()<.5?1:-1;rauch(q.x-Math.sin(q.a)*.8+Math.cos(q.a)*s,q.y+.2,q.z-Math.cos(q.a)*.8-Math.sin(q.a)*s,zf_(-.4,.4),zf_(.2,.7),zf_(-.4,.4),1.6,1.3,1)}}
 function trifftFelder(k){ // Kart gegen Tiere und Traktoren auf dem Feld, Wanderer weichen selbst aus
   if(!WELT)return;for(const g of FELDER){if(g.weit||g.art==='wanderer'||Math.hypot(g.x-k.x,g.z-k.z)>60)continue;for(const q of g.l){
-    if(g.art==='traktor'){for(const[x,z,r,l]of[[q.x+Math.sin(q.a)*.9,q.z+Math.cos(q.a)*.9,2,1],[q.x-Math.sin(q.a)*.6,q.z-Math.cos(q.a)*.6,2.3,1],[q.wx+Math.sin(q.wa),q.wz+Math.cos(q.wa),2.2],[q.wx-Math.sin(q.wa),q.wz-Math.cos(q.wa),2.2]]){const dx=k.x-x,dz=k.z-z,d=Math.hypot(dx,dz)||.01;if(d>=r||Math.abs(k.y-q.y)>3)continue;k.x=x+dx/d*r;k.z=z+dz/d*r;const auf=-(Math.sin(k.va)*dx+Math.cos(k.va)*dz)/d*k.v;if(auf>2){k.v*=auf>9?.25:.6;if(!(q.ruf>zeit)){q.ruf=zeit+1.2;klangBei(auf>9?'aufprall':'rempler',k);klangBei('hupe',k);beben(k,clamp(auf/22,.15,1));rumms((k.x+x)/2,k.y+.8,(k.z+z)/2,clamp(auf/24,.1,1),null,0,0);if(!k.ki)melde(k,'Traktor auf dem Feld!',1.5)}}}continue}
+    if(g.art==='traktor'){for(const[x,z,r,l]of[[q.x+Math.sin(q.a)*.9,q.z+Math.cos(q.a)*.9,2,1],[q.x-Math.sin(q.a)*.6,q.z-Math.cos(q.a)*.6,2.3,1],[q.wx+Math.sin(q.wa),q.wz+Math.cos(q.wa),2.2],[q.wx-Math.sin(q.wa),q.wz-Math.cos(q.wa),2.2]]){const dx=k.x-x,dz=k.z-z,d=Math.hypot(dx,dz)||.01;if(d>=r||Math.abs(k.y-q.y)>3)continue;k.x=x+dx/d*r;k.z=z+dz/d*r;const auf=-(Math.sin(k.va)*dx+Math.cos(k.va)*dz)/d*k.v;if(auf>2){k.v*=auf>9?.25:.6;if(!(q.ruf>zeit)){q.ruf=zeit+1.2;klangBei(auf>9?'aufprall':'rempler',k);klangBei('hupe',k);beben(k,clamp(auf/22,.15,1));rumms((k.x+x)/2,k.y+.8,(k.z+z)/2,clamp(auf/24,.1,1),null,0,0);schimpfe(k,Object.assign(q,{art:'traktor'}),auf)}}}continue}
     if(k.immun||q.ruf>0||Math.abs(k.y-q.y)>2.5||(q.x-k.x)**2+(q.z-k.z)**2>(g.w.r)**2)continue;q.ruf=1.5;q.hops=.5;q.flucht=2.5;q.ziel=null;if(g.art==='kuh'){klang('kuh',k);if(Math.abs(k.v)>4)treffer(k,g.w.ruf)}else if(Math.abs(k.v)>2){k.v*=.6;beben(k,.3);klangBei('rempler',k);if(!k.ki)melde(k,g.w.ruf,1.3)}}}}
 /* --- Freie Fahrt --- */
 const entdeckt=new Set((()=>{try{return JSON.parse(localStorage.getItem('entdeckt')||'[]')}catch(e){return[]}})());
@@ -2609,6 +2609,8 @@ function klang(n,k,a=A,t0,laut=1,wo){ // wo=[x,z]: Ort des Klangs in der Welt
   if(n==='platsch'||n==='gischt'){const v=n==='platsch'?1:.45,f=a.B('bandpass',900,.5,h(t,.02,.7*v+.2,.7*v));f.frequency.setValueAtTime(1700,t);f.frequency.exponentialRampToValueAtTime(380,t+.7);ns(t,1,f);osz('sine',190,t,.2,h(t,.004,.18,.35*v),55)}
   if(n==='ente')for(let i=0;i<3;i++){const f=a.B('bandpass',1150-i*90,4,h(t+i*.17,.012,.10,.5-i*.1));osz('sawtooth',300-i*22,t+i*.17,.12,f,225)}
   if(n==='wal'){osz('sine',150,t+.2,2.2,a.B('lowpass',500,1,h(t+.2,.5,1.7,.32)),92);osz('triangle',230,t+.9,1.5,a.B('lowpass',600,1,h(t+.9,.4,1.1,.12)),320)}
+  if(n==='mecker'){ // Gemecker ohne Worte: Silben mit Vokalen, am Schluss hoch
+    const f0=wo?.[2]||150,z=a.G(2.1,p),V=[[700,1150],[520,1750],[320,2200],[480,850],[350,720]],m=4+(Math.random()*3|0);let u=t;for(let i=0;i<m;i++){const d=.075+Math.random()*.07+(i===m-1?.13:0),f=f0*(1+i/m*.35+Math.random()*.22),[a1,a2]=V[Math.random()*5|0],g=h(u,.015,d,.5,z);for(const[q,x]of[[a1,1],[a2,.5]])osz('sawtooth',f,u,d+.02,a.B('bandpass',q*(f0>180?1.2:1),6,a.G(x,g)),f*(i===m-1?1.35:.9));u+=d+.035}}
   if(n==='delfin')for(let i=0;i<6;i++)osz('sine',2300+i%3*500,t+i*.09,.07,h(t+i*.09,.008,.06,.07),3900-i%2*900);
   if(n==='ruder'){const f=a.B('bandpass',650,.7,h(t,.08,.4,.32));f.frequency.setValueAtTime(420,t);f.frequency.linearRampToValueAtTime(1100,t+.4);ns(t,.6,f);metall(t,240,.08,.05,[[1,1,1]])}
   if(n==='kiste')[1,1.26,1.5,2].forEach((m,i)=>metall(t+i*.055,880*m,.35,.14,[[1,1,1],[2.76,.35,.5],[5.4,.15,.25]]));
@@ -2642,10 +2644,93 @@ function klang(n,k,a=A,t0,laut=1,wo){ // wo=[x,z]: Ort des Klangs in der Welt
     ns(t,d,a.B('bandpass',700,1.5,h(t,.2,d-.3,.05)));for(const x of[o,vib]){x.start(t);x.stop(t+d+.1)}}
 }
 
+/* ===== Freche Sprüche: Meldungen mit Abwechslung, Sprechblasen und Gemecker =====
+   Neue Sprüche einfach in die Listen schreiben. Nichts gegen Herkunft, Aussehen oder Können von Menschen, es spielen Kinder mit. */
+const FRECH={ // Meldung im Spiel -> mögliche Fassungen, die ursprüngliche bleibt dabei
+  'Hoppla!':['Hoppla!','Parkieren kannst du später!','Bitte nicht anlehnen!','Die Mauer war zuerst da!','Kuschelkurs?'],
+  'Autsch, eine Wand!':['Autsch, eine Wand!','Türe wäre nebenan!','Die Wand hat gewonnen!','Klopf, klopf! Keiner da.','Das gibt eine Beule!','Abkürzung geschlossen!'],
+  'Autsch, die Kaimauer!':['Autsch, die Kaimauer!','Anlegen geht sanfter!','Boot kürzer, Mauer ganz!','Kapitän, Augen auf!','Rumms! Land in Sicht!'],
+  'Felsenfest!':['Felsenfest!','Der Fels gibt nicht nach!','Granit 1, Kart 0!','Der Berg bewegt sich nicht!'],
+  'Der Stamm hält!':['Der Stamm hält!','Baum 1, Kart 0!','Der Baum hat Vortritt!','Bäume umarmt man sanfter!'],
+  'Baum gefällt!':['Baum gefällt!','Achtung, Baum fällt!','Brennholz für den Winter!','Das war mal Schatten!','Der Förster schreibt mit!'],
+  'Das Boot ist vertäut!':['Das Boot ist vertäut!','Das Boot hat Pause!','Das Boot wollte schlafen!','Da war schon besetzt!'],
+  'Treibholz!':['Treibholz!','Holz vor dem Bug!','Knacks! Zahnstocher ahoi!','Der Ast hatte Vortritt!'],
+  'Der Wal hat Vortritt!':['Der Wal hat Vortritt!','Leg dich nicht mit dem Wal an!','Der Wal hat nichts gespürt!'],
+  'Ein Wal!':['Ein Wal!','Schau, ein Wal!','Der ist grösser als dein Boot!'],
+  'Delfine!':['Delfine!','Die Delfine wollen ein Rennen!','Delfine! Bitte lächeln!'],
+  'Weggeschubst!':['Weggeschubst!','Rempel, rempel!','Platz da!','Frechheit!','Das merkst du dir!'],
+  'Vom Käse überrollt!':['Vom Käse überrollt!','Alles Käse!','Du riechst jetzt nach Käse!','Platt wie eine Scheibe Käse!'],
+  'Weggeblasen!':['Weggeblasen!','Alphorn-Föhn!','Frisur ruiniert!','Törööö und tschüss!'],
+  'Schild weg':['Schild weg','Schild kaputt! Garantie vorbei!','Schild weg, jetzt aufpassen!'],
+  'Nebel!':['Nebel!','Wer hat das Licht gelöscht?','Nebel! Brille putzen hilft nicht!'],
+  'Gewonnen!':['Gewonnen!','Gewonnen! Die anderen üben noch!','Gewonnen! Kehrenkönig!'],
+  'Im Ziel':['Im Ziel','Im Ziel! Auch schon da?','Im Ziel! Der Sieger isst schon Raclette!','Im Ziel! Dabei sein ist alles!'],
+  'Letzte Runde!':['Letzte Runde!','Letzte Runde! Jetzt gilt’s!','Letzte Runde! Gring abe u fahre!'],
+  'Falsch herum im Kreisel!':['Falsch herum im Kreisel!','Andersrum, du Kreiselkönig!','Falsch herum! Schwindlig?'],
+  'Wieder frei!':['Wieder frei!','Wieder frei! Benimm dich!','Wieder frei! Bis bald?'],
+  'Zurück auf der Strasse':['Zurück auf der Strasse','Hier wäre die Strasse!','Strasse gefunden!'],
+  'Zurück in die Mitte des Kanals':['Zurück in die Mitte des Kanals','Hier wäre das Wasser!'],
+  'Schneeverwehung!':['Schneeverwehung!','Schneemann überfahren?','Kopfüber in den Schnee!'],
+  'Barriere zu!':['Barriere zu!','Der Zug gewinnt immer!','Barriere zu! Zeit für ein Znüni!'],
+  'Muuuh!':['Muuuh!','Muh! Vortritt für Milch!','Muh! Kuh sauer, Milch auch!'],
+  'Hier ist es zu flach zum Tauchen':['Hier ist es zu flach zum Tauchen','Das ist eine Pfütze!'],
+};
+const SCHIMPF={ // was Gerammte sagen, steht beim Spieler als Meldung
+  auto:['Das war mein Rücklicht!','Billett im Müesli gefunden?','Bremsen kostet nichts!','Ich habe eben erst poliert!','Hast du Tomaten auf den Augen?','Das ist doch kein Putschauto!','Blinken! Schauen! Bremsen!','Meine Stossstange!','Das zahlst du!','Hast du noch Stützrädli?'],
+  wagen:['Mein ganzes Geschirr!','Jetzt liegt der Znacht am Boden!','Wir haben geschlafen!','Mein Gartenzwerg!','Anklopfen geht anders!'],
+  lkw:['War da eine Mücke?','Du kleiner Kratzer!','Zwölf Paletten Joghurt! Geschüttelt!','Such dir jemanden in deiner Grösse!','Ich habe Termine!'],
+  bus:['Alle Fahrgäste schimpfen!','Fahrplan kaputt!','Bitte hinten einsteigen!','Da verschüttet jemand den Kaffee!','Haltestelle ist anderswo!'],
+  traktor:['Finger weg von meinem Traktor!','Jetzt sind die Kühe wach!','Mein Heu!','Ich fahre extra langsam!','Dich spanne ich vor den Pflug!'],
+  pflug:['Ich räume auch dich weg!','Willst du Salz in die Suppe?','Hinten anstehen!','Das war mein Blinklicht!'],
+  polizei:['Das gibt eine Busse!','Ausweis, Billett, Hausaufgaben!','Das schreibe ich auf!','Ich sage es deinem Mami!','Der Kugelschreiber ist schon gezückt!'],
+  velo:['Klingeling, du Rüpel!','Ich trage nicht umsonst einen Helm!','Meine Wädli!','Auf dem Velo wäre dir das nicht passiert!'],
+  toeff:['Brumm! Pass doch auf!','Mein Lack! Mein schöner Lack!','Zwei Räder, null Geduld!','Das war mein Rückspiegel!'],
+  wanderer:['He, Achtung!','Hier ist ein Wanderweg!','Langsam, bitte!','Mein Cervelat!','Zu Fuss ist es gesünder!','Hast du dich verfahren?','Mein Sandwich!'],
+  vgondel:['Mein Hut schwimmt!','Ich singe nie mehr für dich!','Jetzt sind alle nass!','Gondel, nicht Putschauto!','Das Ruder war neu!'],
+  vtaxi:['Das kommt auf die Rechnung!','Meine Gäste sind seekrank!','Der Taxameter läuft weiter!','Frisch lackiert! War es!'],
+  vlast:['Meine Melonen!','Die Tomaten sind jetzt Sauce!','Kisten festhalten!','Wer fischt das jetzt raus?'],
+  vvapo:['Hundert Leute winken böse!','Bitte an der Haltestelle rammen!','Ich bin ein Schiff, kein Prellbock!','War da was?'],
+  vsanit:['Wir haben es eilig!','Willst du gleich mitfahren?','Blaulicht heisst Platz machen!'],
+  vjet:['Platsch! Danke auch!','Ich war gerade trocken!','Such dir ein eigenes Meer!'],
+};
+SCHIMPF.vpol=SCHIMPF.vpolt=SCHIMPF.polizei;
+const SCHREI={ // kurze Rufe in der Sprechblase
+  ch:['Heee!','Gaht’s no?!','Hallooo?!','Sapperlot!','Autsch!','Spinnsch?!','Also bitte!','Uufpasse!','Grrr!','Potz Blitz!'],
+  it:['Mamma mia!','Ehi!','Ma dai!','Attenzione!','Piano, piano!','Uffa!','Basta!','Autsch!'],
+  gegner:['Heee!','Na warte!','Das gibt Rache!','Foul!','Schiri!','Mein Kart!','Rüpel!','Jetzt erst recht!','Uufpasse!'],
+  sieger:['Tschüssli!','Platz da!','Hihi!','Links ist auch noch frei!','Ups! Sorry, gäll?'],
+  vorbei:['Tschüss, Schnecke!','Winke, winke!','Schläfst du?','Bis im Ziel!','Mach mal Platz!','Adieu mitenand!'],
+  ueberholt:['He! Ich war zuerst!','Das gibt’s doch nicht!','Warte nur!','Ich lasse dich nur!','Bschiss!'],
+  polizei:['Halt!','Stopp!','Sofort anhalten!','Heee!'],
+};
+const LANGSAM=['Parkierst du hier?','Eingeschlafen?','Das Gas ist unten rechts!','Eine Schnecke hat dich überholt!','Picknick oder Rennen?'];
+const topf=new Map(),ziehe=l=>{let t=topf.get(l);if(!t?.length){const alt=t?.alt;t=l.slice();for(let i=t.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[t[i],t[j]]=[t[j],t[i]]}if(t.length>1&&t.at(-1)===alt)t.reverse();topf.set(l,t)}return t.alt=t.pop()}; // jeder Spruch kommt einmal dran, bevor sich einer wiederholt
+const BLASEN=[];let meckerT=0;
+function blaseMit(b,text,rot){ // Sprechblase auf die Leinwand
+  const c=b.c.getContext('2d'),W=512,H=200;c.clearRect(0,0,W,H);let g=62;do c.font=`${g}px "Lilita One",sans-serif`;while(c.measureText(text).width>430&&(g-=3)>26);const w=Math.min(496,Math.max(170,c.measureText(text).width+66)),x=(W-w)/2;
+  c.beginPath();c.moveTo(x+34,10);c.arcTo(x+w,10,x+w,140,34);c.arcTo(x+w,140,x,140,34);c.lineTo(W/2+34,140);c.lineTo(W/2-10,190);c.lineTo(W/2-10,140);c.arcTo(x,140,x,10,34);c.arcTo(x,10,x+w,10,34);c.closePath();c.lineJoin='round';c.fillStyle='#fff';c.fill();c.lineWidth=9;c.strokeStyle='#17140f';c.stroke();
+  c.fillStyle=rot?'#c4152a':'#17140f';c.textAlign='center';c.textBaseline='middle';c.fillText(text,W/2,78);b.t.needsUpdate=true}
+const koerperO=o=>o.teile?.[0]||o.velo?.g||(o.velo?.position?o.velo:null)||o.m?.g||o.g;
+const RUFHOCH={lkw:4.6,bus:4.4,pflug:4.4,traktor:3.6,wagen:3.2,vvapo:5.2,vtaxi:3.2,vlast:3.6,vsanit:3.4,vpol:3.4,velo:2.5,toeff:2.5,wanderer:2.5},STIMME={lkw:88,bus:105,traktor:96,pflug:92,polizei:125,vpol:125,vpolt:130,vvapo:98,vlast:100,velo:215,wanderer:190};
+function rufe(o,text,art,rot){ // Sprechblase über o, dazu ein Brummeln ohne Worte
+  if(modus!=='rennen'||film||o.rufT>zeit&&o.rufT<zeit+4)return false;const g=koerperO(o);if(!g?.position)return false;o.rufT=zeit+2.6;const p=g.position;let nah=1e9;for(const k of karts)if(!k.ki&&!k.fern)nah=Math.min(nah,Math.hypot(k.x-p.x,k.z-p.z));if(nah>70)return false;
+  let b=BLASEN.find(b=>b.d<=0);if(!b){if(BLASEN.length<5){const c=document.createElement('canvas');c.width=512;c.height=200;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false,toneMapped:false}));s.center.set(.5,.05);s.renderOrder=9;scene.add(s);BLASEN.push(b={c,t,s,d:0})}else b=BLASEN.reduce((a,q)=>q.d<a.d?q:a)}
+  blaseMit(b,text,rot);Object.assign(b,{d:2.1,g,h:RUFHOCH[art]||2.7});if(!(meckerT>zeit&&meckerT<zeit+2)){meckerT=zeit+.7;const l=hoerbar(p.x,p.z,60);if(l>.03)klang('mecker',null,A,undefined,l,[p.x,p.z,STIMME[art]||(o.f?235+o.nr*24:115+Math.random()*95)])}return true}
+function bewegeRufe(dt){
+  for(const b of BLASEN){b.d-=dt;if(b.d<=0||modus!=='rennen'||film){b.d=0;b.s.visible=false;continue}const p=b.g.position;let d=1e9;for(const k of karts)if(!k.ki&&!k.fern)d=Math.min(d,Math.hypot(k.x-p.x,k.z-p.z)+k.cam.position.distanceTo(p)*0);const u=2.1-b.d,auf=u<.14?u/.14*1.15:1.15-Math.min(.15,(u-.14)*1.5),s=clamp((d+7)*.29,2.4,9)*auf;
+    b.s.visible=b.g.visible!==false;b.s.position.set(p.x,p.y+b.h+Math.sin(u*22)*.06*Math.max(0,1-u),p.z);b.s.scale.set(s,s*200/512,1);b.s.material.opacity=Math.min(1,b.d*4)}
+  if(modus!=='rennen'||film||cd>0)return;
+  for(const k of karts){if(k.ki||k.fern||k.fertig)continue;
+    k.stehT=Math.abs(k.v)<1&&!(k.haft>0)&&!k.form?(k.stehT||0)+dt:0;if(!WELT&&k.stehT>9&&!(k.msgT>0)){k.stehT=-25;melde(k,ziehe(LANGSAM),2.2)}
+    if(WELT)continue;for(const o of karts){if(o===k||!o.ki||o.fertig)continue;const v=o.prog>k.prog?1:-1,alt=(o.vorn??={})[k.nr];if(alt&&alt!==v&&zeit>6&&Math.hypot(o.x-k.x,o.z-k.z)<16&&!(k.neckT>zeit&&k.neckT<zeit+9)&&!(k.dreh>0||o.dreh>0)){if(rufe(o,ziehe(v>0?SCHREI.vorbei:SCHREI.ueberholt),'kart'))k.neckT=zeit+7}o.vorn[k.nr]=v}}}
+function schimpfe(k,o,wucht){ // Kart oder Boot k rammt o: der Fahrer ruft aus
+  const pol=istPol(o)||o.art==='polizei';rufe(o,ziehe(pol?SCHREI.polizei:SCHREI[ST.italien||ST.venedig?'it':'ch']),o.art,wucht>9);
+  if(!k.ki&&!k.fern&&!(k.msgT>0&&/Polizei|Busse|Gefängnis|STOPP/.test(k.msg))){const l=SCHIMPF[o.art]||SCHIMPF.auto;melde(k,`«${ziehe(l)}»`,2)}}
+
 /* ===== Rennen ===== */
 let remp=0,modus='demo',solo=false,touchAn=false,angehalten=false,zeit=0,cd=0,endeT=0,letzterCd=0;
-const melde=(k,t,s=1.4)=>{k.msg=t;k.msgT=s};
-function treffer(k,txt){if(k.fern||k.dreh>0||k.immun>0)return;if(k.schild>0){k.schild=0;k.immun=1;melde(k,'Schild weg');klang('schildweg',k);return}k.dreh=1.1;k.immun=2.4;k.drift=0;k.lad=0;k.boost=0;k.v*=.35;beben(k,.8);melde(k,txt);szene(k,.88,`${k.f.name}: ${txt}`);klang('aufprall',k);stoss(k,[140,50,90])}
+const melde=(k,t,s=1.4)=>{k.msg=FRECH[t]?ziehe(FRECH[t]):t;k.msgT=FRECH[t]&&k.msg.length>18?Math.max(s,1.7):s};
+function treffer(k,txt){if(k.fern||k.dreh>0||k.immun>0)return;if(k.schild>0){k.schild=0;k.immun=1;melde(k,'Schild weg');klang('schildweg',k);return}k.dreh=1.1;k.immun=2.4;k.drift=0;k.lad=0;k.boost=0;k.v*=.35;beben(k,.8);melde(k,txt);if(k.ki)rufe(k,ziehe(SCHREI.gegner),'kart',true);szene(k,.88,`${k.f.name}: ${txt}`);klang('aufprall',k);stoss(k,[140,50,90])}
 function benutze(k,n=k.iw){
   const it=k.items[n];if(!it)return;k.items.splice(n,1);if(n<k.iw||k.iw>=k.items.length)k.iw=Math.max(0,k.iw-1);const d={id:k.nr+'-'+(++itemNr)};
   if(it==='oel'){d.x=k.x-Math.sin(k.a)*3.6;d.z=k.z-Math.cos(k.a)*3.6;d.i=k.i}
@@ -2737,7 +2822,7 @@ function rempeln(a,b,dx,dz){ // Kart gegen Kart: wer mit mehr Schwung kommt, sch
   const r=richtung(a.i),cx=Math.cos(r),cz=-Math.sin(r),q=dx*cx+dz*cz,s=Math.abs(q)>.05?Math.sign(q):b.lat>=a.lat?1:-1,qa=Math.sin(a.va-r)*a.v*s+(a.stossT>0?a.stossL*s:0),qb=-Math.sin(b.va-r)*b.v*s-(b.stossT>0?b.stossL*s:0),kraft=(k,quer)=>(Math.max(0,quer)+Math.abs(k.v)*.05+(k.boost>0?5:0))*(k.schild>0?1.8:1);
   const A=kraft(a,qa)+(a.v>b.v?(a.v-b.v)*.35:0),B=kraft(b,qb)+(b.v>a.v?(b.v-a.v)*.35:0);if(A+B<2.2)return;a.rT_=b.rT_=zeit+.5;
   const weg=(k,l,staerke,von)=>{if(!k.fern)schubse(k,l*staerke);else if(!von.fern)netzEv({e:'rempel',nr:von.nr,ziel:k.nr,l:r2(l*staerke)})}; // fremde Karts bewegt nur ihr eigener Computer
-  weg(b,s,A*1.05+B*.2,a);weg(a,-s,B*1.05+A*.2,b);const w=clamp((A+B)/14,.15,.8),[ta,tb]=A>=B?[a,b]:[b,a];szene(ta,.2+w*.8,`${ta.f.name} schubst ${tb.f.name}`,tb);beben(a,w*.7);beben(b,w*.7);rumms((a.x+b.x)/2,(a.y+b.y)/2+.7,(a.z+b.z)/2,w*.7,b.f.farbe,Math.sin(a.va)*a.v*.7,Math.cos(a.va)*a.v*.7)}
+  weg(b,s,A*1.05+B*.2,a);weg(a,-s,B*1.05+A*.2,b);const w=clamp((A+B)/14,.15,.8),[ta,tb]=A>=B?[a,b]:[b,a];szene(ta,.2+w*.8,`${ta.f.name} schubst ${tb.f.name}`,tb);if(w>.3){if(tb.ki)rufe(tb,ziehe(SCHREI.gegner),'kart',w>.6);else if(ta.ki)rufe(ta,ziehe(SCHREI.sieger),'kart')}beben(a,w*.7);beben(b,w*.7);rumms((a.x+b.x)/2,(a.y+b.y)/2+.7,(a.z+b.z)/2,w*.7,b.f.farbe,Math.sin(a.va)*a.v*.7,Math.cos(a.va)*a.v*.7)}
 function schubse(k,l){if(k.immun>1.3||k.fertig)return;const f=Math.abs(l);k.stossT=.32;k.stossL=Math.sign(l)*clamp(f*(k.schild>0?.4:1),.8,11);if(f>6&&!k.ki)melde(k,'Weggeschubst!',.9);stoss(k,Math.round(clamp(30+f*11,40,150)))}
 function schritt(dt){
   if(film)return filmTakt(dt);
@@ -2746,7 +2831,7 @@ function schritt(dt){
   const ps=pads();
   for(const c of kuehe){c.eile=Math.max(0,(c.eile||0)-dt);c.ph+=dt*(c.eile?1.5:.42);c.hops=Math.max(0,c.hops-dt);c.lat=Math.sin(c.ph)*(HALB-.5);const p=punkt(c.i,c.lat),r=richtung(c.i)+(Math.cos(c.ph)>0?1:-1)*Math.PI/2;
     c.x=p.x;c.z=p.z;c.g.position.set(p.x,p.y+.05+Math.abs(Math.sin(c.ph*14))*.08+Math.sin(c.hops/.6*Math.PI)*1.6,p.z);c.g.rotation.y+=wrapA(r-c.g.rotation.y)*Math.min(1,dt*3)}
-  if(BAHN)bewegeBahn(dt);bewegeLeben(dt);bewegeStreifen(dt);zeigeZellen(dt);bewegeVerkehr(dt);bewegeFelder(dt);
+  if(BAHN)bewegeBahn(dt);bewegeLeben(dt);bewegeStreifen(dt);zeigeZellen(dt);bewegeVerkehr(dt);bewegeFelder(dt);bewegeRufe(dt);
   for(const r of RADAR)if(r.t>0&&(r.t-=dt)<=0)r.li.color.set('#6d7178');
   for(const b of kisten){b.weg=Math.max(0,b.weg-dt);b.o.visible=!b.weg;b.o.rotation.y+=dt*1.6}
   for(let i=oel.length;i--;){const o=oel[i],g=o.t-=dt,z=Math.min(1,.35+(30-g)*1.6,.05+g*2);if(g<0)oelWeg(i);else o.o.lache.scale.set(z,1,z)}
@@ -2910,7 +2995,7 @@ function zeichne(){
     const km=Math.round(Math.abs(k.v)*3.6),zo=RADAR.some(r=>r.an&&(r.i>=Q0)===(k.i>=Q0)&&k.i<r.i&&(r.i-k.i)*DS<66);setz(h.v,km+' km/h');h.t.classList.toggle('zone',zo);h.t.classList.toggle('schnell',zo&&km>LIMIT+TOLERANZ);
     h.f.style.opacity=ruhig?Math.min(.2,k.blitz):Math.max(0,(k.blitz-.55)*1.9);
     const it=k.items+'/'+k.iw+(k.pl===0&&!touchAn&&!handyFuer(k));if(h.i.dataset.i!==it){h.i.dataset.i=it;h.fa.forEach((b,n)=>{const x=k.items[n];b.className='fach'+(x?' voll':'')+(x&&n===k.iw&&k.items.length>1?' dran':'');b.innerHTML=x?ICON[x]+(it.endsWith('true')?`<b>${n+1}</b>`:''):'';b.setAttribute('aria-label',x?`Item ${n+1} einsetzen`:'Leeres Fach')})}
-    setz(h.m,k.falsch>.9?'Falsche Richtung':k.msgT>0?k.msg:'');
+    h.m.classList.toggle('lang',k.falsch<=.9&&k.msgT>0&&(k.msg[0]==='«'||k.msg.length>20));setz(h.m,k.falsch>.9?'Falsche Richtung':k.msgT>0?k.msg:'');
     h.b.style.width=clamp(k.lad/F.stufe2,0,1)*100+'%';h.b.style.background=k.lad>F.stufe2?'#ff7a1a':k.lad>F.stufe1?'#3fb4ff':'#fff';h.l.style.opacity=k.lad>0?1:0});
   setz($('count'),cd>0&&cd<=3?String(Math.ceil(cd)):cd<=0&&zeit<.8?'Los!':'');
 }
@@ -3169,9 +3254,8 @@ function trifftBoote(k,dt){
     if(!best)continue;const M=o.m/(o.m+B.m);k.x+=nx*best*M;k.z+=nz*best*M;o.x-=nx*best*(1-M);o.z-=nz*best*(1-M);const vx=Math.sin(k.va)*k.v,vz=Math.cos(k.va)*k.v,ov=o.vi*(o.rw?-1:1),ox=so*ov+o.px,oz=co*ov+o.pz,rel=-((vx-ox)*nx+(vz-oz)*nz);if(rel<=0)continue;
     const st=(k.boost>0?1.35:1)*(k.schild>0?1.5:1),J=rel*1.25;tempoAus(k,vx+nx*J*M*(k.schild>0?.5:1),vz+nz*J*M*(k.schild>0?.5:1));o.px-=nx*J*(1-M)*st;o.pz-=nz*J*(1-M)*st;o.dw=clamp((o.dw||0)-(am*(co*nx-so*nz))*rel*.05/(1+o.m*.4),-2.5,2.5);k.a+=clamp(arm*(ck*nx-sk*nz)*rel*.012,-.2,.2);if(rel<1.6)continue;
     if((o.sperre??=[])[k.nr]>zeit)continue;o.sperre[k.nr]=zeit+.7;o.hops=.5;o.vi*=.4;const w=clamp(rel/20,.1,1);beben(k,w);stoss(k,Math.round(clamp(rel*9,40,190)));klangBei(rel>9?'aufprall':'rempler',k);rumms(k.x-nx*B.R,.8,k.z-nz*B.R,w,rel>6?o.farbe:null,vx*.4,vz*.4);spritzer(k,4+w*10|0);bootRamm(k,o,rel)}}
-const RAMMT={vgondel:'Gondel geschubst!',vtaxi:'Rumms, ein Wassertaxi!',vlast:'Kisten ahoi!',vvapo:'Achtung, Vaporetto!',vsanit:'Platz für die Ambulanz!',vjet:'Platsch!',vpol:'Hoppla, die Polizei!',vpolt:'Hoppla, die Polizei!'};
 function bootRamm(k,o,rel){
-  if(!k.ki)melde(k,RAMMT[o.art],1.4);szene(k,.2+clamp(rel/24,0,.7),`${k.f.name} rammt ein Boot`);
+  schimpfe(k,o,rel);szene(k,.2+clamp(rel/24,0,.7),`${k.f.name} rammt ein Boot`);
   if(istPol(o)&&rel>3.5&&!o.jagd&&!(k.schon>zeit)){o.jagd=k;o.jT=0;o.klang=0;o.rw=false}if(o.art==='vvapo'&&rel>17)treffer(k,'Gegen das Vaporetto!')}
 const holzO=[];let holzT=0,holzNah=[];
 function baueHolz(){ // 48 Stämme in drei Formen, die nächsten Plätze aus HOLZ bekommen einen
@@ -3357,6 +3441,7 @@ function zeitErgebnis(k){
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.17','30.12.2026',['Wer gerammt wird, ruft jetzt aus: Autofahrer, Bootsführer, Wanderer und Gegner schimpfen mit Sprechblase und Gemecker','Viel mehr freche Sprüche, die Gegner necken dich beim Überholen']],
   ['1.16','30.12.2026',['Freie Fahrt in Venedig: mit Speedboot, Gondel oder Wassertöff durch die echten Kanäle, viele davon sehr eng','Gondeln, Wassertaxis und Vaporetti sind unterwegs. Wer in engen Kanälen rast, hat die Polizei im Boot hinter sich','Wale, Delfine und Enten im Wasser, Treibholz als Hindernis']],
   ['1.15','30.12.2026',['Freie Fahrt: Auf den Feldern und Bergen sind Wanderer, Kühe, Schafe, Rehe, Steinböcke und Traktoren unterwegs']],
   ['1.14','30.12.2026',['Das Wetter wechselt während der Fahrt, neu mit Schneefall bei Tag und Nacht','Auf Schnee wird die Strasse glatt, Schneeverwehungen bremsen dich','Räumfahrzeuge mit orangem Blinklicht räumen und streuen Salz: Dahinter hast du wieder Halt']],
