@@ -2,7 +2,7 @@
 
 <h1 align="center">Kehrenkönig</h1>
 
-<p align="center">3D-Kartrennen über sechs Alpenpässe und durch die Linthebene, dazu freie Fahrt durch die offene Schweiz von Rapperswil bis Airolo. Für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
+<p align="center">3D-Kartrennen über sechs Alpenpässe und durch die Linthebene, dazu freie Fahrt durch die offene Schweiz von Rapperswil bis Airolo und im alten Fiat 500 durch Süditalien. Für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
 <p align="center"><img src="bilder/klausen.gif" alt="Karts fahren auf der Passstrasse bei Urigen am Klausen" width="640"></p>
 
@@ -18,7 +18,7 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 
 ## Als App auf Android
 
-**Aus dem Browser:** Die Seite in Chrome öffnen und im Menü unter **Ton und Grafik** auf **Als App installieren** tippen, oder im Chrome-Menü auf «Zum Startbildschirm hinzufügen». Das Spiel startet dann im Vollbild. Nach dem ersten Start mit Internet läuft es auch offline, die Musik (13 MB) wird dabei im Hintergrund geladen. Neuerungen kommen von selbst.
+**Aus dem Browser:** Die Seite in Chrome öffnen und im Menü unter **Ton und Grafik** auf **Als App installieren** tippen, oder im Chrome-Menü auf «Zum Startbildschirm hinzufügen». Das Spiel startet dann im Vollbild. Nach dem ersten Start mit Internet läuft es auch offline, die Musik (16 MB) wird dabei im Hintergrund geladen. Neuerungen kommen von selbst.
 
 **Als APK:** `android/bauen.sh` packt das Spiel in eine Android-App (ab Android 8), die ohne Play Store installiert wird und von Anfang an offline läuft. Sie erscheint auch auf Android TV und Google TV, dort braucht es einen Controller oder ein Handy zum Lenken. Was das Skript braucht, steht zuoberst in der Datei. Für ein Update die Zahl bei `versionCode` in `android/AndroidManifest.xml` erhöhen und mit dem gleichen Schlüssel unterschreiben.
 
@@ -44,7 +44,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 - **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen. Das Spiel merkt sich, wie viele zuletzt gefahren sind.
 - **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung. Die Linthebene ist kein Pass und zählt nicht zum Cup.
 - **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
-- **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz, allein oder zu viert im Splitscreen. Online gibt es diesen Modus nicht.
+- **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz oder durch Süditalien, allein oder zu viert im Splitscreen. Online gibt es diesen Modus nicht.
 
 | Fahrer | Stärke | Schwäche |
 |---|---|---|
@@ -71,6 +71,25 @@ Lage und Höhen stammen aus echten Kartendaten, in der Länge etwa 1:6 und in de
 |---|---|
 | **Lastwagen auf der Autobahn** ![Kart hinter einem Lastwagen auf der Autobahn](bilder/schweiz-autobahn.jpg) | **Traktor mit Heuballen** ![Kart hinter einem Traktor mit Anhänger](bilder/schweiz-traktor.jpg) |
 | **Furkapass** ![Kart auf der Passstrasse zur Furka](bilder/schweiz-furka.jpg) | **Karte mit Route** ![Übersichtskarte mit Strassennetz und Orten](bilder/schweiz-karte.jpg) |
+
+## Italien im Fiat 500
+
+<img src="bilder/italien-amalfi.jpg" alt="Gelber Fiat 500 auf der Amalfitana, vorne Positano am Hang" width="640">
+
+In der freien Fahrt lässt sich oben zwischen **Schweiz im Kart** und **Italien im Fiat 500** wählen. In Italien fahren alle Spieler den alten Fiat 500 (1957 bis 1975), mit offenem Faltdach, Zweizylinder und eigener Hupe. Er ist etwas gemütlicher als das Kart.
+
+- **Amalfiküste:** Sorrent, Positano, Amalfi, Ravello, der Valico di Chiunzi und Salerno.
+- **Kalabrien:** die Küstenstrasse über Pizzo nach Tropea und Capo Vaticano, dazu die Autobahn A2 bis Cosenza.
+- **Bergstrasse:** von Campora San Giovanni die Kehren hinauf über Aiello Calabro nach Grimaldi (Provinz Cosenza).
+- **Grimaldi:** Das Strassennetz des Dorfs stammt aus OpenStreetMap und ist fast in Originalgrösse. Dort sind nur 29 Gebäude erfasst, darum hat `werkzeug/italien.py` rund 1100 weitere Häuser entlang der echten Gassen aufgestellt. Hauswände im Dorf sind fest.
+- **Unterwegs:** alte Fiat 500, Vespas, dreirädrige Kleinlaster mit Zitronen und blaue Busse. Zikaden zirpen, am Ufer rauscht das Meer.
+
+Ausserhalb von Grimaldi gilt der gleiche Massstab wie in der Schweiz. Die Amalfiküste ist näher an Kalabrien gerückt, damit die Fahrt dazwischen nicht zu lang wird.
+
+| | |
+|---|---|
+| **Bergstrasse nach Grimaldi** ![Fiat 500 in den Kehren bei Aiello Calabro](bilder/italien-bergstrasse.jpg) | **Im Dorf Grimaldi** ![Fiat 500 in einer Gasse mit Fensterläden und Balkonen](bilder/italien-grimaldi.jpg) |
+| **Bei Tropea** ![Küstenstrasse mit Pinien, Zypressen und Zitronen](bilder/italien-tropea.jpg) | **Karte** ![Übersichtskarte von Tropea bis zur Amalfiküste](bilder/italien-karte.jpg) |
 
 ## Wiederholung
 
@@ -118,7 +137,7 @@ In den Dörfern gibt es gelbe Fussgängerstreifen mit Schülerlotsen. Tritt der 
 
 ## Musik
 
-Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. In der Linthebene läuft das Stück vom Oberalp. Es besteht aus fünf Spuren, die gleichzeitig laufen:
+Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. In der Linthebene läuft das Stück vom Oberalp, in Italien ein eigenes Schunkelstück im 6/8-Takt mit Akkordeon und Mandoline, das immer voll besetzt spielt. Es besteht aus fünf Spuren, die gleichzeitig laufen:
 
 - Bass und leichte Perkussion sind immer da. Schlagzeug, Gitarren und Melodie kommen dazu, je schneller du fährst.
 - Bei Turbo und im Zweikampf setzen Streicher, Bläser und Pauken ein.
@@ -209,6 +228,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
+- `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
 - `WETTER`: Licht, Nebel, Nässe und Regen pro Wetter
 - `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
 - `STREIFEN`, `HAFT`, `SCHONFRIST`: Fussgängerstreifen, Dauer der Strafe und wie lange es noch reicht
@@ -281,6 +301,8 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 | Musik: Bläser, Streicher, Klarinette, Pauken | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) von Versilian Studios |
 | Musik: Schlagzeug | [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) von Versilian Studios und Karoryfer Samples |
 | Musik: Gitarren, Bass | [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), [Black And Blue Basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses) von Karoryfer Samples |
+| `fiat-1` bis `fiat-4`, `fiat-start`, `fiat-hupe`, `zikaden`, `meer` | berechnet mit `werkzeug/fiat.py`, keine Aufnahme |
+| Musik Italien: Akkordeon, Mandoline, Gitarre, Kontrabass | berechnet mit `werkzeug/musik.py`, keine Aufnahme |
 | Musik: Zither | [Hungarian Zither](https://github.com/sfzinstruments/hungarian_zither) |
 | `asphalt`, `fels`, `kies`, `pflaster` | [Poly Haven](https://polyhaven.com): Tarred Gravel, Rock Boulder Dry, Gray Rocks, Cobblestone Square |
 | `wiese` | [ambientCG](https://ambientcg.com): Grass004 |
@@ -292,7 +314,7 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 
 Die Dateien im Ordner `welt` sind aus offenen Daten berechnet und stehen nicht unter MIT:
 
-- **Strassen, Seen, Wald und Siedlungen:** © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende, bezogen über [Overture Maps](https://overturemaps.org). `welt/strassen.json` und `welt/gelaende.bin` stehen deshalb unter der [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Strassen, Seen, Wald und Siedlungen:** © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende, bezogen über [Overture Maps](https://overturemaps.org). `welt/strassen.json`, `welt/gelaende.bin`, `welt/italien.json` und `welt/italien.bin` stehen deshalb unter der [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Höhen:** [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) von Mapzen auf AWS, darin EU-DEM: hergestellt mit Copernicus-Daten und -Informationen, finanziert durch die Europäische Union.
 
 ## Lizenz

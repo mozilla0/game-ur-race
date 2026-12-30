@@ -62,3 +62,16 @@ stueck('grimsel',bpm=164,takt=16,form='VRXR',
   (0,'pos',1.1,0,'D3.12 F3.4 | D3.16 | D3.12 G#3.2 A3.2 | D3.16 | Bb2.12 D3.4 | F3.16 | C3.12 E3.4 | G3.16',{'an':.02}),
   (16,'horn',1.2,0,'A4.12 F4.4 | D4.16 | Bb4.12 G4.4 | D4.16 | F4.12 D4.4 | Bb4.16 | A4.16 | C#5.16',{'an':.02,'rel':.2})],
  auto=[('basis','flaeche',.15),('hitze','spic',.8),('hitze','stoss',.95),('hitze','pauke',.7)],stoss=(0,3,6),pegel={'git':1.08})
+# Italien: Schunkeln im 6/8-Takt mit Mandoline, Akkordeon und Tamburin, eigenes Stück im Stil von Tarantella und Barkarole
+stueck('italien',bpm=146,takt=12,form='ABCBDB',clean=True,gitlaut=.3,sanft=True,instr={'git':'gitarre','bass':'kontra'},
+ akk='Am Am E7 E7 E7 E7 Am Am  A A E7 E7 E7 E7 A A  Dm Dm Am Am E7 E7 A A  A A E7 E7 E7 E7 A A  F F C C E7 E7 Am E7  A A E7 E7 E7 E7 A A',
+ drums={'A':{'kick':'o.....g.....','tambourine':'x.g.g.x.g.g.'},'B':{'kick':'x.....o.....','snl':'....g.....g.','tambourine':'x.o.o.x.o.o.','hh_':'..o.o...o.o.'},'C':{'kick':'x.....x.....','snl':'g.g.g.o.g.g.','tambourine':'x.o.o.X.o.o.'},'D':{'kick':'o...........','tambourine':'x...........'}},
+ bass={'A':'0.....5.....','B':'0.....5.....','C':'0...0.5...5.','D':'0...........'},
+ git={'A':'..c.c...c.c.','B':'..c.c...c.c.','C':'c.c.c.c.c.c.','D':'c.....c.....'},
+ lead=[(0,'mandoline',1.1,0,'A4.2 C5.2 E5.2 A5.4 G#5.2 | A5.6 E5.6 | G#4.2 B4.2 D5.2 F5.4 E5.2 | D5.6 B4.6 | E4.2 G#4.2 B4.2 E5.4 D5.2 | C5.2 B4.2 A4.2 G#4.4 B4.2 | A4.2 B4.2 C5.2 E5.4 C5.2 | A4.10 E5.2',{'pan':.2}),
+  (8,'akkordeon',.8,0,'C#5.4 D5.2 E5.6 | A5.4 G#5.2 F#5.4 E5.2 | D5.4 E5.2 F#5.6 | E5.10 E5.2 | B4.4 C#5.2 D5.6 | G#5.4 F#5.2 E5.4 D5.2 | C#5.4 E5.2 D5.4 B4.2 | A4.10 -.2',{'mal':3,'nach':16,'leg':.97,'pan':-.15}),
+  (8,'mandoline',.6,0,'A5.4 B5.2 C#6.6 | C#6.4 B5.2 A5.4 C#6.2 | B5.4 C#6.2 D6.6 | B5.10 B5.2 | G#5.4 A5.2 B5.6 | B5.4 A5.2 G#5.4 B5.2 | A5.4 C#6.2 B5.4 G#5.2 | A5.10 -.2',{'mal':3,'nach':16,'pan':.3}),
+  (16,'mandoline',1.1,0,'D5.2 F5.2 A5.2 D6.4 C6.2 | Bb5.4 A5.2 F5.6 | C5.2 E5.2 A5.2 C6.4 B5.2 | A5.4 G5.2 E5.6 | B4.2 D5.2 G#5.2 B5.4 A5.2 | G#5.4 F5.2 E5.4 D5.2 | C#5.4 B4.2 A4.4 E4.2 | A4.10 -.2',{'pan':.15}),
+  (32,'geige',1.1,0,'A5.6 F5.4 G5.2 | A5.8 C6.4 | G5.6 E5.4 F5.2 | G5.12 | G#5.6 E5.4 F5.2 | G#5.8 B5.4 | A5.6 C6.4 B5.2 | G#5.10 -.2',{'an':.04,'rel':.15}),
+  (32,'klar',.6,0,'C5.6 A4.4 C5.2 | F5.8 A5.4 | E5.6 C5.4 D5.2 | E5.12 | D5.6 B4.4 D5.2 | E5.8 G#5.4 | E5.6 E5.6 | E5.10 -.2',{'an':.03,'pan':-.3})],
+ hitze=[],auto=[('basis','quetsch',.3),('hitze','triolen',.8)],pegel={'git':.85,'schlag':.6,'hitze':.7,'lead':1.2})

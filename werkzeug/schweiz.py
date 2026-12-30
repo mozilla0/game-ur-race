@@ -104,8 +104,8 @@ a goldau seewen
 h seewen schwyz
 a altdorf erstfeld amsteg wassen goeschenen
 a goeschenen airolo'''.split('\n')]
-KL=['motorway','trunk','primary','secondary','tertiary','unclassified']
-PREIS={'a':[1,1.6,4,6,8,20],'h':[6,1.3,1,1.05,1.3,2.2],'p':[6,1.3,1,1.05,1.2,1.5]}
+KL=['motorway','trunk','primary','secondary','tertiary','unclassified','residential','service'] # die letzten zwei nur für Dorfstrassen (Art d)
+PREIS={'a':[1,1.6,4,6,8,20,99,99],'h':[6,1.3,1,1.05,1.3,2.2,99,99],'p':[6,1.3,1,1.05,1.2,1.5,99,99],'d':[9,3,1,1,1,1,1,1.3]}
 
 FEST={'siebnen':XY(8.9069,47.1911)} # hier kreuzt die Autobahn eine Strasse, ohne dass das Netz dort einen Punkt hätte
 def strassennetz(): # kürzeste Wege im echten Netz
@@ -120,7 +120,7 @@ def strassennetz(): # kürzeste Wege im echten Netz
             if i==j:continue
             A,B=a*d[-1],b*d[-1];m=(d>A)&(d<B);w=np.vstack([an(A),p[m],an(B)]);t=any(u<=(a+b)/2<=v for u,v in tu);ort[i],ort[j]=w[0],w[-1]
             nach[i].append((j,B-A,k,w,t));nach[j].append((i,B-A,k,w[::-1],t))
-    ids=list(ort);P=np.array([ort[i] for i in ids]);hat={a:np.array([any((e[2]==0)==(a=='a') and e[2]<5 for e in nach[i]) for i in ids]) for a in 'ahp'}
+    ids=list(ort);P=np.array([ort[i] for i in ids]);hat={a:np.array([any((e[2]==0)==(a=='a') and(e[2]<5 or a=='d') for e in nach[i]) for i in ids]) for a in 'ahpd'}
     def such(name,art):return ids[int(np.where(hat[art],np.hypot(*(P-XY(*ORTE[name][1:])).T),1e9).argmin())]
     def weg(a,b,art):
         D={a:0};V={};h=[(0,0,a)];z=0
@@ -239,7 +239,7 @@ def loese(K,knoten,runden=700):
             for q in L:
                 m=gleichmaessig(q[3][fest-1:-fest+1],SCHRITT,q[4][fest-1:-fest+1],q[5][fest-1:-fest+1]);q[3]=np.vstack([q[3][:fest-1],m[0],q[3][-fest+1:]]);q[4],q[5]=[np.r_[q[w][:fest-1],m[w-3],q[w][-fest+1:]] for w in(4,5)]
             nr=np.concatenate([np.full(len(q[3]),i) for i,q in enumerate(L)]);lf=np.concatenate([np.arange(len(q[3])) for q in L]);nn=np.concatenate([np.arange(len(q[3]))[::-1] for q in L])
-            br=np.concatenate([np.full(len(q[3]),{'a':25.,'h':14.,'p':13.}[q[0]]) for q in L]);tief=np.concatenate([gaussian_filter1d(q[4],3) for q in L])>.6;frei=(lf>=fest)&(nn>=fest);P=np.concatenate([q[3] for q in L]);U=P.copy();G=np.concatenate([q[5] for q in L])[:,None]
+            br=np.concatenate([np.full(len(q[3]),{'a':25.,'h':14.,'p':13.,'d':11.}[q[0]]) for q in L]);tief=np.concatenate([gaussian_filter1d(q[4],3) for q in L])>.6;frei=(lf>=fest)&(nn>=fest);P=np.concatenate([q[3] for q in L]);U=P.copy();G=np.concatenate([q[5] for q in L])[:,None]
             anf=np.array([ [knoten_nr[q[1]],knoten_nr[q[2]]] for q in L]) if (knoten_nr:={k:i for i,k in enumerate(knoten)}) else None
         b=cKDTree(P).query_pairs(52,output_type='ndarray');i,j=b.T;v=P[i]-P[j];d=np.hypot(*v.T)+1e-6;soll=(br[i]+br[j]);selbst=nr[i]==nr[j];w=(d<soll)&(~selbst|(np.abs(lf[i]-lf[j])*SCHRITT>soll*1.7))
         w&=(tief[i]==tief[j])|selbst

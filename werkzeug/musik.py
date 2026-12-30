@@ -41,10 +41,41 @@ class Instr:
         R=min(int(rel*SR),L);e=np.ones(L,'f4');e[L-R:]=np.cos(np.linspace(0,np.pi/2,R))**2
         if an:A=min(int(an*SR),L);e[:A]*=np.linspace(0,1,A)
         y=y*e[:,None];p=np.sqrt((y[:SR//3]**2).mean())+1e-6;return y*min(.13/p,.95/(np.abs(y).max()+1e-6))
+class Akkordeon: # berechnet: drei leicht verstimmte Zungen (Musette), dazu die tiefe Oktave
+    laut=.5
+    def ton(s,m,d,rel=.06,an=0):
+        n=int((d+rel)*SR);t=np.arange(n)/SR;y=np.zeros(n)
+        for c,g,o in((-9,.8,1),(0,1,1),(10,.75,1),(2,.45,.5)):
+            f=hz(m)*o*2**(c/1200);ph=rng.random()*6.28
+            for k in range(1,int(min(26,9500/f))+1):y+=g*np.sin(2*np.pi*f*k*t+ph*k)*(.55 if k%2==0 else 1)/k**.95*(1+.9*np.exp(-((f*k-1300)/700)**2))
+        e=np.clip(t/max(an,.022),0,1)**.7*np.clip((n/SR-t)/rel,0,1)*(.86+.14*np.exp(-t*5));y=y*e+.02*rng.standard_normal(n)*np.exp(-t*90);return(y/(np.sqrt((y**2).mean())+1e-6)*.1)[:,None].astype('f4')
+class Zupf: # berechnet: angezupfte Saiten nach Karplus und Strong. Die Mandoline hat Doppelsaiten und spielt lange Töne als Tremolo
+    laut=.5
+    def __init__(s,art):s.art=art;s.k={}
+    def saite(s,f,sek,hell):
+        N=SR/f;n=int(sek*SR);x=np.zeros(n);L=int(N-.5);b=rng.uniform(-1,1,L);b=np.convolve(b,np.ones(max(1,int(3/hell)))/max(1,int(3/hell)),'same');q=int(L*.13)+1;b=b-np.roll(b,q);x[:L]=b
+        fr=N-.5-L;a=(1-fr)/(1+fr);g=.5*(.9988 if s.art!='mandoline' else .9965)**(110/f*2);ein=np.zeros(L+2);ein[:]=1
+        c=np.zeros(L+3);c[0]=1;return signal.lfilter([1.],np.r_[1,np.zeros(L-1),-g*(1-fr),-g,-g*fr],x) # Tiefpass und gebrochene Verzögerung in der Rückführung
+    def schlag(s,m,sek):
+        k=(m,round(sek,1))
+        if k not in s.k:
+            f=hz(m);y=s.saite(f,sek,2.6 if s.art=='mandoline' else 1.1 if s.art=='gitarre' else .5)
+            if s.art=='mandoline':y=y+s.saite(f*1.0035,sek,2.6);y=but(y[:,None],'highpass',220)[:,0]
+            if s.art=='kontra':y=but(y[:,None],'lowpass',900)[:,0]
+            w=glocke(y[:,None],{'mandoline':520,'gitarre':210,'kontra':90}[s.art],5,1.1)[:,0];s.k[k]=w/np.abs(w).max()
+        return s.k[k]
+    def ton(s,m,d,rel=.06,an=0):
+        n=int((d+max(rel,.09))*SR);y=np.zeros(n)
+        if s.art=='mandoline' and d>.32:
+            t=0;i=0
+            while t<d:h=s.schlag(m,.5);a=int((t+rng.normal(0,.003)*(i>0))*SR);a=max(0,a);u=h[:n-a];y[a:a+len(u)]+=u*(1 if i==0 else .55+.12*(i%2)+.12*np.sin(t/d*np.pi));t+=1/12.5;i+=1
+        else:h=s.schlag(m,1.6)[:n];y[:len(h)]=h
+        R=int(max(rel,.09)*SR);y[-R:]*=np.cos(np.linspace(0,np.pi/2,R))**2;return(y*min(.13/(np.sqrt((y[:SR//3]**2).mean())+1e-6),.9/(np.abs(y).max()+1e-6)))[:,None].astype('f4')
 V='VSCO-2-CE/';NR=r'_([A-G]#?\d)_'
 I={}
 def ins(n):
     if n in I:return I[n]
+    if n in('akkordeon','mandoline','gitarre','kontra'):I[n]=Akkordeon() if n=='akkordeon' else Zupf(n);return I[n]
     G='karoryfer.black-and-green-guitars/Samples/black/'
     D={'git':(G+'ord/*_f_*.wav',r'_([a-g]b?\d)_'),'gst':(G+'stac/*.wav',r'_([a-g]b?\d)_'),
      'bass':('karoryfer.black-and-blue-basses/Samples/darkblack/reg/*_f_*.wav',r'_([a-g]b?\d)_'),
@@ -113,7 +144,7 @@ VOR=dict(horn=.03,vspic=.045,vaspic=.04,cspic=.035,vsus=.07,vasus=.06,csus=.05,g
 def stueck(name,**k):STUECKE[name]=k
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'stuecke.py')).read())
 def rendere(name,ziel):
-    q=STUECKE[name];T=q['takt'];s16=60/q['bpm']/4;AK=q['akk'].split();n=len(AK);tl=T*s16;L=int(round(n*tl*SR));hum=lambda a=.004:rng.normal(0,a)
+    q=STUECKE[name];T=q['takt'];s16=60/q['bpm']/4;J=q.get('instr',{});AK=q['akk'].split();n=len(AK);tl=T*s16;L=int(round(n*tl*SR));hum=lambda a=.004:rng.normal(0,a)
     sp={k:Spur(L) for k in('basis','schlag','git','lead','hitze')};z=lambda b,s:b*tl+s*s16
     # Schlagzeug
     for b in range(n):
@@ -126,8 +157,8 @@ def rendere(name,ziel):
                 if c=='.':continue
                 v={'x':.8,'X':1,'o':.42,'g':.22}[c];lv={'kick':1.15,'sn':.95,'snl':.8,'hh':.34,'hho':.36,'crash':.55,'bell':.38,'ride':.32,'lt':.9,'ht':.8,'tb':1.1,'cowbell':.3,'tambourine':.32,'shaker':.34,'amboss':.4}[nm]
                 sp[zi].dazu(_tk(nm,v,int(rng.integers(4))),dt(s)+hum(.002),v*lv,{'hh':.25,'hho':.25,'ht':-.25,'lt':.3,'crash':-.35,'ride':.35,'bell':.35,'cowbell':.4,'tambourine':-.4,'shaker':-.3}.get(nm,0))
-        if b%8==0:sp['schlag'].dazu(_tk('crash',1,b//8%3),z(b,0),.55,-.3)
-        if letzt:
+        if b%8==0 and not q.get('sanft'):sp['schlag'].dazu(_tk('crash',1,b//8%3),z(b,0),.55,-.3)
+        if letzt and not q.get('sanft'):
             for s,(i,v) in enumerate(zip(['sn','ht','sn','ht','lt','sn','lt','lt'],[.6,.7,.7,.85,.8,.95,.9,1])):sp['schlag'].dazu(_tk(i,1,s%3),z(b,T-8+s),v*.85,0)
     # Bass
     for b,c in enumerate(AK):
@@ -138,7 +169,7 @@ def rendere(name,ziel):
             d=1
             while s+d<T and p[(s+d)%len(p)]=='.':d+=1
             m=r+{'0':0,'8':12,'5':7,'3':akk(c)[1][1],'7':10,'2':-2,'4':-5}[ch]
-            sp['basis'].dazu(ins('bass').ton(m,d*s16*.92,.04),z(b,s)+hum(.002),.95)
+            sp['basis'].dazu(ins(J.get('bass','bass')).ton(m,d*s16*.92,.04),z(b,s)+hum(.002),.95)
     # Rhythmusgitarren, zwei Spuren
     gi=[Spur(L),Spur(L)];clean=q.get('clean')
     for b,c in enumerate(AK):
@@ -150,11 +181,11 @@ def rendere(name,ziel):
             for k,G in enumerate(gi):
                 iv=(0,7) if ch=='m' else (0,7,12) if not clean else (0,7,12,12+qu[1],19)
                 if ch=='m':
-                    for i in(0,) if not clean else(12,12+qu[1],19):G.dazu(ins('gst').ton(r+i,s16*.9,.03),z(b,s)+hum(.003),.9)
+                    for i in(0,) if not clean else(12,12+qu[1],19):G.dazu(ins(J.get('git','gst')).ton(r+i,s16*.9,.03),z(b,s)+hum(.003),.9)
                 elif ch in 'cC':
-                    for j,i in enumerate(iv):G.dazu(ins('git').ton(r+i,min(d*s16*.96,3),.05),z(b,s)+j*(.006 if clean else .0015)+hum(.003),.62 if not clean else .5)
+                    for j,i in enumerate(iv):G.dazu(ins(J.get('git','git')).ton(r+i,min(d*s16*.96,3),.05),z(b,s)+j*(.006 if clean else .0015)+hum(.003),.62 if not clean else .5)
                 else: # einzelner Riffton, Halbtöne über dem Grundton (0-9)
-                    G.dazu(ins('git').ton(r+int(ch),d*s16*.9,.03),z(b,s)+hum(.002),.95);G.dazu(ins('git').ton(r+int(ch)+7,d*s16*.9,.03),z(b,s)+hum(.002),.5)
+                    G.dazu(ins(J.get('git','git')).ton(r+int(ch),d*s16*.9,.03),z(b,s)+hum(.002),.95);G.dazu(ins(J.get('git','git')).ton(r+int(ch)+7,d*s16*.9,.03),z(b,s)+hum(.002),.5)
     for k,G in enumerate(gi):
         x=runde(G.x,L);x=ringfx(lambda y:amp(y,1.6 if clean else 16,clean and 1.6 or 1),x)
         x=x.mean(1,keepdims=True)*(q.get('gitlaut',.3));sp['git'].x[:L]+=np.repeat(x,2,1)*np.array([1,.12] if k==0 else [.12,1],'f4')
@@ -186,6 +217,11 @@ def rendere(name,ziel):
                 for s in(0,T//2+2,T-2) if b%2 else(0,T//2):sp[zi].dazu(_tk('tb',1,s%4),z(b,s),lv)
             if art=='hack': # Hackbrett-Läufe
                 for s in range(0,T,2):sp[zi].dazu(ins('zither').ton(r0+24+[qu[0],qu[2],qu[1],qu[2],12,qu[2]][s//2%6],s16*3,.2),z(b,s)+hum(.003),lv,.35)
+            if art=='quetsch': # Akkordeon hält den Akkord, mit einem Balgdruck pro Schunkelschlag
+                for s in(0,6):
+                    for i in qu:sp[zi].dazu(ins('akkordeon').ton(r0+12+i,s16*5.4,.08,.05),z(b,s),lv*(1 if s==0 else .75),-.25)
+            if art=='triolen': # Tarantella-Läufe in Achteln
+                for j,i in enumerate([12,qu[2],qu[1],qu[2],12,12+qu[1]]):sp[zi].dazu(ins('mandoline').ton(r0+24+i,s16*1.8,.08),z(b,j*2)+hum(.003),lv*(1 if j%3==0 else .7),.35)
             if art=='nach': # Nachschlag im Ländler
                 for s in range(4,T,4):
                     for i in qu:sp[zi].dazu(ins('zither').ton(r0+12+i,s16*2,.1),z(b,s)+hum(.003),lv,-.3)
