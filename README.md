@@ -4,11 +4,11 @@
 
 <p align="center">3D-Kartrennen über sechs Alpenpässe, für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
-<p align="center"><img src="bilder/klausen.gif" alt="Karts drängeln sich am Klausenpass an einem Postauto vorbei" width="640"></p>
+<p align="center"><img src="bilder/klausen.gif" alt="Karts fahren auf der Passstrasse bei Urigen am Klausen" width="640"></p>
 
-| Dorfumfahrung in Andermatt | Kopfsteinpflaster in der Tremola |
+| Zu zweit im Splitscreen am Gotthard | Kopfsteinpflaster in der Tremola |
 |---|---|
-| ![Zwei Karts im Splitscreen in Andermatt](bilder/gotthard.gif) | ![Uristier und Bergfuchs fahren nebeneinander durch die Tremola](bilder/tremola.gif) |
+| ![Zwei Karts im Splitscreen, eines wird geblitzt](bilder/gotthard.gif) | ![Uristier und Murmeli fahren durch die Tremola](bilder/tremola.gif) |
 
 ## Starten
 
@@ -123,14 +123,14 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 
 | | |
 |---|---|
-| **Gotthard: Teufelsbrücke** ![Karts auf der Teufelsbrücke](bilder/teufelsbruecke.jpg) | **Gotthard: Kopfsteinpflaster in der Tremola** ![Kart auf dem Pflaster der Tremola](bilder/gotthard.jpg) |
-| **Klausen: am Postauto vorbei** ![Kart fährt neben einem Postauto](bilder/klausen.jpg) | **Susten: unter dem Steingletscher** ![Kart vor dem Gletscher am Susten](bilder/susten.jpg) |
-| **Furka: Hotel und Rhonegletscher** ![Kart vor dem Hotel an der Furka](bilder/furka.jpg) | **Oberalp: Leuchtturm** ![Kart vor dem Leuchtturm am Oberalp](bilder/oberalp.jpg) |
-| **Grimsel: Stausee mit Staumauer** ![Kart am Grimselsee](bilder/grimsel.jpg) | **Windräder auf dem Gotthardpass** ![Windpark am Gotthard](bilder/windpark.jpg) |
-| **Regen in der Schöllenen** ![Karts auf nasser Strasse](bilder/regen.jpg) | **Nebel am Klausen** ![Karts im Nebel](bilder/nebel.jpg) |
-| **Nachtfahrt am Susten** ![Karts und Verkehr mit Licht in der Nacht](bilder/nacht.jpg) | **Gewitter an der Grimsel** ![Karts und Polizei im Gewitter](bilder/gewitter.jpg) |
-| **Alpabzug an der Grimsel** ![Kühe ziehen auf der Strasse am Kart vorbei](bilder/alpabzug.jpg) | **Vom Steinschlag getroffen** ![Kart dreht sich nach einem Steinschlag](bilder/steinschlag.jpg) |
-| **Gegenverkehr am Oberalp** ![Auto mit Wohnwagen kommt entgegen](bilder/gegenverkehr.jpg) | **Polizei im Einsatz** ![Polizeiauto neben einem Kart](bilder/polizei.jpg) |
+| **Gotthard: Teufelsbrücke** ![Karts vor dem Tunnel bei der Teufelsbrücke](bilder/teufelsbruecke.jpg) | **Gotthard: Kopfsteinpflaster in der Tremola** ![Karts und Verkehr auf dem Pflaster der Tremola](bilder/gotthard.jpg) |
+| **Klausen: durch die Alpwiesen** ![Zwei Karts am Klausenpass](bilder/klausen.jpg) | **Susten: beim Steingletscher** ![Kart auf der Fahrt zum Steingletscher](bilder/susten.jpg) |
+| **Furka: Gedränge auf der Passhöhe** ![Funken fliegen zwischen zwei Karts an der Furka](bilder/furka.jpg) | **Oberalp: Leuchtturm** ![Kart vor dem Leuchtturm am Oberalp](bilder/oberalp.jpg) |
+| **Grimsel: Stausee mit Staumauer** ![Kart am Räterichsboden](bilder/grimsel.jpg) | **Andermatt: Bahnübergang und Dorf** ![Vier Karts vor Andermatt](bilder/andermatt.jpg) |
+| **Regen in der Schöllenen** ![Karts auf nasser Strasse](bilder/regen.jpg) | **Nebel auf dem Urnerboden** ![Karts im Nebel](bilder/nebel.jpg) |
+| **Nachtfahrt am Susten** ![Kart mit Licht in der Nacht](bilder/nacht.jpg) | **Gewitter an der Grimsel** ![Karts im Gewitter](bilder/gewitter.jpg) |
+| **Alpabzug vor dem Hotel Belvédère** ![Geschmückte Kühe zwischen den Karts](bilder/alpabzug.jpg) | **Vom Steinschlag getroffen** ![Kart dreht sich nach einem Steinschlag](bilder/steinschlag.jpg) |
+| **Gegenverkehr an der Grimsel** ![Auto mit Wohnwagen kommt entgegen](bilder/gegenverkehr.jpg) | **Polizei im Einsatz** ![Polizeiauto neben einem Kart](bilder/polizei.jpg) |
 | **Splitscreen am Klausen** ![Zwei Spieler im Splitscreen](bilder/splitscreen.jpg) | **Zu viert am Oberalp** ![Vier Spieler im Splitscreen](bilder/vier.jpg) |
 | **Zeitfahren mit Geist** ![Durchsichtiger Geist neben dem Kart](bilder/geist.jpg) | **Siegerehrung im Alpen-Cup** ![Podest mit vier Karts](bilder/cup.jpg) |
 
@@ -154,7 +154,7 @@ Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
 ## Aufbau
 
-Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr, Umgebung, Hupen, Glocken, Items und Signale liegen in `sounds`, die Texturen für Asphalt, Pflaster, Wiese, Fels und Kies in `texturen`. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Hupen, Glocken, Items und Signale schneidet `werkzeug/klaenge.py` aus den Aufnahmen. Der Browser berechnet nur noch Zusätze wie Fahrtwind, Rollgeräusch und Reifenquietschen sowie Ersatzklänge, falls Dateien fehlen. Der Ordner `bilder` ist nur für dieses README. Three.js, PeerJS, der QR-Code und die Schriften liegen in `bibliothek`, `sw.js` hält alles fürs Offline-Spielen bereit und `android` enthält die Android-App. Neue Dateien in `sounds`, `texturen` oder `musik` gehören auch in die Listen in `sw.js`.
+Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr, Umgebung, Hupen, Glocken, Items und Signale liegen in `sounds`, die Fotos für Asphalt, Pflaster, Wiese, Fels, Kies, Himmel, Tannen und Gras in `texturen`. Himmel und Pflanzen bereiten `werkzeug/pflanzen.mjs` und `werkzeug/fotos.py` auf. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Hupen, Glocken, Items und Signale schneidet `werkzeug/klaenge.py` aus den Aufnahmen. Der Browser berechnet nur noch Zusätze wie Fahrtwind, Rollgeräusch und Reifenquietschen sowie Ersatzklänge, falls Dateien fehlen. Der Ordner `bilder` ist nur für dieses README. Three.js, PeerJS, der QR-Code und die Schriften liegen in `bibliothek`, `sw.js` hält alles fürs Offline-Spielen bereit und `android` enthält die Android-App. Neue Dateien in `sounds`, `texturen` oder `musik` gehören auch in die Listen in `sw.js`.
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
@@ -167,12 +167,15 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `HANDY`: Adresse der Handy-Steuerung und Vermittlungsserver
 - `STOFF`: Materialien
 - `STUFE`, `LEITER` und `messe`: Grafikstufen und Automatik
+- `NACH`: Nachbearbeitung des Bildes, `TONWERT`: Farblook
 - `AUFNAHME` und `MOTORTON`: Tondateien, Schlaufenlänge und Drehzahl der Motoraufnahmen
 - `MUSIK` und `musikMischung`: Musikstücke und wann welche Spur zu hören ist
 - `TEILE` und `ABLAUF`: berechnete Ersatzmusik, falls die Dateien fehlen
 - `NAME`: Name des Spiels im Menü
 
-Die Grafik steht auf «auto»: Das Spiel misst die Bildrate und stellt Schärfe, Schatten und Gras laufend so ein, dass es flüssig bleibt. Im Menü lässt sich stattdessen eine feste Stufe wählen (ultra, hoch, mittel, sparsam).
+Das Bild sieht aus wie im Film: fotografierter Himmel, ziehende Wolkenschatten, Tannen und Gras aus Fotovorlagen und Schmutz am Lack. Auf den Stufen «hoch» und «ultra» kommen Schatten in Ecken, Leuchten heller Stellen, Sonnenstrahlen, Bewegungsunschärfe und feines Korn dazu. Wer im Betriebssystem weniger Bewegung eingestellt hat, spielt ohne Bewegungsunschärfe.
+
+Die Grafik steht auf «auto»: Das Spiel misst die Bildrate und stellt Schärfe, Schatten, Gras und Nachbearbeitung laufend so ein, dass es flüssig bleibt. Im Menü lässt sich stattdessen eine feste Stufe wählen (ultra, hoch, mittel, sparsam).
 
 Die Kontrollschilder im Spiel sind erfunden.
 
@@ -221,6 +224,9 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 | Musik: Zither | [Hungarian Zither](https://github.com/sfzinstruments/hungarian_zither) |
 | `asphalt`, `fels`, `kies`, `pflaster` | [Poly Haven](https://polyhaven.com): Tarred Gravel, Rock Boulder Dry, Gray Rocks, Cobblestone Square |
 | `wiese` | [ambientCG](https://ambientcg.com): Grass004 |
+| `himmel-schoen`, `himmel-grau` | [Poly Haven: kloofendal_48d_partly_cloudy_puresky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) und [Poly Haven: kloofendal_overcast_puresky](https://polyhaven.com/a/kloofendal_overcast_puresky) |
+| `tannen`, `tannen-richtung` | [Poly Haven: fir_sapling_medium](https://polyhaven.com/a/fir_sapling_medium), als Bild aus drei Richtungen |
+| `gras`, `gras-richtung` | [Poly Haven: grass_medium_01](https://polyhaven.com/a/grass_medium_01), als Bild |
 
 ## Lizenz
 
