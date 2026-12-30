@@ -178,6 +178,19 @@ In der freien Fahrt (ohne Capture the Flag) warten Missionen, in der Schweiz, in
 
 Dafür gibt es **Münzen**, dazu einen Tempobonus. Scheitern kann man nicht. Im Splitscreen spielen alle zusammen in das gleiche Konto. Es wird im Browser gespeichert und gilt für dieses Gerät.
 
+## Der grosse Coup
+
+<img src="bilder/coup.jpg" alt="Der grosse Coup: Tante Trudi in Altdorf, Köbi zählt die Löcher im Käse auf dem Dach, Schleichen im Hof der Käserei, Lochomat 3000 auf dem Gotthard" width="100%">
+
+Eine Geschichte in fünf Kapiteln in der Schweizer freien Fahrt: Direktor Löchli hat das Käserezept von Nonna Pina gestohlen. Mit Tante Trudi und Köbi Kabel holst du es zurück, fliehst über den Gotthard und stoppst den Lochomat 3000.
+
+- **Starten:** beim violetten Lichtstrahl oder auf der grossen Karte. Der Stand bleibt gespeichert, geschaffte Kapitel lassen sich wiederholen.
+- **Gespräche:** weiter mit der Taste zum Driften, mit Item, Antippen, Controller oder Handy. Bei Antworten wählt Lenken aus.
+- **Schleichen:** aus dem gelben Licht der Wächter bleiben, hinter den Käsestapeln ist man sicher. Wer erwischt wird, fängt im Hof neu an, und die Wächter werden jedes Mal müder.
+- **Kindermodus:** Die Figur läuft und zielt von selbst, die Wächter lassen viel Zeit, und die Polizei bleibt zuhause.
+- **Lohn:** 690 Münzen für alle fünf Kapitel und zum Schluss die Lackierung «Alpkäse».
+- Im Splitscreen spielt Spieler 1 die Geschichte, die anderen fahren mit. Online und in Italien gibt es sie nicht.
+
 ## Stunts
 
 <img src="bilder/stunts.jpg" alt="Rückwärtssalto mit dem Kart über einem Schweizer Dorf, eine Stuntrampe am Strassenrand und ein Speedboot im Sprung über einem Kanal in Venedig" width="100%">
@@ -611,6 +624,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `explodiere`, `einsturz`, `raeumeAb`, `SPRENG`: Bomben, Kanonenkugeln und alles, was davon kaputtgeht
 - `MOTIV`, `BAUART`, `ALBUM`, `knipse`: Sammelalbum mit Motiven, Modellen, Standorten und Fotos
 - `CODE`, `codeAn`, `codeWirke`, `codeVor`, `codeNach`, `codeBild`, `codeWelt`: Geheimcodes. Ein neuer Code ist ein Eintrag in `CODE`, `codeOrt` sagt, in welchen Fahrten sie gelten
+- `KAPITEL`, `coupStart`, `coupTakt`, `rede`: der grosse Coup. Ein Kapitel ist eine Liste von Schritten, `beimCoup` hält den Platz der Käserei frei
 - `spritzOrte`, `spritzTakt`, `umspritzen`: Spritzwerke, `imSpritz` hält ihren Platz frei von Häusern und Bäumen
 - `STERNE`, `JAGD`, `tat`, `fahndungTakt`, `stelleSperre`: Verfolgungsjagd mit Fahndungssternen, Verfolgern, Sperren und Helikopter
 - `rampen`, `rampenFahrt`, `luftFahrt`, `landen`, `stuntTakt`, `knappVorbei`: Stuntrampen, Flug mit Zeitlupe, Landung, Punkte und Combos. Die Plätze folgen allein aus den Kartendaten
