@@ -75,7 +75,9 @@ In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Süditalien 
 
 <img src="bilder/fahnenjagd.jpg" alt="Kart mit erbeuteter blauer Fahne auf dem Heimweg, oben der Punktestand" width="640">
 
-Im Menü unter **Freie Fahrt** wählbar, in der Schweiz, in Italien und in Venedig. Zwei Teams mit je zwei Karts, freie Plätze fährt der Computer. Zu zweit spielt ihr gegeneinander, zu viert zwei gegen zwei im Splitscreen: Spieler 1 und 3 sind Rot, Spieler 2 und 4 Blau. Online geht es genauso, jeder am eigenen Bildschirm: Raum eröffnen, **Capture the Flag** und den Ort wählen, Link verschicken. Der Computer des Gastgebers ist der Schiedsrichter.
+Im Menü unter **Freie Fahrt** wählbar, in der Schweiz, in Italien und in Venedig. Zwei Teams mit je zwei Karts, freie Plätze fährt der Computer. Zu zweit spielt ihr gegeneinander, zu viert zwei gegen zwei im Splitscreen: Spieler 1 und 3 sind Rot, Spieler 2 und 4 Blau. Online geht es genauso, jeder am eigenen Bildschirm: Raum eröffnen, **Capture the Flag** und den Ort wählen, Link verschicken. Der Computer des Gastgebers ist der Schiedsrichter und rechnet auch den Verkehr. Gesprengte Häuser, Brücken, Fahrzeuge und gefällte Bäume sind bei allen gleich. Tiere, Wanderer und Traktoren auf den Feldern sieht jeder für sich.
+
+<img src="bilder/fahnenjagd-online.jpg" width="100%" alt="Capture the Flag online: links der Bildschirm des Gastgebers mit der blauen Fahne, rechts der Bildschirm des Gastes, der ihn verfolgt">
 
 - **Ziel:** Hol die Fahne der anderen und bring sie zu deiner Basis. Drei Fahnen gewinnen. Nach acht Minuten gewinnt, wer führt, bei Gleichstand entscheidet die nächste Fahne.
 - **Dieb stoppen:** Wer eine Fahne trägt, ist etwas langsamer und verliert sie, sobald ihn ein Gegner berührt oder er ins Schleudern kommt, zum Beispiel nach einem Treffer mit der Kanone. Das eigene Team trifft man nicht. Ein Schild hält eine Berührung aus.
@@ -320,6 +322,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
 - `explodiere`, `einsturz`, `raeumeAb`, `SPRENG`: Bomben, Kanonenkugeln und alles, was davon kaputtgeht
 - `CTF`, `fahnenTakt`, `fahnenFahrer`: Capture the Flag mit Basen, Fahnen und Computerfahrern
+- `netzLadeWelt`, `nimmFahnen`, `packeVerkehr`, `fremderVerkehr`, `knalle`: Capture the Flag online, gemeinsamer Verkehr und gemeinsame Zerstörung
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
 - `WETTER`: Licht, Nebel, Nässe, Regen und Schnee pro Wetter
 - `planeWetter`, `wechsleWetter`, `wetterTakt`: Wetterwechsel während der Fahrt. `ohneSchnee` bei einer Strecke hält den Schnee aus «Wechselhaft» heraus
