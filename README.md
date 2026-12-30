@@ -181,6 +181,19 @@ Lage und Höhen stammen aus echten Kartendaten, in der Länge etwa 1:6 und in de
 | **Silenen im Reusstal** ![Kart auf der Kantonsstrasse in Silenen, rechts daneben die Autobahn](bilder/schweiz-reusstal.jpg) | **Wassen** ![Kart auf der Kantonsstrasse in Wassen, links die Autobahn](bilder/schweiz-wassen.jpg) |
 | **Furkapass** ![Kart auf der Passstrasse zur Furka](bilder/schweiz-furka.jpg) | **Karte mit Route** ![Übersichtskarte mit Strassennetz und Orten](bilder/schweiz-karte.jpg) |
 
+## Zug, Seilbahn und Schlitten
+
+<img src="bilder/zug.jpg" alt="Kart auf dem Autowagen im Bahnhof Altdorf, auf dem Zugdach, in der Gondel zu den Eggbergen und als Schlitten auf dem Gemsstock" width="100%">
+
+In der offenen Schweiz kann man mitfahren, allein, im Splitscreen und [online](#freie-fahrt-online). Bahnhöfe und Seilbahnen stehen auf der Karte (`M`), dort gibt es eine Route oder den Sprung direkt hin.
+
+- **Zug:** Fünf Züge pendeln zwischen Flüelen, Altdorf, Schattdorf und Erstfeld, etwa jede Minute kommt einer. Im blauen Lichtstrahl anhalten, dann steht das Fahrzeug auf dem Autowagen. Dort fährt und springt (Leertaste) man weiter, auch auf die Dächer. Wer seitlich hinunterfährt, steigt aus.
+- **Aufs Dach springen:** mit dem Helikopter über den Zug fliegen und `C` drücken, oder über eine der drei Rampen «ZUGSPRUNG» neben dem Gleis.
+- **Seilbahnen:** Flüelen–Eggberge, Sattel–Hochstuckli mit drehenden Kabinen und Andermatt–Gemsstock. In der Talstation im rosa Lichtstrahl anhalten, die nächste Kabine nimmt einen mit.
+- **Schlitten:** Oben bekommt das Fahrzeug Kufen. Die Abfahrt dauert rund eine halbe Minute, mit Buckeln, zwölf Münzen und einer Bestzeit pro Berg, die im Browser gespeichert bleibt. Eine neue Bestzeit gibt 20 Münzen extra.
+
+Züge und Kabinen lassen sich nicht sprengen. Die Linien sind für das Spiel vereinfacht, der Zug fährt einen Rundkurs.
+
 ## Leben abseits der Strasse
 
 <img src="bilder/felder.jpg" alt="Schafe auf der Wiese, dahinter Kühe und ein Traktor mit Heuwagen" width="480">
@@ -387,6 +400,7 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 | Foto (Freie Fahrt) | T | O | Rechten Stick drücken |
 | Sammelalbum (Freie Fahrt) | B | | |
 | Helikopter ein, landen (Freie Fahrt) | C | N | View/Create |
+| Aufs Zugdach, vom Zug abheben (Freie Fahrt) | C | N | View/Create |
 | Hoch oder Sprung, runter oder abtauchen | Leertaste, Q | Shift rechts, Punkt | RB/R1, Y/△ |
 
 Spieler 3 und 4 fahren mit Handy oder Controller. Fehlt das Gerät, übernimmt der Computer, in der freien Fahrt bleibt das Kart stehen. Controller belegen bei drei oder vier Spielern zuerst diese beiden Plätze, damit die Tastatur für die ersten zwei frei bleibt.
@@ -402,6 +416,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
+- `ladeBahnen`, `baueBahnen`, `stelleZuege`, `mitfahren`, `zugFahrt`, `seilFahrt`, `schlittenFahrt`: Zug, Seilbahnen und Schlitten. Züge und Kabinen stehen nach der gemeinsamen Uhr, darum sehen online alle dasselbe. `trassenBoden` ebnet den Boden unter Gleis und Schlittelweg ein. Gleis und Wege in `welt/bahn.json` plant `werkzeug/bahn/plan.py`
 - `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
 - `WASSER`: Wasser in Venedig, in den Seen und im Meer (`see`, `vorSee`; Tiefe aus dem Höhenraster und aus einem Bild des Grundes von oben). Spiegelbild aus einer gespiegelten Kamera, Wellenfeld rund um jeden Spieler auf der Grafikkarte, Schaum und Farbe im Material
 - `tierForm`, `neuesTier`, `stelleTier`, `menschForm`, `bauPerson`, `stelleMensch`, `starrerMensch`, `belebe`: Tiere und Menschen mit glatter Haut und Skelett. `belebe` misst einmal pro Bild den Weg und bewegt danach Beine, Arme und Räder. Eine feste Haltung (sitzen, Velo fahren) steht in `p.m.haltung`, Beispiele sind `SITZ`, `STAND` und `TOEFFSITZ`
