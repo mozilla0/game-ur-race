@@ -31,6 +31,7 @@ Internet brauchen nur das Handy als Controller und Online-Rennen. Die Zurück-Ta
 Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?** (Rennen, Alpen-Cup, Zeitfahren oder Freie Fahrt), **Welche Strecke?** oder **Wo geht es los?** und der Startknopf. Alles andere ist eingeklappt und zeigt an, was gerade eingestellt ist:
 
 - **Kart:** Jeder Spieler wählt sein Kart und sieht, womit er lenkt.
+- **Sammelalbum:** 36 versteckte Motive zum Fotografieren, siehe [Sammelalbum](#sammelalbum).
 - **Garage:** Fahrzeuge, Lackierungen und Hupen für Münzen, siehe [Garage](#garage).
 - **Gegner und Wetter:** Stärke der Computergegner und Wetter.
 - **Handy als Controller** und **Online spielen**
@@ -84,6 +85,19 @@ In der freien Fahrt (ohne Capture the Flag, nicht online) warten Missionen. Gold
 - **Gondelfahrt für zwei:** in Venedig ab Rialto. Wer nirgends anstösst, bekommt mehr Trinkgeld.
 
 Dafür gibt es **Münzen**, dazu einen Tempobonus. Scheitern kann man nicht. Im Splitscreen spielen alle zusammen in das gleiche Konto. Es wird im Browser gespeichert und gilt für dieses Gerät.
+
+## Sammelalbum
+
+<img src="bilder/sammelalbum.jpg" alt="Das Sammelalbum mit zwölf Fotos aus Italien, von der faulen Katze bis zur roten Zwiebel" width="100%">
+
+In der freien Fahrt sind in der Schweiz, in Italien und in Venedig je zwölf Motive versteckt, zum Beispiel ein Bernhardiner auf dem Gotthard, ein Seeungeheuer bei der Axenstrasse, ein Riesengelato in Pizzo oder ein Krake vor der Giudecca. Dazu kommen Kühe, Schafe, Rehe, Steinböcke, Wale, Delfine und Enten.
+
+- **Suchen:** Das Album gibt zu jedem Motiv einen Tipp. Ist eines der versteckten Motive nahe, zeigt das Spiel die Entfernung. Rehe und das Murmeltier sind scheu, da hilft langsames Fahren.
+- **Fotografieren:** Sobald ein Motiv im Bild ist, erscheint ein Sucherrahmen. `T` drückt ab, beim zweiten Spieler `O`. Je näher, desto mehr Sterne, höchstens drei.
+- **Album:** `B` oder **Sammelalbum** im Menü. Es gilt für alle Spieler am Gerät und bleibt im Browser gespeichert.
+- **Münzen:** 15 pro neuem Stern und 300, wenn alle zwölf Motive einer Region im Album sind.
+
+Bei Capture the Flag gibt es keine Fotos.
 
 ## Garage
 
@@ -330,7 +344,9 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 | Karte (Freie Fahrt) | M | | |
 | Zurück auf die Strasse (Freie Fahrt) | R | | |
 | Kanone (Freie Fahrt) | X | L | LB/L1 |
-| Bombe (Freie Fahrt) | V | K | Stick drücken |
+| Bombe (Freie Fahrt) | V | K | Linken Stick drücken |
+| Foto (Freie Fahrt) | T | O | Rechten Stick drücken |
+| Sammelalbum (Freie Fahrt) | B | | |
 | Helikopter ein, landen (Freie Fahrt) | C | N | View/Create |
 | Hoch oder Sprung, runter oder abtauchen | Leertaste, Q | Shift rechts, Punkt | RB/R1, Y/△ |
 
@@ -355,6 +371,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
 - `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
 - `explodiere`, `einsturz`, `raeumeAb`, `SPRENG`: Bomben, Kanonenkugeln und alles, was davon kaputtgeht
+- `MOTIV`, `BAUART`, `ALBUM`, `knipse`: Sammelalbum mit Motiven, Modellen, Standorten und Fotos
 - `CTF`, `fahnenTakt`, `fahnenFahrer`: Capture the Flag mit Basen, Fahnen und Computerfahrern
 - `netzLadeWelt`, `nimmFahnen`, `packeVerkehr`, `fremderVerkehr`, `knalle`: Capture the Flag online, gemeinsamer Verkehr und gemeinsame Zerstörung
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
