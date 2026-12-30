@@ -74,6 +74,20 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 | Steinbock | neben der Strasse und am Berg | leicht weniger Tempo |
 | Bergfuchs | Lenkung, Drift | neben der Strasse |
 
+## Handy im Spiel
+
+<img src="bilder/natel.jpg" alt="Das Handy mit seinen Apps, die Liste der Aufträge, die Fahrzeuge zum Liefern und das gelieferte Postauto" width="100%">
+
+In der freien Fahrt holst du mit `P` dein Handy hervor (Spieler 2 mit `I`, Controller Steuerkreuz runter halten, zu Fuss View/Create, am Bildschirm der Knopf mit dem Handy). Solange du es in der Hand hast, hält dein Fahrzeug an:
+
+- **Aufträge:** Senn Sepp, Taucherin Nora, die Bergrettung und andere brauchen Hilfe. Annehmen zeigt dir den Weg, oder du springst gleich hin.
+- **Nachrichten:** Ab und zu schreibt dir jemand oder ruft an.
+- **Fotos:** deine Bilder aus dem Sammelalbum. Das schönste wird zum Hintergrund.
+- **Fahrzeuge:** Jedes Fahrzeug aus deiner Garage kommt gratis zu dir, in Venedig die Boote. Zu Fuss rollt es an, im Fahrzeug wird getauscht. Nicht während der Fahndung.
+- **Karte und Kamera:** direkt ab dem Handy.
+
+Wer mit dem eigenen Handy spielt, bedient das Handy im Spiel dort zum Antippen.
+
 ## Aussteigen und umsteigen
 
 <img src="bilder/umsteigen.jpg" alt="Zu Fuss in Altdorf und auf einer Brücke in Venedig, im ausgeliehenen Postauto und in der Gondel auf die Eggberge" width="100%">
@@ -511,6 +525,7 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 | Pause | Esc | Esc | Menu/Options |
 | Karte (Freie Fahrt) | M | | |
 | Zurück auf die Strasse (Freie Fahrt) | R | | |
+| Handy (Freie Fahrt) | P | I | Steuerkreuz ↓ halten, zu Fuss View/Create |
 | Aussteigen, einsteigen (Freie Fahrt) | U | J | Y/△ halten, zu Fuss Y/△ |
 | Zu Fuss: rennen, springen | Q, Leertaste | Punkt, Shift rechts | RT/R2, A/✕ |
 | Kanone (Freie Fahrt) | X | L | LB/L1 |
@@ -538,6 +553,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
 - `kindEingabe`, `kindWas`, `kindLenken`, `kindHalt`: Kindermodus. `kindWas` entscheidet, was die eine Taste tut, `kindLenken` ist die Lenkhilfe
+- `NATEL`, `KONTAKT`, `NATELTEXT`: Handy im Spiel. `NATEL.anbieter` meldet neue Aufträge an, `NATEL.app` eine neue App, `KONTAKT` sind die Figuren, die sich melden
 - `LEIH`, `steigAus`, `steigEin`, `laufeFuss`, `bodenFuss`, `PARKT`, `liefere`: Aussteigen und Umsteigen. `LEIH` hat pro Fahrzeugart Mass, Fahrverhalten und Sitzplatz, `PARKT` sind die abgestellten Fahrzeuge
 - `SCHRITTE`, `einstiegStart`: Erste Fahrt. Ein neuer Schritt ist ein Eintrag in `SCHRITTE`
 - `ladeBahnen`, `baueBahnen`, `stelleZuege`, `mitfahren`, `zugFahrt`, `seilFahrt`, `schlittenFahrt`: Zug, Seilbahnen und Schlitten. Züge und Kabinen stehen nach der gemeinsamen Uhr, darum sehen online alle dasselbe. `trassenBoden` ebnet den Boden unter Gleis und Schlittelweg ein. Gleis und Wege in `welt/bahn.json` plant `werkzeug/bahn/plan.py`

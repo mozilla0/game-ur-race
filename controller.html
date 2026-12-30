@@ -67,6 +67,8 @@ input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;te
 #weg{position:absolute;inset:0;background:#17150fe0;display:grid;place-content:center;text-align:center;padding:24px;font-size:20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #kopf{gap:7px}#kopf button{padding-left:10px;padding-right:10px;font-size:14px}#kopf .gross{white-space:nowrap}
+#kopf:has(#natelauf:not([hidden])) button{font-size:13px;padding-left:8px;padding-right:8px;flex:0 1 auto;min-width:0}#kopf:has(#natelauf:not([hidden])){gap:5px}
+#natel{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;padding:10px var(--rand) max(12px,env(safe-area-inset-bottom));background:var(--ink);touch-action:auto}#natel>div:first-child{display:flex;align-items:center;gap:12px}#natel h2{flex:1;margin:0;font:400 26px/1.1 "Lilita One",Impact,sans-serif;color:var(--gelb)}#natel p{margin:0;font-size:16px}#natel p:empty{display:none}#natelz{min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start;touch-action:pan-x pan-y}#natelz.drei{grid-template-columns:repeat(3,1fr)}#natelz button{min-height:56px;background:#37332a;text-align:left}#natelz.drei button{text-align:center;min-height:84px}#natelz button.a1{background:var(--gelb);color:var(--ink)}#natelz button.a2{background:#8e1a1f}#natelz button.aus{opacity:.55}#natelz small{display:block;font-weight:600;font-size:14px;opacity:.85}
 </style>
 </head>
 <body>
@@ -93,13 +95,14 @@ input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;te
   </div>
 </div></main>
 <section id="pult" hidden aria-label="Steuerung">
-  <div id="kopf"><span class="name"><i></i><b id="name"></b></span><span class="gross" id="platz"></span><span class="gross" id="tempo"></span><button id="form" hidden>Helikopter</button><button id="um" hidden>Aussteigen</button><button class="schuss" data-s="ka" hidden>Kanone</button><button class="schuss" data-s="bo" hidden>Bombe</button><button class="schuss" data-s="fo" hidden>Foto</button><button class="schuss" data-s="ra" hidden>Radio</button><button id="pause">Pause</button></div>
+  <div id="kopf"><span class="name"><i></i><b id="name"></b></span><span class="gross" id="platz"></span><span class="gross" id="tempo"></span><button id="form" hidden>Helikopter</button><button id="um" hidden>Aussteigen</button><button class="schuss" id="natelauf" data-s="na" hidden>Handy</button><button class="schuss" data-s="ka" hidden>Kanone</button><button class="schuss" data-s="bo" hidden>Bombe</button><button class="schuss" data-s="fo" hidden>Foto</button><button class="schuss" data-s="ra" hidden>Radio</button><button id="pause">Pause</button></div>
   <div id="lenk"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="rad" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><circle r="50"/><path d="M-46 4H46M0 6V46"/><path d="M0-50V-49" stroke="#d8232a" stroke-width="15"/></g></svg><span id="lenktext"></span></div>
   <button class="t" id="hupe" tabindex="-1">Hupe</button>
   <button class="t" id="item" tabindex="-1">Item</button>
   <button class="t" id="bremse" tabindex="-1">Bremse</button>
   <button class="t" id="drift" tabindex="-1">Drift</button>
   <button class="t" id="gas" tabindex="-1">Gas</button>
+  <div id="natel" hidden><div><button class="zwei" id="natelr">Zurück</button><h2></h2><button class="zwei" id="natelzu">Einstecken</button></div><p></p><div id="natelz"></div></div>
   <div id="weg" hidden>Verbindung unterbrochen.<br>Ich verbinde neu …</div>
 </section>
 <script src="bibliothek/peerjs-1.5.5.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
@@ -182,9 +185,13 @@ function ruettle(v,boden){
   if(KANN)return navigator.vibrate(m);if(boden||document.hidden)return;const s=clamp(l/25,3,9);$('pult').querySelectorAll('.t,#lenk').forEach(e=>e.animate?.([{translate:'0 0'},{translate:`${s}px ${-s/2}px`,background:'#8e1a1f'},{translate:`${-s}px ${s/2}px`},{translate:'0 0'}],{duration:180,iterations:l>200?2:1}))}
 const FORM={heli:['Hoch','Runter'],surf:['Sprung','Tauchen'],tauch:['Auf','Ab'],boot:['Drift','Hupe'],fuss:['Sprung','Rennen']}; // gleich wie TASTENTEXT in index.html
 const tipp=()=>{if(KANN&&vibriert&&performance.now()>stossBis)navigator.vibrate(12)};
+let natelAlt='';
+function zeigeNatel(n){const j=JSON.stringify(n||0);if(j===natelAlt)return;const neu=!n||!natelAlt.includes(JSON.stringify(n.n));natelAlt=j;$('natel').hidden=!n;if(!n)return;const N=$('natel');N.querySelector('h2').textContent=n.ti;N.querySelector('p').textContent=n.p||'';$('natelz').className=n.sp===3?'drei':'';
+  $('natelz').replaceChildren(...n.z.map(([t,u,a,aus],i)=>{const b=document.createElement('button');b.textContent=t;b.className=(a?'a'+a:'')+(aus?' aus':'');if(u){const s=document.createElement('small');s.textContent=u;b.append(s)}b.onclick=()=>{tipp();sende({k:'natel',v:i,n:n.n})};return b}));if(neu)$('natelz').scrollTop=0}
+$('natelr').onclick=()=>{tipp();sende({k:'natel',v:'z'})};$('natelzu').onclick=()=>{tipp();sende({k:'natel'})};
 function zeige(){
   $('weg').hidden=true;const s=stand,faehrt=s?.m==='rennen';if($('pult').hidden===faehrt){$('pult').hidden=!faehrt;$('blatt').hidden=faehrt;zeiger.clear();lies_()}
-  if(!s)return;
+  if(!s)return;zeigeNatel(faehrt&&s.na);
   if(faehrt){$('platz').textContent=s.p?s.p+'.':'';$('tempo').textContent=s.v+' km/h';$('tempo').classList.toggle('schnell',!!s.z);$('drift').dataset.l=s.l;const fo=s.fo||'';const kd=s.kd||'';$('pult').classList.toggle('kind',!!kd);if($('form').dataset.f!==fo||$('form').dataset.k!==kd+s.kh){$('form').dataset.k=kd+s.kh;$('form').dataset.f=fo;$('form').hidden=!fo||fo==='fuss';$('um').hidden=!fo;$('um').textContent=fo==='fuss'?'Einsteigen':'Aussteigen';$('bremse').textContent=fo==='fuss'?'Gehen':'Bremse';for(const b of document.querySelectorAll('.schuss'))b.hidden=!fo;$('form').textContent=fo==='heli'?'Landen':fo==='boot'?'Boot wechseln':'Helikopter';const t=FORM[fo]||['Drift','Hupe'];$('drift').textContent=t[0];$('hupe').textContent=t[1];if(kd){$('drift').textContent=kd;$('form').textContent=s.kh;$('form').hidden=!s.kh}}
     const il=(Array.isArray(s.il)?s.il:[s.i]).filter(i=>Object.hasOwn(ICON,i)).slice(0,3),ij=il.join(); // jedes Item ist eine eigene Taste
     if($('item').dataset.i!==ij){$('item').dataset.i=ij;$('item').classList.toggle('viele',il.length>1);$('item').innerHTML=il.map((i,n)=>`<i data-n="${n}" data-i="${i}">${ICON[i]}<span>${ITEM[i]}</span></i>`).join('')||'<i>Item</i>'}}
@@ -196,7 +203,7 @@ function zeige(){
 $('eingabe').onsubmit=e=>{e.preventDefault();code=sauber($('code').value);if(code.length<6)return melde('Der Code hat sechs Zeichen.',true);history.replaceState(null,'','#'+code);$('code').blur();stand=null;verbinde()};
 for(const[id,k]of[['arten','art'],['staerken','staerke']])for(const b of $(id).children)b.onclick=()=>sende({k,v:b.dataset.v});
 for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{voll();sende({k:'los',v:+b.dataset.n})};
-$('weiter').onclick=()=>{voll();sende({k:'weiter'})};$('pause').onclick=()=>sende({k:'pause'});$('form').onclick=()=>sende({k:'form'});$('um').onclick=()=>sende({k:'um'});for(const b of document.querySelectorAll('.schuss'))b.onpointerdown=()=>{tipp();sende(b.dataset.s==='ra'?{k:'radio'}:{k:'schuss',v:b.dataset.s})};
+$('weiter').onclick=()=>{voll();sende({k:'weiter'})};$('pause').onclick=()=>sende({k:'pause'});$('form').onclick=()=>sende({k:'form'});$('um').onclick=()=>sende({k:'um'});for(const b of document.querySelectorAll('.schuss'))b.onpointerdown=()=>{tipp();sende(b.dataset.s==='na'?{k:'natel'}:b.dataset.s==='ra'?{k:'radio'}:{k:'schuss',v:b.dataset.s})};
 
 /* ===== Bildschirm wach und gross ===== */
 let wach=null;
@@ -231,7 +238,7 @@ $('vib').onclick=()=>{vibriert=!vibriert;merke('kk-vib',vibriert?'1':'0');einste
 $('art').onclick=()=>setzeNeigen(!neigen);$('gasart').onclick=()=>{gasSelbst=!gasSelbst;merke('kk-gas',gasSelbst?'1':'0');einstellung()};
 const drin=(el,x,y,r=0)=>{const b=el.getBoundingClientRect();return b.width&&x>=b.left-r&&x<=b.right+r&&y>=b.top-r&&y<=b.bottom+r};
 const pult=$('pult'),laengs=e=>quer()?e.clientX:e.clientY;
-pult.addEventListener('pointerdown',e=>{if(e.target.closest('#kopf button'))return;e.preventDefault();wachhalten();const z={x:e.clientX,y:e.clientY,lenk:!neigen&&drin($('lenk'),e.clientX,e.clientY),o:laengs(e),w:laengs(e)};zeiger.set(e.pointerId,z);if(!z.lenk)for(const i of $('item').querySelectorAll('[data-n]'))if(drin(i,z.x,z.y,3)){i.classList.add('an');sende({k:'item',v:+i.dataset.n,it:i.dataset.i});break}try{pult.setPointerCapture(e.pointerId)}catch(x){}lies_()});
+pult.addEventListener('pointerdown',e=>{if(e.target.closest('#kopf button,#natel'))return;e.preventDefault();wachhalten();const z={x:e.clientX,y:e.clientY,lenk:!neigen&&drin($('lenk'),e.clientX,e.clientY),o:laengs(e),w:laengs(e)};zeiger.set(e.pointerId,z);if(!z.lenk)for(const i of $('item').querySelectorAll('[data-n]'))if(drin(i,z.x,z.y,3)){i.classList.add('an');sende({k:'item',v:+i.dataset.n,it:i.dataset.i});break}try{pult.setPointerCapture(e.pointerId)}catch(x){}lies_()});
 pult.addEventListener('pointermove',e=>{const z=zeiger.get(e.pointerId);if(!z)return;z.x=e.clientX;z.y=e.clientY;z.w=laengs(e);const R=weite();z.o=clamp(z.o,z.w-R,z.w+R);lies_()});
 for(const n of['pointerup','pointercancel'])pult.addEventListener(n,e=>{if(zeiger.delete(e.pointerId))lies_()});
 const weite=()=>clamp(Math.max(innerWidth,innerHeight)*.11,55,110);
