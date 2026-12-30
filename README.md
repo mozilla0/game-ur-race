@@ -33,6 +33,7 @@ Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler und [Kindermodus](
 - **Erste Fahrt:** erklärt das Spiel in acht kurzen Schritten, siehe [Erste Fahrt und Kindermodus](#erste-fahrt-und-kindermodus).
 - **Kart:** Jeder Spieler wählt sein Kart und sieht, womit er lenkt.
 - **Sammelalbum:** 36 versteckte Motive zum Fotografieren, siehe [Sammelalbum](#sammelalbum).
+- **Geheimcodes:** zwölf Rätsel, die das Spiel auf den Kopf stellen, siehe [Geheimcodes](#geheimcodes).
 - **Garage:** Fahrzeuge, Lackierungen und Hupen für Münzen, siehe [Garage](#garage).
 - **Gegner und Wetter:** Stärke der Computergegner und Wetter.
 - **Handy als Controller** und **Online spielen**
@@ -148,6 +149,38 @@ In der freien Fahrt sind in der Schweiz, in Italien und in Venedig je zwölf Mot
 - **Münzen:** 15 pro neuem Stern und 300, wenn alle zwölf Motive einer Region im Album sind.
 
 Bei Capture the Flag gibt es keine Fotos.
+
+## Geheimcodes
+
+<img src="bilder/geheimcodes.jpg" alt="Riesige Kühe neben dem Kart, Disco mit Konfetti, ein Riese mit grossem Kopf zu Fuss und ein Kart beim Mondsprung" width="100%">
+
+In der freien Fahrt öffnet `G` oder **Geheimcodes** im Menü eine Liste mit zwölf Rätseln. Wer das richtige Wort eintippt, schaltet den Code ein. Gross und klein, Umlaute und Leerzeichen spielen keine Rolle.
+
+- **Gefunden ist gefunden:** Ein gelöster Code bleibt im Browser gespeichert und lässt sich danach in der Liste an- und ausschalten, auch mehrere zusammen.
+- **Wo sie gelten:** in der freien Fahrt in der Schweiz, in Italien und in Venedig, im Fahrzeug, im Boot und die meisten auch zu Fuss. Nicht im Rennen, im Zeitfahren, bei Capture the Flag, bei Räuber und Polizist und auf der ersten Fahrt.
+- **Online:** nur Riesentiere, Grosskopf, Disco und Konfetti, weil sie bloss das eigene Bild ändern.
+- **Riese und Zwerg:** Im Tunnel, auf Zug, Seilbahn und Schlitten und mit Anhänger gilt die normale Grösse. Die Stuntrampen werfen auf dem Mond gleich weit wie sonst.
+- **Kindermodus:** Mit Mondgravitation springt die grosse Taste.
+
+<details>
+<summary>Alle Codes verraten</summary>
+
+| Wort | Wirkung |
+|---|---|
+| MOND | Mondgravitation, Drift (`Leertaste`) lässt das Fahrzeug springen |
+| RIESENKUH | Alle Tiere sind riesig |
+| WOLKE | Der Verkehr schwebt über der Strasse |
+| ZWERG | Winziges Fahrzeug, schaltet RIESE aus |
+| RIESE | Riesiges Fahrzeug, schiebt andere weg, schaltet ZWERG aus |
+| BIRNE | Grosse Köpfe |
+| RAKETE | Der Turbo hört nicht mehr auf |
+| DISCO | Farbiges Licht, Discokugel, alles tanzt |
+| KONFETTI | Bunte Schnipsel in der Luft |
+| WINTER | Sofort Schnee |
+| ENGEL | Die Polizei vergisst dich, wirkt einmal |
+| ZNÜNI | Alle Item-Fächer voll, wirkt einmal |
+
+</details>
 
 ## Verfolgungsjagd
 
@@ -343,7 +376,7 @@ Raum eröffnen, **Freie Fahrt**, **Frei herumfahren** und den Ort wählen, dann 
 - **Später dazukommen:** Wer den Link während der Fahrt öffnet, erscheint neben dem Gastgeber. Wer geht, stört die anderen nicht.
 - **Freunde finden:** Über jedem Freund steht sein Name, weiter weg mit Pfeil und Distanz. Auf der Karte (`M`) lässt er sich anklicken: Route anzeigen oder hinspringen.
 - **Für alle gleich:** Verkehr, Wetter, gesprengte Häuser und Brücken, Polizei und Fahrzeuge aus der Garage. Tiere, Wanderer und Traktoren auf den Feldern sieht jeder für sich.
-- **Sammelalbum und Polizei** gelten auch online, jeder sammelt und flieht für sich. Missionen spielt ihr gemeinsam, siehe [Missionen und Münzen](#missionen-und-münzen).
+- **Sammelalbum und Polizei** gelten auch online, jeder sammelt und flieht für sich. Missionen spielt ihr gemeinsam, siehe [Missionen und Münzen](#missionen-und-münzen). Von den [Geheimcodes](#geheimcodes) wirken nur jene, die das eigene Bild ändern.
 - **Ende:** Der Gastgeber beendet die Fahrt für alle im Menü und wählt den nächsten Ort.
 
 ### Räuber und Polizist
@@ -484,6 +517,7 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 | Bombe (Freie Fahrt) | V | K | Linken Stick drücken |
 | Foto (Freie Fahrt) | T | O | Rechten Stick drücken |
 | Sammelalbum (Freie Fahrt) | B | | |
+| Geheimcodes (Freie Fahrt) | G | | |
 | Helikopter ein, landen (Freie Fahrt) | C | N | View/Create |
 | Kindermodus: eine Taste für alles | Leertaste | Shift rechts, Enter | A/✕ |
 | Kindermodus: fliegen, landen | C | N | Y/△ |
@@ -518,6 +552,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
 - `explodiere`, `einsturz`, `raeumeAb`, `SPRENG`: Bomben, Kanonenkugeln und alles, was davon kaputtgeht
 - `MOTIV`, `BAUART`, `ALBUM`, `knipse`: Sammelalbum mit Motiven, Modellen, Standorten und Fotos
+- `CODE`, `codeAn`, `codeWirke`, `codeVor`, `codeNach`, `codeBild`, `codeWelt`: Geheimcodes. Ein neuer Code ist ein Eintrag in `CODE`, `codeOrt` sagt, in welchen Fahrten sie gelten
 - `spritzOrte`, `spritzTakt`, `umspritzen`: Spritzwerke, `imSpritz` hält ihren Platz frei von Häusern und Bäumen
 - `STERNE`, `JAGD`, `tat`, `fahndungTakt`, `stelleSperre`: Verfolgungsjagd mit Fahndungssternen, Verfolgern, Sperren und Helikopter
 - `rampen`, `rampenFahrt`, `luftFahrt`, `landen`, `stuntTakt`, `knappVorbei`: Stuntrampen, Flug mit Zeitlupe, Landung, Punkte und Combos. Die Plätze folgen allein aus den Kartendaten
