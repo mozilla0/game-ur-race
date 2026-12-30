@@ -2257,7 +2257,7 @@ function blase(k){ // Alphorn: wer davor steht, fliegt zur Seite. Verkehr und K�
 }
 function neble(k){const v=vorne(k);for(const o of v.length?v:karts.filter(o=>o!==k&&!o.fertig&&(k.prog-o.prog)*DS<60)){if(o.fern)continue;if(o.schild>0){o.schild=0;melde(o,'Schild weg');klang('schildweg',o)}else{o.nebel=5.5;melde(o,'Nebel!');klang('nebel',o)}}}
 const nebelDichte=k=>clamp(Math.min(k.nebel/1.2,(5.5-k.nebel)*2.5),0,1);
-const nuetzlich=(k,it)=>{const v=vorne(k);return it==='kanone'||it==='bombe'?v.some(o=>{const d=(o.prog-k.prog)*DS;return it==='kanone'?d>9&&d<60:d>14&&d<40}):it==='kaese'||it==='alphorn'?v.some(o=>(o.prog-k.prog)*DS<34):it==='nebel'?v.length>0:true}; // für den Computer
+const nuetzlich=(k,it)=>{const v=vorne(k);return it==='kanone'||it==='bombe'?v.some(o=>{const d=(o.prog-k.prog)*DS;return it==='kanone'?d>9&&d<60&&Math.abs(wrapA(Math.atan2(o.x-k.x,o.z-k.z)-k.a))<.06:d>14&&d<40}):it==='kaese'||it==='alphorn'?v.some(o=>(o.prog-k.prog)*DS<34):it==='nebel'?v.length>0:true}; // für den Computer
 const oel=[],OELR=2.25;
 // Öllache: unregelmässiger Rand mit Spritzern, spiegelnde Oberfläche und Regenbogenfilm, dessen Farben mit Dicke und Blickwinkel wechseln
 const oelM=new T.MeshStandardMaterial({color:'#050406',roughness:.05,metalness:0,envMapIntensity:2.4,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});
@@ -2915,7 +2915,7 @@ function explodiere(x,y,z,art,von){
 /* --- Schiessen --- */
 const kugelG=new T.SphereGeometry(.3,20,14),bombeG=new T.SphereGeometry(.46,24,18),eisenM=mat('#23262a',{stoff:'metall'}),zuendG=new T.CylinderGeometry(.03,.03,.34,8).translate(0,.6,0),kappeG=new T.CylinderGeometry(.13,.15,.14,14).translate(0,.45,0);
 function bauKugel(art){const g=new T.Group();if(art==='kanone')mesh(kugelG,eisenM,0,0,0,g);else{mesh(bombeG,mat('#17181b',{stoff:'lack'}),0,0,0,g);mesh(kappeG,mat('#8d9298',{stoff:'metall'}),0,0,0,g);mesh(zuendG,mat('#d9b98a'),0,0,0,g).rotation.z=.25}scene.add(g);return g}
-function zielFuer(k,E){ // sucht ein Ziel ungefähr vor dem Rohr, gibt [x,y,z,vx,vz]
+function zielFuer(k,E){ // sucht ein Ziel ungefähr vor dem Rohr, gibt [x,y,z,vx,vz]. Daraus kommt nur, wie hoch das Rohr zielt
   const flug=k.form==='heli',best={w:1e9},nimm=(x,y,z,vx,vz,bonus,breit=0)=>{const dx=x-k.x,dz=z-k.z,d=Math.hypot(dx,dz);if(d<5||d>105)return;const a=Math.max(0,Math.abs(wrapA(Math.atan2(dx,dz)-k.a))-Math.atan(breit/d));if(a>(flug?.34:.2))return;const w=a*170+d*.5-bonus;if(w<best.w)Object.assign(best,{w,p:[x,y,z,vx,vz]})};
   for(const o of verkehr)if(o.k?.[0]&&!o.weit&&o.teile){const p=o.k[0],r=o.teile[0].rotation.y,v=o.vi||0;nimm(p.x,p.y+1,p.z,Math.sin(r)*v,Math.cos(r)*v,30)}for(const o of karts)if(o!==k&&!imTeam(o,k)&&!o.fertig)nimm(o.x,o.y+.6,o.z,Math.sin(o.va)*o.v,Math.cos(o.va)*o.v,40);if(WELT)for(const g of FELDER)if(!g.weit&&g.art==='traktor'){const q=g.l[0];nimm(q.x,q.y+1,q.z,0,0,25)}
   for(const c of kollUm(k.x+Math.sin(k.a)*50,k.z+Math.cos(k.a)*50,50))if(c.art==='haus'||c.art==='bruecke')nimm(c.x,clamp(k.y+1.2,c.u+1,Math.max(c.u+1,c.o-1)),c.z,0,0,12,(c.b||c.q)*.6);return best.p}
@@ -2923,7 +2923,7 @@ function schuss(k,art){ // Startpunkt und Geschwindigkeit der Kugel
   const E=SPRENG[art],s=Math.sin(k.a),c=Math.cos(k.a),flug=k.form==='heli',x=k.x+s*2,y=k.y+(flug?.2:k.form==='boot'?1.6:1.15),z=k.z+c*2;
   if(art==='bombe')return flug?{x:k.x,y:k.y-.6,z:k.z,vx:Math.sin(k.va)*k.v,vy:-2,vz:Math.cos(k.va)*k.v}:{x,y:y+.4,z,vx:s*(E.v+Math.max(0,k.v)),vy:6.5+Math.sin(k.nick)*k.v,vz:c*(E.v+Math.max(0,k.v))};
   const Z=zielFuer(k,E),v=E.v;if(!Z){const st=flug?-.2:Math.sin(k.nick)+.035;return{x,y,z,vx:s*v,vy:v*st,vz:c*v}}
-  let t=Math.hypot(Z[0]-x,Z[2]-z)/v;for(let q=0;q<2;q++)t=Math.hypot(Z[0]+Z[3]*t-x,Z[2]+Z[4]*t-z)/v;const dx=Z[0]+Z[3]*t-x,dz=Z[2]+Z[4]*t-z,d=Math.hypot(dx,dz)||1;return{x,y,z,vx:dx/d*v,vy:(Z[1]-y)/t+E.g*t/2,vz:dz/d*v}}
+  const t=Math.hypot(Z[0]-x,Z[2]-z)/v;return{x,y,z,vx:s*v,vy:(Z[1]-y)/t+E.g*t/2,vz:c*v}} // seitlich fliegt die Kugel genau dorthin, wohin das Kart schaut
 function kugelNeu(k,art,d){if(KUGELN.length>24)kugelWeg(0);KUGELN.push({g:bauKugel(art),art,von:k,i:k.i,t:0,...d,k:0});if(art==='kanone'){k.rueck=.16;for(let q=0;q<7;q++)feuer(d.x,d.y,d.z,d.vx*.09+zf_(-1,1),zf_(.2,1.4),d.vz*.09+zf_(-1,1),zf_(.25,.8),zf_(.5,1.1),q<3?1:0);funken(d.x,d.y-.2,d.z,10,d.vx*.16,d.vz*.16,2);if(!k.fern)beben(k,.22)}}
 function kugelWeg(n){KUGELN[n].g.removeFromParent();KUGELN.splice(n,1)}
 function feuere(k,art){const d=schuss(k,art);if(weltNetz())d.id=k.nr+'-'+(++itemNr);klangBei(art,k);stoss(k,45);kugelNeu(k,art,d);if(d.id)netzEv({e:'item',it:art,nr:k.nr,d})}
@@ -2938,18 +2938,30 @@ function sprenge(o,x,z,i,von,sa=Math.random()*1e9|0){if(weltNetz()&&netz.chef)ne
 function feuerTasten(k,e,dt){ // freie Fahrt: Kanone und Bomben sind immer geladen
   k.kanT=Math.max(0,(k.kanT||0)-dt);k.bomT=Math.max(0,(k.bomT||0)-dt);if(!e.ka&&!e.bo||k.dreh>0)return;if(k.form==='tauch')return void(k.msgT>0||melde(k,'Unter Wasser geht das nicht',1.2));
   if(e.ka&&!k.kanT){k.kanT=SPRENG.kanone.takt;feuere(k,'kanone')}if(e.bo&&!k.bomT){k.bomT=SPRENG.bombe.takt;feuere(k,'bombe')}}
+function kugelAn(o,t){ // Was berührt die Kugel? 2 ist ein lohnendes Ziel, 1 etwas anderes. t: so viele Sekunden voraus
+  for(const c of ST.venedig?[...kollBei(o.x,o.z),...vkBei(o.x,o.z)]:kollBei(o.x,o.z))if(!c.weg&&o.y>c.u&&o.y<c.o&&bisKoll(c,o.x,o.z)<(c.art==='haus'?.3:.45))return c.art==='baum'||c.art==='fels'?1:2;
+  const nah=(p,r,h=2.4,a=0,v=0)=>(p.x+Math.sin(a)*v*t-o.x)**2+(p.z+Math.cos(a)*v*t-o.z)**2<r*r&&Math.abs(p.y+.8-o.y)<h;
+  if(verkehr.some(v=>{if(!v.k||v.weit)return false;const s=(v.vi||0)*t;if(ST.venedig){const a=v.a+(v.rw?Math.PI:0);return o.y<(v.art==='vvapo'?4:2.4)&&bootAb(v,o.x-Math.sin(a)*s,o.z-Math.cos(a)*s)<.4}const a=v.teile?v.teile[0].rotation.y:0;return v.k.some(p=>nah(p,v.teile?2.1:1.3,v.art==='bus'||v.art==='lkw'?3.4:2.2,a,v.teile?v.vi||0:0))}))return 2;
+  if(karts.some(k=>k!==o.von&&nah(k,1.8,2.4,k.va,k.v)))return karts.some(k=>k!==o.von&&imTeam(k,o.von)&&nah(k,1.8,2.4,k.va,k.v))?1:2;
+  if(WRACK.some(w=>w.eigen&&w.ruht&&nah({x:w.c.x,y:w.c.y-.8,z:w.c.z},1.6)))return 1;return WELT&&FELDER.some(f=>!f.weit&&f.art==='traktor'&&nah(f.l[0],2.3))?2:0}
+/* --- Visier: zeigt, wo die Kugel einschlägt, wenn man jetzt schiesst. Rot heisst Treffer. Gelenkt wird die Kugel nicht --- */
+const VISIER=[],visierS=new T.Scene(),visierBild=rot=>{const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');for(const[f,w]of[['#000000aa',13],[rot?'#ff3b30':'#ffffff',7]]){q.strokeStyle=f;q.lineWidth=w;q.lineCap='round';q.beginPath();q.arc(64,64,rot?34:38,0,7);q.stroke();for(let n=0;n<4;n++){const a=n*Math.PI/2;q.beginPath();q.moveTo(64+Math.cos(a)*(rot?26:38),64+Math.sin(a)*(rot?26:38));q.lineTo(64+Math.cos(a)*54,64+Math.sin(a)*54);q.stroke()}q.fillStyle=f;q.beginPath();q.arc(64,64,w*.75,0,7);q.fill()}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false,opacity:rot?1:.75})};
+function visierTakt(k,dt){ // ein paarmal pro Sekunde den Flug vorausrechnen
+  k.visT=(k.visT||0)-dt;if(k.visT>0)return;k.visT=.07;const E=SPRENG.kanone,d=schuss(k,'kanone'),o={...d,von:k},s=1.2/E.v;let i=k.i,n=0,art=0;
+  for(;n<95;n++){o.vy-=E.g*s;o.x+=o.vx*s;o.y+=o.vy*s;o.z+=o.vz*s;const g=grundBei(o.x,o.z,i);i=g.i;if(o.y<g.h+.3)break;const w=WELT?wasserBei(o.x,o.z):null;if(w!==null&&o.y<w)break;if(art=kugelAn(o,n*s))break}k.vis={w:Math.hypot(o.x-k.x,o.z-k.z),y:o.y-k.y,rot:art===2}}
+function visier(k,c){ // liegt über dem fertigen Bild von k, damit es bei Tempo scharf bleibt
+  if(!k||film||modus!=='rennen'||!k.vis||!k.m.kan?.visible||k.form==='tauch'||k.dreh>0||k.fertig)return;
+  if(!VISIER.length)for(const r of[false,true]){const v=new T.Sprite(visierBild(r));v.renderOrder=30;v.frustumCulled=false;visierS.add(v);VISIER.push(v)}const V=VISIER[+k.vis.rot];VISIER[+!k.vis.rot].visible=false;V.visible=true;V.position.set(k.x+Math.sin(k.a)*k.vis.w,k.y+k.vis.y,k.z+Math.cos(k.a)*k.vis.w);V.scale.setScalar(V.position.distanceTo(c.position)*Math.tan(c.fov*Math.PI/360)*(k.vis.rot?.15:.12));renderer.autoClear=false;renderer.render(visierS,c);renderer.autoClear=true}
 function bewegeKugeln(dt){if(!dt)return;for(let n=KUGELN.length;n--;){const o=KUGELN[n],E=SPRENG[o.art],bo=o.art==='bombe';if(o.still){if((o.still-=dt)<=0)kugelWeg(n);continue}o.t+=dt;o.vy-=E.g*dt;const S_=Math.max(1,Math.ceil(Math.hypot(o.vx,o.vy,o.vz)*dt/1.3)),s=dt/S_;let knall=o.t>(bo&&o.auf?1.5:6);
     for(let q=0;q<S_&&!knall;q++){o.x+=o.vx*s;o.y+=o.vy*s;o.z+=o.vz*s;const g=grundBei(o.x,o.z,o.i),w=WELT?wasserBei(o.x,o.z):null;o.i=g.i;
       if(w!==null&&g.h<w-.4&&o.y<w){o.y=w;knall=true;break}
       if(o.y<g.h+.3){o.y=g.h+.3;if(!bo||o.t>1.5||o.von.form==='heli'&&!o.auf){knall=true;break}if(!o.auf){o.auf=1;o.t=Math.max(0,1.5-.75)}o.vy=Math.abs(o.vy)*.38;o.vx*=.62;o.vz*=.62}
-      for(const c of ST.venedig?[...kollBei(o.x,o.z),...vkBei(o.x,o.z)]:kollBei(o.x,o.z))if(!c.weg&&o.y>c.u&&o.y<c.o&&bisKoll(c,o.x,o.z)<(c.art==='haus'?.3:.45)){knall=true;break}
-      const nah=(p,r,h=2.4)=>(p.x-o.x)**2+(p.z-o.z)**2<r*r&&Math.abs(p.y+.8-o.y)<h;
-      if(verkehr.some(v=>v.k&&!v.weit&&(ST.venedig?o.y<(v.art==='vvapo'?4:2.4)&&bootAb(v,o.x,o.z)<.4:v.k.some(p=>nah(p,v.teile?2.1:1.3,v.art==='bus'||v.art==='lkw'?3.4:2.2))))||karts.some(k=>k!==o.von&&nah(k,1.8))||WRACK.some(w=>w.eigen&&w.ruht&&nah({x:w.c.x,y:w.c.y-.8,z:w.c.z},1.6))||WELT&&FELDER.some(f=>!f.weit&&f.art==='traktor'&&nah(f.l[0],2.3)))knall=true}
+      if(kugelAn(o,0))knall=true}
     if(knall){if(weltNetz()&&o.von.fern){o.still=1.5;o.g.visible=false;continue}kugelWeg(n);knalle(o);continue}
     o.g.position.set(o.x,o.y,o.z);o.g.rotation.x+=dt*7;if(grafik>0){if(bo)funken(o.x,o.y+.6,o.z,1,0,0,1.2);if((o.k+=dt*60)>2){o.k=0;rauch(o.x,o.y,o.z,0,.3,0,bo?.5:.7,bo?.5:.75,0)}}}}
 function rohr(k,dt){ // das Kanonenrohr am Kart, in der freien Fahrt immer, sonst mit dem Item
   const m=k.m,an=modus==='rennen'&&(WELT?true:k.items.includes('kanone'));if(!m.kan){if(!an)return;const g=m.kan=new T.Group(),r=new T.Group(),e=mat('#2c3036',{stoff:'metall'}),b=mat('#d9a52b',{stoff:'metall'}),R=(a,b_,l,z,ma)=>mesh(new T.CylinderGeometry(a,b_,l,20).rotateX(Math.PI/2),ma,0,0,z,r);R(.105,.15,1.05,.3,e);R(.135,.135,.09,.8,b);R(.16,.16,.07,-.2,b);mesh(new T.SphereGeometry(.15,16,12),e,0,0,-.24,r);mesh(new T.CircleGeometry(.075,16),mat('#050505'),0,0,.846,r);mesh(kasten(.2,.2,.34,.04),mat('#7a2a1c',{stoff:'lack'}),0,-.17,.02,g);g.add(r);g.r=r;m.k.add(g);if(m===k.fiat)g.position.set(-.62,1.78,.1);else if(m.boot){g.position.set(...{speed:[0,1.2,1.5],gondel:[0,.95,2.1],toeff:[.42,.95,.35]}[m.boot]);g.scale.setScalar(m.boot==='toeff'?.8:1.1)}else{g.position.set(-.62,.92,.1);g.scale.setScalar(1.2)}}
-  m.kan.visible=an;if(!an)return;k.rueck=Math.max(0,(k.rueck||0)-dt);m.kan.r.position.z=-k.rueck*1.7}
+  m.kan.visible=an;if(!an){k.vis=null;return}if(istMensch(k)&&!k.fern&&!k.ki)visierTakt(k,dt);k.rueck=Math.max(0,(k.rueck||0)-dt);m.kan.r.position.z=-k.rueck*1.7}
 const durchsLoch=(x,z)=>LOCH.length>0&&LOCH.some(l=>(l[0]-x)**2+(l[1]-z)**2<11);
 function rennWand(k,l,RD){ // Leitplanke im Rennen. Wo sie weggesprengt ist, geht es hinaus auf die Wiese
   const a=Math.abs(l.lat),zu=()=>{const p=punkt(l.i,0);Object.assign(k,{x:p.x,z:p.z,v:0,vA:0,raus:0,drift:0,lad:0,cy:undefined,immun:1.5});k.a=k.va=k.camA=richtung(l.i);melde(k,'Zurück auf der Strecke',1.5);return null};
@@ -3229,7 +3241,7 @@ function zeichne(){
       if(!$('menu').hidden){if(W>600){const m=(W-$('menu').offsetWidth)/2;if(m>230)c.setViewOffset(W,H,-(W-m)/2,0,W,H);else c.clearViewOffset()}else c.setViewOffset(W,H,0,H*.36,W,H)}}
     else c.clearViewOffset();
     c.updateProjectionMatrix();zeigeGebiete(c.position,Math.tan(c.fov/115)/.52);const f=62*2/sonne.shadow.mapSize.x*4,qx=Math.round((k.x+Math.sin(k.camA)*26)/f)*f,qz=Math.round((k.z+Math.cos(k.camA)*26)/f)*f,qy=Math.round(k.y/2)*2;sonne.target.position.set(qx,qy,qz);sonne.position.copy(SONNE).multiplyScalar(190).add(sonne.target.position);sonne.target.updateMatrixWorld();
-    const nb=nebelDichte(k);scene.fog.density=WT.dicht*lerp(weitsicht,1,sm(.0045,.012,WT.dicht))+nb*.05;if(WELT&&c.far<8000)c.far=8000;else if(!WELT&&c.far>2600)c.far=2600;wetterBlick(k);tauchBlick(c);WASSER.vor(c,k,b);if(NACH&&STUFE[grafik].nach)NACH.male(c,k,b,y,STUFE[grafik].nach);else renderer.render(scene,c);tauchBlick(null);scene.fog.density=WT.dicht;if(k.h.n.style.opacity!=nb)k.h.n.style.opacity=nb});
+    const nb=nebelDichte(k);scene.fog.density=WT.dicht*lerp(weitsicht,1,sm(.0045,.012,WT.dicht))+nb*.05;if(WELT&&c.far<8000)c.far=8000;else if(!WELT&&c.far>2600)c.far=2600;wetterBlick(k);tauchBlick(c);WASSER.vor(c,k,b);if(NACH&&STUFE[grafik].nach)NACH.male(c,k,b,y,STUFE[grafik].nach);else renderer.render(scene,c);visier(k,c);tauchBlick(null);scene.fog.density=WT.dicht;if(k.h.n.style.opacity!=nb)k.h.n.style.opacity=nb});
   if(modus==='demo')return;if(WELT)zeigeKarteWelt();if(touchAn){const t=ST.venedig?BOOT[karts[0].boot].t:TASTENTEXT[karts[0].form||''];setz(tDrift,t[0]);setz(tHupe,t[1])}
   karts.forEach((k,i)=>{const h=k.h;if(!WELT){punkte[i].setAttribute('cx',-k.x);punkte[i].setAttribute('cy',-k.z)}if(!B[i])return;
     setz(h.r,k.form==='boot'?BOOT[k.boot].n:k.form==='tauch'?`${Math.max(0,Math.round((k.grund-k.y)*ST.mass))} m tief`:OFFEN?`${Math.round(ST.basis+k.y*ST.mass)} m ü. M.`:`Runde ${Math.min(F.runden,Math.max(1,Math.floor(k.prog/N)+1))}/${F.runden}`);fahnenHud(k);missionHud(k);setz(h.z,CTF?fahnenUhr():WELT?hudWelt(k):zf(k.fertig||zeit)+geistAbstand(k));
@@ -4060,6 +4072,7 @@ function zeitErgebnis(k){
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.26','30.12.2026',['Die Kanone trifft nicht mehr von selbst: Die Kugel fliegt genau dorthin, wohin du schaust','Ein Visier zeigt, wo sie einschlägt. Wird es rot, triffst du']],
   ['1.25','30.12.2026',['Missionen in der freien Fahrt: Käse über den Gotthard liefern, einen Wanderer mit dem Helikopter retten, im Urnersee einen Schatz ertauchen und in Venedig Gäste mit der Gondel fahren','Für jede Mission gibt es Münzen, für schnelle und sorgfältige Fahrt noch mehr. Das Konto bleibt auf deinem Gerät gespeichert','Goldene Ringe und Nadeln auf der Karte (M) zeigen, wo es losgeht']],
   ['1.24','30.12.2026',['Capture the Flag online: Alle sehen jetzt denselben Verkehr und dieselben Boote, auch die Polizei in Venedig','Was gesprengt oder umgefahren wird, ist bei allen kaputt: Häuser, Brücken, Fahrzeuge, Bäume']],
   ['1.23','30.12.2026',['Capture the Flag geht jetzt auch online: bis zu vier Spieler, jeder am eigenen Bildschirm','Raum eröffnen, Capture the Flag und Ort wählen, Link verschicken. Freie Plätze fährt der Computer']],

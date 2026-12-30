@@ -62,7 +62,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 
 In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Süditalien (in Venedig wechselt die gleiche Taste das Boot):
 
-- **Kanone und Bomben:** `X` schiesst eine Kanonenkugel auf das nächste Ziel vor dir, `V` wirft eine Bombe, aus dem Helikopter fällt sie nach unten. Häuser stürzen ein, Fahrzeuge fliegen durch die Luft, dazu Bäume, Felsen, Leitplanken und Schilder. In Venedig trifft es auch Boote, Brücken und den Campanile. Grosse Gebäude brauchen mehrere Treffer. Menschen und Tieren passiert nichts, wer am Steuer sass, schwebt am Fallschirm davon. Beim nächsten Start steht alles wieder.
+- **Kanone und Bomben:** `X` schiesst eine Kanonenkugel genau dorthin, wohin du schaust. Ein Visier zeigt, wo sie einschlägt, und wird rot, wenn du triffst. Zielen musst du selbst, nur die Höhe stellt sich von allein ein. `V` wirft eine Bombe, aus dem Helikopter fällt sie nach unten. Häuser stürzen ein, Fahrzeuge fliegen durch die Luft, dazu Bäume, Felsen, Leitplanken und Schilder. In Venedig trifft es auch Boote, Brücken und den Campanile. Grosse Gebäude brauchen mehrere Treffer. Menschen und Tieren passiert nichts, wer am Steuer sass, schwebt am Fallschirm davon. Beim nächsten Start steht alles wieder.
 - **Helikopter:** `C` klappt den Rotor aus, nochmals `C` landet. Vor Hängen und Häusern steigt er von selbst, in Tunneln startet er nicht und auf Dächern landet er nicht.
 - **Surfbrett:** Wer in einen See oder ins Meer fährt, surft von selbst weiter. Am Ufer geht es auf Rädern an Land.
 - **U-Boot:** `Q` taucht ab, die Leertaste taucht auf. Unten leben Fischschwärme und Wasserpflanzen. Der Seegrund ist dafür tiefer als in den Kartendaten.
