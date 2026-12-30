@@ -28,8 +28,9 @@ Internet brauchen nur das Handy als Controller und Online-Rennen. Die Zurück-Ta
 
 <img src="bilder/menu.jpg" alt="Startmenü in der Bildschirmmitte mit Spielern, Modus, Strecke und eingeklappten Einstellungen" width="640">
 
-Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?** (Rennen, Alpen-Cup, Zeitfahren oder Freie Fahrt), **Welche Strecke?** oder **Wo geht es los?** und der Startknopf. Alles andere ist eingeklappt und zeigt an, was gerade eingestellt ist:
+Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler und [Kindermodus](#erste-fahrt-und-kindermodus)), **Was fahrt ihr?** (Rennen, Alpen-Cup, Zeitfahren oder Freie Fahrt), **Welche Strecke?** oder **Wo geht es los?** und der Startknopf. Alles andere ist eingeklappt und zeigt an, was gerade eingestellt ist:
 
+- **Erste Fahrt:** erklärt das Spiel in acht kurzen Schritten, siehe [Erste Fahrt und Kindermodus](#erste-fahrt-und-kindermodus).
 - **Kart:** Jeder Spieler wählt sein Kart und sieht, womit er lenkt.
 - **Sammelalbum:** 36 versteckte Motive zum Fotografieren, siehe [Sammelalbum](#sammelalbum).
 - **Garage:** Fahrzeuge, Lackierungen und Hupen für Münzen, siehe [Garage](#garage).
@@ -40,6 +41,19 @@ Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?
 In der Pause und nach dem Rennen liegen auch Spieler und Strecke in einem Fach. Von dort führt **Zum Startbildschirm** immer zuerst zurück an den Anfang, die letzten Einstellungen bleiben dort vorgewählt.
 
 Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu ist.
+
+## Erste Fahrt und Kindermodus
+
+<img src="bilder/kindermodus.jpg" alt="Erste Fahrt im Kindermodus: losfahren, zum See fliegen, abtauchen und die Riesen-Ente fotografieren" width="100%">
+
+**Erste Fahrt:** Ab Rapperswil zeigt eine Karte am oberen Rand Schritt für Schritt, welche Taste was macht: fahren, fliegen, auf dem Wasser landen, tauchen, auftauchen, die Riesen-Ente fotografieren und mit der Kanone eine Zielscheibe treffen. Sie nennt die Tasten von Tastatur, Bildschirm, Handy oder Controller, je nachdem, womit man spielt. Jeder Schritt lässt sich überspringen. Wer zum ersten Mal frei fährt, bekommt sie von selbst, danach startet sie über die Kachel im Menü. Beim ersten vollständigen Abschluss gibt es 100 Münzen.
+
+**Kindermodus:** Unter **Wer fährt?** für jeden Spieler einzeln einschaltbar. So fahren Gross und Klein im Splitscreen zusammen.
+
+- **Lenkhilfe:** Das Auto gibt selbst Gas, bremst vor Kurven und hält beim Schülerlotsen. Wer nicht lenkt, bleibt auf der Strasse und folgt der Route. Wer lenkt, bestimmt selbst.
+- **Eine Taste für alles:** Sie macht, was gerade passt: Kanone, Foto, Item, Tauchen, Sprung oder Hupe. Das Bild auf der Taste zeigt es an. Daneben gibt es nur noch Lenken, Bremsen und Fliegen.
+- **Unterwegs:** Am Ziel einer Mission, am Bahnhof und an der Seilbahn hält das Auto von selbst an. Der Schlitten bleibt in der Mitte des Wegs.
+- **Schonend:** Kinder werden nicht gesucht und kommen nicht ins Gefängnis, ausser als Räuber bei [Räuber und Polizist](#räuber-und-polizist). Im Zeitfahren gelten eigene Bestzeiten.
 
 ## Modi
 
@@ -414,6 +428,8 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 | Foto (Freie Fahrt) | T | O | Rechten Stick drücken |
 | Sammelalbum (Freie Fahrt) | B | | |
 | Helikopter ein, landen (Freie Fahrt) | C | N | View/Create |
+| Kindermodus: eine Taste für alles | Leertaste | Shift rechts, Enter | A/✕ |
+| Kindermodus: fliegen, landen | C | N | Y/△ |
 | Aufs Zugdach, vom Zug abheben (Freie Fahrt) | C | N | View/Create |
 | Hoch oder Sprung, runter oder abtauchen | Leertaste, Q | Shift rechts, Punkt | RB/R1, Y/△ |
 
@@ -430,6 +446,8 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
+- `kindEingabe`, `kindWas`, `kindLenken`, `kindHalt`: Kindermodus. `kindWas` entscheidet, was die eine Taste tut, `kindLenken` ist die Lenkhilfe
+- `SCHRITTE`, `einstiegStart`: Erste Fahrt. Ein neuer Schritt ist ein Eintrag in `SCHRITTE`
 - `ladeBahnen`, `baueBahnen`, `stelleZuege`, `mitfahren`, `zugFahrt`, `seilFahrt`, `schlittenFahrt`: Zug, Seilbahnen und Schlitten. Züge und Kabinen stehen nach der gemeinsamen Uhr, darum sehen online alle dasselbe. `trassenBoden` ebnet den Boden unter Gleis und Schlittelweg ein. Gleis und Wege in `welt/bahn.json` plant `werkzeug/bahn/plan.py`
 - `bauPolizei`, `bauAlfa`, `bauFiatCarabinieri`: Streifenwagen, in der Schweiz ein Kombi, in Italien Alfa Romeo und Fiat 500 der Carabinieri. Bei Räuber und Polizist fährt die Polizei in Italien den Alfa
 - `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
