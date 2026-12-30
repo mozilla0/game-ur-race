@@ -774,8 +774,8 @@ function bewegeBahn(dt){
   B.zug.visible=B.u>-900;B.zug.position.z=B.u;for(const[a,v]of B.arm)a.rotation.x=v*(1-B.zu)*1.35;
   const blink=t>-1.2&&t<11;B.warnt=blink;for(const[m,a]of B.licht)m.color.set(blink&&(B.t*2.4%1<.5)===a?'#ff2a1f':'#4a1010');
   const mt=B.tafel[blink?1:0];if(B.schirm.material!==mt)B.schirm.material=mt;
-  if(modus==='rennen'&&blink&&t<10.8&&(B.klang-=dt)<=0){B.klang=.46;const l=hoerbar(B.x,B.z,95);if(l>.01)klang('bahn',null,A,undefined,l)}
-  if(modus==='rennen'&&t>2.2&&t-dt<=2.2){const l=hoerbar(B.x,B.z,170);if(l>.01)klang('zughorn',null,A,undefined,l)}
+  if(modus==='rennen'&&blink&&t<10.8&&(B.klang-=dt)<=0){B.klang=.46;const l=hoerbar(B.x,B.z,95);if(l>.01)klang('bahn',null,A,undefined,l,[B.x,B.z])}
+  if(modus==='rennen'&&t>2.2&&t-dt<=2.2){const l=hoerbar(B.x,B.z,170);if(l>.01)klang('zughorn',null,A,undefined,l,[B.x,B.z])}
 }
 const hoerbar=(x,z,w)=>Math.max(0,...karts.filter(k=>!solo||!k.pl).map(k=>clamp(1-Math.hypot(k.x-x,k.z-z)/w,0,1)**2));
 function baueRadar(){
@@ -952,7 +952,7 @@ function bewegePolizei(o,dt){
   if(o.schreck)v*=.6;v=Math.max(-9,v+(o.dv||0));o.vi=v;o.i+=s*v*dt/DS;o.hops=Math.max(0,o.hops-dt);
   const sx=o.sx||0,p=aufWiese(punkt(o.i,o.lat+sx-s*kreisel(o.i)*7.6),o.i,o.lat+sx),q=aufWiese(punkt(o.i+s*1.2,o.lat+sx+(ziel-o.lat)*.06-s*kreisel(o.i+s*1.2)*7.6),o.i,o.lat+sx),g=o.teile[0];g.visible=true;g.position.set(p.x,p.y+.05+(o.hops?Math.abs(Math.sin(o.hops*9))*.3:0),p.z);g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z)+(o.sw||0),0);g.scale.setScalar(clamp(Math.min(o.i-40,ZIEL-10-o.i)*DS/9,.01,1));o.k=[p];
   o.licht.forEach((l,n)=>{const an=(o.t*2.2+n*.5)%1<.5&&(ruhig||(o.t*11)%1<.62);l.m.color.set(an?'#9cc2ff':'#0d2a99');l.sp.visible=an});
-  if(modus==='rennen'&&(o.klang-=dt)<=0){o.klang=1.3;const l=hoerbar(p.x,p.z,150);if(l>.012)klang('sirene',null,A,undefined,Math.min(1,l*1.15))}
+  if(modus==='rennen'&&(o.klang-=dt)<=0){o.klang=1.3;const l=hoerbar(p.x,p.z,150);if(l>.012)klang('sirene',null,A,undefined,Math.min(1,l*1.15),[p.x,p.z])}
   if(modus==='rennen'&&!o.gesagt)for(const k of karts)if(!k.ki&&!k.fern&&!k.fertig){const d=(k.hi-o.i)*s*DS;if(d>0&&d<(s>0?55:110)){melde(k,s>0?'Polizei! Platz machen!':'Achtung, Polizei!',1.8);if(solo)o.gesagt=true;else o.gesagt=k.pl===karts.length-1||o.gesagt}}
   const h=karts.map(k=>k.hi);if(o.i>ZIEL-11||o.i<41||s>0&&(o.i-Math.max(...h))*DS>170||s<0&&(Math.min(...h)-o.i)*DS>70||o.t>45&&!karts.some(k=>(!solo||!k.pl)&&Math.abs(k.hi-o.i)*DS<130)){o.aus=true;o.wann=28+Math.random()*25}
 }
@@ -1055,7 +1055,7 @@ function ramme(k,o,p,n){ // Kart k trifft Fahrzeug o am Teil n
   schub(o,q,l,seite*(laengs>0?1:-1)*(n?-1:1)*clamp(wucht*.16*stark/M,.05,7),!k.fern);
   const schwer=o.s<0&&vorn&&rel>24&&M>1.5&&!(k.schild>0); // Postauto oder Gespann frontal: das gewinnt niemand
   if(!schwer){k.v-=(vonHinten?rel:Math.sign(vl)*wucht*.35)*(1-weich)*(k.schild>0?.4:1)*(.5+.55*(1-weich)**2);k.stossT=.22;k.stossL=-seite*clamp(wucht*.12*M,.4,7);stoss(k,Math.round(clamp(35+wucht*7*(1.2-weich),40,190)))}
-  if(!(solo&&k.pl&&Math.hypot(karts[0].x-k.x,karts[0].z-k.z)>60)){klang(wucht>12||schwer?'aufprall':'rempler',solo?null:k);klang(o.art==='bus'?'postauto':o.teile&&o.art!=='polizei'?'hupe':o.art==='velo'?'velo':'rempler',solo?null:k)}
+  if(!(solo&&k.pl&&Math.hypot(karts[0].x-k.x,karts[0].z-k.z)>60)){klangBei(wucht>12||schwer?'aufprall':'rempler',k);klangBei(o.art==='bus'?'postauto':o.teile&&o.art!=='polizei'?'hupe':o.art==='velo'?'velo':'rempler',k)}
   const ka=clamp(wucht/24,.12,1);beben(k,ka*(.45+.55*(1-weich)));if(o.art!=='velo')rumms((k.x*.35+p.x*.65),k.y+.95,(k.z*.35+p.z*.65),schwer?1:ka,farbeVon(o),Math.sin(k.va)*k.v*.6,Math.cos(k.va)*k.v*.6);
   szene(k,.2+ka*.75+(schwer?.3:0),`${k.f.name} ${{bus:'trifft das Postauto',polizei:'rammt die Polizei',velo:'streift ein Velo',toeff:'trifft einen Töff',wagen:'trifft einen Wohnwagen'}[o.art]||'rammt ein Auto'}`);
   if(schwer&&!k.immun)treffer(k,o.art==='bus'?'Achtung, Postauto!':'Gegenverkehr!');
@@ -1087,10 +1087,10 @@ function bewegeLeben(dt){
     const setz1=(g,ab,q,c)=>{const i=zug.i-zug.s*ab/DS,lat=zug.seite*(mitte+q*br),p=punkt(i,lat),n=punkt(i+zug.s,lat);g.position.set(p.x,p.y+.05+(c?Math.abs(Math.sin(zeit*3.1+ab))*.05+Math.sin(c.hops/.6*Math.PI)*1.2:0),p.z);g.rotation.order='YXZ';g.rotation.set(-Math.atan2(n.y-p.y,DS),Math.atan2(n.x-p.x,n.z-p.z)+Math.sin(zeit*.9+ab)*.05,c?Math.sin(zeit*3.1+ab)*.025:0);if(c)for(const b of g.userData.beine)b.o.rotation.x=Math.sin(zeit*3.1+ab+b.ph)*.3;if(c)Object.assign(c,{x:p.x,z:p.z,i:ix(Math.round(i)),lat})};
     herde.forEach((c,n)=>{c.hops=Math.max(0,c.hops-dt);setz1(c.g,3+n*2.9,n%2?1:-1,c)});leute.forEach((l,n)=>{setz1(l.g,n?31:0,.2);l.b.forEach((b,q)=>b.rotation.x=Math.sin(zeit*5.5+q*Math.PI+n)*.5)});
     for(const k of menschen){const d=(zug.i-k.hi)*DS;if(d>0&&d<115&&!zug.ruf.has(k)){zug.ruf.add(k);melde(k,'Alpabzug! Rücksicht nehmen',2.2)}}
-    if((zug.t-=dt)<0){zug.t=.16+Math.random()*.3;const l=hoerbar(herde[4].x,herde[4].z,95);if(l>.015){klang('treichel',null,A,undefined,Math.min(1,l*1.5));if(Math.random()<.05)klang('kuh',null,A,undefined,Math.min(1,l*1.3))}}}
+    if((zug.t-=dt)<0){zug.t=.16+Math.random()*.3;const l=hoerbar(herde[4].x,herde[4].z,95);if(l>.015){klang('treichel',null,A,undefined,Math.min(1,l*1.5),[herde[4].x,herde[4].z]);if(Math.random()<.05)klang('kuh',null,A,undefined,Math.min(1,l*1.3),[herde[4].x,herde[4].z])}}}
   let z=0;for(const o of stellen){
     const t=zeit+o.ph,c=Math.floor(t/o.T),u=t-c*o.T,li=u<5&&zeit>0;tafeln[o.n].li.color.set(li&&u*2%1<.55?'#ffb01f':'#5a3a08');if(zeit<=0)continue;
-    if(c!==o.z){o.z=c;o.weg.clear();const p=punkt(o.i,o.s*RAND),l=hoerbar(p.x,p.z,120);if(l>.02){klang('rumpeln',null,A,undefined,Math.min(1,l*1.6));for(const k of menschen)if(Math.abs(k.hi-o.i)*DS<45)beben(k,.25)}if(grafik>0&&l>.02)for(let q=0;q<9;q++){const y=punkt(o.i+zf_(-4,4),o.s*(RAND+zf_(3,9)));rauch(y.x,y.y+zf_(4,8),y.z,zf_(-1,1),zf_(-1,1),zf_(-1,1),1.6,3.2,.8)}}
+    if(c!==o.z){o.z=c;o.weg.clear();const p=punkt(o.i,o.s*RAND),l=hoerbar(p.x,p.z,120);if(l>.02){klang('rumpeln',null,A,undefined,Math.min(1,l*1.6),[p.x,p.z]);for(const k of menschen)if(Math.abs(k.hi-o.i)*DS<45)beben(k,.25)}if(grafik>0&&l>.02)for(let q=0;q<9;q++){const y=punkt(o.i+zf_(-4,4),o.s*(RAND+zf_(3,9)));rauch(y.x,y.y+zf_(4,8),y.z,zf_(-1,1),zf_(-1,1),zf_(-1,1),1.6,3.2,.8)}}
     for(const k of menschen){const d=(o.i-k.hi)*DS;if(d>0&&d<60&&li&&!o.ruf.has(k)){o.ruf.add(k);melde(k,'Achtung, Steinschlag!',1.5)}}
     const r=wuerfel(1000+o.n*131+c*17);for(let q=0;q<7;q++){const di=(r()-.5)*15,ab=.25+r()*1.6,v=8+r()*5,gr=.26+r()*r()*.42,liegt=q>4,halt=(r()*1.5-.75)*HALB,ph=r()*6;if(z>=16)continue;
       let e=u-ab,lat=o.s*(RAND+11.5)-o.s*v*Math.max(0,e);const o1=steine[z];if(e<0||o.weg.has(q))continue;let fest_=1;if(liegt&&(lat-halt)*o.s<0){lat=halt;fest_=0;if(u>6.5)continue}
@@ -1440,7 +1440,7 @@ function computer(k,dt){
 }
 
 /* ===== Ton: Aufnahmen aus dem Ordner sounds, dazu berechnete Klänge. Fehlen die Dateien, klingt alles berechnet ===== */
-const AUFNAHME={'motor-leerlauf':2.1538548752834465,'motor-tief':2.1935374149659865,'motor-mittel':2.217392290249433,'motor-hoch':2.2,'motor-voll':2.204875283446712,reifen:2.6,zug:4,wind:3.7,voegel:4.2,kuh1:0,kuh2:0,hupe:0,vorbei:0,blech1:0,blech2:0,schramm:1.6,regen:6,donner1:0,donner2:0,stein:0,rumpeln:0,treichel1:0,treichel2:0,treichel3:0,glocke1:0,glocke2:0,alphorn:0,horn0:0,horn1:0,horn2:0,horn3:0,postauto:0,sirene:0,zughorn:0,bahn:0,velo:0,start:0,los:0,runde:0,ziel:0,blitz:0,knall1:0,knall2:0,knall3:0,kiste:0,turbo:0,schild:0,schildweg:0,oel:0,kaese:0,nebel:0}; // Länge der Schlaufe in Sekunden, 0: einmal abspielen
+const AUFNAHME={'motor-leerlauf':2.1538548752834465,'motor-tief':2.1935374149659865,'motor-mittel':2.217392290249433,'motor-hoch':2.2,'motor-voll':2.204875283446712,reifen:2.6,zug:4,wind:3.7,voegel:4.2,kuh1:0,kuh2:0,hupe:0,vorbei:0,blech1:0,blech2:0,schramm:1.6,regen:6,donner1:0,donner2:0,stein:0,rumpeln:0,treichel1:0,treichel2:0,treichel3:0,glocke1:0,glocke2:0,alphorn:0,horn0:0,horn1:0,horn2:0,horn3:0,postauto:0,sirene:0,zughorn:0,bahn:0,velo:0,start:0,los:0,runde:0,ziel:0,blitz:0,knall1:0,knall2:0,knall3:0,kiste:0,turbo:0,schild:0,schildweg:0,oel:0,kaese:0,nebel:0,rollen:3.6,kies:3.4,pflaster:3,fahrtwind:4,diesel:3.07329,toeff:2.30372}; // Länge der Schlaufe in Sekunden, 0: einmal abspielen
 const MOTORTON=[['motor-leerlauf',26],['motor-tief',62],['motor-mittel',92],['motor-hoch',160],['motor-voll',205]],VORLAUF=.12; // Zündungen pro Sekunde in der Aufnahme
 const rohton={};for(const n in AUFNAHME)rohton[n]=fetch(`sounds/${n}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>null);
 let ac,A,tonAn=true,musikAn=true;try{musikAn=localStorage.getItem('musik')!=='aus'}catch(e){}
@@ -1461,26 +1461,30 @@ function baueTon(c){
   const G=(v,ziel)=>{const g=c.createGain();g.gain.value=v;if(ziel)g.connect(ziel);return g},B=(typ,f,q,ziel)=>{const b=c.createBiquadFilter();b.type=typ;b.frequency.value=f;b.Q.value=q;if(ziel)b.connect(ziel);return b};
   const loop=(buf,ziel,rate=1)=>{const q=c.createBufferSource();q.buffer=buf;q.loop=true;q.playbackRate.value=rate;q.connect(ziel);q.start(0,Math.random()*buf.duration);return q};
   const zerre=k=>{const w=c.createWaveShaper(),v=new Float32Array(1025);for(let i=0;i<1025;i++){const x=i/512-1;v[i]=Math.tanh(x*k)/Math.tanh(k)}w.curve=v;w.oversample='2x';return w};
-  const komp=c.createDynamicsCompressor();komp.threshold.value=-14;komp.ratio.value=5;komp.attack.value=.004;komp.connect(c.destination);
-  const haupt=G(1.05,komp),welt=G(0,haupt),fx=G(1.5,haupt),musik=G(0,haupt),hall=c.createConvolver(),hallIn=G(.05,hall);hall.connect(G(.9,haupt));
-  const ir=c.createBuffer(2,c.sampleRate*1.8|0,c.sampleRate);for(const ch of[0,1]){const d=ir.getChannelData(ch);let y=0;for(let i=0;i<d.length;i++){const t=i/c.sampleRate;y+=((Math.random()*2-1)-y)*(.6*Math.exp(-t*1.5)+.05);d[i]=y*Math.exp(-t*3.3);if(t<.09&&Math.random()<.004)d[i]+=(Math.random()-.5)*1.2}}hall.buffer=ir;
+  const komp=c.createDynamicsCompressor();komp.threshold.value=-14;komp.ratio.value=5;komp.attack.value=.004;const grenze=c.createDynamicsCompressor();grenze.threshold.value=-3;grenze.knee.value=2;grenze.ratio.value=20;grenze.attack.value=.001;grenze.release.value=.12;komp.connect(grenze);grenze.connect(G(.88,c.destination)); // zweite Stufe fängt Spitzen ab
+  const haupt=G(1.05,komp),dumpf=B('lowpass',20000,.4,haupt),welt=G(0,dumpf),fx=G(1.5,dumpf),duck=G(1,haupt),musik=G(0,duck),hall=c.createConvolver(),hallIn=G(.05,hall);hall.connect(G(.9,haupt));
+  const raum=(sek,f)=>{const b=c.createBuffer(2,c.sampleRate*sek|0,c.sampleRate);for(const ch of[0,1])f(b.getChannelData(ch),ch);return b},echt_=(d,s0,g,lang,dumpf_)=>{let y=0;for(let i=0;i<lang*c.sampleRate;i++){const t=i/c.sampleRate,n=(s0*c.sampleRate|0)+i;if(n>=d.length)return;y+=((Math.random()*2-1)-y)*dumpf_;d[n]+=y*g*Math.min(1,t/.012)*Math.exp(-t*6/lang)}};
+  // Tunnel: dichte frühe Rückwürfe der nahen Wände, dann ein langer, dumpfer werdender Nachhall
+  hall.buffer=raum(2.6,(d,ch)=>{let y=0;for(let i=0;i<d.length;i++){const t=i/c.sampleRate;y+=((Math.random()*2-1)-y)*(.55*Math.exp(-t*1.9)+.06);d[i]=y*Math.exp(-t*2.5)*Math.min(1,t/.02)}for(let k=0;k<16;k++)d[(.006+k*.0067+Math.random()*.003)*c.sampleRate|0]+=(k%2?-1:1)*(1.3-k*.06)*(ch?1:.85)});
+  // Bergwände: das Echo kommt nach einem Moment von links, dann von rechts, jedes Mal weicher
+  const berg=c.createConvolver(),bergIn=G(0,berg);berg.connect(G(1,dumpf));berg.buffer=raum(2.7,(d,ch)=>{for(const[t,l,re,w,h]of[[.34,1,.35,.16,.30],[.57,.3,.8,.24,.2],[.93,.5,.25,.4,.13],[1.42,.18,.32,.6,.08]])echt_(d,t+ch*.011,ch?re:l,w,h)});
   welt.connect(hallIn);fx.connect(hallIn);
   const rau=rauschen(c,3),voll=MOTOR.map(f=>motorSchlaufe(c,f,true)),leer=MOTOR.map(f=>motorSchlaufe(c,f,false));
   const karts=[-.35,.35,-.35,.35].map((p,nr)=>{
-    const pan=c.createStereoPanner();pan.pan.value=p;pan.connect(welt);const laut=G(1,pan),mo=G(.7,laut),sch=B('highshelf',2600,.7,mo);sch.gain.value=3;const koe=B('peaking',[115,150,95,185][nr],1.1,sch);koe.gain.value=5;const tief=B('lowpass',2400,.6,koe),gA=G(0,tief),gB=G(1,tief);
+    const pan=c.createStereoPanner();pan.pan.value=p;pan.connect(welt);const hs=G(0,hall);pan.connect(hs);const fern=B('lowpass',20000,.3,pan),laut=G(1,fern),mo=G(.7,laut),sch=B('highshelf',2600,.7,mo);sch.gain.value=3;const koe=B('peaking',[115,150,95,185][nr],1.1,sch);koe.gain.value=5;const tief=B('lowpass',2400,.6,koe),gA=G(0,tief),gB=G(1,tief);
     const lagen=MOTOR.map((f,i)=>{const a=G(0,gA),b=G(0,gB);return{a,b,q:loop(voll[i],a),r:loop(leer[i],b),f}});
-    const ansaug=G(0,laut),af=B('bandpass',500,1.6,ansaug);loop(rau,af);
-    const pfeif=G(0,laut),po=c.createOscillator();po.type='triangle';po.frequency.value=1500;po.connect(pfeif);po.start(); // Getriebesingen
-    const quietsch=G(0,laut),qs=G(1,quietsch),fm=G(120);loop(rau,B('lowpass',18,.7,fm));
-    for(const[f,q,g]of[[860,16,1],[1290,20,.8],[1740,22,.45],[2580,18,.2]]){const b=B('bandpass',f,q,G(g*1.5,qs));fm.connect(b.frequency);loop(rau,b,.9+Math.random()*.2)}for(const[f,g]of[[868,.05],[1302,.03]]){const o=c.createOscillator(),lp=B('lowpass',3000,.5,G(g,qs));o.type='sawtooth';o.frequency.value=f;fm.connect(o.frequency);o.connect(lp);o.start()}
-    const boden=G(0,laut);loop(rau,B('lowpass',230,1,boden),.6);loop(rau,B('bandpass',1100,.5,G(.10,boden)),1);const stein=G(0,laut),sl=G(.5,stein);loop(rau,B('bandpass',170,1.6,sl),.7);const lfo=c.createOscillator(),lg=G(.5,sl.gain);lfo.type='triangle';lfo.frequency.value=12;lfo.connect(lg);lfo.start();
-    const wind=G(0,laut),wf=B('bandpass',520,.5,wind);loop(rau,wf);
-    return{ton:1,echt:1,qs,laut,mo,tief,gA,gB,lagen,ansaug,af,pfeif,po,quietsch,boden,stein,lfo,wind,wf,gang:0,dreh:.2,gasG:0,schalt:0};
+    const alt=[],lauf=(...x)=>{const q=loop(...x);alt.push(q);return q};const ansaug=G(0,laut),af=B('bandpass',500,1.6,ansaug);loop(rau,af);
+    const pfeif=G(0,laut),po=c.createOscillator();po.type='triangle';po.frequency.value=1500;po.connect(pfeif);po.start();alt.push(po); // Getriebesingen
+    const quietsch=G(0,laut),qs=G(1,quietsch),fm=G(120);lauf(rau,B('lowpass',18,.7,fm));
+    for(const[f,q,g]of[[860,16,1],[1290,20,.8],[1740,22,.45],[2580,18,.2]]){const b=B('bandpass',f,q,G(g*1.5,qs));fm.connect(b.frequency);lauf(rau,b,.9+Math.random()*.2)}for(const[f,g]of[[868,.05],[1302,.03]]){const o=c.createOscillator(),lp=B('lowpass',3000,.5,G(g,qs));o.type='sawtooth';o.frequency.value=f;fm.connect(o.frequency);o.connect(lp);o.start();alt.push(o)}
+    const boden=G(0,laut);lauf(rau,B('lowpass',230,1,boden),.6);lauf(rau,B('bandpass',1100,.5,G(.10,boden)),1);const stein=G(0,laut),sl=G(.5,stein);lauf(rau,B('bandpass',170,1.6,sl),.7);const lfo=c.createOscillator(),lg=G(.5,sl.gain);lfo.type='triangle';lfo.frequency.value=12;lfo.connect(lg);lfo.start();alt.push(lfo);
+    const wind=G(0,laut),wf=B('bandpass',520,.5,wind);lauf(rau,wf);
+    return{ton:1,echt:1,alt,pan,fern,hs,seite:p,dop:1,laut,mo,tief,gA,gB,lagen,ansaug,af,pfeif,po,quietsch,boden,stein,lfo,wind,wf,gang:0,dreh:.2,gasG:0,schalt:0};
   });
-  const zug=G(0,welt),zugalt=G(1,zug),zl=G(.6,zugalt);loop(rau,B('lowpass',190,1.5,zl),.55);loop(rau,B('bandpass',1700,.8,G(.12,zugalt)));{const o=c.createOscillator(),g=G(.45,zl.gain);o.type='square';o.frequency.value=2.7;o.connect(g);o.start()}
+  const zugP=c.createStereoPanner();zugP.connect(welt);const zugF=B('lowpass',20000,.3,zugP),zug=G(0,zugF),zugalt=G(1,zug),zl=G(.6,zugalt);loop(rau,B('lowpass',190,1.5,zl),.55);loop(rau,B('bandpass',1700,.8,G(.12,zugalt)));{const o=c.createOscillator(),g=G(.45,zl.gain);o.type='square';o.frequency.value=2.7;o.connect(g);o.start()}
   // Gitarrenkanal der Musik: verzerrt, dann Boxensimulation
   const amp=zerre(7),box=B('lowpass',3600,.9),bx=B('peaking',900,.8,box),bh=B('highpass',95,.7,amp);bx.gain.value=3;amp.connect(bx);box.connect(G(.17,musik));const echo=c.createDelay(1),er=G(.32,echo);echo.delayTime.value=.297;echo.connect(er);echo.connect(G(.5,musik));
-  return{zugalt,regen:G(0,welt),wind:G(0,welt),voegel:G(0,welt),zug,c,G,B,loop,rau,haupt,welt,fx,musik,hallIn,karts,git:bh,echo,zerre};
+  return{stimmen:new Map(),dumpf,duck,bergIn,zugP,zugF,zugalt,regen:G(0,welt),wind:G(0,welt),voegel:G(0,welt),zug,c,G,B,loop,rau,haupt,welt,fx,musik,hallIn,karts,git:bh,echo,zerre};
 }
 // Welche Aufnahme zu welchem Klang gehört: [Dateien, Lautstärke, tiefste und höchste Abspielrate]. Fehlt die Datei, rechnet klang() einen Ersatz
 const PROBE={start:[['start'],.36],los:[['los'],.41],runde:[['runde'],.14],ziel:[['ziel'],.21],kiste:[['kiste'],.49],turbo:[['turbo'],.29,.95,1.08],schild:[['schild'],.45],schildweg:[['schildweg'],.26,.92,1.1],oel:[['oel'],.73,.9,1.1],kaese:[['kaese'],.22,.94,1.06],alphorn:[['alphorn'],.29],nebel:[['nebel'],.16,.95,1.05],
@@ -1490,8 +1494,9 @@ async function ladeAufnahmen(a){ // ersetzt die berechneten Klänge, sobald alle
   if(l.some(e=>!e[1]))return console.info('Aufnahmen nicht geladen, der Ton wird berechnet.');a.auf=Object.fromEntries(l);
   const ring=(n,ziel,rate=1)=>{const q=c.createBufferSource(),d=AUFNAHME[n];q.buffer=a.auf[n];q.loop=true;q.loopStart=VORLAUF;q.loopEnd=VORLAUF+d;q.playbackRate.value=rate;q.connect(ziel);q.start(0,VORLAUF+Math.random()*d);return q};
   a.karts.forEach((m,i)=>{for(const e of m.lagen){e.q.stop();e.r.stop();e.a.disconnect();e.b.disconnect()}
-    m.lagen=MOTORTON.map(([n,f])=>{const x=a.G(0,m.gA),y=a.G(0,m.gB);return{a:x,b:y,q:ring(n,x),r:ring(n,y),f}});m.ton=[.96,1.08,.9,1.15][i];m.echt=1.25;m.qs.gain.value=.35;m.rq=ring('reifen',a.G(1.5,m.quietsch));m.schr=a.G(0,m.laut);ring('schramm',m.schr,[1,1.08,.94,1.03][i])});
-  a.zugalt.gain.value=.3;ring('zug',a.G(1.5,a.zug));ring('wind',a.wind);ring('voegel',a.voegel);ring('regen',a.regen)}
+    m.lagen=MOTORTON.map(([n,f])=>{const x=a.G(0,m.gA),y=a.G(0,m.gB);return{a:x,b:y,q:ring(n,x),r:ring(n,y),f}});m.ton=[.96,1.08,.9,1.15][i];m.echt=1.25;for(const q of m.alt)q.stop(); // die Aufnahmen lösen Rauschen und Pfeifen ab
+    m.rq=ring('reifen',a.G(1.6,m.quietsch));m.rollen=a.G(0,m.laut);m.rollQ=ring('rollen',m.rollen,m.ton);m.kies=a.G(0,m.laut);m.kiesQ=ring('kies',m.kies);m.pfl=a.G(0,m.laut);m.pflQ=ring('pflaster',m.pfl);m.fw=a.G(0,m.laut);m.fwQ=ring('fahrtwind',m.fw,m.ton);m.schr=a.G(0,m.laut);ring('schramm',m.schr,[1,1.08,.94,1.03][i])});
+  a.zugalt.gain.value=.3;a.zugQ=ring('zug',a.G(1.5,a.zug));a.ring=ring;ring('wind',a.wind);ring('voegel',a.voegel);ring('regen',a.regen)}
 function motorRegler(a,m,k,t,nah){ // Drehzahl aus Tempo und Gang, Zugkraftunterbruch beim Schalten
   const v=Math.abs(k.v)/F.tempo,g=[0,.17,.36,.60,.90,9],alt=m.gang;
   if(v>g[m.gang+1]&&m.gang<4)m.gang++;else if(m.gang&&v<g[m.gang]-.07)m.gang--;if(m.gang>alt)m.schalt=.11;m.schalt=Math.max(0,m.schalt-1/60);
@@ -1499,25 +1504,53 @@ function motorRegler(a,m,k,t,nah){ // Drehzahl aus Tempo und Gang, Zugkraftunter
   let d=m.gang?lerp(.50,.97,x):lerp(.05+gas*.16,.92,x);if(k.drift)d+=.05;m.dreh+=(d-m.dreh)*(m.schalt?.22:.14);const war=m.gasG;m.gasG+=(gas-m.gasG)*.22;
   const f=36+m.dreh*178+(k.boost>0?14:0),S=(p,w,z=.035)=>p.setTargetAtTime(w,t,z),lf=Math.log(f*m.ton),n=m.lagen.length;
   let sum=0;const w=m.lagen.map((l,i)=>{const a=Math.log(l.f),b=i?Math.log(m.lagen[i-1].f):-9,c=i<n-1?Math.log(m.lagen[i+1].f):9;const y=lf<a?(i?clamp((lf-b)/(a-b),0,1):1):(i<n-1?clamp((c-lf)/(c-a),0,1):1);sum+=y*y;return y});
-  m.lagen.forEach((l,i)=>{const z=w[i]/Math.sqrt(sum||1);S(l.a.gain,z*m.echt);S(l.b.gain,z*m.echt);S(l.q.playbackRate,f*m.ton/l.f,.025);S(l.r.playbackRate,f*m.ton/l.f*1.002,.025)});
+  m.lagen.forEach((l,i)=>{const z=w[i]/Math.sqrt(sum||1);S(l.a.gain,z*m.echt);S(l.b.gain,z*m.echt);S(l.q.playbackRate,f*m.ton/l.f*m.dop,.025);S(l.r.playbackRate,f*m.ton/l.f*1.002*m.dop,.025)});
   S(m.gA.gain,Math.sqrt(m.gasG)*1.0);S(m.gB.gain,Math.sqrt(1-m.gasG*.96)*.62);S(m.tief.frequency,1300+m.gasG*3600+m.dreh*2600,.05);S(m.mo.gain,.40+m.dreh*.34);S(m.laut.gain,nah,.1);
   S(m.ansaug.gain,m.gasG*m.dreh*.13);S(m.af.frequency,340+m.dreh*900);S(m.pfeif.gain,.004+m.dreh*.007);S(m.po.frequency,500+Math.abs(k.v)*62,.03);
   const ab=Math.abs(k.lat)>HB[k.i]+.9,tempo=clamp(v,0,1.4);
   S(m.quietsch.gain,k.dreh>0?.62:k.drift&&!ab?.5:clamp((Math.abs(k.lenk)-.8)*1.1,0,.2)*(v>.7&&!ab?1:0),.05);
-  S(m.boden.gain,ab?tempo*1.7:tempo*.26);S(m.stein.gain,!ab&&(k.i>=Q0||k.i>TREMOLA)?tempo*1.2:0);S(m.lfo.frequency,4+tempo*24);
-  if(m.rq)S(m.rq.playbackRate,(.9+tempo*.22)*m.ton,.08);if(m.schr)S(m.schr.gain,k.schramm>0?clamp(tempo*.75,.1,.6):0,.03);
-  S(m.wind.gain,tempo*tempo*.17,.1);S(m.wf.frequency,320+tempo*520,.1);
+  const st=!ab&&(k.i>=Q0||k.i>TREMOLA);
+  if(m.rq){S(m.rq.playbackRate,(.9+tempo*.22)*m.ton*m.dop,.08);S(m.schr.gain,k.schramm>0?clamp(tempo*.75,.1,.6):0,.03);
+    S(m.rollen.gain,ab||st?tempo*.05:tempo*(.16+WT.nass*.1),.06);S(m.rollQ.playbackRate,(.62+tempo*.55+WT.nass*.25)*m.ton*m.dop,.08);
+    S(m.kies.gain,ab?Math.min(1,tempo*1.5)*.75:0,.04);S(m.kiesQ.playbackRate,(.7+tempo*.45)*m.dop,.08);
+    S(m.pfl.gain,st?Math.min(1,tempo*1.6):0,.05);S(m.pflQ.playbackRate,(.35+tempo*1.25)*m.dop,.08);
+    S(m.fw.gain,tempo*tempo*.24,.1);S(m.fwQ.playbackRate,.7+tempo*.5,.1)}
+  else{S(m.boden.gain,ab?tempo*1.7:tempo*.26);S(m.stein.gain,st?tempo*1.2:0);S(m.lfo.frequency,4+tempo*24);S(m.wind.gain,tempo*tempo*.17,.1);S(m.wf.frequency,320+tempo*520,.1)}
   if(war>.55&&gas<.1&&m.dreh>.55&&!m.schalt&&(m.knall||0)<t){m.knall=t+1.2;return true}return false;
 }
+// Wo liegt ein Klang? Der nächste Mitspieler hört ihn: Seite aus der Blickrichtung, Dämpfung der Höhen durch die Luft und von hinten
+function ortung(x,z){
+  let b=null,w=1e9;for(const k of karts)if(!solo||!k.pl){const e=Math.hypot(x-k.x,z-k.z);if(e<w){w=e;b=k}}if(!b)return{pan:0,w,tief:20000,b};
+  const s=Math.sin(b.camA||0),c=Math.cos(b.camA||0),dx=x-b.x+s*4,dz=z-b.z+c*4,q=(dz*s-dx*c)/Math.max(7,Math.hypot(dx,dz)),vor=dx*s+dz*c;
+  return{b,w,pan:solo?q*.85:clamp((b.pl%2?.4:-.4)+q*.35,-1,1),tief:(900+17000*Math.exp(-w/48))*(vor<0?.7:1)}}
+// Tonhöhe beim Näherkommen und Entfernen, aus der Änderung des Abstands
+function doppler(o,l,t){const d=t-(o.dT||0);if(o.dB!==l.b||d>.3||d<=0){o.dv_=0;o.dB=l.b;o.dT=t;o.dW=l.w;return 1}if(d>.008){o.dv_+=(clamp((l.w-o.dW)/d,-70,70)-o.dv_)*Math.min(1,d*9);o.dT=t;o.dW=l.w}return 300/(300+o.dv_)}
+// Motoren und Reifen der nächsten Fahrzeuge, höchstens fünf gleichzeitig
+const FREMD={bus:['diesel',.62,.75],wagen:['diesel',.5,.95],auto:['motor-tief',.42,.85],polizei:['motor-mittel',.5,1.05],toeff:['toeff',.75,1.7]};
+function verkehrston(t,an){
+  const a=A,nah=[];if(an&&a.auf)for(const o of verkehr){const p=o.k&&o.k[0],f=FREMD[o.art];if(!p||!f||o.aus)continue;const l=ortung(p.x,p.z);if(l.w<95)nah.push([o,l])}
+  nah.sort((x,y)=>x[1].w-y[1].w);nah.length=Math.min(nah.length,5);
+  for(const[o,m]of a.stimmen)if(!nah.some(n=>n[0]===o)){m.g.gain.setTargetAtTime(0,t,.06);m.q.stop(t+.4);m.r.stop(t+.4);a.stimmen.delete(o)}
+  for(const[o,l]of nah){const f=FREMD[o.art];let m=a.stimmen.get(o);
+    if(!m){const p=ac.createStereoPanner(),lp=a.B('lowpass',l.tief,.3,p),g=a.G(0,lp),gm=a.G(f[1],g),gr=a.G(0,g);p.connect(a.welt);p.pan.value=l.pan;m={p,lp,g,gm,gr,q:a.ring(f[0],gm),r:a.ring('rollen',gr)};m.q.onended=()=>p.disconnect();a.stimmen.set(o,m)}
+    const S=(x,w,z=.05)=>x.setTargetAtTime(w,t,z),d=doppler(m,l,t),v=Math.abs(o.vi||0)/20;
+    S(m.g.gain,(1-l.w/95)**2*(solo?1.15:.8));S(m.gr.gain,Math.min(1.2,v)*.6);S(m.p.pan,l.pan);S(m.lp.frequency,l.tief);S(m.q.playbackRate,f[2]*(.78+v*.42)*d);S(m.r.playbackRate,(.7+v*.4)*d)}
+}
+function klangBei(n,k){if(!solo||!k.pl)return klang(n,k);const l=hoerbar(k.x,k.z,75);if(l>.02)klang(n,null,A,undefined,l,[k.x,k.z])} // im Einzelspiel klingen Gegner von dort, wo sie sind
+function ducken(a,t,tiefe=.45){const g=a.duck.gain;g.cancelScheduledValues(t);g.setTargetAtTime(tiefe,t,.015);g.setTargetAtTime(1,t+.16,.22)} // die Musik macht kurz Platz
 function tonRegler(){
   if(!A)return;const t=ac.currentTime,an=tonAn&&modus==='rennen'&&!angehalten;A.welt.gain.setTargetAtTime(an?.62:0,t,.05);A.fx.gain.setTargetAtTime(tonAn?1.5:0,t,.03);
-  const a=karts[0],leise=Math.sqrt(2/Math.max(2,karts.length));A.karts.forEach((m,i)=>{const k=karts[i];if(!k)return m.laut.gain.setTargetAtTime(0,t,.1);if(motorRegler(A,m,k,t,solo&&i?clamp(1-Math.hypot(a.x-k.x,a.z-k.z)/70,0,1)**2*.8:leise)&&an)klang('knall',k)});
+  const a=karts[0],leise=Math.sqrt(2/Math.max(2,karts.length)),S=(x,w,z=.06)=>x.setTargetAtTime(w,t,z);verkehrston(t,an);
+  A.karts.forEach((m,i)=>{const k=karts[i];if(!k)return S(m.laut.gain,0,.1);let nah=leise;
+    if(solo&&i){const l=ortung(k.x,k.z);nah=clamp(1-l.w/85,0,1)**2*.85;m.dop=doppler(m,l,t);S(m.pan.pan,l.pan);S(m.fern.frequency,l.tief)}else{m.dop=1;S(m.pan.pan,solo?0:karts.length>1?m.seite:0);S(m.fern.frequency,20000)}
+    S(m.hs.gain,an&&!solo&&imTunnel(k.hi)?.45:0,.08);if(motorRegler(A,m,k,t,nah)&&an)klangBei('knall',k)});
   const tun=k=>imTunnel(k.hi),schl=k=>ST.gotthard&&k.hi<TUNNEL[0][0];
-  A.zug.gain.setTargetAtTime(BAHN&&BAHN.u>-900?hoerbar(BAHN.x+BAHN.qx*clamp(BAHN.u-23,-80,14),BAHN.z+BAHN.qz*clamp(BAHN.u-23,-80,14),110)*2.4:0,t,.12);
-  A.hallIn.gain.setTargetAtTime((solo?tun(a):karts.some(tun))?.75:schl(a)?.14:.06,t,.08);
+  if(BAHN&&BAHN.u>-900){const u=clamp(BAHN.u-23,-80,14),x=BAHN.x+BAHN.qx*u,z=BAHN.z+BAHN.qz*u,l=ortung(x,z);S(A.zug.gain,hoerbar(x,z,110)*2.4,.12);S(A.zugP.pan,l.pan);S(A.zugF.frequency,l.tief);if(A.zugQ)S(A.zugQ.playbackRate,doppler(A.zug,l,t))}else S(A.zug.gain,0,.12);
+  S(A.bergIn.gain,ST&&!karts.some(k=>(!solo||!k.pl)&&tun(k))?1:0,.08);S(A.dumpf.frequency,solo&&modus==='rennen'&&a.nebel>0?1500:20000,.25);
+  A.hallIn.gain.setTargetAtTime(solo&&tun(a)?.75:!solo&&karts.some(tun)?.3:schl(a)?.14:.06,t,.08);
   const oben=ST?clamp((a.y-ST.alpin+25)/45,0,1):0,frei=tun(a)?0:1;A.wind.gain.setTargetAtTime(frei*(.10+oben*.5),t,.8);A.voegel.gain.setTargetAtTime(WT.nacht||WT.regen?0:frei*(1-oben)*.3,t,.8);A.regen.gain.setTargetAtTime(WT.regen*(frei?.85:.12),t,.15);
   if(an&&Math.random()<.005&&!tun(a))klang('glocke'); // ferne Kuhglocken
-  if(an)for(const k of karts)if(!(solo&&k.pl))for(const o of verkehr){const d=(o.i-k.hi)*DS;if(o.vorD&&o.vorD[k.nr]>0&&d<=0&&d>-6&&Math.abs(k.v)>9)klang('vorbei',k,A,undefined,o.teile?1:.45);(o.vorD=o.vorD||[])[k.nr]=d}
+  if(an)for(const k of karts)if(!(solo&&k.pl))for(const o of verkehr){const d=(o.i-k.hi)*DS;if(o.vorD&&o.vorD[k.nr]>0&&d<=0&&d>-6&&Math.abs(k.v)>9)klang('vorbei',k,A,undefined,o.teile?.75:.4,o.k&&o.k[0]&&[o.k[0].x,o.k[0].z]);(o.vorD=o.vorD||[])[k.nr]=d}
 }
 function tonStart(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();A=baueTon(ac);ladeAufnahmen(A);setInterval(()=>musikTakt(),40)}catch(e){ac=A=null}}
 
@@ -1582,8 +1615,9 @@ function musikNote(a,n,t){
     else{const g=a.G(0,ziel);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.105,t+.008);g.gain.setValueAtTime(.095,t+d*.8);g.gain.linearRampToValueAtTime(0,t+d);g.connect(a.echo);const lp=a.B('lowpass',3300,1.2,g),w=a.zerre(3);w.connect(lp);const vib=c.createOscillator(),vg=a.G(0);vib.frequency.value=5.6;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(7,t+Math.min(d,.35));vib.connect(vg);vib.start(t);vib.stop(t+d+.05);for(const dt of[-5,5]){const q=c.createOscillator();q.type='sawtooth';q.frequency.value=hz(ton);q.detune.value=dt;vg.connect(q.detune);q.connect(w);q.start(t);q.stop(t+d+.05)}}}
 }
 /* ===== Einzelne Klänge ===== */
-function klang(n,k,a=A,t0,laut=1){
-  if(!a||(t0===undefined&&(!tonAn||modus==='demo'&&!film)))return;const c=a.c,t=(t0??c.currentTime)+.005,p=c.createStereoPanner();p.pan.value=k&&!solo?(k.pl%2?.4:-.4):0;p.connect(laut<1?a.G(laut,a.fx):a.fx);if(k&&solo&&k.pl)return;
+const ECHO={alphorn:.7,zughorn:.9,sirene:.25,hupe:.5,postauto:.7,horn0:.55,horn1:.35,horn2:.55,horn3:.55,aufprall:.5,knall:.4,stein:.6,rumpeln:.6,los:.35}; // so stark antworten die Bergwände
+function klang(n,k,a=A,t0,laut=1,wo){ // wo=[x,z]: Ort des Klangs in der Welt
+  if(!a||(t0===undefined&&(!tonAn||modus==='demo'&&!film)))return;const c=a.c,t=(t0??c.currentTime)+.005,p=c.createStereoPanner(),or=wo&&t0===undefined?ortung(wo[0],wo[1]):null,ziel=laut<1?a.G(laut,a.fx):a.fx;if(k&&solo&&k.pl)return;p.pan.value=or?or.pan:k&&!solo?(k.pl%2?.4:-.4):0;p.connect(or&&or.tief<15000?a.B('lowpass',or.tief,.3,ziel):ziel);if(ECHO[n])p.connect(a.G(ECHO[n]*Math.min(1,laut)*1.1,a.bergIn));if(laut>.5&&(n==='aufprall'||n==='donner'||n==='stein'||n==='los'))ducken(a,t,n==='los'?.6:.4);
   const h=(t,at,d,v,z=p)=>{const g=a.G(0,z);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);return g};
   const osz=(typ,f,t,d,z,f2)=>{const o=c.createOscillator();o.type=typ;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(z);o.start(t);o.stop(t+d+.05);return o};
   const ns=(t,d,z,rate=1)=>{const q=c.createBufferSource();q.buffer=a.rau;q.loop=true;q.playbackRate.value=rate;q.connect(z);q.start(t,Math.random()*2);q.stop(t+d+.05)};
@@ -1631,7 +1665,7 @@ function benutze(k){
   const it=k.item;if(!it)return;k.item=null;const d={id:k.nr+'-'+(++itemNr)};
   if(it==='oel'){d.x=k.x-Math.sin(k.a)*3.6;d.z=k.z-Math.cos(k.a)*3.6;d.i=k.i}
   if(it==='kaese'){d.i=k.i+3.4/DS;d.lat=k.lat}
-  if(it==='turbo')stoss(k,60);klang(it,k);wirke(k,it,d);netzEv({e:'item',it,nr:k.nr,d});
+  if(it==='turbo')stoss(k,60);it==='schild'?klang(it,k):klangBei(it,k);wirke(k,it,d);netzEv({e:'item',it,nr:k.nr,d});
 }
 let itemNr=0;
 function wirke(k,it,d){
@@ -1645,7 +1679,7 @@ function wirke(k,it,d){
 function hupen(k,an,dt){ // wer hupt, bekommt Platz: Verkehr rückt nach rechts, Kühe machen vorwärts
   if(k.ki&&modus==='rennen'&&k.v>5&&!k.hupt&&Math.random()<dt*1.5)for(const o of verkehr)if(o.s>0&&o.i>k.hi&&(o.i-k.hi)*DS<26){an=true;k.hupT=.35;break}
   k.hupT=Math.max(0,(k.hupT||0)-dt);if(k.hupT)an=true;
-  if(an&&!k.hupt){if(!k.fern)netzEv({e:'hupe',nr:k.nr});if(modus==='rennen'&&!(solo&&k.pl&&Math.hypot(karts[0].x-k.x,karts[0].z-k.z)>45))klang('horn'+k.nr,solo?null:k);for(const o of verkehr){const d=(o.i-k.hi)*DS;if(d>-4&&d<42)o.platz=2.6}for(const c of kuehe)if(Math.abs(c.i-k.hi)*DS<42)c.eile=2.5;if(zug&&Math.abs(zug.i-zug.s*16/DS-k.hi)*DS<60)zug.eng=3.5}
+  if(an&&!k.hupt){if(!k.fern)netzEv({e:'hupe',nr:k.nr});if(modus==='rennen'&&!(solo&&k.pl&&Math.hypot(karts[0].x-k.x,karts[0].z-k.z)>45))klangBei('horn'+k.nr,k);for(const o of verkehr){const d=(o.i-k.hi)*DS;if(d>-4&&d<42)o.platz=2.6}for(const c of kuehe)if(Math.abs(c.i-k.hi)*DS<42)c.eile=2.5;if(zug&&Math.abs(zug.i-zug.s*16/DS-k.hi)*DS<60)zug.eng=3.5}
   k.hupt=an;
 }
 function fahre(k,e,dt){
@@ -1688,7 +1722,7 @@ function fahre(k,e,dt){
   const RD=rand(l.i);
   if(Math.abs(l.lat)>RD){ // Zaun, Brückenmauer, Tunnelwand
     const p=punkt(l.i,Math.sign(l.lat)*RD),t=richtung(l.i),vor=Math.cos(wrapA(k.va-t))>=0?0:Math.PI,druck=Math.abs(Math.sin(wrapA(k.va-t))*k.v);
-    if(!(k.schramm>-.25)&&druck>4){beben(k,druck/16);stoss(k,Math.round(clamp(druck*9,40,170)));if(druck>9)szene(k,.25+druck/34,`${k.f.name} trifft die Leitplanke`);klang(druck>10?'aufprall':'rempler',solo?null:k);funken(p.x,k.y+.5,p.z,8+druck,Math.sin(k.va)*k.v*.6,Math.cos(k.va)*k.v*.6)}
+    if(!(k.schramm>-.25)&&druck>4){beben(k,druck/16);stoss(k,Math.round(clamp(druck*9,40,170)));if(druck>9)szene(k,.25+druck/34,`${k.f.name} trifft die Leitplanke`);klangBei(druck>10?'aufprall':'rempler',k);funken(p.x,k.y+.5,p.z,8+druck,Math.sin(k.va)*k.v*.6,Math.cos(k.va)*k.v*.6)}
     if(Math.abs(k.v)>5){k.schramm=.12;if(Math.random()<.5)funken(p.x+Math.cos(t)*Math.sign(l.lat)*.7,k.y+.4,p.z-Math.sin(t)*Math.sign(l.lat)*.7,2,Math.sin(k.va)*k.v*.5,Math.cos(k.va)*k.v*.5,2.5)}
     k.x=p.x;k.z=p.z;k.v*=Math.exp(-2.2*dt);k.va+=wrapA(t+vor-k.va)*Math.min(1,6*dt);k.a+=wrapA(t+vor-k.a)*Math.min(1,3*dt);l=lageK(k.x,k.z,l.i);
   }
@@ -1740,7 +1774,7 @@ function schritt(dt){
     if(modus==='demo'&&OFFEN&&k.hi>ZIEL-20){start(k);k.v=15}
   }
   if(los)karts.forEach((a,i)=>{for(const b of karts.slice(i+1)){const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
-    if(d<2.2&&d>.01){const u=(2.2-d)/2/d,m=(a.v+b.v)/2;if(!(a.rT_>zeit)&&!(b.rT_>zeit))rempeln(a,b,dx,dz);if(!a.fern){a.x-=dx*u;a.z-=dz*u;a.v=lerp(a.v,m,.3)}if(!b.fern){b.x+=dx*u;b.z+=dz*u;b.v=lerp(b.v,m,.3)}if(d<1.9&&zeit-remp>.4){remp=zeit;klang('rempler')}}}});
+    if(d<2.2&&d>.01){const u=(2.2-d)/2/d,m=(a.v+b.v)/2;if(!(a.rT_>zeit)&&!(b.rT_>zeit))rempeln(a,b,dx,dz);if(!a.fern){a.x-=dx*u;a.z-=dz*u;a.v=lerp(a.v,m,.3)}if(!b.fern){b.x+=dx*u;b.z+=dz*u;b.v=lerp(b.v,m,.3)}if(d<1.9&&zeit-remp>.4){remp=zeit;klangBei('rempler',!a.pl||!solo?a:b)}}}});
   bewegeRauch(dt);bewegeFunken(dt);for(const k of karts)zeige(k,dt);bewegeWetter(dt);if(modus==='rennen'&&los)filmNimm(dt);
   if(modus==='rennen'&&netz){if(netz.chef)netzEnde()}
   else if(modus==='rennen'){if(karts.every(k=>k.fertig)&&endeT>zeit+3)endeT=zeit+3;if(endeT&&zeit>endeT)ergebnis()}
@@ -2218,7 +2252,7 @@ function nimmEv(m){
   else if(m.e==='item'&&k?.fern&&ITEMS.includes(m.it)&&m.d&&typeof m.d==='object'){const d={id:String(m.d.id)};
     if(m.it==='oel'){if(![m.d.x,m.d.z,m.d.i].every(Number.isFinite)||oel.length>60)return;Object.assign(d,{x:m.d.x,z:m.d.z,i:ix(m.d.i)})}
     if(m.it==='kaese'){if(![m.d.i,m.d.lat].every(Number.isFinite)||laibe.length>20)return;Object.assign(d,{i:m.d.i,lat:m.d.lat})}
-    const l=hoerbar(k.x,k.z,90);if(l>.04&&m.it!=='turbo'&&m.it!=='schild')klang(m.it,null,A,undefined,l);wirke(k,m.it,d)}
+    const l=hoerbar(k.x,k.z,90);if(l>.04&&m.it!=='turbo'&&m.it!=='schild')klang(m.it,null,A,undefined,l,[k.x,k.z]);wirke(k,m.it,d)}
 }
 setInterval(()=>{
   if(!netz)return;const j=performance.now();netz.tick=(netz.tick||0)+1;

@@ -94,6 +94,14 @@ Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. Es besteht aus f�
 - Bei Turbo und im Zweikampf setzen Streicher, Bläser und Pauken ein.
 - Kurz vor dem Ziel wird das Stück schneller und einen Halbton höher. Wer gewinnt, hört das Alphorn-Finale.
 
+## Klang
+
+- Gegner, Verkehr, Zug, Polizei und Alpabzug hörst du von dort, wo sie sind. Weiter weg klingen sie dumpfer.
+- Beim Vorbeifahren fällt der Ton ab. Bus, Wohnwagengespann, Auto und Töff haben eigene Motoren.
+- Asphalt, nasse Strasse, Kies und Kopfsteinpflaster rollen verschieden.
+- Im Tunnel hallt es, draussen werfen die Bergwände Hupen, Signale und Unfälle als Echo zurück.
+- Bei einem Unfall wird die Musik kurz leiser. Wer im Nebel des Gegners steckt, hört alles gedämpft.
+
 ## Handy als Controller
 
 <img src="bilder/handy.jpg" alt="Steuerung auf dem Handy mit Lenkrad, Hupe, Turbo, Bremse und Drift" width="480">
@@ -158,7 +166,7 @@ Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
 ## Aufbau
 
-Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr, Umgebung, Hupen, Glocken, Items und Signale liegen in `sounds`, die Fotos für Asphalt, Pflaster, Wiese, Fels, Kies, Himmel, Tannen und Gras in `texturen`. Himmel und Pflanzen bereiten `werkzeug/pflanzen.mjs` und `werkzeug/fotos.py` auf. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Hupen, Glocken, Items und Signale schneidet `werkzeug/klaenge.py` aus den Aufnahmen. Der Browser berechnet nur noch Zusätze wie Fahrtwind, Rollgeräusch und Reifenquietschen sowie Ersatzklänge, falls Dateien fehlen. Der Ordner `bilder` ist nur für dieses README. Three.js, PeerJS, der QR-Code und die Schriften liegen in `bibliothek`, `sw.js` hält alles fürs Offline-Spielen bereit und `android` enthält die Android-App. Neue Dateien in `sounds`, `texturen` oder `musik` gehören auch in die Listen in `sw.js`.
+Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr, Umgebung, Hupen, Glocken, Items und Signale liegen in `sounds`, die Fotos für Asphalt, Pflaster, Wiese, Fels, Kies, Himmel, Tannen und Gras in `texturen`. Himmel und Pflanzen bereiten `werkzeug/pflanzen.mjs` und `werkzeug/fotos.py` auf. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Hupen, Glocken, Items und Signale schneidet `werkzeug/klaenge.py` aus den Aufnahmen. Auch Rollgeräusch, Kies, Kopfsteinpflaster, Fahrtwind und die Motoren des Verkehrs sind Aufnahmen. Der Browser berechnet nur noch Richtung, Entfernung, Vorbeifahr-Effekt, Tunnelhall und Bergecho sowie Ersatzklänge, falls Dateien fehlen. Der Ordner `bilder` ist nur für dieses README. Three.js, PeerJS, der QR-Code und die Schriften liegen in `bibliothek`, `sw.js` hält alles fürs Offline-Spielen bereit und `android` enthält die Android-App. Neue Dateien in `sounds`, `texturen` oder `musik` gehören auch in die Listen in `sw.js`.
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
@@ -173,6 +181,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STUFE`, `LEITER` und `messe`: Grafikstufen und Automatik
 - `NACH`: Nachbearbeitung des Bildes, `TONWERT`: Farblook
 - `AUFNAHME` und `MOTORTON`: Tondateien, Schlaufenlänge und Drehzahl der Motoraufnahmen
+- `FREMD`: Motorklang und Lautstärke des Verkehrs, `ECHO`: wie stark die Bergwände antworten
 - `MUSIK` und `musikMischung`: Musikstücke und wann welche Spur zu hören ist
 - `TEILE` und `ABLAUF`: berechnete Ersatzmusik, falls die Dateien fehlen
 - `NAME`: Name des Spiels im Menü
@@ -193,6 +202,12 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 | `motor-tief`, `motor-mittel`, `vorbei` | [Car](https://opengameart.org/content/car-1-1) von Yaroslav_Novikov |
 | `motor-voll` | [Car acceleration](https://opengameart.org/content/car-acceleration) von mikeask |
 | `reifen` | [Spin](https://opengameart.org/content/spin) von Rocha57 |
+| `rollen` | [High traffic road sounds](https://opengameart.org/content/high-traffic-road-sounds) von IgnasD |
+| `kies` | [01-21 Footsteps, sneakers on gravel and leaves](https://freesound.org/people/MentalSanityOff/sounds/218304/) von MentalSanityOff, [Fotsteg på grus](https://freesound.org/people/Ryding/sounds/94344/) von Ryding und [Different steps](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) von TinyWorlds, zu einem durchgehenden Kiesgeräusch übereinandergelegt |
+| `pflaster` | Steinschritte aus [Different steps](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) von TinyWorlds und [Moving Boulder](https://opengameart.org/content/moving-boulder) von themightyglider, tiefer gespielt, dazu `rollen` |
+| `fahrtwind` | [roaring wind](https://freesound.org/people/klangfabrik/sounds/117773/) von klangfabrik |
+| `diesel` | [Diesel-drive](https://freesound.org/people/fastson/sounds/243783/) von fastson |
+| `toeff` | [Motorbike Idling](https://freesound.org/people/lmbubec/sounds/119455/) von lmbubec |
 | `zug` | [Train passing by in the desert](https://freesound.org/people/felix.blume/sounds/136451/) von felix.blume |
 | `wind` | [winter wind 01a](https://freesound.org/people/klangfabrik/sounds/117504/) von klangfabrik |
 | `voegel` | [general birdsong](https://freesound.org/people/keweldog/sounds/223127/) von keweldog |

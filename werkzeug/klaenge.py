@@ -41,7 +41,35 @@ def martinshorn(hz,d): # ein langer Hupton, auf die beiden Töne des Schweizer Z
     return rand(y[:n],.02,.03)
 def fanfare(m,l):return mische(*[t for i,k in enumerate(m)for t in[(i*.14,.8,trompete(392*k,l if i==len(m)-1 else .13,i<len(m)-1)),(i*.14+.004,.45,trompete(392*k/2,l if i==len(m)-1 else .13,i<len(m)-1))]])
 def knall(a,r):return rand(tief(rate(an(oga('gunshots__22_Pistol.wav',a,a+.28),.2),r),4200,2),.0005,.12)
+VOR=.12 # so lange läuft die Schlaufe in der Datei vor und nach, wie VORLAUF in index.html
+def reihum(y):n=len(y);v=int(VOR*SR);return y[np.arange(-v,n+v)%n] # y schliesst nahtlos an sich selbst an
+def schlaufe(x,d,u=.25): # d Sekunden, Anfang und Ende überblendet
+    n,m=int(d*SR),int(u*SR);y=x[:n].copy();w=np.linspace(0,np.pi/2,m);y[:m]=x[:m]*np.sin(w)+x[n:n+m]*np.cos(w);return reihum(y)
+def gleichlaut(x,t=.35): # Vorbeifahrten und Böen ausgleichen
+    n=int(t*SR);return x/np.sqrt(signal.fftconvolve(x**2,np.hanning(n)/np.hanning(n).sum(),'same').clip(1e-9))
+def takt(x,von,bis,u=.05): # beste Länge für einen laufenden Motor: Das Ende gleicht dem Anfang
+    m=int(.3*SR);L=np.arange(int(von*SR),int(bis*SR));a=x[:m];c=signal.fftconvolve(x[L[0]:L[-1]+m],a[::-1],'valid');q=np.sqrt(np.convolve(x[L[0]:L[-1]+m]**2,np.ones(m),'valid'));i=int(np.argmax(c/q));return schlaufe(x,L[i]/SR,u)
+def koerner(quellen,d,dichte,lang,streu): # viele kurze Stücke aus den lauten Stellen dicht übereinander gelegt
+    n=int(d*SR);y=np.zeros(n);l=int(lang*SR);w=np.hanning(l*2)[l:];w[:60]*=np.linspace(0,1,60);T=[]
+    for x in quellen:
+        e=np.array([np.sqrt((x[i:i+l]**2).mean())for i in range(0,len(x)-2*l,l//4)]);T+=[(x,i*(l//4),e[i])for i in np.argsort(-e)[:len(e)//3]]
+    for _ in range(int(d*dichte)):
+        x,i,e=T[rng.integers(len(T))];k=rate(x[i:i+2*l],rng.uniform(1-streu,1+streu))[:l];k=k*w[:len(k)]/e*rng.uniform(.15,1)**2;y[(rng.integers(n)+np.arange(len(k)))%n]+=k
+    return np.tanh(y/y.std()/4.5) # Spitzen bändigen
+def pflaster(d,schlag): # Reifen schlagen auf jeden Stein, dazu das Abrollen
+    n=int(d*SR);y=.14*gleichlaut(tief(oga('verkehr.ogg',28.5,28.5+d),900));u=1500;w=np.linspace(0,1,u);y[:u]*=w;y[-u:]*=w[::-1];st=norm(an(oga('stone01.ogg')));bo=norm(an(oga('moving-boulder__boulder_drop_0.ogg')))
+    for i in range(int(d*schlag)):
+        for x,g,f in((st,.8,1500),(bo,1.,420)):
+            k=rand(tief(rate(x,rng.uniform(.5,.68)),f,2)[:int(.11*SR)],.002,.07);y[(int((i+rng.uniform(-.16,.16))/schlag*SR)+np.arange(len(k)))%n]+=k*g*rng.uniform(.45,1)
+    return reihum(y)
 K={
+ # Rollen, Fahrtwind und fremde Motoren: laufen als Schlaufe
+ 'rollen':lambda:schlaufe(gleichlaut(hoch(oga('verkehr.ogg',28.5,33.5),120)),3.6),
+ 'kies':lambda:reihum(koerner([hoch(esc(n),180)for n in('4-218304-A-25','3-94344-A-25')]+[hoch(oga('gravel.ogg'),180)],3.4,150,.07,.22)),
+ 'pflaster':lambda:pflaster(3.,12),
+ 'fahrtwind':lambda:schlaufe(gleichlaut(hoch(esc('5-117773-A-16'),90),.6),4.),
+ 'diesel':lambda:takt(esc('5-243783-A-44',.2),2.2,3.8),
+ 'toeff':lambda:takt(hoch(esc('3-119455-A-44',.2),50),2.2,3.8),
  # Alp
  'treichel1':lambda:treichel(.31,1,.21),'treichel2':lambda:treichel(.38,3,.17),'treichel3':lambda:treichel(.47,5,.24),
  'glocke1':lambda:rand(norm(an(oga('bell-dingschimes__bell_ding3.wav')))[:int(1.5*SR)],.001,.5),'glocke2':lambda:rand(norm(an(oga('bell-dingschimes__bell_ding1.wav')))[:int(1.3*SR)],.001,.5),
@@ -68,9 +96,10 @@ K={
  'kaese':lambda:mische((0,1,rand(norm(tief(oga('bowling-ball-rolling__qubodup-bowling-roll__qubodup-bowling-roll__qubodup-bowling_roll-nofadeout.ogg',0,1.5),2200)),.001,.7)),(0,.4,rate(pauke(2),1.1))),
  'nebel':lambda:rand(tief(rate(oga('steam-release-sounds__steam_hisses__steam_hisses_-_Marker_#1.wav',0,.9),.5),3800,2),.12,1.1),
 }
+SCHLAUFEN='rollen kies pflaster fahrtwind diesel toeff'.split()
 def main():
     ziel=sys.argv[1]
     for n in sys.argv[2:]or K:
-        x=hoch(np.asarray(K[n]()),45,2);x=norm(x,.85)
-        subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-codec:a','libmp3lame','-q:a','4',f'{ziel}/{n}.mp3'],input=x.astype('<f4').tobytes(),check=True);print(n,f'{len(x)/SR:.2f} s')
+        x=np.asarray(K[n]());x=norm(x if n in SCHLAUFEN else hoch(x,45,2),.85)
+        subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-codec:a','libmp3lame','-q:a','4',f'{ziel}/{n}.mp3'],input=x.astype('<f4').tobytes(),check=True);print(n,f'{len(x)/SR:.2f} s'+(f', Schlaufe {len(x)/SR-2*VOR:.5f} s'if n in SCHLAUFEN else ''))
 main()
