@@ -48,6 +48,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 - **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
 - **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz, durch Süditalien oder durch Venedig, allein oder zu viert im Splitscreen. Auch [online zusammen](#freie-fahrt-online).
 - **Capture the Flag:** Rot gegen Blau in der freien Fahrt, zwei gegen zwei. Mehr dazu [weiter unten](#capture-the-flag).
+- **Räuber und Polizist:** nur online, zu zweit bis zu viert. Einer flieht mit der Beute, die anderen jagen im Polizeiauto. Mehr dazu [weiter unten](#räuber-und-polizist).
 - **Feste Häuser, fällbare Bäume:** An Häusern, Kirchen und Felsen prallt man ab. Bäume brechen, wenn der Schwung reicht: ein dünner ab etwa 18 km/h, ein dicker ab etwa 52 km/h. Im Boost und mit Schild geht es leichter. Beim nächsten Start steht der Wald wieder. In den Rennen stehen Bäume und Häuser hinter der Leitplanke.
 - **Neigung am Hang:** Wer quer zum Berg fährt, liegt schräg am Hang. Ab etwa 8° zieht es das Fahrzeug talwärts, bei Schnee und Nässe früher. Im Stand hält es bis etwa 30°.
 
@@ -273,7 +274,7 @@ Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn, Nebel, Kanonenkugel und B
 
 1. Im Menü auf **Online spielen** und **Raum eröffnen** klicken, dann den Link oder den Code verschicken.
 2. Wer den Link öffnet, ist im Raum. Bis zu vier Spieler, freie Karts fährt der Computer.
-3. Der Gastgeber wählt Strecke, Modus und Stärke und startet. Das geht für einzelne Rennen, für den Alpen-Cup, für die [Freie Fahrt](#freie-fahrt-online) und für [Capture the Flag](#capture-the-flag).
+3. Der Gastgeber wählt Strecke, Modus und Stärke und startet. Das geht für einzelne Rennen, für den Alpen-Cup, für die [Freie Fahrt](#freie-fahrt-online), für [Capture the Flag](#capture-the-flag) und für [Räuber und Polizist](#räuber-und-polizist).
 
 Jeder Computer rechnet sein eigenes Kart, die Lenkung reagiert deshalb ohne Verzögerung. Verbunden wird direkt über WebRTC, sonst über den gleichen Umweg wie beim Handy. Eine Pause gibt es online nicht. Das Spielfenster muss sichtbar bleiben, vor allem beim Gastgeber: Im Hintergrund bremst der Browser das Spiel.
 
@@ -288,6 +289,17 @@ Raum eröffnen, **Freie Fahrt**, **Frei herumfahren** und den Ort wählen, dann 
 - **Für alle gleich:** Verkehr, Wetter, gesprengte Häuser und Brücken, Polizei und Fahrzeuge aus der Garage. Tiere, Wanderer und Traktoren auf den Feldern sieht jeder für sich.
 - **Sammelalbum und Polizei** gelten auch online, jeder sammelt und flieht für sich. Missionen spielt ihr gemeinsam, siehe [Missionen und Münzen](#missionen-und-münzen).
 - **Ende:** Der Gastgeber beendet die Fahrt für alle im Menü und wählt den nächsten Ort.
+
+### Räuber und Polizist
+
+<img src="bilder/raeuber-und-polizist.jpg" width="100%" alt="Räuber und Polizist online: links der Räuber mit dem Beutesack, rechts das Polizeiauto dicht dahinter, in der Schweiz, in Italien und in Venedig">
+
+Raum eröffnen, **Freie Fahrt**, **Räuber und Polizist** und den Ort wählen. Zwei bis vier Menschen spielen, jeder ist einmal der Räuber.
+
+- **Räuber:** Mit dem Beutesack von Versteck zu Versteck fahren. Pfeil, Lichtstrahl und Route zeigen den Weg. Er hat 7 Sekunden Vorsprung, einen Turbo, einen Schild und einen Ölfleck, und nur er darf schiessen.
+- **Polizei:** Im Polizeiauto, in Venedig im Polizeiboot. Der Räuber ist nur aus der Nähe zu sehen und alle paar Sekunden über Funk. Wer dicht an ihm dranbleibt, füllt den roten Balken und fasst ihn. Ein Schild hält das auf.
+- **Punkte:** 1 pro Versteck, 2 fürs Entwischen nach 2:20 Minuten, 3 für die Verhaftung und 1 für jeden anderen Polizisten. Jeder Punkt bringt 20 Münzen.
+- Fliegen, Tauchen und Springen auf der Karte gelten hier nicht. Wer später dazukommt, fährt bei der Polizei mit und kommt auch noch als Räuber dran.
 
 ## Verkehr
 
@@ -430,6 +442,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STERNE`, `JAGD`, `tat`, `fahndungTakt`, `stelleSperre`: Verfolgungsjagd mit Fahndungssternen, Verfolgern, Sperren und Helikopter
 - `CTF`, `fahnenTakt`, `fahnenFahrer`: Capture the Flag mit Basen, Fahnen und Computerfahrern
 - `freiNetz`, `freiDazu`, `freiWeg`, `nimmStandWelt`, `zeigeFreunde`: Freie Fahrt online, dazukommen während der Fahrt, Namen über den Freunden
+- `raubRichter`, `nimmRaub`, `raubTakt`, `zeigeRaub`, `raubSicht`: Räuber und Polizist online. Der Gastgeber zählt Beute, Verhaftung und Punkte.
 - `netzLadeWelt`, `nimmFahnen`, `packeVerkehr`, `fremderVerkehr`, `knalle`: Capture the Flag online, gemeinsamer Verkehr und gemeinsame Zerstörung
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
 - `WETTER`: Licht, Nebel, Nässe, Regen und Schnee pro Wetter
