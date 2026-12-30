@@ -50,7 +50,7 @@ input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;te
 #kopf .name i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--kart);border:2px solid #fff}
 #kopf .gross{font-size:26px;white-space:nowrap}
 #tempo.schnell{color:#ff7a6e}
-#kopf #form:not([hidden])+#pause{margin-left:0}#kopf #form{background:var(--gelb)}#kopf #form[hidden]{display:none}
+#kopf #form:not([hidden])+#pause{margin-left:0}#kopf #form{background:var(--gelb)}#kopf #form[hidden],#kopf .schuss[hidden]{display:none}#kopf .schuss{margin-left:0;background:#c8452a;color:#fff}#kopf .schuss:not([hidden])~#pause{margin-left:0}
 #kopf button{margin-left:auto;min-height:44px;padding:8px 18px;background:#fff;color:var(--ink)}
 .t{min-height:0;padding:6px;border-radius:20px;background:#37332a;color:#fff;font-size:20px;display:grid;place-content:center;justify-items:center;gap:4px;touch-action:none;pointer-events:none}
 .t.an{background:var(--gelb);color:var(--ink)}
@@ -90,7 +90,7 @@ input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;te
   </div>
 </div></main>
 <section id="pult" hidden aria-label="Steuerung">
-  <div id="kopf"><span class="name"><i></i><b id="name"></b></span><span class="gross" id="platz"></span><span class="gross" id="tempo"></span><button id="form" hidden>Helikopter</button><button id="pause">Pause</button></div>
+  <div id="kopf"><span class="name"><i></i><b id="name"></b></span><span class="gross" id="platz"></span><span class="gross" id="tempo"></span><button id="form" hidden>Helikopter</button><button class="schuss" data-s="ka" hidden>Kanone</button><button class="schuss" data-s="bo" hidden>Bombe</button><button id="pause">Pause</button></div>
   <div id="lenk"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="rad" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><circle r="50"/><path d="M-46 4H46M0 6V46"/><path d="M0-50V-49" stroke="#d8232a" stroke-width="15"/></g></svg><span id="lenktext"></span></div>
   <button class="t" id="hupe" tabindex="-1">Hupe</button>
   <button class="t" id="item" tabindex="-1">Item</button>
@@ -107,13 +107,16 @@ const ERSATZ='wss://broker.hivemq.com:8884/mqtt'; // MQTT-Server, falls die dire
 const VERMITTLER={};
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const lies=(k,s=localStorage)=>{try{return s.getItem(k)}catch(e){return null}},merke=(k,v,s=localStorage)=>{try{s.setItem(k,v)}catch(e){}};
-const ICON={turbo:'<svg viewBox="0 0 56 56"><path d="M31 4 12 32h13l-4 20 23-30H30z" fill="#ff7a1a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>',
+const ICON={
+ kanone:'<svg viewBox="0 0 56 56"><circle cx="36" cy="30" r="15" fill="#3a4048" stroke="#fff" stroke-width="3"/><path d="M30 23a9 9 0 0 1 7-3" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M4 22h11M2 31h12M6 40h10" stroke="#ff9a2a" stroke-width="4.5" stroke-linecap="round"/></svg>',
+ bombe:'<svg viewBox="0 0 56 56"><circle cx="25" cy="34" r="17" fill="#23262b" stroke="#fff" stroke-width="3"/><path d="M36 21c3-6 6-8 11-8" stroke="#d9b98a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M48 4v5M55 12h-4M53 20l-3-3" stroke="#ffb21f" stroke-width="3.5" stroke-linecap="round"/><path d="M16 30a10 10 0 0 1 7-6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
+ turbo:'<svg viewBox="0 0 56 56"><path d="M31 4 12 32h13l-4 20 23-30H30z" fill="#ff7a1a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>',
  oel:'<svg viewBox="0 0 56 56"><path d="M28 6c9 13 15 20 15 29a15 15 0 0 1-30 0c0-9 6-16 15-29z" fill="#08070c" stroke="#fff" stroke-width="3"/></svg>',
  schild:'<svg viewBox="0 0 56 56"><path d="M28 4 48 11v16c0 13-9 21-20 26C17 48 8 40 8 27V11z" fill="#7fe0ff"/><path d="M25 17h6v8h8v6h-8v8h-6v-8h-8v-6h8z" fill="#17150f"/></svg>',
  kaese:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="#f2b632" stroke="#a86a14" stroke-width="4"/><g fill="#c98418"><circle cx="20" cy="21" r="5"/><circle cx="36" cy="26" r="4"/><circle cx="25" cy="38" r="4.5"/><circle cx="37" cy="38" r="2.6"/></g></svg>',
  alphorn:'<svg viewBox="0 0 56 56"><path d="M6 8C20 24 26 34 40 36" stroke="#c98a4a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M36 30c6 0 11-3 14-7 1 9-1 19-7 25-2-5-6-8-11-9z" fill="#e0a562"/><path d="M30 12c5-3 9-3 13 0M33 20c3-2 6-2 9 0" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
  nebel:'<svg viewBox="0 0 56 56"><path d="M15 30a9 9 0 0 1 1-18 13 13 0 0 1 24 2 8 8 0 0 1 1 16z" fill="#e8eef3"/><path d="M8 38h34M15 46h33" stroke="#b9c7d3" stroke-width="5" stroke-linecap="round"/></svg>'};
-const ITEM={turbo:'Turbo',oel:'Öl',schild:'Schild',kaese:'Käse',alphorn:'Alphorn',nebel:'Nebel'};
+const ITEM={turbo:'Turbo',oel:'Öl',schild:'Schild',kaese:'Käse',alphorn:'Alphorn',nebel:'Nebel',kanone:'Kanone',bombe:'Bombe'};
 let ich=lies('kk-id',sessionStorage);if(!ich){ich=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');merke('kk-id',ich,sessionStorage)}
 let code='',peer=null,leitung=null,stand=null,zuletzt=0,frist=0,neuT=0,versuche=0,notT=0,notweg=null,uebers=false;
 
@@ -179,7 +182,7 @@ const tipp=()=>{if(KANN&&vibriert&&performance.now()>stossBis)navigator.vibrate(
 function zeige(){
   $('weg').hidden=true;const s=stand,faehrt=s?.m==='rennen';if($('pult').hidden===faehrt){$('pult').hidden=!faehrt;$('blatt').hidden=faehrt;zeiger.clear();lies_()}
   if(!s)return;
-  if(faehrt){$('platz').textContent=s.p?s.p+'.':'';$('tempo').textContent=s.v+' km/h';$('tempo').classList.toggle('schnell',!!s.z);$('drift').dataset.l=s.l;const fo=s.fo||'';if($('form').dataset.f!==fo){$('form').dataset.f=fo;$('form').hidden=!fo;$('form').textContent=fo==='heli'?'Landen':fo==='boot'?'Boot wechseln':'Helikopter';const t=FORM[fo]||['Drift','Hupe'];$('drift').textContent=t[0];$('hupe').textContent=t[1]}
+  if(faehrt){$('platz').textContent=s.p?s.p+'.':'';$('tempo').textContent=s.v+' km/h';$('tempo').classList.toggle('schnell',!!s.z);$('drift').dataset.l=s.l;const fo=s.fo||'';if($('form').dataset.f!==fo){$('form').dataset.f=fo;$('form').hidden=!fo;for(const b of document.querySelectorAll('.schuss'))b.hidden=!fo;$('form').textContent=fo==='heli'?'Landen':fo==='boot'?'Boot wechseln':'Helikopter';const t=FORM[fo]||['Drift','Hupe'];$('drift').textContent=t[0];$('hupe').textContent=t[1]}
     const il=(Array.isArray(s.il)?s.il:[s.i]).filter(i=>Object.hasOwn(ICON,i)).slice(0,3),ij=il.join(); // jedes Item ist eine eigene Taste
     if($('item').dataset.i!==ij){$('item').dataset.i=ij;$('item').classList.toggle('viele',il.length>1);$('item').innerHTML=il.map((i,n)=>`<i data-n="${n}" data-i="${i}">${ICON[i]}<span>${ITEM[i]}</span></i>`).join('')||'<i>Item</i>'}}
   else{$('menu').hidden=false;$('titel').textContent=s.ti||'Bereit';$('text').textContent=s.ti==='Wiederholung'?'Auf dem grossen Bildschirm laufen die besten Szenen.':s.m==='pause'?'Das Rennen wartet.':s.m==='zu'?'Dieses Rennen läuft ohne dich. Beim nächsten bist du wieder dabei.':'Strecke wählen und losfahren.';$('weiter').hidden=!s.w;$('weiter').textContent=s.w;$('staerken').hidden=s.ar==='zeit';$('mehrere').hidden=s.ar==='zeit'||!!s.zb;$('allein').textContent=s.zb?'Zum Startbildschirm':s.ar==='zeit'?'Zeitfahren starten':'Allein gegen den Computer';
@@ -190,7 +193,7 @@ function zeige(){
 $('eingabe').onsubmit=e=>{e.preventDefault();code=sauber($('code').value);if(code.length<6)return melde('Der Code hat sechs Zeichen.',true);history.replaceState(null,'','#'+code);$('code').blur();stand=null;verbinde()};
 for(const[id,k]of[['arten','art'],['staerken','staerke']])for(const b of $(id).children)b.onclick=()=>sende({k,v:b.dataset.v});
 for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{voll();sende({k:'los',v:+b.dataset.n})};
-$('weiter').onclick=()=>{voll();sende({k:'weiter'})};$('pause').onclick=()=>sende({k:'pause'});$('form').onclick=()=>sende({k:'form'});
+$('weiter').onclick=()=>{voll();sende({k:'weiter'})};$('pause').onclick=()=>sende({k:'pause'});$('form').onclick=()=>sende({k:'form'});for(const b of document.querySelectorAll('.schuss'))b.onpointerdown=()=>{tipp();sende({k:'schuss',v:b.dataset.s})};
 
 /* ===== Bildschirm wach und gross ===== */
 let wach=null;

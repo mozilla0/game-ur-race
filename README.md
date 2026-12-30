@@ -61,6 +61,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 
 In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Süditalien (in Venedig wechselt die gleiche Taste das Boot):
 
+- **Kanone und Bomben:** `X` schiesst eine Kanonenkugel auf das nächste Ziel vor dir, `V` wirft eine Bombe, aus dem Helikopter fällt sie nach unten. Häuser stürzen ein, Fahrzeuge fliegen durch die Luft, dazu Bäume, Felsen, Leitplanken und Schilder. In Venedig trifft es auch Boote, Brücken und den Campanile. Grosse Gebäude brauchen mehrere Treffer. Menschen und Tieren passiert nichts, wer am Steuer sass, schwebt am Fallschirm davon. Beim nächsten Start steht alles wieder.
 - **Helikopter:** `C` klappt den Rotor aus, nochmals `C` landet. Vor Hängen und Häusern steigt er von selbst, in Tunneln startet er nicht und auf Dächern landet er nicht.
 - **Surfbrett:** Wer in einen See oder ins Meer fährt, surft von selbst weiter. Am Ufer geht es auf Rädern an Land.
 - **U-Boot:** `Q` taucht ab, die Leertaste taucht auf. Unten leben Fischschwärme und Wasserpflanzen. Der Seegrund ist dafür tiefer als in den Kartendaten.
@@ -101,6 +102,8 @@ In der freien Fahrt ist auch neben der Strasse etwas los:
 Liegt Schnee, bleiben Kühe, Schafe und Traktoren im Stall.
 
 ## Italien im Fiat 500
+
+<img src="bilder/kanone.jpg" alt="Ein gesprengtes Haus in Maseltrangen, Balken fliegen durch die Luft" width="640">
 
 <img src="bilder/baum-faellen.jpg" alt="Fiat 500 knickt bei Tropea eine Pinie um, der Strunk bleibt stehen" width="640">
 
@@ -157,7 +160,7 @@ Nach dem Ziel laufen die besten Szenen des Rennens nochmals aus Fernsehkameras: 
 
 Jedes Kart trägt bis zu drei Items, und du entscheidest, welches du wann einsetzt. Die Taste `E` nimmt das gelb umrandete, mit `F` wechselst du zum nächsten, und `1`, `2` und `3` setzen ein Fach direkt ein. Auf dem Bildschirm genügt ein Tipp auf das Fach, auf dem Handy als Controller ist jedes Item eine eigene Taste.
 
-Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hinten liegt, bekommt eher Aufholhilfen. Den Ölfleck erkennst du am Regenbogenschimmer und an der umgekippten Öldose.
+Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn, Nebel, Kanonenkugel und Bombe. Wer hinten liegt, bekommt eher Aufholhilfen. Den Ölfleck erkennst du am Regenbogenschimmer und an der umgekippten Öldose.
 
 ## Online spielen
 
@@ -273,6 +276,8 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 | Pause | Esc | Esc | Menu/Options |
 | Karte (Freie Fahrt) | M | | |
 | Zurück auf die Strasse (Freie Fahrt) | R | | |
+| Kanone (Freie Fahrt) | X | L | LB/L1 |
+| Bombe (Freie Fahrt) | V | K | Stick drücken |
 | Helikopter ein, landen (Freie Fahrt) | C | N | View/Create |
 | Hoch oder Sprung, runter oder abtauchen | Leertaste, Q | Shift rechts, Punkt | RB/R1, Y/△ |
 
@@ -295,6 +300,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `HANG`, `neigeQuer`, `rutsche`: Neigung quer zum Hang und wie stark es das Fahrzeug talwärts zieht
 - `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
 - `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
+- `explodiere`, `einsturz`, `raeumeAb`, `SPRENG`: Bomben, Kanonenkugeln und alles, was davon kaputtgeht
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
 - `WETTER`: Licht, Nebel, Nässe, Regen und Schnee pro Wetter
 - `planeWetter`, `wechsleWetter`, `wetterTakt`: Wetterwechsel während der Fahrt. `ohneSchnee` bei einer Strecke hält den Schnee aus «Wechselhaft» heraus
