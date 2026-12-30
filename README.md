@@ -37,6 +37,8 @@ Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?
 
 In der Pause und nach dem Rennen liegen auch Spieler und Strecke in einem Fach.
 
+Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu ist.
+
 ## Modi
 
 - **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen. Das Spiel merkt sich, wie viele zuletzt gefahren sind.
@@ -211,6 +213,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STOFF`: Materialien
 - `STUFE`, `LEITER` und `messe`: Grafikstufen und Automatik
 - `NACH`: Nachbearbeitung des Bildes, `TONWERT`: Farblook
+- `NEUES`: Versionen und Änderungen, die oberste Nummer steht unten im Startdialog. Bei jeder Veröffentlichung oben ergänzen
 - `AUFNAHME` und `MOTORTON`: Tondateien, Schlaufenlänge und Drehzahl der Motoraufnahmen
 - `FREMD`: Motorklang und Lautstärke des Verkehrs, `ECHO`: wie stark die Bergwände antworten
 - `MUSIK` und `musikMischung`: Musikstücke und wann welche Spur zu hören ist

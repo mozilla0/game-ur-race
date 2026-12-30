@@ -28,6 +28,8 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 .tafel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(940px,100% - 32px);max-height:calc(100% - 24px);display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:#12151ab8;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:0 18px 60px #0008,inset 0 0 0 1px #ffffff2b;color:#fff;z-index:5}
 #rolle{flex:1 1 auto;min-height:0;overflow:auto;touch-action:pan-y;padding:18px 28px 6px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:#fff6 transparent}
 #fuss{flex:none;display:flex;gap:10px;padding:12px 28px 22px}#fuss button{flex:1 1 0}
+#fuss{flex-wrap:wrap;padding-bottom:8px}#fuss #version{flex:0 0 auto;margin:0 auto;min-height:28px;padding:3px 14px;background:none;color:#fff;font-size:14px;font-weight:600;opacity:.85}#fuss #version:hover{opacity:1;text-decoration:underline}#fuss::after{content:"";order:1;flex:0 0 100%;margin-top:-20px}#fuss #version{order:2}
+#neues{flex:1 1 auto;min-height:0;overflow:auto;touch-action:pan-y;padding:20px 28px 8px;scrollbar-width:thin;scrollbar-color:#fff6 transparent}#neues h3{margin:16px 0 4px;font-size:17px;font-weight:800}#neues h3 span{font-weight:600;font-size:14px;opacity:.8;margin-left:8px}#neues ul{margin:0;padding-left:20px}#neues li{margin:2px 0}
 .tafel h1{font-size:clamp(36px,6vw,54px);text-align:center;color:var(--gelb)}
 .tafel h2{color:var(--gelb)}
 .tafel button:focus-visible{outline-color:var(--gelb)}
@@ -54,8 +56,10 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 .tasten th{font-weight:800}
 .hinweis{background:#ffffff1f;border-radius:12px;padding:10px 14px;font-size:15px}
 @media(min-width:601px){.wahl.paar button{flex-basis:20%!important}#l-rennen .wahl button{flex-basis:14%}}
-@media(max-width:600px){.tafel{top:auto;bottom:0;transform:translateX(-50%);width:100%;max-height:88%;border-radius:22px 22px 0 0}#rolle{padding:14px 16px 4px;gap:12px}#fuss{padding:10px 16px max(14px,env(safe-area-inset-bottom));flex-wrap:wrap}#fuss button{padding:10px 12px}#haupt{grid-template-columns:minmax(0,1fr);gap:12px}#haupt .ort{grid-column:auto;grid-row:auto}#laden{grid-template-columns:1fr 1fr}.lade{padding-left:11px;font-size:14px}#logo svg{max-width:168px}#streckentext,#modustext{display:none}.tafel .wahl button{min-height:42px;padding:9px 6px}}
-@media(max-height:560px) and (min-width:601px){#logo svg{max-width:150px}#rolle{padding-top:10px;gap:8px}.knoepfe,#haupt{gap:8px 20px}#fuss{padding:8px 28px 12px}#fuss button{min-height:46px}.tafel .wahl button{min-height:40px;padding:8px 6px}#streckentext,#modustext{display:none}.teil{gap:6px}.lade{min-height:42px;padding-top:5px;padding-bottom:5px}}
+@media(max-width:600px){.tafel{top:auto;bottom:0;transform:translateX(-50%);width:100%;max-height:88%;border-radius:22px 22px 0 0}#rolle{padding:14px 16px 4px;gap:12px}#fuss{padding:10px 16px max(8px,env(safe-area-inset-bottom))}#neues{padding:18px 16px 6px}#fuss button{padding:10px 12px}#haupt{grid-template-columns:minmax(0,1fr);gap:12px}#haupt .ort{grid-column:auto;grid-row:auto}#laden{grid-template-columns:1fr 1fr}.lade{padding-left:11px;font-size:14px}#logo svg{max-width:168px}#streckentext,#modustext{display:none}.tafel .wahl button{min-height:42px;padding:9px 6px}}
+@media(max-width:600px){.tafel{max-height:95%}#logo svg{max-width:130px}#rolle{padding-top:10px;gap:9px}#haupt{gap:9px}#fuss{padding-top:7px}.tafel .wahl button{min-height:39px}#fuss button{min-height:48px}}
+@media(max-height:720px) and (min-width:601px){#logo svg{max-width:180px}}
+@media(max-height:560px) and (min-width:601px){#logo svg{max-width:150px}#rolle{padding-top:10px;gap:8px}.knoepfe,#haupt{gap:8px 20px}#fuss{padding:8px 28px 12px;flex-wrap:nowrap}#fuss::after{display:none}#fuss #version{order:-1}#fuss button{min-height:46px}#neues{padding-top:12px}.tafel .wahl button{min-height:40px;padding:8px 6px}#streckentext,#modustext{display:none}.teil{gap:6px}.lade{min-height:42px;padding-top:5px;padding-bottom:5px}}
 @media(max-height:430px) and (min-width:601px){#logo,#modustext,.lade small{display:none}.lade{min-height:36px}#rolle{padding-top:12px}.tafel h2{font-size:18px}#laden{grid-template-columns:repeat(6,minmax(0,1fr))}.lade{font-size:13px;padding:4px 20px 4px 8px}.lade::after{right:8px}}
 .hud{position:fixed;pointer-events:none;color:#fff;text-shadow:0 2px 0 #0009,0 0 6px #0006;z-index:2;overflow:hidden}
 .hud .platz{position:absolute;left:16px;bottom:10px;font-size:clamp(48px,8vw,84px)}
@@ -196,7 +200,8 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
   </table></div>
   </div>
   </div>
-  <div id="fuss"><button id="nochmal" class="zwei" hidden>Wiederholung ansehen</button><button id="weiter" hidden>Weiterfahren</button><button id="start">Rennen starten</button></div>
+  <div id="neues" tabindex="0" role="region" aria-labelledby="t-neues" hidden></div>
+  <div id="fuss"><button id="nochmal" class="zwei" hidden>Wiederholung ansehen</button><button id="weiter" hidden>Weiterfahren</button><button id="start">Rennen starten</button><button id="version" aria-expanded="false" aria-controls="neues"></button></div>
 </section>
 
 <script>
@@ -2290,7 +2295,7 @@ function los(n,h,N){ // N: Startmeldung im Online-Rennen
   verkehr.forEach(o=>{o.i=o.i0;if(o.art==='polizei')Object.assign(o,{aus:true,letzt:0,wann:12+Math.random()*22});Object.assign(o,{sx:0,sv:0,sw:0,wv:0,sz:0,dv:0,schreck:0,um:0,sperre:null})});karts.forEach(k=>k.rT_=0);saat=N?N.sa>>>0:Math.random()*4e9>>>0;zeit=0;lebenNeu();if(BAHN){bahnNeu();radarNeu();if(art==='zeit'){BAHN.auf=1e9;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)})}if(N){BAHN.auf=N.auf;RADAR.forEach((r,i)=>{r.an=!!N.r[i];r.teile.forEach(o=>o.visible=r.an)})}}geistNeu();karts.forEach(k=>{k.ki=s&&k.pl>0&&!k.fern;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
   zeit=0;remp=0;if(WELT){WELT.ziel=WELT.weg=null;for(const o of verkehr)o.weit=true;for(const k of karts)k.beiOrt=null}cd=N?(N.st-uhr())/1000:WELT?0:3.6;letzterCd=4;endeT=0;$('menu').hidden=true;document.activeElement?.blur();ansicht();wachhalten();
 }
-function titel(t){$('titel').textContent=t;$('titel').hidden=t===NAME;$('logo').hidden=t!==NAME;$('a-haupt').hidden=t===NAME;$('haupt').hidden=t!==NAME;if(t!==NAME)klappe()} // im Startmenü das Logo, sonst Text
+function titel(t){neues(false);$('titel').textContent=t;$('titel').hidden=t===NAME;$('logo').hidden=t!==NAME;$('a-haupt').hidden=t===NAME;$('haupt').hidden=t!==NAME;if(t!==NAME)klappe()} // im Startmenü das Logo, sonst Text
 function menue(ueber,text,weiter,liste){titel(ueber);$('text').textContent=text;$('text').hidden=!text;$('weiter').hidden=!weiter;$('weiter').textContent=weiter||'';
   $('rang').hidden=!liste;if(liste)$('rang').replaceChildren(...liste.map(([n,t])=>{const l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=t;l.append(b,s);return l}));$('nochmal').hidden=!liste||!!feier||!filmDa();zeigeWahl();$('menu').hidden=false;$('count').textContent='';(weiter?$('weiter'):$('start')).focus();$('rolle').scrollTop=0}
 function pause(){if(modus!=='rennen')return;if(!$('weltkarte').hidden)return weltkarte(false);if(netz){if(!$('menu').hidden)return weiter();return menue('Menü','Das Rennen läuft weiter, online gibt es keine Pause.','Weiterfahren')}if(angehalten)return weiter();angehalten=true;schritt(0);menue('Pause',WELT?'Kurz durchatmen, die Strasse wartet.':'Kurz durchatmen, das Rennen wartet.','Weiterfahren')}
@@ -2404,6 +2409,22 @@ function zeitErgebnis(k){
 }
 /* ===== Auswahl im Menü ===== */
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
+/* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
+const NEUES=[
+  ['1.9','30.12.2026',['Bis zu drei Items sammeln, auswählen und frei einsetzen','Versionsnummer und Änderungen im Startdialog']],
+  ['1.8','30.12.2026',['Freie Fahrt: offene Schweiz von Rapperswil bis Airolo mit Karte, Wegweisern und 57 Orten zum Entdecken','Traktoren und Lastwagen im Verkehr']],
+  ['1.7','30.12.2026',['Neue Strecke Linthebene mit Autobahn','Realistische Ölflecken mit Regenbogenschimmer und Öldose']],
+  ['1.6','30.12.2026',['Räumlicher Klang: Gegner, Verkehr und Zug hörst du aus ihrer Richtung','Tunnelhall, Bergecho und echte Geräusche für Kies und Kopfsteinpflaster']],
+  ['1.5','30.12.2026',['Realistischere Grafik im filmischen Look','Startdialog in der Mitte mit eingeklappten Einstellungen']],
+  ['1.4','28.12.2026',['Android-App','Spielen ohne Internet']],
+  ['1.3','27.12.2026',['Realistischere Tiere und Fahrzeuge','Wiederholung der besten Szenen nach dem Ziel','Das Handy vibriert bei Aufprall, Kies und Kopfsteinpflaster','Echte Aufnahmen für Hupen, Glocken und Items','Die Grafik passt sich der Bildrate an']],
+  ['1.2','27.12.2026',['Wetter, Nacht, Alpabzug und Steinschlag','Neue Strecke Grimselpass','Musik, die mit dem Rennen mitgeht','Autos und Karts lassen sich wegschubsen, das Gewicht zählt']],
+  ['1.1','26.12.2026',['Echte Motorgeräusche und Fototexturen','Grafikstufe «ultra»']],
+  ['1.0','25.12.2026',['Rennen über fünf Alpenpässe für bis zu vier Spieler','Polizei mit Blaulicht, Windräder auf dem Gotthardpass']]];
+function neues(auf){$('neues').hidden=!auf;$('rolle').hidden=auf;$('version').setAttribute('aria-expanded',auf);$('version').textContent=auf?'Zurück zum Menü':`Version ${NEUES[0][0]} · Was ist neu?`;if(auf){$('neues').scrollTop=0;$('neues').focus({preventScroll:true})}}
+$('neues').innerHTML='<h2 id="t-neues">Was ist neu?</h2>'+NEUES.map(([v,d,l])=>`<h3>Version ${v}<span>${d}</span></h3><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul>`).join('');
+$('version').onclick=()=>neues($('neues').hidden);neues(false);
+addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('neues').hidden&&!$('menu').hidden){e.stopImmediatePropagation();neues(false);$('version').focus()}},true);
 function klappe(id,auf=true){for(const b of $('laden').children){const f=b.getAttribute('aria-controls');if(f==='haupt'&&b.hidden)continue;const o=auf&&f===id;$(f).hidden=!o;b.setAttribute('aria-expanded',o)}if(auf&&id)$(id).scrollIntoView({block:'nearest'})}
 const neben=(id,t)=>setz($(id).lastChild,t);
 function zeigeWahl(){
