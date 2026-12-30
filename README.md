@@ -68,9 +68,11 @@ In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Süditalien 
 - **Helikopter:** `C` klappt den Rotor aus, nochmals `C` landet. Vor Hängen und Häusern steigt er von selbst, in Tunneln startet er nicht und auf Dächern landet er nicht.
 - **Surfbrett:** Wer in einen See oder ins Meer fährt, surft von selbst weiter. Am Ufer geht es auf Rädern an Land.
 - **U-Boot:** `Q` taucht ab, die Leertaste taucht auf. Unten leben Fischschwärme und Wasserpflanzen. Der Seegrund ist dafür tiefer als in den Kartendaten.
+- **Wasser:** In allen Schweizer Seen und im Meer spiegeln sich Berge und Häuser. Am flachen Ufer sieht man auf den Grund, weiter draussen wird es dunkel, Bergseen sind heller und türkis. Das Surfbrett zieht eine Bugwelle, der Helikopter wirbelt die Oberfläche auf, in Süditalien laufen Wellen auf den Strand. Auf Stufe «sparsam» spiegelt sich nur der Himmel.
 
 | | |
 |---|---|
+| **Urnersee bei Sisikon** ![Kart auf dem Surfbrett, die Felswände spiegeln sich im Urnersee](bilder/wasser-urnersee.jpg) | **Strand bei Amalfi** ![Türkises Meer mit Brandung vor Amalfi](bilder/wasser-amalfi.jpg) |
 | **Surfen vor Tropea** ![Fiat 500 auf einem Surfbrett](bilder/surfen.jpg) | **Tauchen im Meer** ![Fiat 500 als U-Boot neben einem Fischschwarm](bilder/tauchen.jpg) |
 
 ## Missionen und Münzen
@@ -393,7 +395,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
 - `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
-- `WASSER`: Wasser in Venedig. Spiegelbild aus einer gespiegelten Kamera, Wellenfeld rund um jeden Spieler auf der Grafikkarte, Schaum und Farbe im Material
+- `WASSER`: Wasser in Venedig, in den Seen und im Meer (`see`, `vorSee`; Tiefe aus dem Höhenraster und aus einem Bild des Grundes von oben). Spiegelbild aus einer gespiegelten Kamera, Wellenfeld rund um jeden Spieler auf der Grafikkarte, Schaum und Farbe im Material
 - `tierForm`, `neuesTier`, `stelleTier`, `menschForm`, `bauPerson`, `stelleMensch`, `starrerMensch`, `belebe`: Tiere und Menschen mit glatter Haut und Skelett. `belebe` misst einmal pro Bild den Weg und bewegt danach Beine, Arme und Räder. Eine feste Haltung (sitzen, Velo fahren) steht in `p.m.haltung`, Beispiele sind `SITZ`, `STAND` und `TOEFFSITZ`
 - `VENEDIG`, `BOOT`, `bootFahrt`, `baueStadt`, `baueBruecken`, `baueWahrzeichen`, `venedigVerkehr`, `jage`, `HOLZ`, `TIERE`: Venedig, die drei Boote, Bootsverkehr, Verfolgungsjagd, Treibholz und Tiere. Die Daten macht `werkzeug/venedig.py`. Ufer und Kanalbreite stehen als Abstandsraster in `welt/venedig.bin`, `sdV(x,z)` liest den Abstand zum Ufer in Metern
 - `koerperVon`, `KOLL`, `kollBei`, `prallt`: feste Körper. Häuser werden aus ihren Bauteilen in `fest` abgelesen, neue Gebäude sind darum von selbst fest
