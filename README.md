@@ -2,7 +2,7 @@
 
 <h1 align="center">Kehrenkönig</h1>
 
-<p align="center">3D-Kartrennen über sechs Alpenpässe, für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
+<p align="center">3D-Kartrennen über sechs Alpenpässe und durch die Linthebene, für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
 <p align="center"><img src="bilder/klausen.gif" alt="Karts fahren auf der Passstrasse bei Urigen am Klausen" width="640"></p>
 
@@ -26,22 +26,22 @@ Internet brauchen nur das Handy als Controller und Online-Rennen. Die Zurück-Ta
 
 ## Menü
 
-<img src="bilder/menu.jpg" alt="Startmenü in der Bildschirmmitte mit Spielern, Modus, Pass und eingeklappten Einstellungen" width="640">
+<img src="bilder/menu.jpg" alt="Startmenü in der Bildschirmmitte mit Spielern, Modus, Strecke und eingeklappten Einstellungen" width="640">
 
-Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?** (Rennen, Alpen-Cup oder Zeitfahren), **Welcher Pass?** und der Startknopf. Alles andere ist eingeklappt und zeigt an, was gerade eingestellt ist:
+Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler), **Was fahrt ihr?** (Rennen, Alpen-Cup oder Zeitfahren), **Welche Strecke?** und der Startknopf. Alles andere ist eingeklappt und zeigt an, was gerade eingestellt ist:
 
 - **Kart:** Jeder Spieler wählt sein Kart und sieht, womit er lenkt.
 - **Gegner und Wetter:** Stärke der Computergegner und Wetter.
 - **Handy als Controller** und **Online spielen**
 - **Ton und Grafik** und **Tasten**
 
-In der Pause und nach dem Rennen liegen auch Spieler und Pass in einem Fach.
+In der Pause und nach dem Rennen liegen auch Spieler und Strecke in einem Fach.
 
 ## Modi
 
 - **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen. Das Spiel merkt sich, wie viele zuletzt gefahren sind.
-- **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung.
-- **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Pass wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
+- **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung. Die Linthebene ist kein Pass und zählt nicht zum Cup.
+- **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
 
 | Fahrer | Stärke | Schwäche |
 |---|---|---|
@@ -88,7 +88,7 @@ In jedem Rennen zieht irgendwo eine geschmückte Herde mit Treicheln über den P
 
 ## Musik
 
-Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. Es besteht aus fünf Spuren, die gleichzeitig laufen:
+Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. In der Linthebene läuft das Stück vom Oberalp. Es besteht aus fünf Spuren, die gleichzeitig laufen:
 
 - Bass und leichte Perkussion sind immer da. Schlagzeug, Gitarren und Melodie kommen dazu, je schneller du fährst.
 - Bei Turbo und im Zweikampf setzen Streicher, Bläser und Pauken ein.
@@ -120,7 +120,7 @@ Den Verbindungsaufbau vermittelt der öffentliche Server von [PeerJS](https://pe
 
 ## Strecken
 
-| Pass | Von – nach | Besonderes |
+| Strecke | Von – nach | Besonderes |
 |---|---|---|
 | Gotthard | Göschenen – Airolo | Teufelsbrücke, Bahnübergang mit Dorfumfahrung, Kreisel, gepflasterte Tremola |
 | Klausen | Unterschächen – Linthal | sehr schmale Strasse, Abgrund rechts, Postautos, Kühe auf dem Urnerboden |
@@ -128,6 +128,9 @@ Den Verbindungsaufbau vermittelt der öffentliche Server von [PeerJS](https://pe
 | Furka | Realp – Gletsch | Hotel in der Kehre, Rhonegletscher |
 | Oberalp | Andermatt – Sedrun | Oberalpsee mit Leuchtturm |
 | Grimsel | Gletsch – Guttannen | sechs Kehren zum Totensee, Hospiz, zwei Staumauern, Granittunnel |
+| Linthebene | Schänis – Rapperswil | Rufi, Maseltrangen, Benken und Tuggen, dann Autobahn mit getrennten Fahrbahnen, Linthkanal, vier Tunnel, Obersee und Schloss Rapperswil |
+
+Auf der Autobahn zwischen Tuggen und Eschenbach fährt der Gegenverkehr hinter der Leitplanke, danach geht es bis Jona auf der Autostrasse mit Gegenverkehr weiter. Der Verkehr ist dort schneller, und Velos hat es keine.
 
 Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Kartendaten.
 
@@ -139,6 +142,7 @@ Alle Strecken sind nachempfunden und stark verkleinert. Sie beruhen nicht auf Ka
 | **Klausen: durch die Alpwiesen** ![Zwei Karts am Klausenpass](bilder/klausen.jpg) | **Susten: beim Steingletscher** ![Kart auf der Fahrt zum Steingletscher](bilder/susten.jpg) |
 | **Furka: Gedränge auf der Passhöhe** ![Funken fliegen zwischen zwei Karts an der Furka](bilder/furka.jpg) | **Oberalp: Leuchtturm** ![Kart vor dem Leuchtturm am Oberalp](bilder/oberalp.jpg) |
 | **Grimsel: Stausee mit Staumauer** ![Kart am Räterichsboden](bilder/grimsel.jpg) | **Andermatt: Bahnübergang und Dorf** ![Vier Karts vor Andermatt](bilder/andermatt.jpg) |
+| **Linthebene: durch Maseltrangen** ![Kart in Maseltrangen](bilder/maseltrangen.jpg) | **Linthebene: Autobahn bei Schmerikon** ![Kart auf der Autobahn mit getrennten Fahrbahnen](bilder/autobahn.jpg) |
 | **Regen in der Schöllenen** ![Karts auf nasser Strasse](bilder/regen.jpg) | **Nebel auf dem Urnerboden** ![Karts im Nebel](bilder/nebel.jpg) |
 | **Nachtfahrt am Susten** ![Kart mit Licht in der Nacht](bilder/nacht.jpg) | **Gewitter an der Grimsel** ![Karts im Gewitter](bilder/gewitter.jpg) |
 | **Alpabzug vor dem Hotel Belvédère** ![Geschmückte Kühe zwischen den Karts](bilder/alpabzug.jpg) | **Vom Steinschlag getroffen** ![Kart dreht sich nach einem Steinschlag](bilder/steinschlag.jpg) |
@@ -169,7 +173,7 @@ Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr, Umgebung, Hupen, Glocken, Items und Signale liegen in `sounds`, die Fotos für Asphalt, Pflaster, Wiese, Fels, Kies, Himmel, Tannen und Gras in `texturen`. Himmel und Pflanzen bereiten `werkzeug/pflanzen.mjs` und `werkzeug/fotos.py` auf. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Hupen, Glocken, Items und Signale schneidet `werkzeug/klaenge.py` aus den Aufnahmen. Auch Rollgeräusch, Kies, Kopfsteinpflaster, Fahrtwind und die Motoren des Verkehrs sind Aufnahmen. Der Browser berechnet nur noch Richtung, Entfernung, Vorbeifahr-Effekt, Tunnelhall und Bergecho sowie Ersatzklänge, falls Dateien fehlen. Der Ordner `bilder` ist nur für dieses README. Three.js, PeerJS, der QR-Code und die Schriften liegen in `bibliothek`, `sw.js` hält alles fürs Offline-Spielen bereit und `android` enthält die Android-App. Neue Dateien in `sounds`, `texturen` oder `musik` gehören auch in die Listen in `sw.js`.
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
-- `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken und Verkehr pro Pass
+- `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `WETTER`: Licht, Nebel, Nässe und Regen pro Wetter
 - `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
 - `szene`, `filmWahl`, `filmBlick`: Auswahl und Kameras der Wiederholung
