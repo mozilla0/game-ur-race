@@ -413,6 +413,8 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STREIFEN`, `HAFT`, `SCHONFRIST`: Fussgängerstreifen, Dauer der Strafe und wie lange es noch reicht
 - `szene`, `filmWahl`, `filmBlick`: Auswahl und Kameras der Wiederholung
 - `leib`, `karosse`: Formen für Tiere, Fahrer und Fahrzeuge
+- `hautNetz`, `tierForm`, `neuesTier`: Tiere aus einem Guss mit Skelett. `GANG` und `stelleTier` rechnen Schritt, Trab und Galopp von den Füssen her
+- `belebe`: misst einmal pro Bild den Weg von Tieren und Fahrzeugen und bewegt danach Beine und Räder. `rad` und `fiatRad` melden ihre Räder selbst an, `backe` gibt ihnen eigene Knochen
 - `FAHRER`: Namen, Farben, Kontrollschilder und Stärken der vier Karts
 - `KI`: Stärke der Computergegner
 - `HANDY`: Adresse der Handy-Steuerung und Vermittlungsserver
