@@ -21,7 +21,7 @@ if [ ! -f "$android" ]; then
   mv "$android.teil" "$android"
 fi
 
-for d in index.html bibliothek sounds texturen musik welt; do cp -R "$spiel/$d" "$bau/assets/"; done
+for d in index.html bibliothek sounds start texturen musik welt; do cp -R "$spiel/$d" "$bau/assets/"; done
 
 javac -nowarn -Xlint:-options -encoding UTF-8 --release 8 -classpath "$android" \
   -d "$bau/klassen" $(find "$hier/java" -name '*.java')

@@ -1,5 +1,5 @@
-// Macht das Spiel offline spielbar. Neue Dateien in sounds, texturen, musik oder welt hier eintragen, sonst fehlen sie offline, bis sie einmal geladen wurden.
-const LAGER='kehrenkoenig-28',je=(ordner,endung,namen)=>namen.split(' ').map(n=>`${ordner}/${n}.${endung}`);
+// Macht das Spiel offline spielbar. Neue Dateien in sounds, start, texturen, musik oder welt hier eintragen, sonst fehlen sie offline, bis sie einmal geladen wurden.
+const LAGER='kehrenkoenig-29',je=(ordner,endung,namen)=>namen.split(' ').map(n=>`${ordner}/${n}.${endung}`);
 const KERN=['./',
   'controller.html',
   'manifest.webmanifest',
@@ -16,6 +16,7 @@ const KERN=['./',
   'welt/venedig.json','welt/venedig.bin',
   'welt/italien.json',
   'welt/italien.bin',
+  ...je('start','webp','ch furka gotthard grimsel it klausen linth oberalp susten ve'),
   ...je('texturen','webp','asphalt fels gras gras-richtung himmel-grau himmel-schoen kies pflaster tannen tannen-richtung wiese'),
   ...je('sounds','mp3','alphorn bahn baumbruch baumfall baumstoss blech1 blech2 blitz diesel donner1 donner2 fahrtwind fiat-1 fiat-2 fiat-3 fiat-4 fiat-hupe fiat-start glocke1 glocke2 horn0 horn1 horn2 horn3 hupe kaese kies kiste knall1 knall2 knall3 kuh1 kuh2 los meer motor-hoch motor-leerlauf motor-mittel motor-tief motor-voll nebel oel pflaster postauto regen reifen rollen rumpeln runde schild schildweg schramm sirene start stein toeff treichel1 treichel2 treichel3 turbo velo voegel vorbei wind ziel zikaden zug zughorn')];
 const MUSIK=je('musik','mp3','finale furka-basis furka-git furka-hitze furka-lead furka-schlag gotthard-basis gotthard-git gotthard-hitze gotthard-lead gotthard-schlag grimsel-basis grimsel-git grimsel-hitze grimsel-lead grimsel-schlag italien-basis italien-git italien-hitze italien-lead italien-schlag klausen-basis klausen-git klausen-hitze klausen-lead klausen-schlag oberalp-basis oberalp-git oberalp-hitze oberalp-lead oberalp-schlag susten-basis susten-git susten-hitze susten-lead susten-schlag');
