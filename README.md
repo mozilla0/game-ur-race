@@ -122,9 +122,9 @@ Wer in der freien Fahrt zu viel in die Luft sprengt, wird von der Polizei gesuch
 - **Entkommen:** 11 bis 19 Sekunden ausser Sicht bleiben, je nach Sternen. Dann blinken die Sterne. Unter Wasser sieht einen niemand.
 - **Erwischt:** wer stehen bleibt und Polizei neben sich hat, sitzt 10 Sekunden im Gefängnis und bekommt 100 Franken Busse pro Stern. In Venedig sind es 50 Euro pro Stern ohne Gefängnis. Münzen kostet es keine.
 
-In Italien fahren die Carabinieri im dunkelblauen Alfa Romeo mit weissem Dach, in Venedig kommen Polizeiboote und Kanalsperren. Solange man gesucht wird, geht kein Sprung auf der Karte. Bei Capture the Flag gibt es keine Fahndung.
+In Italien fahren die Carabinieri im schwarzen Alfa Romeo und im alten Fiat 500, beide mit weissem Dach. In Venedig kommen Polizeiboote und Kanalsperren. Solange man gesucht wird, geht kein Sprung auf der Karte. Bei Capture the Flag gibt es keine Fahndung.
 
-<img src="bilder/carabinieri.jpg" alt="Der Alfa Romeo der Carabinieri in Tropea, links am Tag, rechts nachts mit Blaulicht und Scheinwerfern" width="100%">
+<img src="bilder/carabinieri.jpg" alt="Alfa Romeo und Fiat 500 der Carabinieri in Tropea, oben am Tag, unten nachts mit Blaulicht und Scheinwerfern" width="100%">
 
 ## Garage
 
@@ -431,7 +431,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
 - `ladeBahnen`, `baueBahnen`, `stelleZuege`, `mitfahren`, `zugFahrt`, `seilFahrt`, `schlittenFahrt`: Zug, Seilbahnen und Schlitten. Züge und Kabinen stehen nach der gemeinsamen Uhr, darum sehen online alle dasselbe. `trassenBoden` ebnet den Boden unter Gleis und Schlittelweg ein. Gleis und Wege in `welt/bahn.json` plant `werkzeug/bahn/plan.py`
-- `bauPolizei`, `bauAlfa`: Streifenwagen, in der Schweiz ein Kombi, in Italien der Alfa Romeo der Carabinieri. Fahndung, Sperren und Räuber und Polizist nehmen denselben Wagen
+- `bauPolizei`, `bauAlfa`, `bauFiatCarabinieri`: Streifenwagen, in der Schweiz ein Kombi, in Italien Alfa Romeo und Fiat 500 der Carabinieri. Bei Räuber und Polizist fährt die Polizei in Italien den Alfa
 - `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
 - `WASSER`: Wasser in Venedig, in den Seen und im Meer (`see`, `vorSee`; Tiefe aus dem Höhenraster und aus einem Bild des Grundes von oben). Spiegelbild aus einer gespiegelten Kamera, Wellenfeld rund um jeden Spieler auf der Grafikkarte, Schaum und Farbe im Material
 - `tierForm`, `neuesTier`, `stelleTier`, `menschForm`, `bauPerson`, `stelleMensch`, `starrerMensch`, `belebe`: Tiere und Menschen mit glatter Haut und Skelett. `belebe` misst einmal pro Bild den Weg und bewegt danach Beine, Arme und Räder. Eine feste Haltung (sitzen, Velo fahren) steht in `p.m.haltung`, Beispiele sind `SITZ`, `STAND` und `TOEFFSITZ`
