@@ -46,6 +46,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 - **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
 - **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz, durch Süditalien oder durch Venedig, allein oder zu viert im Splitscreen. Online gibt es diesen Modus nicht.
 - **Feste Häuser, fällbare Bäume:** An Häusern, Kirchen und Felsen prallt man ab. Bäume brechen, wenn der Schwung reicht: ein dünner ab etwa 18 km/h, ein dicker ab etwa 52 km/h. Im Boost und mit Schild geht es leichter. Beim nächsten Start steht der Wald wieder. In den Rennen stehen Bäume und Häuser hinter der Leitplanke.
+- **Neigung am Hang:** Wer quer zum Berg fährt, liegt schräg am Hang. Ab etwa 8° zieht es das Fahrzeug talwärts, bei Schnee und Nässe früher. Im Stand hält es bis etwa 30°.
 
 | Fahrer | Stärke | Schwäche |
 |---|---|---|
@@ -102,6 +103,8 @@ Liegt Schnee, bleiben Kühe, Schafe und Traktoren im Stall.
 ## Italien im Fiat 500
 
 <img src="bilder/baum-faellen.jpg" alt="Fiat 500 knickt bei Tropea eine Pinie um, der Strunk bleibt stehen" width="640">
+
+<img src="bilder/hangneigung.jpg" alt="Fiat 500 liegt bei Amalfi schräg am Hang über dem Meer" width="640">
 
 <img src="bilder/italien-amalfi.jpg" alt="Gelber Fiat 500 auf der Amalfitana, vorne Positano am Hang" width="640">
 
@@ -289,6 +292,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
 - `VENEDIG`, `BOOT`, `bootFahrt`, `baueStadt`, `baueBruecken`, `baueWahrzeichen`, `venedigVerkehr`, `jage`, `HOLZ`, `TIERE`: Venedig, die drei Boote, Bootsverkehr, Verfolgungsjagd, Treibholz und Tiere. Die Daten macht `werkzeug/venedig.py`. Ufer und Kanalbreite stehen als Abstandsraster in `welt/venedig.bin`, `sdV(x,z)` liest den Abstand zum Ufer in Metern
 - `koerperVon`, `KOLL`, `kollBei`, `prallt`: feste Körper. Häuser werden aus ihren Bauteilen in `fest` abgelesen, neue Gebäude sind darum von selbst fest
+- `HANG`, `neigeQuer`, `rutsche`: Neigung quer zum Hang und wie stark es das Fahrzeug talwärts zieht
 - `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
 - `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
