@@ -79,12 +79,20 @@ In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Süditalien 
 
 <img src="bilder/missionen.jpg" alt="Vier Missionen: Käse auf dem Kart, Wanderer am Seil unter dem Helikopter, Schatztruhe am Seegrund, Gondelfahrt durch Venedig" width="100%">
 
-In der freien Fahrt (ohne Capture the Flag, nicht online) warten Missionen. Goldene Ringe mit Lichtstrahl zeigen den Start, die Karte (`M`) listet alle auf: anwählen und **Mission starten**, oder selbst hinfahren.
+<img src="bilder/missionen-italien.jpg" alt="Pizza an der Amalfiküste: ein Kunde wartet in Conca dei Marini, daneben liefern zwei Freunde online gemeinsam aus" width="100%">
+
+In der freien Fahrt (ohne Capture the Flag) warten Missionen, in der Schweiz, in Italien und in Venedig, allein, im Splitscreen und online. Goldene Ringe mit Lichtstrahl zeigen den Start, die Karte (`M`) listet alle auf: anwählen und **Mission starten**, oder selbst hinfahren.
 
 - **Käse über den Gotthard:** fünf Laibe von Göschenen über die Passhöhe nach Airolo. Jeder harte Stoss kostet einen Laib. Fliegen gilt nicht.
 - **Wanderer retten:** mit dem Helikopter ab Andermatt. Ruhig über dem Wanderer schweben, bis er am Seil oben ist, dann beim H landen. Er sitzt jedes Mal woanders fest.
 - **Schatz im Urnersee:** bei Flüelen ins Wasser fahren, abtauchen, Truhe holen, auftauchen. Der Inhalt ist eine Überraschung.
 - **Gondelfahrt für zwei:** in Venedig ab Rialto. Wer nirgends anstösst, bekommt mehr Trinkgeld.
+
+- **Pizza an der Amalfiküste:** in Amalfi aufladen und nach Conca dei Marini, Ravello und Minori bringen, Reihenfolge frei. Fliegen gilt nicht, sonst wird die Pizza kalt.
+- **Rettung am Götterweg:** hoch über Positano, mit dem Helikopter.
+- **Schatz vor Tropea:** vom Strand aus ins Meer und abtauchen.
+
+**Gemeinsam online:** Startet jemand eine Mission, sehen es alle. Auf der Karte (`M`) bringt **Mitmachen** die anderen zum Startplatz. Bei der Pizza teilt ihr euch die Adressen auf. Bei Rettung und Schatz gibt es so viele Wanderer oder Truhen, wie beim Start Spieler in der Nähe sind, höchstens drei. Käse und Gäste lädt jeder selbst. Am Schluss bekommen alle Beteiligten die Münzen auf ihr Gerät, mit 15 extra pro Mitspieler. Es läuft immer eine Mission pro Raum.
 
 Dafür gibt es **Münzen**, dazu einen Tempobonus. Scheitern kann man nicht. Im Splitscreen spielen alle zusammen in das gleiche Konto. Es wird im Browser gespeichert und gilt für dieses Gerät.
 
@@ -265,7 +273,7 @@ Raum eröffnen, **Freie Fahrt**, **Frei herumfahren** und den Ort wählen, dann 
 - **Später dazukommen:** Wer den Link während der Fahrt öffnet, erscheint neben dem Gastgeber. Wer geht, stört die anderen nicht.
 - **Freunde finden:** Über jedem Freund steht sein Name, weiter weg mit Pfeil und Distanz. Auf der Karte (`M`) lässt er sich anklicken: Route anzeigen oder hinspringen.
 - **Für alle gleich:** Verkehr, Wetter, gesprengte Häuser und Brücken, Polizei und Fahrzeuge aus der Garage. Tiere, Wanderer und Traktoren auf den Feldern sieht jeder für sich.
-- **Sammelalbum und Polizei** gelten auch online, jeder sammelt und flieht für sich. Missionen gibt es nur offline.
+- **Sammelalbum und Polizei** gelten auch online, jeder sammelt und flieht für sich. Missionen spielt ihr gemeinsam, siehe [Missionen und Münzen](#missionen-und-münzen).
 - **Ende:** Der Gastgeber beendet die Fahrt für alle im Menü und wählt den nächsten Ort.
 
 ## Verkehr

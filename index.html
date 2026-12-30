@@ -2111,11 +2111,11 @@ function freiTakt(k,e,dt){ // einmal pro Schritt und Kart, nach der Bewegung
   ortTakt(k,dt)}
 function ortTakt(k,dt){if(CTF)return; // Orte entdecken, Ziel erreichen
   if((k.ortT=(k.ortT||0)-dt)<0){k.ortT=.3;let o=null,d=95;for(const q of WELT.orte){const w=Math.hypot(q.x-k.x,q.z-k.z);if(w<d){d=w;o=q}}if(o&&k.beiOrt!==o){k.beiOrt=o;const neu=!entdeckt.has(o.n);if(neu){entdeckt.add(o.n);merke('entdeckt',JSON.stringify([...entdeckt]));klang('kiste',k)}if(!(k.wichtig>zeit&&k.wichtig<zeit+6))melde(k,neu?`${o.n} entdeckt!`:o.n,2)}else if(!o&&k.beiOrt&&Math.hypot(k.beiOrt.x-k.x,k.beiOrt.z-k.z)>170)k.beiOrt=null;
-    const Z=WELT.ziel;if(Z&&!k.ki){if(!Z.mission&&Math.hypot(Z.x-k.x,Z.z-k.z)<60){melde(k,Z.freund?`${Z.n} gefunden!`:`${Z.n}: am Ziel!`,3);klang('ziel');WELT.ziel=WELT.weg=null;baueKarte()}else if(k===(MISSION?.k||karts[0])&&(k.wegT=(k.wegT||0)+1)%4===0)planeWeg()}}}
+    const Z=WELT.ziel;if(Z&&!k.ki){if(!Z.mission&&Math.hypot(Z.x-k.x,Z.z-k.z)<60){melde(k,Z.freund?`${Z.n} gefunden!`:`${Z.n}: am Ziel!`,3);klang('ziel');WELT.ziel=WELT.weg=null;baueKarte()}else if(k===missionsKart()&&(k.wegT=(k.wegT||0)+1)%4===0)planeWeg()}}}
 const imSee=(s,x,z)=>{s.k??=(()=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<s.p.length;i+=2){a=Math.min(a,s.p[i]);b=Math.max(b,s.p[i]);c=Math.min(c,s.p[i+1]);d=Math.max(d,s.p[i+1])}return[a,b,c,d]})();const X=-x,k=s.k;if(X<k[0]||X>k[1]||z<k[2]||z>k[3])return false;let r=false;for(let i=0,n=s.p.length,j=n-2;i<n;j=i,i+=2){const a=s.p[i],b=s.p[i+1],c=s.p[j],d=s.p[j+1];if(b>z!==d>z&&X<(c-a)*(z-b)/(d-b)+a)r=!r}return r};
 const nass=(x,z,y)=>WELT.seen.some(s=>y<s.h+.3&&y>s.h-60&&imSee(s,x,z));
 function planeWeg(){ // kürzester Weg über die Knoten, von Spieler 1 zum Ziel
-  const Z=WELT.ziel;if(!Z)return WELT.weg=null;WELT.weg=sucheWeg(knotenWeg((MISSION?.k||karts[0]).i),Z.i);const p=$('karte').querySelector('.weg');if(p)p.setAttribute('d',wegPfad())}
+  const Z=WELT.ziel;if(!Z)return WELT.weg=null;WELT.weg=sucheWeg(knotenWeg(missionsKart().i),Z.i);const p=$('karte').querySelector('.weg');if(p)p.setAttribute('d',wegPfad())}
 const linie=(a,b,sch=5)=>{const l=[],s=a<b?sch:-sch;for(let i=a;s>0?i<b:i>b;i+=s)l.push((-S[i].x).toFixed(0)+' '+(-S[i].z).toFixed(0));l.push((-S[b].x).toFixed(0)+' '+(-S[b].z).toFixed(0));return'M'+l.join('L')},wegPfad=()=>WELT.weg?WELT.weg.st.map(([a,b])=>linie(a,b)).join(''):'';
 const netzPfad=()=>WELT.pfade??=['d','p','h','a'].map(a=>[a,WELT.kanten.filter(e=>e.art===a).map(e=>linie(e.von,e.bis)).join('')]);
 const wasser=()=>WELT.meer?WELT.meer.map(p=>({p})):WELT.seen;
@@ -2133,8 +2133,8 @@ function weltkarte(auf=$('weltkarte').hidden){
   V.innerHTML=(ST.venedig?`<rect x="${x}" y="${-y-h}" width="${w}" height="${h}" fill="#3f86a8"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${landPfad()}" fill="#e0cfa8" fill-rule="evenodd" stroke="#5a4a30" stroke-width="3"/><path class="weg" d="${wegPfad()}" stroke="#e0262c" stroke-width="16"/></g>`:`<image href="${reliefBild()}" x="${x}" y="${-y-h}" width="${w}" height="${h}" preserveAspectRatio="none"/><g fill="none" stroke-linejoin="round" stroke-linecap="round">`+wasser().map(s=>`<path d="M${s.p.reduce((t,v,i)=>t+(i%2?` ${-v}L`:v),'').slice(0,-1)}Z" fill="#3f86a8"/>`).join('')+netzPfad().map(([a,d])=>`<path d="${d}" stroke="#17150f" stroke-width="58"/>`).join('')+netzPfad().map(([a,d])=>`<path d="${d}" stroke="${FARBE_[a]}" stroke-width="34"/>`).join('')+`<path class="weg" d="${wegPfad()}" stroke="#e0262c" stroke-width="44"/></g>`)+
     WELT.orte.map((o,i)=>`<g class="ort${entdeckt.has(o.n)?' da':''}" data-i="${i}" tabindex="0" role="button" aria-label="${o.n}"><circle cx="${-o.x}" cy="${-o.z}" r="${150*u}" fill="transparent"/><circle cx="${-o.x}" cy="${-o.z}" r="${58*u}"/><text ${seite[o.n]?`text-anchor="${seite[o.n][0]}" x="${seite[o.n][1]}" y="${seite[o.n][2]}"`:`class="eng" x="${-o.x+90*u}" y="${-o.z+60*u}"`}>${o.n}</text></g>`).join('')+(STIER?`<g transform="translate(${-STIER.x+190} ${-STIER.z-190})" stroke="#17150f" stroke-width="22" stroke-linejoin="round"><title>Max, der Uristier</title><circle r="135" fill="#f2c230"/><path d="M-42-34C-86-34-92-60-86-96C-64-66-40-62 0-62C40-62 64-66 86-96C92-60 86-34 42-34L30 62L0 82L-30 62Z" fill="#17150f" stroke-width="6"/></g>`:'')+(freiNetz()?karts.slice(0,1):karts).map(k=>`<path class="ich" transform="translate(${-k.x} ${-k.z}) rotate(${-k.a*180/Math.PI}) scale(${6*u})" d="M0-30L20 22L0 10L-20 22Z" fill="${k.f.farbe}" stroke="#17150f" stroke-width="5"/>`).join('');
   for(const g of V.querySelectorAll('.ort')){const f=()=>waehleOrt(WELT.orte[+g.dataset.i]);g.onclick=f;g.onkeydown=e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();f()}}}if(CTF)V.insertAdjacentHTML('beforeend',fahnenSvg(ST.venedig?1.4:5));weltMissionen();karteFreunde();waehleOrt(WELT.ziel?.mission?null:WELT.ziel||null);$('kartezu').focus()}
-function waehleOrt(o){karteWahl=o;for(const g of $('weltbild').querySelectorAll('.ort'))g.classList.toggle('wahl',!!o&&WELT.orte[+g.dataset.i].n===o.n);for(const b of $('missionen').querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',b.dataset.m===o?.m);$('hinspringen').textContent=o?.m?'Mission starten':'Dorthin springen';$('kartetext').textContent=o?.freund?freundText(o):MISSION?`Mission läuft: ${MISSION.o.n}. ${MISSION.o.voll}`:o?.m?`${o.voll} Lohn: ${MISSIONEN[o.m].lohn} bis ${MISSIONEN[o.m].lohn+MISSIONEN[o.m].extra+MISSIONEN[o.m].tempo} Münzen.${geschafft[o.m]?` Schon ${geschafft[o.m]}-mal geschafft.`:''}`:o?`${o.voll||o.n}${WELT.ziel?.n===o.n&&WELT.weg?`, noch ${(WELT.weg.m/1000).toFixed(1)} km`:''}`:`${WELT.orte.filter(o=>entdeckt.has(o.n)).length} von ${WELT.orte.length} Orten entdeckt. Wähle einen Ort${missionFrei()&&auftraege().length?' oder eine Mission':''}.`;$('hinfahren').disabled=$('hinspringen').disabled=!o;$('hinfahren').hidden=$('hinspringen').hidden=!!MISSION}
-function springe(o){if(CTF)return melde(karts[0],'Springen gilt hier nicht!',2);if(netz){const k=karts[0];if(gesucht(k))return melde(k,'Zuerst die Polizei abhängen!',2);if(o.freund)return karts.includes(o.freund)?nebenKart(k,o.freund):undefined;if(k.haft>0)return melde(k,'Zuerst die Strafe absitzen!',2);startAn(o.n);weltTakt(1500,[S[WELT.start.i]]);const b=k.busse,a=k.anzeige;start(k);k.busse=b;k.anzeige=a;return}const h=karts.find(k=>k.haft>0);if(h)return melde(h,'Zuerst die Strafe absitzen!',2);const g=karts.find(gesucht);if(g)return melde(g,'Zuerst die Polizei abhängen!',2);if(MISSION)return melde(karts[0],'Zuerst die Mission beenden!',2);startAn(o.m?o:o.n);weltTakt(1500,[S[WELT.start.i]]);karts.forEach(k=>start(k));for(const v of verkehr)v.weit=true;for(const g of FELDER){g.weit=true;for(const q of g.l){q.g.visible=false;if(q.wagen)q.wagen.visible=false}}for(let v=0;v<40;v++)for(const g of FELDER)if(g.weit)setzeFeld(g,true);if(o.m)missionStart(o,karts[0])}
+function waehleOrt(o){karteWahl=o;for(const g of $('weltbild').querySelectorAll('.ort'))g.classList.toggle('wahl',!!o&&WELT.orte[+g.dataset.i].n===o.n);for(const b of $('missionen').querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',b.dataset.m===o?.m);$('hinspringen').textContent=o?.m?'Mission starten':'Dorthin springen';$('kartetext').textContent=o?.freund?freundText(o):MISSION&&(!netz||!o)?`${MISSION.D.n}: Die Mission läuft${MISSION.mit.length>1?' gemeinsam':''}. ${netz&&!MISSION.mit.includes(karts[0].nr)?'Hilf mit!':MISSION.D.stand(MISSION,teilVon(karts[0]))+'.'}`:o?.m?`${o.voll} Lohn: ${MISSIONEN[o.m].lohn} bis ${MISSIONEN[o.m].lohn+MISSIONEN[o.m].extra+MISSIONEN[o.m].tempo} Münzen.${geschafft[o.m]?` Schon ${geschafft[o.m]}-mal geschafft.`:''}`:o?`${o.voll||o.n}${WELT.ziel?.n===o.n&&WELT.weg?`, noch ${(WELT.weg.m/1000).toFixed(1)} km`:''}`:`${WELT.orte.filter(o=>entdeckt.has(o.n)).length} von ${WELT.orte.length} Orten entdeckt. Wähle einen Ort${missionFrei()&&auftraege().length?' oder eine Mission':''}.`;$('hinfahren').disabled=$('hinspringen').disabled=!o;$('hinfahren').hidden=$('hinspringen').hidden=!!MISSION&&(!netz||MISSION.mit.includes(karts[0].nr))}
+function springe(o){if(CTF)return melde(karts[0],'Springen gilt hier nicht!',2);if(netz){const k=karts[0];if(gesucht(k))return melde(k,'Zuerst die Polizei abhängen!',2);if(MISSION?.mit.includes(k.nr)||MISSION&&o.m&&!o.mit)return melde(k,'Zuerst die Mission beenden!',2);if(o.freund)return karts.includes(o.freund)?nebenKart(k,o.freund):undefined;if(k.haft>0)return melde(k,'Zuerst die Strafe absitzen!',2);startAn(o.m?o:o.n);weltTakt(1500,[S[WELT.start.i]]);const b=k.busse,a=k.anzeige;start(k);k.busse=b;k.anzeige=a;if(o.mit&&MISSION?.m===o.m)mitmachen(k);else if(o.m&&!o.mit)missionStart(o,k);return}const h=karts.find(k=>k.haft>0);if(h)return melde(h,'Zuerst die Strafe absitzen!',2);const g=karts.find(gesucht);if(g)return melde(g,'Zuerst die Polizei abhängen!',2);if(MISSION)return melde(karts[0],'Zuerst die Mission beenden!',2);startAn(o.m?o:o.n);weltTakt(1500,[S[WELT.start.i]]);karts.forEach(k=>start(k));for(const v of verkehr)v.weit=true;for(const g of FELDER){g.weit=true;for(const q of g.l){q.g.visible=false;if(q.wagen)q.wagen.visible=false}}for(let v=0;v<40;v++)for(const g of FELDER)if(g.weit)setzeFeld(g,true);if(o.m)missionStart(o,karts[0])}
 function hudWelt(k){const n=WELT.orte.filter(o=>entdeckt.has(o.n)).length;return WELT.ziel&&WELT.weg&&!WELT.ziel.mission&&k===karts[0]?`→ ${WELT.ziel.n} ${(WELT.weg.m/1000).toFixed(1)} km`:`${n}/${WELT.orte.length} Orte · ${albumZahl(region)}/${MOTIV[region].length} Fotos`}
 let weltNr=0;const startWahl=()=>netz?.ort||lies(REGION[region].merk,REGION[region].starts[0]);
 async function stelleWelt(){ // Gegenstück zu stelleStrecke. Gibt true zurück, wenn die Welt steht, und false, wenn sie sich nicht laden lässt
@@ -2165,7 +2165,7 @@ function verwandle(k,f){
   k.lat=99;klangBei(war!=='heli'&&f==='surf'||f==='tauch'?'platsch':'umbau',k);if(f==='surf'&&war==='heli')klangBei('platsch',k);
   if(!k.ki){const T=TIPP[f][+(!!handyFuer(k)||k.pl>0)],n=gelernt[k.nr+f]=(gelernt[k.nr+f]||0)+1;melde(k,n<3&&!touchAn?T:FORMNAME[f],n<3?2.4:1.1)}}
 function heliTaste(k){
-  if(k.dreh>0||k.haft>0)return;if(MISSION?.k===k&&MISSION.laibe)return melde(k,'Der Käse ist zu schwer zum Fliegen!',1.6);if(k.form==='heli'){k.land=!k.land;melde(k,k.land?'Landen …':'Weiterfliegen',1.1);return}
+  if(k.dreh>0||k.haft>0)return;if(beladen(k)&&MISSION.D.flug)return melde(k,MISSION.D.flug,1.6);if(k.form==='heli'){k.land=!k.land;melde(k,k.land?'Landen …':'Weiterfliegen',1.1);return}
   if(!k.form&&(WELT.tu[k.i]||wandUeber(k)))return melde(k,'Im Tunnel geht das nicht',1.4);
   const y=k.y;verwandle(k,'heli');k.hochBis=Math.max(y,wasserBei(k.x,k.z)??-1e9)+8}
 const wandUeber=k=>k.i>=0&&WELT.tu[k.i]>0;
@@ -3957,7 +3957,7 @@ function setzeBoot(k,art,laut){ // Boot wechseln, auch während der Fahrt
   k.boot=art;const alt=k.m;k.boote??={};const neu=k.boote[art]??=bauBoot(k.f,k.nr,art);if(alt!==neu){alt.g.visible=false;k.m=neu;neu.g.visible=k.pl>=0;for(const o of ALLE)if(o!==k)for(const n in o.boote||{})if(o.boote[n]!==o.m)o.boote[n].g.visible=false}
   if(k===karts?.[0]){bootWahl=art;merke('boot',art)}
   if(laut){const T=BOOT[art],n=gelernt[k.nr+art]=(gelernt[k.nr+art]||0)+1;spritzer(k,16);klangBei('platsch',k);melde(k,n<3&&!touchAn?T.tipp[+(!!handyFuer(k)||k.pl>0)]:T.n+'!',n<3?2.4:1.1);k.v=Math.min(k.v,T.v);k.vy=0;k.drift=k.lad=0}}
-const wechsleBoot=k=>MISSION?.k===k?melde(k,'Die Gäste möchten Gondel fahren!',1.6):setzeBoot(k,BOOTE[(BOOTE.indexOf(k.boot)+1)%3],true);
+const wechsleBoot=k=>beladen(k)?melde(k,'Die Gäste möchten Gondel fahren!',1.6):setzeBoot(k,BOOTE[(BOOTE.indexOf(k.boot)+1)%3],true);
 /* --- Fahren --- */
 function amUfer(o,R,L,dt,kart){ // schiebt ein Boot vom Ufer weg, an drei Punkten über die Länge
   let stark=0;for(const v of L>1.2?[L,0,-L]:[L,-L]){const s=Math.sin(o.a),c=Math.cos(o.a),x=o.x+s*v,z=o.z+c*v,d=sdV(x,z);if(d>=R)continue;const[nx,nz]=zumWasser(x,z),t=Math.min(R-d,.7);o.x+=nx*t;o.z+=nz*t;if(!kart){o.a+=clamp(v*(c*nx-s*nz)*.05,-.04,.04);continue}
@@ -4417,78 +4417,174 @@ const MUENZEN=(()=>{const H=new Set(),ganz=v=>Number.isFinite(+v)&&+v>0?Math.flo
   addEventListener('storage',e=>{if(e.key==='muenzen'){m=ganz(e.newValue);for(const f of H)f(m)}}); // zweites Fenster
   return{get stand(){return m},gib(n){neu(m+ganz(n));return m},zahle(n){n=Math.ceil(n);if(!(n>=0)||n>m||!merke('muenzen',String(m-n)))return false;neu(m-n);return true},hoer(f){H.add(f);f(m)}}})();
 
-/* ===== Missionen in der freien Fahrt =====
-   Nur offline und ohne Capture the Flag. WELT.auftraege sind die Startplätze, MISSION ist die laufende Mission:
-   o Startplatz, t Dauer, par Richtzeit, k Kart mit der Ladung, z Ziel {x,y,z,r Radius,v höchstes Tempo,hoch Höhe darüber}, last Modelle am Kart.
-   Im Splitscreen gibt es eine Mission für alle, wer die Ladung hat, bringt sie ans Ziel. */
+/* ===== Missionen in der freien Fahrt, allein, im Splitscreen und online =====
+   Nicht bei Capture the Flag. WELT.auftraege sind die Startplätze. MISSION ist die laufende Mission, für alle im Raum die gleiche:
+   id, m Art, o Startplatz, t Dauer, par Richtzeit, mit Fahrernummern der Beteiligten, l Teile.
+   Teil: s 0 wartet, 1 unterwegs, 2 geschafft, 3 fallen gelassen; nr Fahrer; st Etappe; w Zustand 0 bis 1; p Ort [x,y,z,i].
+   Jedes Gerät prüft nur die eigenen Karts und meldet mit tu(), was sie tun. Entscheiden tut miTu(): offline hier, online beim Gastgeber, der den Stand mit miSende() verteilt.
+   Meldungen dürfen verloren gehen: tu() wiederholt sich, solange der Stand nicht nachzieht, und der Stand kommt regelmässig neu.
+   Bilder entstehen in missionBilder() allein aus dem Stand. */
 const MISSR=5,MGOLD='#ffc71f',MZIEL='#3fe08a';
 const taste=(k,t)=>k.pl===0&&!touchAn&&!handyFuer(k)?` (${t})`:'';
+/* ring: Wer beim Startplatz lädt, macht mit. pool: Die Teile stehen von Anfang an fest, jeder kann jedes übernehmen.
+   plan(o,n) [Orte, Richtzeit], nimm(k,o) [Ort, Richtzeit] beim Laden, ziel(M,L) wohin, pruef(M,L,k,dt) eigenes Kart mit Ladung, frei(M,L,n,k) eigenes Kart ohne Ladung */
+const rettung_={art:'rettung',lohn:80,extra:0,tempo:50,pool:true,
+    plan(o,n){const l=verteilt(n,()=>bergplatz(o),45);return[l,2*Math.max(...l.map(p=>Math.hypot(p.x-o.x,p.z-o.z)))/30+35]},
+    ziel:(M,L)=>L.s?{...M.o,r:9,v:6,hoch:2.5}:{...platzVon(L),r:9,v:9,hoch:12},
+    frei(M,L,n,k){const p=L.z;if(k.form!=='heli')return hinweis(k,k.form?'':'Hier hilft nur der Helikopter'+taste(k,'C'));if(k.y-p.y>p.hoch)return hinweis(k,'Tiefer!');if(Math.abs(k.v)>p.v)return hinweis(k,'Langsamer!');if(!(L.seil>0))melde(k,'Halte ihn ruhig, das Seil kommt!',2);if(L.seil>=1)tu(k,{a:'nimm',n})},
+    zuHoch:k=>'Jetzt landen'+taste(k,'C'),genommen:'An Bord! Zurück zum Landeplatz',dort:'ist an Bord',fertig:'Wanderer gerettet!',
+    sagt:(M,L,k)=>L.s?'Lande beim H'+(k.form==='heli'?taste(k,'C'):''):k.form==='heli'?'Rette den Wanderer':'Starte den Helikopter'+taste(k,'C'),
+    stand:(M,L)=>L?.s===1?'Wanderer an Bord':L?.seil>0?`Seil ${Math.round(L.seil*100)} %`:M.l.length>1?`Gerettet ${fertige(M)}/${M.l.length}`:'Wanderer in Not'};
+const schatz_={art:'schatz',lohn:60,extra:40,tempo:40,pool:true,
+    plan(o,n){const l=verteilt(n,()=>seeplatz(o),40);return[l,Math.max(...l.map(p=>Math.hypot(p.x-o.x,p.z-o.z)))/20+40]},
+    ziel:(M,L)=>L.s?null:{...platzVon(L),r:5,v:99,hoch:99,wasser:true},
+    frei(M,L,n,k){if(k.form==='surf')hinweis(k,'Hier unten liegt er! Tauch ab'+taste(k,'Q'));else if(k.form==='tauch'){if(k.y-L.z.y>4.2)hinweis(k,'Tiefer!');else tu(k,{a:'nimm',n})}},
+    pruef(M,L,k,dt,n){if(k.form!=='tauch')tu(k,{a:'hin',n})},
+    genommen:k=>'Schatz geborgen! Tauch auf'+taste(k,'Leertaste'),dort:'hat eine Truhe geborgen',fertig:'Schatztruhe geöffnet!',
+    sagt:(M,L,k)=>L.s?'Tauch auf'+taste(k,'Leertaste'):k.form==='tauch'?'Such am Grund':k.form==='surf'?'Fahr zum Lichtstrahl, dann abtauchen'+taste(k,'Q'):ST.italien?'Fahr ins Meer':'Fahr in den See',
+    stand:(M,L)=>L?.s===1?'Truhe an Bord':M.l.length>1?`Truhen ${fertige(M)}/${M.l.length}`:'Schatz gesucht'};
 const MISSIONEN={
-  kaese:{re:'ch',ort:'Göschenen',n:'Käse über den Gotthard',text:'Bring fünf Käselaibe von Göschenen über die Passhöhe nach Airolo. Bei jedem harten Stoss fällt einer herunter.',lohn:60,extra:60,tempo:40,
-    los(M,k){const o=n=>WELT.orte.find(o=>o.n===n),a=o('Gotthardpass'),b=o('Airolo');M.k=k;M.laibe=5;M.ruhe=zeit+1.5;M.par=(sucheWeg(knotenWeg(M.o.i),a.i).m+sucheWeg(knotenWeg(a.i),b.i).m)/19;M.last=laibTurm();
-      M.z={...stelle(a),r:45,v:99,hoch:12};M.b=stelle(b);M.b.r=7;M.b.v=7;M.b.hoch=5;route(M,a)},
-    hin(M){if(M.b){const b=M.b;M.b=null;M.z=b;route(M,{n:'Airolo',i:b.i,x:b.x,z:b.z});ruft('Passhöhe geschafft! Hinunter nach Airolo',2.6);klang('kiste')}else belohne(M,'Käse geliefert!',M.laibe/5)},
-    takt(M,k){const stoss_=k.prall!==M.prall||k.dreh>0&&!M.dreh||Math.abs(M.v)-Math.abs(k.v)>7;M.prall=k.prall;M.dreh=k.dreh>0;M.v=k.v;
-      if(stoss_&&zeit>M.ruhe&&M.laibe>1){M.ruhe=zeit+2;M.laibe--;M.last.children[M.laibe].visible=false;funken(k.x,k.y+1.4,k.z,8,0,0,4);klang('kaese',k);melde(k,`Ein Käselaib ist weg! Noch ${M.laibe}`,2)}},
-    sagt:M=>M.b?'Über die Passhöhe':'Bring den Käse nach Airolo',stand:M=>`Käse ${M.laibe}/5`},
-  rettung:{re:'ch',ort:'Andermatt',n:'Wanderer retten',text:'Oberhalb von Andermatt sitzt ein Wanderer fest. Flieg mit dem Helikopter hin, bleib über ihm in der Luft und bring ihn zum Landeplatz.',lohn:80,extra:0,tempo:50,
-    los(M){const p=bergplatz(M.o);M.seil=0;M.z={...p,r:9,v:9,hoch:12};M.par=2*Math.hypot(p.x-M.o.x,p.z-M.o.z)/30+35;const g=M.wo=new T.Group();missionBild.g.add(g);M.person=imFeld(g,()=>bauPerson('#e0452c','#3b4a5e','#5a3a22',{wander:true,thek:'#2f6fb0',selbst:true}));g.position.set(p.x,p.y,p.z);
-      M.leine=mesh(new T.CylinderGeometry(.03,.03,1,6).translate(0,.5,0),mat('#e9e4d4',{stoff:'stoff'}),0,0,0,missionBild.g);M.leine.visible=false},
-    frei(M,dt){ // Wanderer noch am Berg: Wer ruhig über ihm schwebt, zieht ihn am Seil hoch
-      const p=M.z,t=performance.now()/1000;let w=null;for(const k of karts){const d=Math.hypot(k.x-p.x,k.z-p.z);if(d>p.r||k.haft>0)continue;if(k.form!=='heli')hinweis(M,k,k.form?'':'Hier hilft nur der Helikopter'+taste(k,'C'));else if(k.y-p.y>p.hoch)hinweis(M,k,'Tiefer!');else if(Math.abs(k.v)>p.v)hinweis(M,k,'Langsamer!');else w=k}
-      if(w&&!M.seil)melde(w,'Halte ihn ruhig, das Seil kommt!',2);M.seil=clamp(M.seil+(w?dt/2.6:-dt),0,1);if(w)M.am=w;const k=M.am,a=M.person.arme,zug=sm(.35,1,M.seil);M.person.arme.forEach((o,s)=>o.rotation.set(0,0,(s?1:-1)*(M.seil?2.9:2.5+Math.sin(t*7+s)*.35)));stelleMensch(M.person.m,dt,0,0);
-      M.leine.visible=M.seil>0&&!!k;if(k&&M.seil>0){const oben=k.y+.4,y=lerp(p.y,Math.max(p.y,oben-2.1),zug);M.wo.position.set(lerp(p.x,k.x,zug),y,lerp(p.z,k.z,zug));const u=lerp(oben,y+2.1,sm(0,.35,M.seil));seil(M.leine,k.x,oben,k.z,lerp(k.x,M.wo.position.x,sm(0,.35,M.seil)),u,lerp(k.z,M.wo.position.z,sm(0,.35,M.seil)))}else M.wo.position.set(p.x,p.y+Math.abs(Math.sin(t*3.2))*.12,p.z);
-      if(M.seil>=1){M.k=w;M.leine.visible=false;M.wo.visible=false;M.person.g.position.set(0,0,0);a.forEach(o=>o.rotation.set(0,0,0));stelleMensch(M.person.m,0,0,0);M.last=M.person.g;M.last.position.set(1.05,.1,-.55);M.haengt=null;M.z={x:M.o.x,y:M.o.y,z:M.o.z,i:M.o.i,r:9,v:6,hoch:2.5};klang('kiste',w);melde(w,'An Bord! Zurück zum Landeplatz',2.6)}},
-    hin(M){belohne(M,'Wanderer gerettet!')},
-    sagt:(M,k)=>M.k?M.k===k?'Lande beim H'+(k.form==='heli'?taste(k,'C'):''):'Zum Landeplatz':k.form==='heli'?'Rette den Wanderer':'Starte den Helikopter'+taste(k,'C'),stand:M=>M.k?'Wanderer an Bord':M.seil>0?`Seil ${Math.round(M.seil*100)} %`:'Wanderer in Not'},
-  schatz:{re:'ch',ort:'Flüelen',n:'Schatz im Urnersee',text:'Auf dem Grund des Urnersees liegt eine Truhe. Fahr ins Wasser, tauch ab, hol sie herauf und schau, was drin ist.',lohn:60,extra:40,tempo:40,
-    los(M){const p=seeplatz(M.o);M.z={...p,r:5,v:99,hoch:99};M.par=Math.hypot(p.x-M.o.x,p.z-M.o.z)/20+40;M.glueck=Math.random();M.wo=truhe();missionBild.g.add(M.wo);M.wo.position.set(p.x,p.y-.5,p.z);M.wo.rotation.set(.12,Math.random()*6,.1)},
-    frei(M){const p=M.z;for(const k of karts){const d=Math.hypot(k.x-p.x,k.z-p.z);if(d>p.r||k.haft>0)continue;if(k.form==='surf')hinweis(M,k,'Hier unten liegt er! Tauch ab'+taste(k,'Q'));else if(k.form==='tauch'){if(k.y-p.y>4.2)hinweis(M,k,'Tiefer!');else{M.k=k;M.last=M.wo;M.last.position.set(0,-.55,-.2);M.last.rotation.set(0,Math.PI/2,0);M.z=null;klang('kiste',k);melde(k,'Schatz geborgen! Tauch auf'+taste(k,'Leertaste'),2.6);return}}}},
-    takt(M,k){if(k.form!=='tauch')belohne(M,'Schatztruhe geöffnet!',M.glueck)},
-    sagt:(M,k)=>M.k?M.k===k?'Tauch auf'+taste(k,'Leertaste'):'Schatz geborgen':k.form==='tauch'?'Such am Seegrund':k.form==='surf'?'Fahr zum Lichtstrahl, dann abtauchen'+taste(k,'Q'):'Fahr in den See',stand:M=>M.k?'Truhe an Bord':'Schatz gesucht'},
-  gondel:{re:'ve',ort:'Rialto',n:'Gondelfahrt für zwei',text:'Zwei Gäste möchten mit der Gondel durch die Kanäle. Fahr sanft: Je weniger es rumpelt, desto mehr Trinkgeld.',lohn:50,extra:40,tempo:20,
-    los(M,k){if(k.boot!=='gondel')setzeBoot(k,'gondel');M.k=k;M.laune=1;M.ruhe=zeit+1.5;const{p,m}=kanalplatz(M.o);M.z={...p,r:7,v:3,hoch:9};M.par=m/6+12;M.last=gaeste();route(M,{n:'Ziel der Gäste',...p})},
-    hin(M){belohne(M,'«Grazie, bellissimo!»',M.laune)},
-    takt(M,k,dt){const s=k.prall!==M.prall||k.dreh>0&&!M.dreh;M.prall=k.prall;M.dreh=k.dreh>0;if(s&&zeit>M.ruhe){M.ruhe=zeit+1.6;M.laune=Math.max(0,M.laune-.2);melde(k,`«${['Mamma mia!','Vorsicht, mein Glace!','Wir werden ja ganz nass!','Ist das eine Achterbahn?','Mein Hut!'][Math.random()*5|0]}»`,1.8)}},
-    sagt:()=>'Bring die Gäste ans Ziel',stand:M=>`Laune ${'★'.repeat(Math.round(M.laune*5))}${'☆'.repeat(5-Math.round(M.laune*5))}`}};
-let MISSION=null,missionBild=null;const geschafft=(()=>{try{const g=JSON.parse(lies('missionen','{}'));return g&&typeof g==='object'&&!Array.isArray(g)?g:{}}catch(e){return{}}})();
-const missionFrei=()=>!!WELT&&modus==='rennen'&&!CTF&&!netz,ruft=(t,s)=>{for(const k of karts)if(!k.ki&&!k.fern){melde(k,t,s);k.wichtig=zeit+s}}; // wichtig: Ortsnamen warten so lange
-const hinweis=(M,k,t)=>{if(t&&!(k.hinT>zeit&&k.hinT<zeit+3)){k.hinT=zeit+2;melde(k,t,1.4)}};
+  kaese:{re:'ch',ort:'Göschenen',n:'Käse über den Gotthard',text:'Bring fünf Käselaibe von Göschenen über die Passhöhe nach Airolo. Bei jedem harten Stoss fällt einer herunter.',art:'kaese',lohn:60,extra:60,tempo:40,ring:true,strasse:true,flug:'Der Käse ist zu schwer zum Fliegen!',
+    nimm(k,o){const a=ortBei('Gotthardpass'),b=ortBei('Airolo');return[stelle(b),(sucheWeg(knotenWeg(o.i),a.i).m+sucheWeg(knotenWeg(a.i),b.i).m)/19]},
+    ziel(M,L){const a=ortBei('Gotthardpass');return L.st?{...platzVon(L),r:7,v:7,hoch:5}:{i:a.i,x:a.x,y:S[ix(a.i)].y,z:a.z,r:45,v:99,hoch:12}},
+    da(M,L,k,n){tu(k,L.st?{a:'hin',n}:{a:'stufe',n})},
+    pruef(M,L,k,dt,n){if(gestossen(L,k,true)&&L.w>.3){const w=Math.round(L.w*5-1)/5;tu(k,{a:'wert',n,w});funken(k.x,k.y+1.4,k.z,8,0,0,4);klang('kaese',k);melde(k,`Ein Käselaib ist weg! Noch ${Math.round(w*5)}`,2)}},
+    dort:'fährt auch mit Käse',fertig:'Käse geliefert!',sagt:(M,L)=>L.st?'Bring den Käse nach Airolo':'Über die Passhöhe',laden:'Hol dir auch Käse',stand:(M,L)=>L?`Käse ${Math.round(L.w*5)}/5`:`Käse geliefert ${fertige(M)}/${M.l.length}`},
+  rettung:{...rettung_,re:'ch',ort:'Andermatt',n:'Wanderer retten',text:'Oberhalb von Andermatt sitzt ein Wanderer fest. Flieg mit dem Helikopter hin, bleib über ihm in der Luft und bring ihn zum Landeplatz.'},
+  schatz:{...schatz_,re:'ch',ort:'Flüelen',n:'Schatz im Urnersee',text:'Auf dem Grund des Urnersees liegt eine Truhe. Fahr ins Wasser, tauch ab, hol sie herauf und schau, was drin ist.'},
+  pizza:{re:'it',ort:'Amalfi',n:'Pizza an der Amalfiküste',text:'Drei Familien haben Hunger. Lade in Amalfi die Pizzas auf und bring sie nach Conca dei Marini, Ravello und Minori, in beliebiger Reihenfolge. Je schneller, desto heisser.',art:'pizza',lohn:60,extra:0,tempo:70,ring:true,pool:true,strasse:true,flug:'Im Helikopter wird die Pizza kalt!',
+    plan(o){const l=['Conca dei Marini','Ravello','Minori'].map(n=>stelle(ortBei(n)));return[l,rundweg(o,l)/14+10]},
+    ziel:(M,L)=>({...platzVon(L),r:8,v:7,hoch:5}),
+    frei(M,L,n,k){if(!M.mit.includes(k.nr)||k.form)return;if(Math.abs(k.v)>L.z.v)hinweis(k,'Anhalten!');else tu(k,{a:'hin',n})},
+    dort:'liefert auch aus',fertig:'Alle Pizzas geliefert!',sagt:()=>'Bring die Pizza ans Ziel',laden:'Hol dir auch Pizza',stand:M=>`Pizza ${fertige(M)}/${M.l.length}`},
+  rettungit:{...rettung_,re:'it',ort:'Positano',n:'Rettung am Götterweg',text:'Auf dem Wanderweg hoch über Positano kommt jemand nicht mehr weiter. Flieg mit dem Helikopter hin, bleib über ihm in der Luft und bring ihn zum Landeplatz.'},
+  schatzit:{...schatz_,re:'it',ort:'Tropea',n:'Schatz vor Tropea',text:'Vor dem Strand von Tropea liegt eine alte Truhe am Meeresgrund. Fahr ins Wasser, tauch ab, hol sie herauf und schau, was drin ist.'},
+  gondel:{re:'ve',ort:'Rialto',n:'Gondelfahrt für zwei',text:'Zwei Gäste möchten mit der Gondel durch die Kanäle. Fahr sanft: Je weniger es rumpelt, desto mehr Trinkgeld.',art:'gondel',lohn:50,extra:40,tempo:20,ring:true,strasse:true,
+    nimm(k,o){if(k.boot!=='gondel')setzeBoot(k,'gondel');const{p,m}=kanalplatz(o);return[p,m/6+12]},
+    ziel:(M,L)=>({...platzVon(L),r:7,v:3,hoch:9}),
+    pruef(M,L,k,dt,n){if(gestossen(L,k)){tu(k,{a:'wert',n,w:Math.max(0,Math.round(L.w*5-1)/5)});melde(k,`«${['Mamma mia!','Vorsicht, mein Glace!','Wir werden ja ganz nass!','Ist das eine Achterbahn?','Mein Hut!'][Math.random()*5|0]}»`,1.8)}},
+    dort:'fährt auch Gäste',fertig:'«Grazie, bellissimo!»',sagt:()=>'Bring die Gäste ans Ziel',laden:'Auf dich warten auch Gäste',stand:(M,L)=>L?`Laune ${'★'.repeat(Math.round(L.w*5))}${'☆'.repeat(5-Math.round(L.w*5))}`:`Am Ziel ${fertige(M)}/${M.l.length}`}};
+let MISSION=null,missionBild=null,miQ=0,miNr=0,miT=0,miAlt='',miZu=null,miOffen=null;const tuT=new Map(),geschafft=(()=>{try{const g=JSON.parse(lies('missionen','{}'));return g&&typeof g==='object'&&!Array.isArray(g)?g:{}}catch(e){return{}}})();
+const missionFrei=()=>!!WELT&&modus==='rennen'&&!CTF,eigene=()=>karts.filter(k=>!k.ki&&!k.fern),ruft=(t,s)=>{for(const k of eigene()){melde(k,t,s);k.wichtig=zeit+s}}; // wichtig: Ortsnamen warten so lange
+const hinweis=(k,t)=>{if(t&&!(k.hinT>zeit&&k.hinT<zeit+3)){k.hinT=zeit+2;melde(k,t,1.4)}};
+const fertige=M=>M.l.filter(L=>L.s===2).length,platzVon=L=>({x:L.p[0],y:L.p[1],z:L.p[2],i:L.p[3]}),ortBei=n=>WELT.orte.find(o=>o.n===n),alsP=o=>[o.x,o.y,o.z,o.i];
+const teilVon=k=>MISSION?.l.find(L=>L.s===1&&L.nr===k.nr),beladen=k=>!!MISSION&&(!!teilVon(k)||MISSION.D.art==='pizza'&&MISSION.mit.includes(k.nr)),missionsKart=()=>MISSION&&eigene().find(beladen)||karts[0];
+function gestossen(L,k,hart){const s=k.prall!==L.prall||k.dreh>0&&!L.dreh||hart&&Math.abs(L.v)-Math.abs(k.v)>7,neu=L.prall===undefined&&L.v===undefined;L.prall=k.prall;L.dreh=k.dreh>0;L.v=k.v;if(neu){L.ruhe=zeit+1.5;return false}if(!s||zeit<L.ruhe)return false;L.ruhe=zeit+2;return true}
 /* --- Plätze --- */
 function auftraege(){ // Startplätze der Region, einmal pro Welt gesucht: ebener Platz neben der Strasse, möglichst nah beim Ort
-  return WELT.auftraege??=Object.entries(MISSIONEN).filter(([,D])=>REGION[D.re]===ST).map(([m,D])=>{const o=WELT.orte.find(o=>o.n===D.ort),p=o&&ebenBei(o);return p?{m,n:D.n,voll:D.text,...p}:null}).filter(Boolean)}
-function ebenBei(o){ // nächster ebener Platz neben einer Strasse, höchstens 300 m entfernt
-  const l=[];for(let i=0;i<N;i++)if(ix(i)===i){const d=Math.hypot(S[i].x-o.x,S[i].z-o.z);if(d<300)l.push([d,i])}l.sort((a,b)=>a[0]-b[0]);for(const[,i]of l){const p=basisBei(i);if(p)return p}return null}
+  return WELT.auftraege??=Object.entries(MISSIONEN).filter(([,D])=>REGION[D.re]===ST).map(([m,D])=>{const o=ortBei(D.ort),p=o&&ebenBei(o);return p?{m,n:D.n,voll:D.text,...p}:null}).filter(Boolean)}
+const PLATZ={Göschenen:{x:1981.9,z:-3923.7},Amalfi:{x:2934.5,z:6462.8},Positano:{x:4687.1,z:6355.2},Tropea:{x:1341.2,z:-6042.8},'Conca dei Marini':{x:3392.3,z:6136.6},Ravello:{x:2860.7,z:6789.2},Minori:{x:2657.3,z:6719.5}}; // geprüft: kein Haus im Weg, von Tropea freie Fahrt ans Meer
+const wegFrei=(a,b)=>{const d=Math.hypot(b.x-a.x,b.z-a.z);for(let r=6;r<d;r+=3){const p={x:lerp(a.x,b.x,r/d),z:lerp(a.z,b.z,r/d)};if(wasserBei(p.x,p.z)!==null)return true;if(!luftig(p,1.6))return false}return true};
+function ebenBei(o){const q=PLATZ[o.n];if(q)return{x:q.x,y:boden(q.x,q.z).h,z:q.z,i:ix(naheStrasse(q.x,q.z))};
+  // nächster ebener Platz neben einer Strasse, höchstens 300 m entfernt und nicht beim Tunnel. Häuser kennt das Spiel erst, wenn die Kachel geladen ist, darum PLATZ
+  const l=[];for(let i=0;i<N;i++)if(ix(i)===i){const d=Math.hypot(S[i].x-o.x,S[i].z-o.z);if(d<300&&!WELT.tu[ix(i-14)]&&!WELT.tu[ix(i+14)])l.push([d,i])}l.sort((a,b)=>a[0]-b[0]);for(const[,i]of l){const p=basisBei(i);if(p)return p}return null}
 function stelle(o){const p=S[ix(o.i)];return ebenBei(o)||{i:ix(o.i),x:p.x,y:p.y,z:p.z}}
 const luftig=(p,r)=>![...kollBei(p.x,p.z)].some(c=>!c.weg&&Math.hypot(c.x-p.x,c.z-p.z)<(c.b?Math.hypot(c.b,c.l):c.q)+r);
+function verteilt(n,f,ab){const l=[];for(let v=0;v<n*6&&l.length<n;v++){const p=f();if(!l.length||l.every(q=>Math.hypot(q.x-p.x,q.z-p.z)>ab))l.push(p)}return l}
+function rundweg(o,l){ // kürzeste Tour über alle Orte, Reihenfolge frei
+  const K=[o,...l].map(p=>knotenWeg(p.i)),m=(a,b)=>wegNach(K[a],l[b-1].i).m,geh=(a,r)=>r.length?Math.min(...r.map(b=>m(a,b)+geh(b,r.filter(q=>q!==b)))):0;return geh(0,l.map((_,n)=>n+1))}
 function bergplatz(o){ // hoch über dem Landeplatz, abseits der Strassen, nicht zu steil. Findet sich nichts, werden die Ansprüche kleiner
   for(const[hoch,steil]of[[70,.45],[35,.6],[10,.9],[-500,9]]){let b=null;for(let v=0;v<260;v++){const a=Math.random()*6.3,r=300+Math.random()*380,x=o.x+Math.sin(a)*r,z=o.z+Math.cos(a)*r,R=WELT.r;if(-x<R[0]+200||-x>R[0]+(R[2]-1)*R[4]-200||z<R[1]+200||z>R[1]+(R[3]-1)*R[4]-200||bodenArt(x,z)!==0||wasserBei(x,z)!==null)continue;const q=boden(x,z);if(q.d<35||q.h<o.y+hoch||q.h>o.y+260||Math.hypot(boden(x+3,z).h-boden(x-3,z).h,boden(x,z+3).h-boden(x,z-3).h)/6>steil)continue;
       const p={x,y:q.h,z,i:naheStrasse(x,z)};weltTakt(250,[p]);if(luftig(p,3)){b=p;break}}if(b)return b}
   return{x:o.x+60,y:boden(o.x+60,o.z).h,z:o.z,i:o.i}}
-function seeplatz(o){ // Seegrund in angenehmer Tiefe, nicht zu weit vom Ufer beim Startplatz
-  for(const[t0,t1,r1]of[[9,20,420],[6,30,700],[4,90,1500]])for(let v=0;v<500;v++){const a=Math.random()*6.3,r=110+Math.random()*(r1-110),x=o.x+Math.sin(a)*r,z=o.z+Math.cos(a)*r,w=wasserBei(x,z);if(w===null)continue;const g=grund(x,z);if(w-g<t0||w-g>t1||[[6,0],[-6,0],[0,6],[0,-6]].some(([a,b])=>wasserBei(x+a,z+b)!==w||Math.abs(grund(x+a,z+b)-g)>4))continue;return{x,y:g+.5,z,i:o.i,w}}
+function seeplatz(o){ // Seegrund in angenehmer Tiefe, nicht zu weit vom Ufer beim Startplatz, möglichst ohne Haus im Weg
+  for(const[t0,t1,r1]of[[9,20,420],[6,30,700],[4,90,1500]]){let b=null;for(let v=0;v<500;v++){const a=Math.random()*6.3,r=110+Math.random()*(r1-110),x=o.x+Math.sin(a)*r,z=o.z+Math.cos(a)*r,w=wasserBei(x,z);if(w===null)continue;const g=grund(x,z);if(w-g<t0||w-g>t1||[[6,0],[-6,0],[0,6],[0,-6]].some(([a,b])=>wasserBei(x+a,z+b)!==w||Math.abs(grund(x+a,z+b)-g)>4))continue;const p={x,y:g+.5,z,i:o.i,w};if(wegFrei(o,p))return p;b??=p}if(b)return b}
   return{x:o.x,y:o.y,z:o.z,i:o.i,w:o.y}}
 function kanalplatz(o){ // ein Kanal, der auf dem Wasser 170 bis 340 m entfernt ist
   const K=knotenWeg(o.i),l=[];for(let i=0;i<N;i+=5){if(ix(i)!==i||HB[i]<2.4)continue;const m=wegNach(K,i).m;if(m>170&&m<340&&Math.hypot(S[i].x-o.x,S[i].z-o.z)>90&&sdV(S[i].x,S[i].z)>2.2&&!WELT.br.some(b=>Math.hypot(b[0]-S[i].x,b[1]-S[i].z)<(b[2]||0)+8))l.push([i,m])}
   const[i,m]=l[Math.random()*l.length|0]||[o.i+60,96];return{m,p:{i,x:S[ix(i)].x,y:0,z:S[ix(i)].z}}}
-function route(M,o){WELT.ziel={n:o.n,i:o.i,x:o.x,z:o.z,mission:true};planeWeg()}
-/* --- Ablauf --- */
-function missionStart(o,k){
-  const D=MISSIONEN[o.m];if(o.m==='kaese'&&k.form){hinweis(null,k,k.form==='heli'?'Zuerst landen, dann aufladen':'Der Käse wartet an Land');return}
-  if(missionBild?.w!==WELT)baueMissionen();const M=MISSION={o,D,t:0,k:null,z:null,last:null};M.prall=k.prall;M.v=k.v;if(WELT.ziel)WELT.ziel=WELT.weg=null;D.los(M,k);if(M.last)lade(k,M.last);baueKarte();klang('los');ruft(D.n,2.6);zeigeMission(0)}
+/* --- Was die Karts tun. Entschieden wird an einer Stelle --- */
+function tu(k,x){const s=k.nr+x.a+(x.n??'');if(gastW()){const t=tuT.get(s);if(t>zeit&&t<zeit+1)return;tuT.set(s,zeit+.5);const m={e:'mitu',nr:k.nr,id:MISSION?.id??-1,...x};if(x.a==='los'||x.a==='mit'||x.a==='aus')miOffen={m,bis:zeit+6,t:zeit+.8};netzEv(m)}else miTu(k.nr,x)}
+function miNoch(){ // Gast: Starten, Mitmachen und Abbrechen geschehen nur einmal. Geht die Meldung verloren, kommt sie wieder
+  const o=miOffen;if(!o)return;const{m}=o;if(!(zeit<o.bis)||(m.a==='los'?MISSION:MISSION?.id!==m.id||m.a==='mit'&&MISSION.mit.includes(m.nr)))miOffen=null;else if(zeit>o.t){o.t=zeit+.8;netzEv({...m})}}
+const ortOk=p=>Array.isArray(p)&&p.length===4&&p.every(Number.isFinite)&&!!S[p[3]]&&Math.abs(p[0])<2e4&&Math.abs(p[1])<3e3&&Math.abs(p[2])<2e4;
+function miTu(nr,x){ // offline und beim Gastgeber
+  let M=MISSION;if(!missionFrei()||!karts.includes(ALLE[nr]))return;
+  if(x.a==='los'){if(M||!Object.hasOwn(MISSIONEN,x.m)||REGION[MISSIONEN[x.m].re]!==ST||!ortOk(x.o)||!Array.isArray(x.l)||x.l.length>4||!x.l.every(ortOk)||!Number.isFinite(x.par)||!x.l.length===!!MISSIONEN[x.m].pool)return;
+    missionAn({id:++miNr+Math.floor(Math.random()*1e6)*100,m:x.m,o:x.o,t:0,par:clamp(x.par,20,900),mit:[nr],l:x.l.map(p=>({s:0,nr:-1,st:0,w:1,p}))},nr);if(!ortOk(x.p))return;M=MISSION}
+  if(!M)return;const D=M.D,L=M.l[x.n],dabei=()=>{if(!M.mit.includes(nr))M.mit.push(nr)};
+  if(x.a==='los'||x.a==='mit'){if(!D.ring||M.l.some(L=>L.nr===nr&&L.s<3))return;if(!D.pool){if(!ortOk(x.p)||M.l.length>7)return;M.l.push({s:1,nr,st:0,w:1,p:x.p})}dabei()}
+  else if(x.a==='aus'){if(!gastW())return missionSchluss(-1);return}
+  else if(!L)return;
+  else if(x.a==='nimm'){if(L.s!==0||D.ring||M.l.some(q=>q.s===1&&q.nr===nr))return;L.s=1;L.nr=nr;dabei()}
+  else if(x.a==='hin'){if(D.ring&&D.pool?L.s!==0||!M.mit.includes(nr):L.s!==1||L.nr!==nr)return;L.s=2;L.nr=nr;dabei()}
+  else if(L.s!==1||L.nr!==nr)return;
+  else if(x.a==='stufe')L.st=1;else if(x.a==='wert'&&Number.isFinite(x.w))L.w=clamp(Math.min(L.w,x.w),0,1);
+  missionFertig()}
+function missionFertig(){const M=MISSION,l=M.l.filter(L=>L.s<3);if(!l.length)missionSchluss(-1);else if(l.every(L=>L.s===2))missionSchluss(1)}
+function missionWeg(nr){const M=MISSION;if(!M||gastW())return;for(const L of M.l)if(L.s===1&&L.nr===nr){if(M.D.pool){L.s=0;L.nr=-1}else L.s=3}M.mit=M.mit.filter(d=>d!==nr);M.mit.length?missionFertig():missionSchluss(-1)} // jemand hat den Raum verlassen
+function missionStart(o,k){ // eigenes Kart beim goldenen Ring oder über die Karte: Orte aussuchen und melden
+  const D=MISSIONEN[o.m];if(MISSION||D.strasse&&!passt(D,k))return;if(gastW()&&tuT.get('plan')>zeit&&tuT.get('plan')<zeit+3)return;tuT.set('plan',zeit+2.5);
+  const nah=karts.filter(q=>Math.hypot(q.x-o.x,q.z-o.z)<250).length,[l,par]=D.plan?.(o,clamp(nah,1,3))||[[],0],[p,q]=D.nimm?.(k,o)||[null,0];weltTakt(500,eigene());tu(k,{a:'los',m:o.m,o:alsP(o),l:l.map(alsP),par:par||q,p:p?alsP(p):alsP(o)})}
+function mitmachen(k){const M=MISSION,D=M.D;if(!D.ring||M.mit.includes(k.nr)||!passt(D,k)||gastW()&&tuT.get(k.nr+'mit')>zeit)return;const p=D.nimm?.(k,M.o)[0];tu(k,{a:'mit',p:p?alsP(p):null})}
+const passt=(D,k)=>{if(k.haft>0)return false;if(k.form&&k.form!=='boot'){hinweis(k,k.form==='heli'?'Zuerst landen, dann aufladen':'Geladen wird an Land');return false}return true};
+/* --- Stand: gleich für alle --- */
+function missionAn(s,nr){ // Mission erscheint, hier oder weil der Gastgeber es sagt
+  if(missionBild?.w!==WELT)baueMissionen();const D=MISSIONEN[s.m];MISSION={...s,D,o:{x:s.o[0],y:s.o[1],z:s.o[2],i:s.o[3]}};if(WELT.ziel&&!netz)WELT.ziel=WELT.weg=null;tuT.clear();klang('los');
+  const von=ALLE[nr??s.mit[0]],ich=!von?.fern;if(ich)ruft(D.n,2.6);else ruft(`${von.f.name}: ${D.n}! Mitmachen auf der Karte${taste(karts[0],'M')}`,4);baueKarte();if(!$('weltkarte').hidden&&!ich)weltkarte(true)}
+function missionSchluss(e){const s=miPack();s.e=e;s.bis=zeit+10;miZu=s;miT=0;missionZu(s)}
+function missionZu(s){ // Ende: 1 geschafft, -1 abgebrochen
+  const M=MISSION,D=M.D,l=s.l.filter(L=>L[0]===2),dabei=eigene().filter(k=>s.mit.includes(k.nr));M.t=s.t;
+  if(s.e>0&&dabei.length){const w=D.art==='schatz'?(s.id*7919%101)/100:l.reduce((a,L)=>a+L[3],0)/(l.length||1),viele=D.art==='pizza'||!D.pool?1:1+.5*(l.length-1),team=s.mit.length-1,n=Math.round(D.lohn*viele+D.extra*w+tempoBonus(M)+15*team);
+    geschafft[M.m]=(geschafft[M.m]|0)+1;merke('missionen',JSON.stringify(geschafft));missionEnde();MUENZEN.gib(n);klang('ziel');ruft(`${team?'Gemeinsam geschafft!':D.fertig} +${n} Münzen`,4.2);for(const k of dabei)muenzRegen(k,Math.min(24,8+n/8|0)/dabei.length|0)}
+  else{missionEnde();ruft(s.e>0?'Mission geschafft!':'Mission abgebrochen',1.8)}}
 function missionEnde(){ // räumt auf, egal ob geschafft, abgebrochen oder verlassen
-  const M=MISSION;if(!M)return;MISSION=null;M.o.sperre=true;for(const o of[M.last,M.wo,M.leine])if(o){o.traverse(q=>{if(!q.isMesh||q.geometry===laibG||q.geometry===lochG)return;q.geometry.dispose()});o.removeFromParent()}if(WELT?.ziel?.mission)WELT.ziel=WELT.weg=null;if(WELT&&ST.frei)baueKarte()}
-function belohne(M,text,anteil=0){
-  const D=M.D,n=Math.round(D.lohn+D.extra*anteil+tempoBonus(M)),k=M.k;geschafft[M.o.m]=(geschafft[M.o.m]|0)+1;merke('missionen',JSON.stringify(geschafft));missionEnde();MUENZEN.gib(n);klang('ziel');ruft(`${text} +${n} Münzen`,4.2);muenzRegen(k,Math.min(24,8+n/8|0))}
+  const M=MISSION;if(!M)return;MISSION=null;tuT.clear();for(const L of M.l)bildWeg(L);for(const o of M.last?.values()||[])wegMitLast(o);for(const o of WELT?.auftraege||[])o.sperre=true;if(WELT?.ziel?.mission)WELT.ziel=WELT.weg=null;if(WELT&&ST.frei){baueKarte();if(!$('weltkarte').hidden)weltkarte(true)}}
+const miPack=()=>{const M=MISSION;return{id:M.id,m:M.m,o:alsP(M.o).map(r2),t:r2(M.t),par:r2(M.par),mit:M.mit.slice(),l:M.l.map(L=>[L.s,L.nr,L.st,L.w,...L.p.map(r2)])}};
+function miSende(dt){ // Gastgeber: bei jeder Änderung sofort, sonst alle anderthalb Sekunden
+  if(!freiNetz()||gastW())return;if(miZu&&!(zeit<miZu.bis))miZu=null;if(!MISSION&&!miZu&&!miAlt)return;const s=MISSION?miPack():null,j=s?s.id+JSON.stringify([s.mit,s.l]):miZu?'zu'+miZu.id:'';if(j===miAlt&&(miT-=dt)>0)return;miAlt=j;miT=1.5;const{bis,...zu}=miZu||{};netzEv({e:'mi',q:++miQ,s,zu:miZu?zu:null})}
+const standOk=s=>!!s&&Number.isFinite(s.id)&&Object.hasOwn(MISSIONEN,s.m)&&REGION[MISSIONEN[s.m].re]===ST&&ortOk(s.o)&&Number.isFinite(s.t)&&Number.isFinite(s.par)&&s.par>0&&Array.isArray(s.mit)&&s.mit.length<5&&s.mit.every(d=>FAHRER[d])&&Array.isArray(s.l)&&s.l.length<9&&s.l.every(L=>Array.isArray(L)&&L.length===8&&[0,1,2,3].includes(L[0])&&(L[1]===-1||FAHRER[L[1]])&&Number.isFinite(L[2])&&Number.isFinite(L[3])&&ortOk(L.slice(4)));
+function nimmMission(m){ // Gast: Stand des Gastgebers
+  if(!missionFrei()||!(m.q>miQ))return;miQ=m.q;if(MISSION&&m.zu?.id===MISSION.id&&standOk(m.zu)&&(m.zu.e===1||m.zu.e===-1))missionZu(m.zu);const s=m.s;if(!s)return missionEnde();if(!standOk(s))return;if(MISSION?.id!==s.id){missionEnde();missionAn({...s,l:[]})}
+  const M=MISSION;M.t=s.t;M.mit=s.mit;s.l.forEach(([a,nr,st,w,...p],n)=>{Object.assign(M.l[n]??={},{s:a,nr,st,w,p})})}
 const tempoBonus=M=>Math.round(M.D.tempo*clamp(2-M.t/M.par,0,1));
 function missionTakt(dt){ // einmal pro Schritt, nach allen Karts
-  if(!missionFrei()){missionEnde();if(missionBild?.g.visible){missionBild.g.visible=false;for(const r of missionBild.regen){r.t=0;r.o.visible=false}}return}
-  if(!missionBild||missionBild.w!==WELT)baueMissionen();
-  if(!MISSION){for(const o of auftraege()){let nah=false;for(const k of karts){const d=Math.hypot(k.x-o.x,k.z-o.z);if(d<24)nah=true;if(!MISSION&&!o.sperre&&d<MISSR&&Math.abs(k.y-o.y)<7&&!(k.haft>0))missionStart(o,k)}if(!nah)o.sperre=false}}
-  else{const M=MISSION,D=M.D;M.t+=dt;if(!M.k){D.frei(M,dt);if(MISSION&&M.k&&M.last)lade(M.k,M.last)}
-    else{const k=M.k,z=M.z;D.takt?.(M,k,dt);if(MISSION&&z&&Math.hypot(k.x-z.x,k.z-z.z)<z.r&&!(k.haft>0)){if(k.y-z.y>z.hoch)hinweis(M,k,M.o.m==='rettung'?'Jetzt landen'+taste(k,'C'):'Tiefer!');else if(Math.abs(k.v)>z.v)hinweis(M,k,'Anhalten!');else D.hin(M)}}}
-  zeigeMission(dt)}
-/* --- Bild --- */
+  if(!missionFrei()){missionEnde();miZu=null;miAlt='';if(missionBild?.g.visible){missionBild.g.visible=false;for(const r of missionBild.regen){r.t=0;r.o.visible=false}}return}
+  if(!missionBild||missionBild.w!==WELT)baueMissionen();const E=eigene();
+  for(const o of auftraege()){let nah=false;for(const k of E){const d=Math.hypot(k.x-o.x,k.z-o.z);if(d<24)nah=true;if(!MISSION&&!o.sperre&&d<MISSR&&Math.abs(k.y-o.y)<7&&!(k.haft>0))missionStart(o,k)}if(!nah)o.sperre=false}
+  if(MISSION){MISSION.t+=dt;missionBilder(dt);
+    for(const k of E){const M=MISSION;if(!M)break;const D=M.D;if(k.haft>0)continue;if(D.ring&&!M.mit.includes(k.nr)&&Math.hypot(k.x-M.o.x,k.z-M.o.z)<MISSR&&Math.abs(k.y-M.o.y)<7)mitmachen(k);
+      const L=teilVon(k);if(!L){if(!D.pool)continue;M.l.some((q,n)=>{if(q.s===0&&q.z&&Math.hypot(k.x-q.z.x,k.z-q.z.z)<q.z.r){D.frei(M,q,n,k);return true}});continue}
+      const n=M.l.indexOf(L),z=L.z;D.pruef?.(M,L,k,dt,n);if(MISSION!==M||L.s!==1||!z||Math.hypot(k.x-z.x,k.z-z.z)>=z.r)continue;
+      if(k.y-z.y>z.hoch)hinweis(k,D.zuHoch?.(k)||'Tiefer!');else if(Math.abs(k.v)>z.v)hinweis(k,'Anhalten!');else D.da?D.da(M,L,k,n):tu(k,{a:'hin',n})}}
+  gastW()?miNoch():miSende(dt);zeigeMission(dt)}
+/* --- Wohin und was: für Anzeige, Karte und Route --- */
+function auftragVon(k){ // {z Ziel, t Text, L Teil} für ein eigenes Kart
+  const M=MISSION,D=M.D,L=teilVon(k);if(L)return{z:L.z,t:D.sagt(M,L,k),L};
+  if(D.ring&&!M.mit.includes(k.nr))return{z:M.o,t:D.laden};
+  if(D.pool){let b=null,bd=1e9;for(const q of M.l)if(q.s===0&&q.z){const d=Math.hypot(q.z.x-k.x,q.z.z-k.z);if(d<bd){bd=d;b=q}}if(b)return{z:b.z,t:D.sagt(M,b,k),L:b}}
+  const q=M.l.find(q=>q.s===1),o=q&&ALLE[q.nr];return o?{z:o,t:`Begleite ${o.f.name}`}:{z:null,t:'Geschafft!'}}
+const zeigtMission=k=>!!MISSION&&(!netz||MISSION.mit.includes(k.nr)||Math.hypot(k.x-MISSION.o.x,k.z-MISSION.o.z)<250);
+/* --- Bild der Teile: allein aus dem Stand --- */
+function wegMitLast(o){o.traverse(q=>{if(!q.isMesh||q.geometry===laibG||q.geometry===lochG)return;q.geometry.dispose()});o.removeFromParent()}
+function bildWeg(L){for(const o of[L.b,L.leine])if(o)wegMitLast(o);L.b=L.leine=L.person=null}
+function halte(o,k){if(o.parent!==k.m.k)lade(k,o)} // Wechselt das Fahrzeug, zieht die Ladung um
+function missionBilder(dt){
+  const M=MISSION,D=M.D,g=missionBild.g,t=performance.now()/1000;let neu=false;
+  M.l.forEach((L,n)=>{const war=L.war,ist=L.s+'/'+L.nr+'/'+L.st;if(war!==ist){L.war=ist;neu=true;L.z=L.s<2?D.ziel(M,L):null;
+      if(war!==undefined||!D.pool){const k=ALLE[L.nr],ich=k&&!k.fern;
+        if(L.s===1&&L.st){if(ich)melde(k,'Passhöhe geschafft! Hinunter nach Airolo',2.6);if(ich)klang('kiste')}
+        else if(L.s===1){if(ich){if(D.genommen)melde(k,typeof D.genommen==='function'?D.genommen(k):D.genommen,2.6);klang('kiste',k)}else if(k&&M.mit.some(d=>!ALLE[d].fern))ruft(`${k.f.name} ${D.dort}`,2)}
+        else if(L.s===2&&M.l.some(q=>q.s<2)){if(ich){klang('kiste',k);melde(k,D.art==='pizza'?'«Buonissima! Grazie!»':'Geschafft! Jetzt noch die anderen',2)}else if(k&&M.mit.some(d=>!ALLE[d].fern))ruft(`${k.f.name} hat es geschafft`,1.8)}}
+      bildWeg(L);teilBild(M,L,g)}
+    const k=L.s===1&&ALLE[L.nr];if(k&&L.b)halte(L.b,k);
+    if(D.art==='kaese'&&L.b)L.b.children.forEach((o,q)=>o.visible=q<Math.round(L.w*5));
+    if(D.art==='rettung'&&L.s===0)seilTakt(L,dt,t);
+    if(D.art==='pizza'&&L.person){const f=L.s===2;L.b.position.y=L.p[1]+(f?Math.abs(Math.sin(t*6))*.25:0);L.person.arme.forEach((o,s)=>o.rotation.set(0,0,(s?1:-1)*(2.4+Math.sin(t*(f?9:5)+s)*.35)));if(karts.some(k=>Math.hypot(k.x-L.p[0],k.z-L.p[2])<150))stelleMensch(L.person.m,dt,0,0)}});
+  if(D.art==='pizza'){M.last??=new Map();for(const nr of M.mit)if(!M.last.has(nr))M.last.set(nr,pizzaTurm());for(const[nr,o]of M.last){const k=ALLE[nr];if(!M.mit.includes(nr)||!karts.includes(k)){wegMitLast(o);M.last.delete(nr);continue}halte(o,k);const rest=M.l.filter(L=>L.s===0).length;o.children.forEach((c,q)=>c.visible=q<rest)}}
+  if(M.mitAlt!==M.mit.join()){M.mitAlt=M.mit.join();neu=true}
+  if(neu)baueKarte();if(D.strasse&&(neu||(M.wegT=(M.wegT||0)-dt)<0)){M.wegT=1;const k=missionsKart(),z=beladen(k)&&auftragVon(k).z,Z=WELT.ziel;if(z&&!z.f){if(!Z?.mission||Z.x!==z.x||Z.z!==z.z){WELT.ziel={n:'Ziel',i:z.i,x:z.x,z:z.z,mission:true};planeWeg()}}else if(Z?.mission)WELT.ziel=WELT.weg=null}}
+function teilBild(M,L,g){
+  const art=M.D.art,p=L.p;if(L.s===3)return;
+  if(art==='kaese'&&L.s===1)L.b=laibTurm();else if(art==='gondel'&&L.s===1)L.b=gaeste();
+  else if(art==='schatz'&&L.s<2){L.b=truhe();if(!L.s){g.add(L.b);L.b.position.set(p[0],p[1]-.5,p[2]);L.b.rotation.set(.12,p[0]%6,.1)}}
+  else if(art==='rettung'&&L.s<2){const h=L.b=new T.Group();L.person=imFeld(h,()=>bauPerson('#e0452c','#3b4a5e','#5a3a22',{wander:true,thek:'#2f6fb0',selbst:true}));L.seil=0;if(L.s){stelleMensch(L.person.m,0,0,0);h.position.set(1.05,.1,-.55)}else{g.add(h);h.position.set(p[0],p[1],p[2]);L.leine=mesh(new T.CylinderGeometry(.03,.03,1,6).translate(0,.5,0),mat('#e9e4d4',{stoff:'stoff'}),0,0,0,g);L.leine.visible=false}}
+  else if(art==='pizza'){const n=M.l.indexOf(L),h=L.b=new T.Group(),q=S[ix(p[3])];g.add(h);L.person=imFeld(h,()=>bauPerson(['#2f6fb0','#c4264f','#e9c94a'][n%3],'#4a4a52',['#2a211c','#5a3a22','#c9c4ba'][n%3],{frau:n%2===1,selbst:true}));const a=Math.atan2(q.x-p[0],q.z-p[2]);h.position.set(p[0]-Math.sin(a)*2.6,p[1],p[2]-Math.cos(a)*2.6);h.rotation.y=a}}
+function seilTakt(L,dt,t){ // Helikopter ruhig über dem Wanderer: Das Seil kommt, auch bei den Freunden im Bild
+  const p=platzVon(L),z=L.z;let w=null;for(const k of karts)if(k.form==='heli'&&!(k.haft>0)&&!teilVon(k)&&Math.hypot(k.x-p.x,k.z-p.z)<z.r&&k.y-p.y<=z.hoch&&Math.abs(k.v)<=z.v&&(!w||k===L.am))w=k;
+  L.seil=clamp((L.seil||0)+(w&&(w===L.am||!L.seil)?dt/2.6:-dt),0,1);if(w&&!(L.seil>dt*2&&L.am))L.am=w;const k=L.am,zug=sm(.35,1,L.seil),u0=sm(0,.35,L.seil),b=L.b.position;L.person.arme.forEach((o,s)=>o.rotation.set(0,0,(s?1:-1)*(L.seil?2.9:2.5+Math.sin(t*7+s)*.35)));stelleMensch(L.person.m,dt,0,0);
+  L.leine.visible=L.seil>0&&!!k;if(L.leine.visible){const oben=k.y+.4,y=lerp(p.y,Math.max(p.y,oben-2.1),zug);b.set(lerp(p.x,k.x,zug),y,lerp(p.z,k.z,zug));seil(L.leine,k.x,oben,k.z,lerp(k.x,b.x,u0),lerp(oben,y+2.1,u0),lerp(k.z,b.z,u0))}else b.set(p.x,p.y+Math.abs(Math.sin(t*3.2))*.12,p.z)}
+function pizzaTurm(){const g=new T.Group(),k=mat('#d9c3a0',{stoff:'matt'}),r=mat('#c4262e',{stoff:'matt'}),w=mat('#f4f2ec',{stoff:'matt'});for(let q=0;q<3;q++){const o=new T.Group();g.add(o);mesh(kasten(1.0,.13,1.0,.02),k,0,0,0,o);mesh(kasten(.7,.012,.7,.004),w,0,.066,0,o);mesh(new T.CylinderGeometry(.24,.24,.014,28),r,0,.076,0,o);mesh(kasten(1.012,.045,1.012,.02),r,0,-.01,0,o);o.position.set([0,.04,-.03][q],q*.15,[0,.03,-.02][q]);o.rotation.y=[.03,-.09,.12][q]}return g}
 function laibTurm(){const g=new T.Group();for(let q=0;q<5;q++){const o=new T.Group();g.add(o);mesh(laibG,laibM,0,0,0,o).rotation.z=Math.PI/2;for(let u=0;u<5;u++){const w=u*2.4,r=.2+u*.1;mesh(lochG,lochM,Math.sin(w)*r,.22,Math.cos(w)*r,o)}o.scale.setScalar(.5);o.position.set([-.42,.42,0,-.2,.22][q],[0,0,.25,.5,.75][q],[0,0,.05,0,.03][q]);o.rotation.y=q}return g}
 function gaeste(){const g=new T.Group();sitzPaar(g,'#2f6fb0','#e9c94a','#2a211c','#c89a50');backe(g,g);return g}
 function truhe(){const g=new T.Group(),h=mat('#6b3f1f',{stoff:'holz'}),e=mat('#d9b13b',{stoff:'metall'}),L=0.55;mesh(kasten(1.5,.7,.95,.04),h,0,.35,0,g);const d=mesh(new T.CylinderGeometry(.48,.48,1.5,22,1,false,0,Math.PI).rotateZ(Math.PI/2),h,0,.7,0,g);d.scale.y=.8;for(const x of[-L,0,L]){mesh(kasten(.1,.74,1.0,.02),e,x,.36,0,g);const b=mesh(new T.CylinderGeometry(.5,.5,.1,22,1,false,0,Math.PI).rotateZ(Math.PI/2),e,x,.7,0,g);b.scale.y=.8}mesh(kasten(.24,.28,.08,.03),e,0,.62,.5,g);return g}
@@ -4496,12 +4592,11 @@ function seil(o,x0,y0,z0,x1,y1,z1){const v=new T.Vector3(x1-x0,y1-y0,z1-z0),l=v.
 const muenzG=new T.CylinderGeometry(1,1,.18,40).rotateX(Math.PI/2);
 function muenzM(){const seite=new T.MeshStandardMaterial({color:'#e0a01a',metalness:.55,roughness:.3,emissive:'#6b4300',emissiveIntensity:.5}),c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');q.fillStyle='#ffce2e';q.fillRect(0,0,256,256);q.strokeStyle='#b87a08';q.lineWidth=12;q.beginPath();q.arc(128,128,106,0,7);q.stroke();q.fillStyle='#b87a08';q.beginPath();[[.28,.70],[.24,.34],[.39,.51],[.5,.26],[.61,.51],[.76,.34],[.72,.70]].forEach(([x,y],i)=>i?q.lineTo(x*256,y*256):q.moveTo(x*256,y*256));q.closePath();q.fill();
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.center.set(.5,.5);const f=r=>{const u=t.clone();u.rotation=r;u.needsUpdate=true;return new T.MeshStandardMaterial({map:u,metalness:.35,roughness:.35,emissive:'#ffffff',emissiveMap:u,emissiveIntensity:.25})};return[seite,f(Math.PI/2),f(-Math.PI/2)]}
-function baueMissionen(){ // Ring, Lichtstrahl und Münze an jedem Startplatz, dazu ein Ring fürs Ziel
+function baueMissionen(){ // Ring, Lichtstrahl und Münze an jedem Startplatz, dazu vier Strahlen für Ziele
   if(missionBild){missionBild.g.traverse(o=>{if(o.isMesh&&o.geometry!==muenzG&&o.geometry!==laibG&&o.geometry!==lochG)o.geometry.dispose()});missionBild.g.removeFromParent()}
   const g=new T.Group(),mm=missionBild?.mm||muenzM(),regen=missionBild?.regen||[...Array(24)].map(()=>{const o=mesh(muenzG,mm,0,0,0,scene);o.scale.setScalar(.2);o.visible=false;return{o,t:0}});scene.add(g);
-  const pl=auftraege().map(o=>{const h=new T.Group();g.add(h);missionRing(h,o,MGOLD);const m=mesh(muenzG,mm,o.x,o.y+3.2,o.z,h);if(o.m==='kaese')for(const[x,y]of[[-3.1,.22],[-3.1,.66],[-2.2,.22]]){const l=mesh(laibG,laibM,o.x+x,o.y+y,o.z+2.6,h);l.rotation.z=Math.PI/2;l.scale.setScalar(.85)}return{o,h,m}});
-  for(const o of auftraege())if(o.m==='rettung')landeplatz(g,o);
-  const s=lichtStrahl(MZIEL);g.add(s);missionBild={g,w:WELT,pl,s,mm,regen,ring:null,fuer:null}}
+  const pl=auftraege().map(o=>{const h=new T.Group(),art=MISSIONEN[o.m].art;g.add(h);missionRing(h,o,MGOLD);const m=mesh(muenzG,mm,o.x,o.y+3.2,o.z,h);if(art==='kaese')for(const[x,y]of[[-3.1,.22],[-3.1,.66],[-2.2,.22]]){const l=mesh(laibG,laibM,o.x+x,o.y+y,o.z+2.6,h);l.rotation.z=Math.PI/2;l.scale.setScalar(.85)}if(art==='pizza'){const l=pizzaTurm();h.add(l);l.position.set(o.x-2.6,o.y+.1,o.z+2.4)}if(art==='rettung')landeplatz(g,o);return{o,h,m}});
+  missionBild={g,w:WELT,pl,mm,regen,ziele:[0,1,2,3].map(()=>{const s=lichtStrahl(MZIEL);g.add(s);return{s,ring:null,fuer:''}})}}
 function landeplatz(g,o){const c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');q.fillStyle='#4a4f55';q.beginPath();q.arc(128,128,126,0,7);q.fill();q.strokeStyle='#fff';q.lineWidth=12;q.beginPath();q.arc(128,128,108,0,7);q.stroke();q.fillStyle='#fff';q.fillRect(78,66,24,124);q.fillRect(154,66,24,124);q.fillRect(90,116,76,24);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;
   const ge=new T.CircleGeometry(4.4,40,0).rotateX(-Math.PI/2),p=new T.PlaneGeometry(9,9,14,14).rotateX(-Math.PI/2),a=p.attributes.position;ge.dispose();for(let i=0;i<a.count;i++){const x=o.x+a.getX(i),z=o.z+a.getZ(i);a.setXYZ(i,x,hoehe(x,z,lageK(x,z,o.i))+.07,z)}p.computeVertexNormals();const m=new T.Mesh(p,new T.MeshStandardMaterial({map:t,transparent:true,alphaTest:.5,roughness:.9,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5}));m.receiveShadow=true;g.add(m)}
 function missionRing(h,o,f,r=MISSR){
@@ -4509,9 +4604,10 @@ function missionRing(h,o,f,r=MISSR){
   if(ST.venedig){const m=mesh(new T.TorusGeometry(r,.16,8,60).rotateX(Math.PI/2),ma,o.x,.12,o.z,h);m.renderOrder=7}else bodenRing(h,o,r-.6,r,ma,o.frei?(x,z)=>boden(x,z).h:null);
   const s=lichtStrahl(f);s.position.set(o.x,o.y,o.z);h.add(s)}
 function zeigeMission(dt){
-  const B_=missionBild,M=MISSION,t=performance.now()/1000;if(!B_)return;B_.g.visible=true;for(const p of B_.pl){p.h.visible=!M;p.m.rotation.y=t*1.8;p.m.position.y=p.o.y+3.2+Math.sin(t*2)*.25;if(!M)blass(p.h.children.find(o=>o.renderOrder===8),p.o)}
-  const z=M?.z;B_.s.visible=!!z;if(B_.fuer!==z){B_.fuer=z;if(B_.ring){B_.ring.traverse(o=>o.geometry?.dispose());B_.ring.removeFromParent();B_.ring=null}if(z&&z.r<20&&z.w===undefined){B_.ring=new T.Group();B_.g.add(B_.ring);missionRing(B_.ring,{...z,frei:!M.k},MZIEL,Math.min(z.r,6));B_.ring.children.at(-1).visible=false}}if(z)B_.s.position.set(z.x,z.y+(M.k?0:M.o.m==='rettung'?3.5:1.6),z.z);
-  if(z)blass(B_.s,z);
+  const B_=missionBild,M=MISSION,t=performance.now()/1000,E=eigene();if(!B_)return;B_.g.visible=true;for(const p of B_.pl){p.h.visible=!M;p.m.rotation.y=t*1.8;p.m.position.y=p.o.y+3.2+Math.sin(t*2)*.25;if(!M)blass(p.h.children.find(o=>o.renderOrder===8),p.o)}
+  const Z=[];if(M&&E.some(zeigtMission)){for(const k of E){const L=teilVon(k);if(L?.z&&!Z.includes(L.z))Z.push(L.z)}if(M.D.pool&&(!M.D.ring||E.some(beladen)))for(const L of M.l)if(L.s===0&&L.z)Z.push(L.z);if(M.D.ring&&E.some(k=>!M.mit.includes(k.nr)))Z.push(M.o)}
+  B_.ziele.forEach((q,n)=>{const z=Z[n],f=z?[z.x,z.z,z.r].join():'';q.s.visible=!!z;if(q.fuer!==f){q.fuer=f;if(q.ring){q.ring.traverse(o=>o.geometry?.dispose());q.ring.removeFromParent();q.ring=null}if(z&&!(z.r>20)&&!z.wasser){q.ring=new T.Group();B_.g.add(q.ring);missionRing(q.ring,{...z,frei:M.D.art==='rettung'&&z.hoch>5},MZIEL,Math.min(z.r||MISSR,6));q.ring.children.at(-1).visible=false}}
+    if(z){q.s.position.set(z.x,z.y+(z.wasser?1.6:M.D.art==='rettung'&&z.hoch>5?3.5:0),z.z);blass(q.s,z)}});
   for(const r of B_.regen)if(r.t>0){r.t-=dt;r.vy-=13*dt;r.o.position.x+=r.vx*dt;r.o.position.y+=r.vy*dt;r.o.position.z+=r.vz*dt;r.o.rotation.y+=9*dt;r.o.visible=r.t>0}}
 const blass=(s,p)=>{let d=1e9;for(const k of karts)d=Math.min(d,Math.hypot(k.x-p.x,k.z-p.z));s.material.opacity=clamp((d-3)/40,.12,1)}; // aus der Nähe verdeckt der Lichtstrahl nichts
 function muenzRegen(k,n){for(const r of missionBild.regen.slice(0,n)){const a=Math.random()*6.3,v=2+Math.random()*3;Object.assign(r,{t:1.5+Math.random()*.6,vx:Math.sin(a)*v+Math.sin(k.va)*k.v,vz:Math.cos(a)*v+Math.cos(k.va)*k.v,vy:7+Math.random()*4});r.o.position.set(k.x,k.y+1.5,k.z);r.o.visible=true}}
@@ -4520,15 +4616,15 @@ const muenzIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy=
 for(const k of ALLE){const d=document.createElement('div');d.className='ctf mis gross';d.hidden=true;d.innerHTML='<p></p><span><svg viewBox="0 0 24 24"><path d="M12 2 21 21 12 16.500 3 21z"/></svg><em></em></span>';k.h.h.append(d);k.h.mi=d;k.h.mp=d.querySelector('p');k.h.ma=d.querySelector('svg');k.h.mt=d.querySelector('em');const m=document.createElement('small');m.className='mz';m.innerHTML=muenzIcon+'<b></b>';k.h.z.after(m);k.h.mz=m}
 MUENZEN.hoer(n=>{for(const k of ALLE)setz(k.h.mz.lastChild,String(n))});
 function missionHud(k){
-  const h=k.h,M=MISSION,an=!!M&&missionFrei();if(h.mz.hidden!==!albumAn())h.mz.hidden=!albumAn();if(h.mi.hidden===an)h.mi.hidden=!an;if(!an)return;const br=B[k.pl]?.[2]||9e3;h.mi.classList.toggle('eng',br<($('huds').className?560:760));h.mi.classList.toggle('schmal',br<460&&touchAn);
-  const b=tempoBonus(M),z=M.z,d=z?Math.hypot(z.x-k.x,z.z-k.z):0;setz(h.mp,M.D.stand(M)+(b?` · Tempobonus ${b}`:''));setz(h.mt,M.D.sagt(M,k)+(z?` · ${d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1)+' km'}`:''));h.ma.style.display=z?'':'none';if(z){h.ma.style.transform=`rotate(${(-wrapA(Math.atan2(z.x-k.x,z.z-k.z)-k.camA)*57.3).toFixed(0)}deg)`;h.ma.style.fill=MZIEL}}
+  const h=k.h,M=MISSION,an=missionFrei()&&!k.fern&&zeigtMission(k);if(h.mz.hidden!==!albumAn())h.mz.hidden=!albumAn();if(h.mi.hidden===an)h.mi.hidden=!an;if(!an)return;const br=B[k.pl]?.[2]||9e3;h.mi.classList.toggle('eng',br<($('huds').className?560:760));h.mi.classList.toggle('schmal',br<460&&touchAn);
+  const b=tempoBonus(M),{z,t,L}=auftragVon(k),d=z?Math.hypot(z.x-k.x,z.z-k.z):0;setz(h.mp,M.D.stand(M,L)+(b?` · Tempobonus ${b}`:''));setz(h.mt,t+(z?` · ${d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1)+' km'}`:''));h.ma.style.display=z?'':'none';if(z){h.ma.style.transform=`rotate(${(-wrapA(Math.atan2(z.x-k.x,z.z-k.z)-k.camA)*57.3).toFixed(0)}deg)`;h.ma.style.fill=MZIEL}}
 const nadel=(p,f,u,extra='')=>`<g transform="translate(${-p.x} ${-p.z}) scale(${u})" ${extra}><path d="M0 0C-6-16-22-24-22-42A22 22 0 1 1 22-42C22-24 6-16 0 0Z" fill="${f}" stroke="#17150f" stroke-width="5"/><path d="M-11-34-13-51-5-44 0-54 5-44 13-51 11-34z" fill="#17150f"/></g>`;
-const nadeln=(u,extra)=>MISSION?MISSION.z?nadel(MISSION.z,MZIEL,u):'':auftraege().map((o,i)=>nadel(o,MGOLD,u,extra?.(o,i))).join('');
-function karteMissionen(){if(!WELT||CTF||netz||modus!=='rennen')return;punkte[0]?.insertAdjacentHTML('beforebegin','<g class="nadeln">'+nadeln(ST.venedig?.5:1.1)+'</g>')}
+const nadeln=(u,extra)=>{const M=MISSION;if(!M)return auftraege().map((o,i)=>nadel(o,MGOLD,u,extra?.(o,i))).join('');const E=eigene(),l=[];if(M.D.ring&&E.some(k=>!M.mit.includes(k.nr)))l.push(M.o);for(const L of M.l)if(L.z&&(L.s===0||E.some(k=>k.nr===L.nr)))l.push(L.z);return l.map(z=>nadel(z,MZIEL,u)).join('')};
+function karteMissionen(){if(!WELT||CTF||modus!=='rennen')return;punkte[0]?.insertAdjacentHTML('beforebegin','<g class="nadeln">'+nadeln(ST.venedig?.5:1.1)+'</g>')}
 function weltMissionen(){ // Nadeln und Liste auf der grossen Karte
   const an=missionFrei(),L=$('missionen'),V=$('weltbild');L.hidden=!an;if(!an)return;V.insertAdjacentHTML('beforeend',nadeln(ST.venedig?2.2:8,(o,i)=>`class="auftrag" data-i="${i}"`));for(const g of V.querySelectorAll('.auftrag'))g.onclick=()=>waehleOrt(auftraege()[+g.dataset.i]);
   L.replaceChildren();const kopf=document.createElement('p');kopf.className='konto';kopf.innerHTML=muenzIcon+`<b>${MUENZEN.stand} Münzen</b>`;L.append(kopf);const knopf=(t,f,i)=>{const b=document.createElement('button');b.className='zwei';b.textContent=t;if(i)b.dataset.m=i;b.onclick=f;L.append(b);return b};
-  if(MISSION)knopf('Mission abbrechen',()=>{missionEnde();weltkarte(false);ruft('Mission abgebrochen',1.6)});else for(const o of auftraege())knopf(o.n,()=>waehleOrt(o),o.m)}
+  const M=MISSION,k=karts[0];if(M){if(netz&&!M.mit.includes(k.nr))knopf('Mitmachen',()=>{weltkarte(false);springe({...M.o,m:M.m,mit:true})});if(!netz||netz.chef||M.mit.includes(k.nr))knopf('Mission abbrechen',()=>{weltkarte(false);tu(k,{a:'aus'})})}else for(const o of auftraege())knopf(o.n,()=>waehleOrt(o),o.m)}
 
 /* ===== Sammelalbum: Fotojagd in der freien Fahrt =====
    MOTIV[Region] beschreibt je zwölf Motive. Ohne «lebt» baut das Album das Motiv selbst (BAUART) und stellt es beim Ort «o» an einen festen, für alle gleichen Platz.
@@ -4681,7 +4777,7 @@ const fotoV=new T.Vector3();
 function albumHud(k){
   const h=k.h,b=B[k.pl]||B[0],an=albumAn()&&!k.ki&&!k.fern,q=an&&k.motiv,bl=k.blende||0;if(bl){k.blende=bl<.03?0:bl*.86;h.bl.style.opacity=ruhig?k.blende*.25:k.blende*.85}
   let zeig=!!q;if(q){const x=q.q.x??q.x,y=(q.q.y??q.y)+(q.m.wo==='luft'?0:q.m.g*.75),z=q.q.z??q.z;fotoV.set(x,y,z).project(k.cam);zeig=fotoV.z<1&&Math.abs(fotoV.x)<1.1;if(zeig){const d=k.cam.position.distanceTo(fotoV.set(x,y,z)),r=clamp(q.m.g*1.25/d/Math.tan(k.cam.fov/114.6)*b[3]/2,22,b[3]*.36);fotoV.project(k.cam);h.su.style.transform=`translate(${((fotoV.x+1)*b[2]/2-r).toFixed(1)}px,${((1-fotoV.y)*b[3]/2-r).toFixed(1)}px)`;h.su.style.width=h.su.style.height=(2*r).toFixed(1)+'px';const a=ALBUM.da[q.m.id];h.su.classList.toggle('alt',!!a&&a.s>=q.s);setz(h.sb,a&&a.s>=q.s?'im Album '+'★'.repeat(a.s):(touchAn||handyFuer(k)||k.pl>1?'Foto ':k.pl?'O: Foto ':'T: Foto ')+'★'.repeat(q.s)+'☆'.repeat(3-q.s))}}
-  if(h.su.hidden===zeig)h.su.hidden=!zeig;const na=an&&!!k.nahe&&!zeig;if(h.na.hidden===na)h.na.hidden=!na;if(na)setz(h.nt,`Etwas ist nahe · ${k.nahe} m`)}
+  if(h.su.hidden===zeig)h.su.hidden=!zeig;const na=an&&!!k.nahe&&!zeig&&(h.mi.hidden||!h.mi.classList.contains('schmal'));if(h.na.hidden===na)h.na.hidden=!na;if(na)setz(h.nt,`Etwas ist nahe · ${k.nahe} m`)}
 /* --- Album: ganzer Bildschirm, aus dem Menü oder mit B --- */
 let albumSeite='ch';
 const zeigeAlbumZahl=()=>neben('a-album',`${Object.keys(ALBUM.da).length} von ${Object.values(MOTIV).flat().length} Motiven`);
@@ -4704,7 +4800,7 @@ function nebenKart(k,o){ // k erscheint ein paar Meter hinter o auf der nächste
 const freund=k=>({n:k.f.name,freund:k,get x(){return k.x},get z(){return k.z},get i(){return ix(Math.round(k.i))}}),freunde=()=>freiNetz()?karts.slice(1):[];
 /* --- Dazukommen und weggehen, während die anderen fahren --- */
 function freiDazu(nr){const k=ALLE[nr];if(!k||karts.includes(k))return;karts.push(k);k.pl=karts.length-1;k.sp=karts.length-1;k.fern=true;k.ki=false;k.netz=k.gNetz=k.fahnd=null;k.haft=0;setzeWagen();start(k);k.m.g.visible=true;k.msgT=k.immun=k.kt=k.rT_=0;if(!netz.m.includes(nr))netz.m.push(nr);baueKarte();ansicht();melde(karts[0],`${k.f.name} fährt mit!`,2.5);klang('kiste')}
-function freiWeg(nr){const k=ALLE[nr];if(!k||!k.fern||!karts.includes(k))return;karts.splice(karts.indexOf(k),1);karts.forEach((q,i)=>q.pl=i);k.pl=-1;k.fern=false;k.m.g.visible=false;netz.m=netz.m.filter(d=>d!==nr);if(!gastW())fahndungWeg(k);for(const o of verkehr)if(o.jagd===k)o.jagd=null;k.fahnd=null;if(WELT.ziel?.freund===k)WELT.ziel=WELT.weg=null;zeigeFreunde();baueKarte();ansicht();if(!$('weltkarte').hidden)weltkarte(true);melde(karts[0],`${k.f.name} ist weg`,2.5)}
+function freiWeg(nr){const k=ALLE[nr];if(!k||!k.fern||!karts.includes(k))return;karts.splice(karts.indexOf(k),1);karts.forEach((q,i)=>q.pl=i);missionWeg(nr);k.pl=-1;k.fern=false;k.m.g.visible=false;netz.m=netz.m.filter(d=>d!==nr);if(!gastW())fahndungWeg(k);for(const o of verkehr)if(o.jagd===k)o.jagd=null;k.fahnd=null;if(WELT.ziel?.freund===k)WELT.ziel=WELT.weg=null;zeigeFreunde();baueKarte();ansicht();if(!$('weltkarte').hidden)weltkarte(true);melde(karts[0],`${k.f.name} ist weg`,2.5)}
 function freiLade(g){ // Gastgeber: ein neuer Gast lädt die Welt, während die anderen weiterfahren
   if(!(g.v>=NETZV)){g.k.send({t:'raus',x:'Dein Spiel ist eine ältere Version. Einmal neu laden, dann klappt es.'});return setTimeout(()=>gastWeg(g),500)}
   g.bereit=false;g.k.send({t:'lade',art,j:0,reg:region,ort:startWahl(),w:wid,x:0})}
@@ -4746,7 +4842,7 @@ function los(n,h,N){ // N: Startmeldung im Online-Rennen
   if(N){const ich=netz.nr;besetze(4,[ich,...N.o.filter(d=>d!==ich&&(!WELT||N.b||N.m.includes(d)))]);karts.forEach(k=>{k.sp=N.o.indexOf(k.nr);k.fern=k.nr!==ich&&!(netz.chef&&!N.m.includes(k.nr))})}
   else if(s){h=h||handy.find(Boolean);if(h)handyPlatz(h,0)}
   else handy.forEach((h,i)=>{const f=handy.indexOf(null);if(h&&i>=n&&f>=0&&f<n)handyPlatz(h,f)});
-  CTF&&fahnenWeg();missionEnde();if(!N){besetze(WELT&&fahnen?4:s?(art==='zeit'||WELT?1:4):n)}baueKarte();filmNeu();
+  CTF&&fahnenWeg();missionEnde();miQ=0;miZu=miOffen=null;miAlt='';if(!N){besetze(WELT&&fahnen?4:s?(art==='zeit'||WELT?1:4):n)}baueKarte();filmNeu();
   MESS.ruhe=2500;solo=s;touchAn=s&&matchMedia('(pointer:coarse)').matches&&!pads().length&&!handy.some(Boolean);modus='rennen';angehalten=false;tonStart();finaleStopp();musikStopp();
   while(oel.length)oelWeg(0);while(laibe.length)laibWeg(0);stossw.forEach(w=>w.t=0);kisten.forEach(b=>b.weg=0);kuehe.forEach(c=>c.ph=c.ph0??=c.ph);baeumeNeu();
   verkehr.forEach(o=>{o.i=o.i0;if(o.art==='polizei')Object.assign(o,{aus:true,letzt:0,wann:12+Math.random()*22});if(o.art==='pflug'&&!WELT)Object.assign(o,{aus:true,wann:o.nr_*8});Object.assign(o,{sx:0,sv:0,sw:0,wv:0,sz:0,dv:0,schreck:0,um:0,sperre:null})});karts.forEach(k=>k.rT_=0);saat=N?N.sa>>>0:Math.random()*4e9>>>0;zeit=0;if(N&&!N.b&&Object.hasOwn(WETTER,N.w)&&N.w!==wid)setzeWetter(N.w);SCHNEED=N&&WELT&&Number.isFinite(N.sn)?clamp(N.sn,0,1):WT.schnee?.55:0;raeumLeer();planeWetter();if(N&&WELT&&!N.b&&!netz.chef)WECHSEL=null;lebenNeu();if(BAHN){bahnNeu();radarNeu();if(art==='zeit'){BAHN.auf=1e9;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)})}if(N){BAHN.auf=N.auf;RADAR.forEach((r,i)=>{r.an=!!N.r[i];r.teile.forEach(o=>o.visible=r.an)})}}geistNeu();karts.forEach(k=>{k.ki=WELT&&(N?N.b:fahnen)?!istMensch(k):s&&k.pl>0&&!k.fern;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
@@ -4909,9 +5005,9 @@ function kleide(f,g,w){ // Fahrer mit Farbe und Werten aus der Garage. f.lack is
 const bauModell=(f,nr,w)=>w==='kart'?bauKart(f,nr):w==='fiat'?bauFiat(f,nr):bauWagen(f,nr,w);
 /* Ladung einer Mission: zieht beim Wechsel mit und hat auf jedem Fahrzeug ihren Platz */
 const KAESEPLATZ={kart:[1.12,-1.25],fiat:[1.7,-1.25],traktor:[1.2,-1.55],postauto:[2.2,-.9],piste:[1.35,-1.2]};
-function lade(k,o){const m=MISSION?.o.m,b=k.m.mass?.b||0,[y,z]=KAESEPLATZ[k.m.art||'kart'];if(m==='kaese')o.position.set(0,y,z);if(m==='rettung')o.position.x=Math.max(1.05,b+.28);
+function lade(k,o){const m=MISSION?.D.art,b=k.m.mass?.b||0,[y,z]=KAESEPLATZ[k.m.art||'kart'];if(m==='kaese')o.position.set(0,y,z);if(m==='pizza')o.position.set(0,y,z);if(m==='rettung')o.position.x=Math.max(1.05,b+.28);
   if(m==='schatz'){o.position.set(0,b?y-.12:-.55,b?z:-.2);o.scale.setScalar(b?.72:1)}k.m.k.add(o)}
-function setzeWagen(){const M=MISSION,L=M?.k&&M.last;L?.removeFromParent();kleideAlle();if(L)lade(M.k,L)}
+function setzeWagen(){kleideAlle()} // eine Ladung zieht im nächsten Schritt um, siehe halte()
 function kleideAlle(){for(const k of ALLE){k.kart??=k.m;const g=k.ga=garageVon(k),grund=FAHRER[k.nr];
   if(ST?.venedig){k.f=kleide(grund,g,'kart');const l=k.f.lack||'';if((k.bootLack||'')!==l){k.bootLack=l;for(const n in k.boote||{})wegMit(k.boote[n]);k.boote={}}
     setzeBoot(k,k.pl>0?(k.boot&&k.bootPl===k.pl?k.boot:BOOTE[k.pl%3]):k.pl<0?k.boot||bootWahl:bootWahl);k.bootPl=k.pl;continue}
@@ -5035,6 +5131,7 @@ function nimmGarage(k,g){const n=gueltig(g);if(k.gNetz&&n.w===k.gNetz.w&&n.l===k
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.37','30.12.2026',['Missionen in Italien: Bring Pizza von Amalfi nach Conca dei Marini, Ravello und Minori, rette jemanden vom Götterweg hoch über Positano oder hol den Schatz vor dem Strand von Tropea','Missionen online: Startet jemand eine Mission, können die Freunde über die Karte mitmachen. Teilt euch die Pizzas auf oder rettet zu zweit, am Schluss bekommen alle Münzen und einen Teambonus']],
   ['1.36','30.12.2026',['Alle Schweizer Seen und das Meer in Süditalien haben neu schönes Wasser: Berge und Dörfer spiegeln sich, am Ufer schimmert es türkis und man sieht auf den Grund','Dein Surfbrett zieht eine Bugwelle, der Helikopter wirbelt das Wasser auf, Bomben schlagen Ringe und Regen tüpfelt die Oberfläche','In Süditalien rollen Wellen auf den Strand. Wer taucht, sieht über sich das helle Fenster zum Himmel']],
   ['1.35','30.12.2026',['Bei Andermatt steht neu Max, der Uristier: der grosse Holzstier vom Schwingfest in Mollis, 20 Meter hoch und gut 35 Meter lang. Du siehst ihn am Gotthard, am Oberalp und in der offenen Schweiz auf dem Nätschen, dort zeigt ihn auch die Karte (M)','Zwischen seinen Beinen kannst du durchfahren']],
   ['1.34','30.12.2026',['Die Menschen sehen echter aus: Wanderer, Schülerlotsen, Kinder, Sennen, Velofahrer, Töfffahrer und Gondolieri haben richtige Gesichter, Hände, Kleider und Frisuren','Sie gehen und rennen natürlich: Die Füsse rollen ab, Knie und Ellbogen beugen sich, die Arme schwingen mit. Im Stand schauen sie sich um und verlagern das Gewicht','Velofahrer treten in die Pedale, Gondolieri führen das Ruder mit beiden Händen, Wanderer gehen am Stock']],
@@ -5086,7 +5183,7 @@ function zeigeWahl(){
   for(const b of $('anzahl').children)b.setAttribute('aria-pressed',+b.dataset.v===anzahl);[...$('spieler').children].forEach((b,i)=>{b.hidden=i>=anzahl;b.setAttribute('aria-pressed',i===fuer)});$('spieler').hidden=anzahl<2;const z=FAHRER[netz?netz.nr:wahl[fuer]].w.z;$('werte').innerHTML=['Tempo','Antritt','Lenkung','Gelände'].map((n,i)=>`<dt>${n}</dt><dd style="--n:${z[i]}" aria-label="${z[i]} von 5"></dd>`).join('');
   const zf1=art==='zeit',g=zf1&&ST?ladeGeist(wo()):null;$('modi').querySelector('[data-v=zeit]').hidden=anzahl>1;const fr=art==='frei';$('strecken').hidden=fr;$('startorte').hidden=$('laender').hidden=!fr||!!netz&&!netz.chef;$('freiart').hidden=!fr||!!netz&&!netz.chef;for(const b of $('freiart').children)b.setAttribute('aria-pressed',(b.dataset.v==='ja')===fahnen);const jagd=fr&&jagdAn();$('boote').hidden=!fr||region!=='ve';for(const b of $('boote').children)b.setAttribute('aria-pressed',b.dataset.v===bootWahl);$('t-strecke').textContent=fr?netz&&!netz.chef?region==='ve'?'Welches Boot?':REGION[region].name:'Wo geht es los?':'Welche Strecke?';$('modi').querySelector('[data-v=frei]').textContent='Freie Fahrt';if(fr){$('streckentext').textContent=REGION[region].text;zeigeStarts();const w=startWahl();for(const b of $('laender').children)b.setAttribute('aria-pressed',b.dataset.v===region);for(const b of $('startorte').children)b.setAttribute('aria-pressed',b.dataset.v===w)}$('start').textContent=!amStart()?'Zum Startbildschirm':art==='cup'?'Alpen-Cup starten':freiNetz()?'Fahrt für alle beenden':jagd?'Fahnenjagd starten':art==='frei'?'Losfahren':zf1?'Zeitfahren starten':netz?'Online-Rennen starten':'Rennen starten';$('wetter').hidden=zf1;$('staerken').hidden=zf1||(jagd?(netz?netz.wer.length:anzahl)>3:fr||anzahl===2&&!netz);
   $('t-modus').textContent=anzahl>1||netz?'Was fahrt ihr?':'Was fährst du?';
-  $('modustext').textContent=zf1?(g?`Bestzeit ${zf(g.z)} mit ${FAHRER[g.nr].name}. Dein Geist fährt mit.`:'Allein gegen die Uhr. Deine beste Fahrt kommt beim nächsten Mal als Geist mit.'):jagd?'Rot gegen Blau, zwei gegen zwei. Hol die Fahne der anderen und bring sie zu deiner Basis. Wer eine Fahne trägt und berührt wird, verliert sie. Drei Fahnen gewinnen.':fr&&netz?'Fahrt zusammen, wohin ihr wollt. Auf der Karte (M) seht ihr euch und könnt zueinander springen. Wer den Link später öffnet, kommt einfach dazu.':fr&&region==='ve'?'Fahr, wohin du willst: durch enge Kanäle, unter Brücken und hinaus in die Lagune. Mit der Gondelfahrt auf der Karte (M) verdienst du Münzen. C wechselt das Boot.':fr&&region==='ch'?`Fahr, wohin du willst, oder verdiene Münzen mit Missionen. Du hast ${MUENZEN.stand}. M öffnet die Karte.`:fr?'Fahr, wohin du willst: über Pässe, auf der Autobahn oder quer über die Wiese. M öffnet die Karte.':art==='cup'?'Alle sechs Pässe nacheinander, mit 10, 7, 5 und 3 Punkten.':netz?'Freie Karts fährt der Computer.':anzahl===1?'Du fährst gegen drei Computergegner.':anzahl===2?'Zu zweit im Splitscreen, ohne Computergegner.':`Zu ${anzahl===3?'dritt':'viert'} im Splitscreen.`;
+  $('modustext').textContent=zf1?(g?`Bestzeit ${zf(g.z)} mit ${FAHRER[g.nr].name}. Dein Geist fährt mit.`:'Allein gegen die Uhr. Deine beste Fahrt kommt beim nächsten Mal als Geist mit.'):jagd?'Rot gegen Blau, zwei gegen zwei. Hol die Fahne der anderen und bring sie zu deiner Basis. Wer eine Fahne trägt und berührt wird, verliert sie. Drei Fahnen gewinnen.':fr&&netz?'Fahrt zusammen, wohin ihr wollt. Auf der Karte (M) seht ihr euch und könnt zueinander springen. Wer den Link später öffnet, kommt einfach dazu.':fr&&region==='ve'?'Fahr, wohin du willst: durch enge Kanäle, unter Brücken und hinaus in die Lagune. Mit der Gondelfahrt auf der Karte (M) verdienst du Münzen. C wechselt das Boot.':fr&&region!=='ve'?`Fahr, wohin du willst, oder verdiene Münzen mit Missionen. Du hast ${MUENZEN.stand}. M öffnet die Karte.`:fr?'Fahr, wohin du willst: über Pässe, auf der Autobahn oder quer über die Wiese. M öffnet die Karte.':art==='cup'?'Alle sechs Pässe nacheinander, mit 10, 7, 5 und 3 Punkten.':netz?'Freie Karts fährt der Computer.':anzahl===1?'Du fährst gegen drei Computergegner.':anzahl===2?'Zu zweit im Splitscreen, ohne Computergegner.':`Zu ${anzahl===3?'dritt':'viert'} im Splitscreen.`;
   neben('a-kart',netz||anzahl===1?FAHRER[netz?netz.nr:wahl[0]].name:wahl.slice(0,anzahl).map(d=>FAHRER[d].name).join(', '));$('a-rennen').hidden=zf1;if(zf1)$('l-rennen').hidden=true;
   const wt=[...$('wetter').children].find(b=>b.dataset.v===wetter).textContent;neben('a-rennen',$('staerken').hidden?wt:[...$('staerken').children].find(b=>b.dataset.v===staerke).textContent+', Wetter: '+wt);$('a-rennen').firstChild.textContent=$('staerken').hidden?'Wetter':'Gegner und Wetter';
   neben('a-haupt',(anzahl>1?anzahl+' Spieler, ':'')+(art==='frei'?REGION[region]:STRECKEN[wo()]||SCHWEIZ).name);zeigeGarageKnopf();neben('onlinean',netz?'Raum '+(netz.code||'verbunden'):'Freunde einladen');zeigeTechnik();zeigeSteuerung();zeigeAlbumZahl();
@@ -5160,7 +5257,7 @@ $('einbau').onclick=()=>{einbau?.prompt();einbau=null;$('einbau').hidden=true};
 /* ===== Online spielen =====
    Jeder PC rechnet sein eigenes Kart, darum lenkt es ohne Verzögerung. Der Gastgeber rechnet dazu die Computergegner, gibt Verkehr und Zug vor
    und verteilt alle Meldungen. Wer getroffen wird, entscheidet immer der PC des Getroffenen. */
-const NETZV=4; // 2: Capture the Flag in der freien Fahrt, 3: freie Fahrt ohne Fahnen, 4: neue Karte im Reusstal
+const NETZV=5; // 2: Capture the Flag in der freien Fahrt, 3: freie Fahrt ohne Fahnen, 4: neue Karte im Reusstal, 5: gemeinsame Missionen
 let netz=null; // {chef,code,nr,wer:[Fahrer der Spieler],m:[Fahrer im Rennen],phase,gaeste:Map,k:Kanal zum Gastgeber,ab:Uhrabstand,ping}
 const uhr=()=>performance.now()+(netz?.ab||0),raumName=c=>'kehrenkoenig-online-'+c.toLowerCase();
 const zufallsId=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -5321,6 +5418,8 @@ function nimmEv(m){
   else if(m.e==='pol'&&netz.chef&&k&&verkehr[m.n]&&istPol(verkehr[m.n])&&!verkehr[m.n].weit)jagdAuf(verkehr[m.n],k)
   else if(m.e==='holz'&&k?.fern&&HOLZ[m.n]&&[m.x,m.z,m.p,m.q,m.w].every(Number.isFinite))Object.assign(HOLZ[m.n],{x:m.x,z:m.z,vx:clamp(m.p,-30,30),vz:clamp(m.q,-30,30),va:clamp(m.w,-4,4)})
   else if(m.e==='wetter'){if(!netz.chef&&freiNetz()&&Object.hasOwn(WETTER,m.w))wechsleWetter(m.w)}
+  else if(m.e==='mi'){if(gastW())nimmMission(m)}
+  else if(m.e==='mitu'){if(netz.chef&&k?.fern&&(m.a==='los'||m.id===MISSION?.id))miTu(m.nr,m)}
   else if(m.e==='oelweg'){const n=oel.findIndex(o=>o.id===id);if(n>=0)oelWeg(n)}
   else if(m.e==='laibweg'){const n=laibe.findIndex(o=>o.id===id);if(n>=0)laibWeg(n,true)}
   else if(m.e==='hupe'&&k?.fern)k.hupN=.3;
@@ -5361,7 +5460,7 @@ let vor=0,manuell=false;
 function takt(t){if(manuell)return;if(vor&&!document.hidden)messe(t-vor);requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);const db=dt;vor=t;padMenue();
   if(!angehalten&&!GARAGE.auf)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}netzUhr();if(!GARAGE.auf)belebe(db);zeichne()}
 requestAnimationFrame(takt);
-window.spiel={freiNetz,nebenKart,freiEnde,tat,fd,JAGD,STERNE,imDienst,MUENZEN,MISSIONEN,auftraege,missionStart,get MISSION(){return MISSION},HPS,nimmBaum,get CTF(){return CTF},fahnenPlan,fahnenFahrer,waehleBasen,sucheWeg,knotenWeg,explodiere,bisKoll,wasserBei,feuere,KUGELN,WRACK,KIPP,ZERST,ZURUECK,LOCH,SCHIRM,trummL,kollUm,get welt(){return welt},TIERE,HOLZ,BOOT,sdV,setzeBoot,FELDER,trifftFelder,setzeFeld,feldAn,begehbar,WESEN,KOLL,GEFAELLT,prallt,knicke,baeumeNeu,kollBei,fallL,get ST(){return ST},setzeRegion(n){region=n;return stelleWelt()},boden,basisHoehe,STREIFEN,GRUPPEN,streifenTakt,stoppDauer,verhafte,get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,verwandle,wasserBei,grund,setzeWetter,wechsleWetter,geraeumt,glaette,griff,inWehe,raeume,pflugStart,get WEHEN(){return WEHEN},get SCHNEED(){return SCHNEED},set SCHNEED(v){SCHNEED=v},get wid(){return wid},get WECHSEL(){return WECHSEL},setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
+window.spiel={miTu,teilVon,beladen,auftragVon,tu,mitmachen,missionSchluss,freiNetz,nebenKart,freiEnde,tat,fd,JAGD,STERNE,imDienst,MUENZEN,MISSIONEN,auftraege,missionStart,get MISSION(){return MISSION},HPS,nimmBaum,get CTF(){return CTF},fahnenPlan,fahnenFahrer,waehleBasen,sucheWeg,knotenWeg,explodiere,bisKoll,wasserBei,feuere,KUGELN,WRACK,KIPP,ZERST,ZURUECK,LOCH,SCHIRM,trummL,kollUm,get welt(){return welt},TIERE,HOLZ,BOOT,sdV,setzeBoot,FELDER,trifftFelder,setzeFeld,feldAn,begehbar,WESEN,KOLL,GEFAELLT,prallt,knicke,baeumeNeu,kollBei,fallL,get ST(){return ST},setzeRegion(n){region=n;return stelleWelt()},boden,basisHoehe,STREIFEN,GRUPPEN,streifenTakt,stoppDauer,verhafte,get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,verwandle,wasserBei,grund,setzeWetter,wechsleWetter,geraeumt,glaette,griff,inWehe,raeume,pflugStart,get WEHEN(){return WEHEN},get SCHNEED(){return SCHNEED},set SCHNEED(v){SCHNEED=v},get wid(){return wid},get WECHSEL(){return WECHSEL},setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
 </script>
 </body>
 </html>
