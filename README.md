@@ -88,6 +88,28 @@ In der freien Fahrt holst du mit `P` dein Handy hervor (Spieler 2 mit `I`, Contr
 
 Wer mit dem eigenen Handy spielt, bedient das Handy im Spiel dort zum Antippen.
 
+## Nebenjobs
+
+<img src="bilder/nebenjobs.jpg" alt="Abschleppdienst mit einem Auto am Haken, Pizzakurier in Amalfi, Postauto mit wartenden Leuten und der Rettungsheli am Berg" width="100%">
+
+In der freien Fahrt verdienst du mit fünf Jobs Münzen. Eine Schicht beginnt bei einem blauen Ring, über die Karte (`M`, dort sind es die blauen Nadeln und Knöpfe) oder am [Handy](#handy-im-spiel), ganz egal, wo du gerade bist:
+
+| Job | Aufgabe | Mehr Lohn gibt es |
+|---|---|---|
+| Taxi | Fahrgäste abholen und ans Ziel bringen | wenn du schnell und ohne Rempler fährst |
+| Postauto | vier Halte nach Fahrplan, warten, bis alle eingestiegen sind | wenn du pünktlich bist |
+| Pizzakurier | drei Pizzas in der Pizzeria holen und verteilen | solange sie heiss sind |
+| Abschleppdienst | Autos mit Panne in die Werkstatt ziehen | wenn keine Beule dazukommt |
+| Rettungsheli | Leute am Seil hochziehen und beim H landen | wenn du schnell zurück bist |
+
+- **Ränge:** Jeder Job hat fünf Ränge. Mit jedem steigt der Lohn, zuoberst um 75 %, und zur Beförderung gibt es 40 bis 300 Münzen. Die Sterne stehen auf dem Dachschild.
+- **Verlieren kann man nicht:** Wer zu spät kommt oder rempelt, bekommt nur weniger.
+- **Fahrzeug:** Das Postauto wird gestellt, dein eigenes Fahrzeug wartet so lange am Strassenrand. Alles andere fährst du mit dem, was du gerade hast.
+- **Feierabend** ist, wenn du auf der Karte oder am Handy auf **Feierabend machen** tippst, aussteigst oder an einen anderen Ort springst.
+- **Venedig:** Dort geht alles mit dem Boot, und statt des Helikopters fährt das Ambulanzboot.
+
+Im Splitscreen und online hat jeder seinen eigenen Job. Fahrgäste und Pannenautos sieht online nur, wer gerade arbeitet.
+
 ## Aussteigen und umsteigen
 
 <img src="bilder/umsteigen.jpg" alt="Zu Fuss in Altdorf und auf einer Brücke in Venedig, im ausgeliehenen Postauto und in der Gondel auf die Eggberge" width="100%">
@@ -554,6 +576,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
 - `kindEingabe`, `kindWas`, `kindLenken`, `kindHalt`: Kindermodus. `kindWas` entscheidet, was die eine Taste tut, `kindLenken` ist die Lenkhilfe
 - `NATEL`, `KONTAKT`, `NATELTEXT`: Handy im Spiel. `NATEL.anbieter` meldet neue Aufträge an, `NATEL.app` eine neue App, `KONTAKT` sind die Figuren, die sich melden
+- `JOBS`, `JTEXT`, `jobStart`, `jobSchluss`, `jobTakt`: Nebenjobs. Ein neuer Job ist ein Eintrag in `JOBS` mit Aufgabe, Rängen und Startort, `k.job` ist gesetzt, solange jemand arbeitet
 - `LEIH`, `steigAus`, `steigEin`, `laufeFuss`, `bodenFuss`, `PARKT`, `liefere`: Aussteigen und Umsteigen. `LEIH` hat pro Fahrzeugart Mass, Fahrverhalten und Sitzplatz, `PARKT` sind die abgestellten Fahrzeuge
 - `SCHRITTE`, `einstiegStart`: Erste Fahrt. Ein neuer Schritt ist ein Eintrag in `SCHRITTE`
 - `ladeBahnen`, `baueBahnen`, `stelleZuege`, `mitfahren`, `zugFahrt`, `seilFahrt`, `schlittenFahrt`: Zug, Seilbahnen und Schlitten. Züge und Kabinen stehen nach der gemeinsamen Uhr, darum sehen online alle dasselbe. `trassenBoden` ebnet den Boden unter Gleis und Schlittelweg ein. Gleis und Wege in `welt/bahn.json` plant `werkzeug/bahn/plan.py`
