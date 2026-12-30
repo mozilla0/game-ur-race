@@ -45,6 +45,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 - **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung. Die Linthebene ist kein Pass und zählt nicht zum Cup.
 - **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
 - **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz, durch Süditalien oder durch Venedig, allein oder zu viert im Splitscreen. Online gibt es diesen Modus nicht.
+- **Capture the Flag:** Rot gegen Blau in der freien Fahrt, zwei gegen zwei. Mehr dazu [weiter unten](#capture-the-flag).
 - **Feste Häuser, fällbare Bäume:** An Häusern, Kirchen und Felsen prallt man ab. Bäume brechen, wenn der Schwung reicht: ein dünner ab etwa 18 km/h, ein dicker ab etwa 52 km/h. Im Boost und mit Schild geht es leichter. Beim nächsten Start steht der Wald wieder. In den Rennen stehen Bäume und Häuser hinter der Leitplanke.
 - **Neigung am Hang:** Wer quer zum Berg fährt, liegt schräg am Hang. Ab etwa 8° zieht es das Fahrzeug talwärts, bei Schnee und Nässe früher. Im Stand hält es bis etwa 30°.
 
@@ -69,6 +70,20 @@ In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Süditalien 
 | | |
 |---|---|
 | **Surfen vor Tropea** ![Fiat 500 auf einem Surfbrett](bilder/surfen.jpg) | **Tauchen im Meer** ![Fiat 500 als U-Boot neben einem Fischschwarm](bilder/tauchen.jpg) |
+
+## Capture the Flag
+
+<img src="bilder/fahnenjagd.jpg" alt="Kart mit erbeuteter blauer Fahne auf dem Heimweg, oben der Punktestand" width="640">
+
+Im Menü unter **Freie Fahrt** wählbar, in der Schweiz, in Italien und in Venedig. Zwei Teams mit je zwei Karts, freie Plätze fährt der Computer. Zu zweit spielt ihr gegeneinander, zu viert zwei gegen zwei im Splitscreen: Spieler 1 und 3 sind Rot, Spieler 2 und 4 Blau. Online gibt es diesen Modus nicht.
+
+- **Ziel:** Hol die Fahne der anderen und bring sie zu deiner Basis. Drei Fahnen gewinnen. Nach acht Minuten gewinnt, wer führt, bei Gleichstand entscheidet die nächste Fahne.
+- **Dieb stoppen:** Wer eine Fahne trägt, ist etwas langsamer und verliert sie, sobald ihn ein Gegner berührt oder er ins Schleudern kommt, zum Beispiel nach einem Treffer mit der Kanone. Das eigene Team trifft man nicht. Ein Schild hält eine Berührung aus.
+- **Fahne am Boden:** Das eigene Team bringt sie mit einer Berührung zurück, die Gegner können sie wieder mitnehmen. Nach 20 Sekunden kehrt sie von selbst heim.
+- **Orientierung:** Über jeder Fahne steht ein Lichtstrahl. Der Pfeil oben zeigt, was gerade zu tun ist, die Karte zeigt Basen, Fahnen und alle Karts.
+- **Helikopter und U-Boot:** Erlaubt, aber nicht mit der Fahne. Wer sie nehmen will, muss zuerst landen.
+
+Rot startet beim gewählten Ort, die blaue Basis steht jedes Mal woanders.
 
 ## Offene Schweiz
 
@@ -301,6 +316,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
 - `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
 - `explodiere`, `einsturz`, `raeumeAb`, `SPRENG`: Bomben, Kanonenkugeln und alles, was davon kaputtgeht
+- `CTF`, `fahnenTakt`, `fahnenFahrer`: Capture the Flag mit Basen, Fahnen und Computerfahrern
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
 - `WETTER`: Licht, Nebel, Nässe, Regen und Schnee pro Wetter
 - `planeWetter`, `wechsleWetter`, `wetterTakt`: Wetterwechsel während der Fahrt. `ohneSchnee` bei einer Strecke hält den Schnee aus «Wechselhaft» heraus
