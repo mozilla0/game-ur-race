@@ -6052,9 +6052,9 @@ function zeigeRampen(){ // gebaut wird erst, was in Sichtweite kommt
   if(rampBild?.w!==WELT){if(rampBild){rampBild.g.traverse(o=>{if(o.isMesh)o.geometry.dispose()});rampBild.g.removeFromParent();if(rampBild.M.region!==region)for(const m of[rampBild.M.deck,rampBild.M.wand,rampBild.M.streifen]){m.map.dispose();m.dispose()}}const g=new T.Group();scene.add(g);rampBild={w:WELT,g,b:new Map(),M:rampBild?.M.region===region?rampBild.M:rampStoffe()}}
   const B_=rampBild,t=performance.now()/1000;B_.g.visible=true;for(const r of rampen()){let d=1e9;for(const k of karts)if(!k.fern)d=Math.min(d,Math.hypot(k.x-r.x,k.z-r.z));let b=B_.b.get(r);if(!b){if(d>700)continue;b=bauRampe(r,B_.M);B_.g.add(b.g);B_.b.set(r,b)}b.g.visible=d<800;if(d<200)b.fa.forEach((f,i)=>f.rotation.y=2.4+Math.sin(t*2.3+i)*.22)}}
 /* --- Anzeige und Karte --- */
-for(const k of ALLE){const d=document.createElement('div');d.className='stunt gross';d.hidden=true;d.innerHTML='<b></b><span></span>';k.h.h.append(d);k.h.st=d}
+for(const k of ALLE){const d=document.createElement('div');d.className='stunt gross';d.hidden=true;d.innerHTML='<b></b><span></span>';k.h.h.append(d);k.h.stu=d}
 function stuntHud(k){
-  const h=k.h.st,f=k.flug,s=k.stunt,E=k.stuntE;let a='',b='';if(!k.ki&&!k.fern&&stuntAn()){
+  const h=k.h.stu,f=k.flug,s=k.stunt,E=k.stuntE;let a='',b='';if(!k.ki&&!k.fern&&stuntAn()){
     if(f?.echt&&f.t>.15){const n=Math.floor(Math.abs(f.dreh)/VOLL+.08)*360,m=Math.floor(Math.abs(f.salto)/VOLL+.08);a=[n?`${n}°`:'',m?m>1?`${m}× Salto`:'Salto':''].filter(Boolean).join(' + ')||`${Math.max(0,k.y-k.grund).toFixed(1)} m hoch`;b=s?.p?`${s.p} × ${stuntMal(s)}`:''}
     else if(s){a=s.p?`${s.p} × ${stuntMal(s)}`:'';b=s.l.join(' · ')}else if(E)a=E.x}
   const an=!!(a||b);if(h.hidden===an)h.hidden=!an;if(!an)return;setz(h.children[0],a);setz(h.children[1],b);h.classList.toggle('zahlt',!f&&!s)}
@@ -7007,6 +7007,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.53','30.12.2026',['Fehler behoben: Die Fahndungssterne sind wieder zu sehen, und der Pfeil zum Spritzwerk steht wieder darunter']],
   ['1.52','30.12.2026',['Neue Sehenswürdigkeiten in der Schweiz: das Telldenkmal in Altdorf, das Suworow-Denkmal und der Teufelsstein in der Schöllenen, das Kloster Einsiedeln, die Tellskapelle, der Schillerstein, das Schloss Rapperswil, das Hotel Belvédère und mehr','In Venedig stehen der Markusdom mit seinen goldenen Mosaiken, der Uhrturm, die zwei Säulen, die Seufzerbrücke und das Tor zum Arsenal. In Süditalien findest du das Castello Murat, die Villa Rufolo und den Turm von Cetara','Die Karte (M) zeigt alle Sehenswürdigkeiten. Wer zum ersten Mal hinkommt, erfährt etwas darüber']],
   ['1.51','30.12.2026',['Der grosse Coup: eine Geschichte in fünf Kapiteln in der Schweizer freien Fahrt. Hol mit Tante Trudi und Köbi Kabel das gestohlene Käserezept zurück. Los geht es beim violetten Lichtstrahl in Altdorf oder auf der Karte','Löcher zählen, Milch liefern, an den Wächtern vorbeischleichen, über den Gotthard fliehen und den Lochomat 3000 stoppen','Zum Schluss gibt es Fondue, viele Münzen und die Lackierung «Alpkäse». Geht auch im Kindermodus und im Splitscreen']],
   ['1.50','30.12.2026',['Freie Fahrt: Kauf dir ein eigenes Haus. Die Alphütte am Oberalppass kostet 800 Münzen, der Palazzo beim Rialto in Venedig 1500. Steig aus und geh zur Haustür','Daheim stehen deine Fahrzeuge aus der Garage bereit, in Venedig deine Boote am eigenen Steg. Einfach einsteigen und losfahren','An der Haustür kannst du schlafen: Wenn du aufwachst, ist es Nacht oder wieder Morgen. Und «Zuhause» ist jetzt dein eigener Startort']],
