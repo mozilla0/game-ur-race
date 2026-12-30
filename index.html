@@ -290,7 +290,7 @@ const STRECKEN={
     text:'Von Göschenen über den Pass nach Airolo. Achtung auf Wohnwagen, Velos, die Barriere in Andermatt und Radarkästen in den Dörfern.',
     p:GOTTHARD,zonen:[[[210,725],[274,392],4,13,0],[[275,380],[86,234],.5,50,0],[[0,-98],[40,-300],.38,22,0]],
     orte:[['Schöllenen',205,640],['Teufelsbrücke',184,500],['Andermatt',269,362],['Hospental',168,252],['Gotthardpass 2106 m',6,-200],['Tremola',62,-318]],
-    doerfer:[[195,800,85,12,1],[256,300,100,36,1],[85,225,70,12,1],[300,-690,95,18,0]],kirchen:[[215,290],[290,-640]],seen:[[-47,-212,27,92.6],[64,-222,25,92.8]],
+    stier:[322,378,2.5],doerfer:[[195,800,85,12,1],[256,300,100,36,1],[85,225,70,12,1],[300,-690,95,18,0]],kirchen:[[215,290],[290,-640]],seen:[[-47,-212,27,92.6],[64,-222,25,92.8]],
     bruecken:[[211,472]],tunnel:[[[250,431],[273,396]]],pflaster:[62,-318],kuehe:[[16,54],[45,-72],[-15,-142]],
     radar:[['Göschenen',null,82],['Andermatt',[222,267]],['Andermatt Dorf',null,'dorf'],['Hospental',[52,208]],['Airolo',null,'ziel']]},
   klausen:{name:'Klausen',halb:3.5,rand:6.3,tannen:1500,basis:995,mass:10.5,schnee:122,alpin:74,start:'UNTERSCHÄCHEN',ziel:'LINTHAL',verkehr:{bus:4,auto:4,velo:5,toeff:2},
@@ -322,7 +322,7 @@ const STRECKEN={
     p:fuelle([[-60,0,0],[0,0,0],[55,-5,1],...kehren(100,185,-5,24,6,3,37),[250,140,42],[320,128,48],[390,140,55],[460,128,62],[540,138,69],[610,130,75],[680,135,79],[750,130,80],[810,122,78],...kehren(850,935,120,-24,6,75,37),[1000,-26,32],[1080,-14,27],[1150,-26,20],[1230,-14,12],[1310,-26,4],[1390,-16,-3],[1450,-22,-6],[1510,-20,-6.5]]),
     zonen:[[[230,140],[560,136],1,16,-1],[[590,132],[800,124],.45,34,0],[[980,-24],[1300,-24],1.2,16,1]],
     orte:[['Nätschen',240,140],['Oberalppass 2044 m',690,135],['Tschamut',1060,-18]],
-    doerfer:[[0,0,85,18,1],[250,140,45,4,1],[1070,-15,50,6,1],[1450,-20,85,14,1]],kirchen:[[30,-36],[1420,16]],seen:[[652,73,31,76.3],[708,74,31,76.3]],leuchtturm:[768,104],
+    doerfer:[[0,0,85,18,1],[250,140,45,4,1],[1070,-15,50,6,1],[1450,-20,85,14,1]],kirchen:[[30,-36],[1420,16]],seen:[[652,73,31,76.3],[708,74,31,76.3]],leuchtturm:[768,104],stier:[218,174,-2.2],
     bruecken:[[1115,-20]],tunnel:[[[430,133],[455,129]],[[1262,-19],[1285,-23]]],kuehe:[[330,130],[570,135],[1180,-20]],
     radar:[['Andermatt',null,82],['Tschamut',[1120,-21]],['Sedrun',null,'ziel']]},
   grimsel:{name:'Grimsel',halb:4.8,rand:9,tannen:1100,basis:1759,mass:9,schnee:86,alpin:20,start:'GLETSCH',ziel:'GUTTANNEN',dreh:true,verkehr:{wagen:4,auto:5,bus:2,velo:5,toeff:5},
@@ -379,7 +379,7 @@ function baueKurve(){
   // Eigenschaften pro Punkt: [Steilheit der Hänge, Abstand bis Hang, Schlucht unter Brücke, Abgrund-Seite, Kanalbrücke]
   EIG=S.map((p,i)=>[ST.steil??1,22,Math.max(0,...BRUECKE.map(b=>1-sm(16/DS,30/DS,Math.abs(i-b)))),0,+(imKanal(p.x,p.z)<19)]);
   for(const[a,b,st,ab,ag]of ST.zonen){const u=naheBei(...a),v=naheBei(...b);EIG.forEach((e,i)=>{const w=sm(u-25,u+25,i)*(1-sm(v-25,v+25,i));if(w){e[0]=lerp(e[0],st,w);e[1]=lerp(e[1],ab,w);e[3]=lerp(e[3],ag,w)}})}
-  SEEN=ST.seen.map(([o,n,r,h])=>{const[x,z]=XZ(o,n);return{x,z,r,h}});EIS=ST.eis?[...XZ(ST.eis[0],ST.eis[1]),ST.eis[2],ST.eis[3]]:null;
+  STIER=null;SEEN=ST.seen.map(([o,n,r,h])=>{const[x,z]=XZ(o,n);return{x,z,r,h}});EIS=ST.eis?[...XZ(ST.eis[0],ST.eis[1]),ST.eis[2],ST.eis[3]]:null;
   ORT=ST.orte.map(([n,o,z])=>({n,i:naheBei(o,z)}));
   if(ST.gotthard){
     { // Umfahrung durchs Dorf: eigene Kurve, an beiden Enden deckungsgleich mit der Hauptstrasse
@@ -417,7 +417,7 @@ function boden(x,z){ // Höhe und Abstand zur Strasse
   if(KANAL){const e=imKanal(x,z);if(e<34)h=lerp(ST.kanal.h-2.5,h+1.6*sm(14,20,e)*(1-sm(22,34,e))*sm(14,30,d),sm(8,17,e))}
   for(const s of SEEN){const e=Math.hypot(x-s.x,z-s.z);if(e<s.r*1.3)h=lerp(s.h-2,h,sm(s.r*.85,s.r*1.3,e))}
   if(BAHN){const g=gleis(x,z);if(g.u>BAHN.west-8&&g.u<BAHN.ost+14)h=lerp(h,lerp(BAHN.h-.3,h,sm(3.5,11,Math.abs(g.q))),sm(HALB+.8,HALB+4,d))}
-  return {d,h,i:bi};
+  return {d,h:stierBoden(x,z,h,d),i:bi};
 }
 const nahe=(p,a,b)=>{let m=1e9;for(let i=a;i<=b;i++)m=Math.min(m,(S[i].x-p.x)**2+(S[i].z-p.z)**2);return Math.sqrt(m)};
 function naechster(x,z,i0,w=25){
@@ -735,7 +735,7 @@ function baueWelt(){
   scene.remove(welt);for(const f of ferne)for(const e of f.l){e.nah.dispose();e.weit.dispose()}ferne=[];welt.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose()});
   baeumeNeu();KOLL.clear();welt=new T.Group();fest=new T.Group();scene.add(welt);gebiete=[];seed=7;kisten.length=kuehe.length=verkehr.length=windraeder.length=TIERL.length=0;
   U.uSchnee.value=ST.schnee;U.uAlpin.value=ST.trocken??ST.alpin;U.uMeer.value=ST.italien?1:0;U.uHalb.value=HALB;U.uEis.value.set(...(EIS||[0,0,1,0]));
-  if(WELT)return baueSchweiz();
+  stierAn();if(WELT)return baueSchweiz();
   const[mx,mz,bx,bz]=MITTE,gw=bx+330,gh=bz+330,c4=Math.max(3.6,Math.sqrt(gw*gh/92000));
   gelaendeNetz(mx,mz,gw,gh,c4,boden);
   { // ferne Bergketten
@@ -757,6 +757,7 @@ function baueWelt(){
       if(SEEN.some(s=>Math.hypot(x-s.x,z-s.z)<s.r*1.25)||EIS&&Math.hypot((x-EIS[0])/EIS[2],(z-EIS[1])/EIS[3])<1.1)continue;if(y.d<58&&ST.doerfer.some(([o,n,r])=>{const[X,Z]=XZ(o,n);return Math.hypot(x-X,z-Z)<r*.95}))continue;if(BAHN&&beimGleis(x,z,6))continue;
       const hoch=y.h>ST.alpin-8;if(hoch){if(rnd()<.10)fe.push({x,y:y.h-.2,z,r:rnd()*6,s:.4+rnd()*rnd()*2.2});continue}
       if(rnd()<.05){fe.push({x,y:y.h-.2,z,r:rnd()*6,s:.5+rnd()});continue}const q=.72+rnd()*.5;b.push({x,y:y.h-.35,z,r:rnd()*6,s:.75+rnd()*.75,hs:.9+rnd()*.35,f:[q*(.9+rnd()*.2),q,q*.92]})}
+    if(STIER)for(const l of[b,fe])l.splice(0,1e9,...l.filter(o=>!beimStier(o.x,o.z,2))); // erst hier, damit der Rest der Strecke gleich bleibt
     viele(tanneG,pflMat(TANNE,true),staemme(b,'tanne'),true,0,220);viele(steinG,mat('#ffffff',{stoff:'fels'}),staemme(fe,'fels'),true,600,220);
     const hm=[];for(let k=0;k<70000&&hm.length<30000;k++){const i=rnd()*(M-1)|0,j=i<N?i:Q0+i-N,s=rnd()<.5?1:-1,l=s*(HB[j]+1.7+rnd()*rnd()*13),p=punkt(j,l);if(j<Q0&&(EIG[j][2]>.02||EIG[j][4]))continue;const y=boden(p.x,p.z);if(y.d<HALB+1.5||y.h>ST.schnee-14)continue;if(SEEN.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<q.r*1.15))continue;const q=.7+rnd()*.5,al=y.h>ST.alpin;hm.push({x:p.x,y:y.h-.06,z:p.z,r:rnd()*3,s:.55+rnd()*.6,f:al?[q*1.15,q,q*.72]:[q*.95,q,q*.78]})}
     halme=viele(karten(1.9,.72,2),pflMat(HALME,false),hm,false,210,80);
@@ -804,6 +805,7 @@ function baueTunnel(){
     if(l.length){viele(new T.ExtrudeGeometry(f,{depth:4.6,bevelEnabled:false,curveSegments:16}).translate(0,0,-2.3),mat('#ffffff',{stoff:'fels'}),l,true,weit)}
   }
 function passBauten(){
+  if(STIER)stelleStier();
   if(KREIS)baueKreisel();if(BAHN)baueBahn();baueRadar();
   const granit=mat('#b3b1a8',{stoff:'stein'}),dunkel=mat('#6a6e73',{stoff:'metall'}),wasser=c=>mat(c,{stoff:'wasser'});
   for(const B of BRUECKE){ // gemauerte Bogenbrücken
@@ -816,7 +818,7 @@ function passBauten(){
   }
   baueTunnel();
   const da=[],kp=ST.kirchen.map(k=>XZ(...k)); // Dörfer
-  for(const[o,n,rad,zahl,holz]of ST.doerfer){const[cx,cz]=XZ(o,n);for(let k=0,z=0;k<1400&&z<zahl;k++){const a=rnd()*7,q=rnd()*rad,x=cx+Math.cos(a)*q,y=cz+Math.sin(a)*q,b=boden(x,y);if(b.d<RAND+8||b.d>48||Math.abs(b.h-S[b.i].y)>9||BAHN&&beimGleis(x,y,9)||imKanal(x,y)<28||kp.some(e=>Math.hypot(e[0]-x,e[1]-y)<19)||SEEN.some(s=>Math.hypot(x-s.x,y-s.z)<s.r*1.3+6)||da.some(e=>Math.hypot(e[0]-x,e[1]-y)<15.5))continue;
+  for(const[o,n,rad,zahl,holz]of ST.doerfer){const[cx,cz]=XZ(o,n);for(let k=0,z=0;k<1400&&z<zahl;k++){const a=rnd()*7,q=rnd()*rad,x=cx+Math.cos(a)*q,y=cz+Math.sin(a)*q,b=boden(x,y);if(b.d<RAND+8||b.d>48||beimStier(x,y,9)||Math.abs(b.h-S[b.i].y)>9||BAHN&&beimGleis(x,y,9)||imKanal(x,y)<28||kp.some(e=>Math.hypot(e[0]-x,e[1]-y)<19)||SEEN.some(s=>Math.hypot(x-s.x,y-s.z)<s.r*1.3+6)||da.some(e=>Math.hypot(e[0]-x,e[1]-y)<15.5))continue;
       const p=S[b.i];haus(x,b.h,y,Math.atan2(p.x-x,p.z-y),!!holz&&rnd()<.75);da.push([x,y]);z++}}
   kp.forEach(k=>kirche(...k));if(ST.kapelle){const k=XZ(...ST.kapelle);kirche(...k,.42)}
   for(const s of SEEN){const o=mesh(new T.CircleGeometry(s.r*1.28,48).rotateX(-Math.PI/2),wasser('#12475c'),s.x,s.h,s.z);o.castShadow=false}
@@ -1624,7 +1626,7 @@ const haltVor=(i,s,weit=30,ab=6.5)=>{for(const o of STREIFEN){const d=(o.i-i)*s*
 /* ===== Offene Schweiz: freie Fahrt durch ein zusammenhängendes Strassennetz =====
    Die Daten macht werkzeug/schweiz.py. Alle Strassen liegen hintereinander in S, TA, HB und so weiter, dazwischen ist eine Lücke:
    WELT.ix führt jeden Punkt der Lücke auf das nächste Strassenende. Gelände, Strassen und Häuser entstehen in Kacheln rund um die Karts. */
-const SCHWEIZ={name:'Offene Schweiz',frei:true,tal:true,musik:'gotthard',halb:5,rand:9.4,tannen:0,basis:400,mass:5,schnee:425,alpin:290,start:'',ziel:'',verkehr:{},p:[],zonen:[],orte:[],doerfer:[],kirchen:[],seen:[],bruecken:[],tunnel:[],kuehe:[],radar:[],text:'Alles verbunden, ohne Ladepause: Linthebene, Einsiedeln, Schwyz, Axenstrasse und die Pässe bis Airolo.'};
+const SCHWEIZ={name:'Offene Schweiz',stier:[1750,-4418,1.95],frei:true,tal:true,musik:'gotthard',halb:5,rand:9.4,tannen:0,basis:400,mass:5,schnee:425,alpin:290,start:'',ziel:'',verkehr:{},p:[],zonen:[],orte:[],doerfer:[],kirchen:[],seen:[],bruecken:[],tunnel:[],kuehe:[],radar:[],text:'Alles verbunden, ohne Ladepause: Linthebene, Einsiedeln, Schwyz, Axenstrasse und die Pässe bis Airolo.'};
 const ITALIEN={...SCHWEIZ,ohneSchnee:true,name:'Offenes Italien',italien:true,musik:'italien',basis:0,schnee:2000,alpin:340,trocken:46,text:'Im alten Fiat 500 der Amalfiküste entlang, durch Kalabrien nach Tropea und die Kehren hinauf ins Bergdorf Grimaldi.'};
 const REGION={ch:Object.assign(SCHWEIZ,{dateien:['strassen.json','gelaende.bin'],merk:'startort',starts:['Maseltrangen','Rapperswil','Einsiedeln','Schwyz','Sisikon','Altdorf','Göschenen','Gotthardpass'],wichtig:['Rapperswil','Maseltrangen','Einsiedeln','Schwyz','Altdorf','Gotthardpass','Airolo','Glarus','Göschenen','Andermatt','Klausenpass','Furkapass','Oberalppass','Pragelpass','Sisikon','Pfäffikon','Brunnen','Linthal','Flüelen','Erstfeld','Amsteg','Wassen','Bristen','Schattdorf','Silenen']}),
   it:Object.assign(ITALIEN,{dateien:['italien.json','italien.bin'],merk:'startort-it',starts:['Tropea','Amalfi','Positano','Grimaldi','Campora San Giovanni','Pizzo','Ravello','Salerno'],wichtig:['Tropea','Amalfi','Grimaldi','Positano','Salerno','Cosenza','Pizzo','Amantea','Lamezia Terme','Sorrento','Ravello','Capo Vaticano']})};
@@ -1642,7 +1644,7 @@ const bodenArt=(x,z)=>{const{r,art}=WELT;if(!art)return 0;const u=Math.round((-x
 const FELD_=96,feldNr=(x,z)=>Math.floor(x/FELD_)*4096+Math.floor(z/FELD_);
 const bisKnoten=i=>{const e=WELT.kanten[WELT.kante[i]];return Math.min(i-e.von,e.bis-i)*DS};
 function baueNetz(){
-  const{j,h,art}=ST.daten;HALB=ST.halb;RAND=ST.rand;OFFEN=true;TREMOLA=1e9;Q0=1e7;DORF=KREIS=BAHN=AB=KANAL=EIS=null;ORT=[];RADAR=[];BRUECKE=[];SEEN=[];ZIEL=1e9;DS=1.6;
+  const{j,h,art}=ST.daten;HALB=ST.halb;RAND=ST.rand;OFFEN=true;TREMOLA=1e9;Q0=1e7;DORF=KREIS=BAHN=AB=KANAL=EIS=null;ORT=[];RADAR=[];BRUECKE=[];SEEN=[];STIER=null;ZIEL=1e9;DS=1.6;
   WELT={r:j.raster,h,art,kanten:[],knoten:j.knoten.map(([n,x,y,h])=>({n,x:-x,z:y,h,e:[]})),orte:j.orte.map(([n,x,y])=>({n:n.replace(/ \d+ m$/,''),voll:n,x:-x,z:y})),seen:j.seen,kacheln:new Map(),felder:new Map(),arbeit:null,start:null,ziel:null,weg:null};
   if(!ST.italien&&!ST.venedig)seeRaster();S=[];TA=[];HB=[];GB=[];VK=[];EIG=[];const ixt=[],kante=[],tu=[];TUNNEL=[];const L=70;
   j.kanten.forEach((e,nr)=>{const P=[];for(let q=0;q<e.p.length;q+=3)P.push([-e.p[q]/10,e.p[q+2]/10,e.p[q+1]/10]);
@@ -1678,14 +1680,52 @@ function lageWelt(x,z,i0){
 function bodenWelt(x,z){
   if(ST.venedig)return{d:99,h:grundV(x,z),i:-1};
   let sw=0,sh=0,best=1e9,bi=-1;umkreis(x,z,i=>{const p=S[i],a=p.x-x,b=p.z-z,d=a*a+b*b;if(d<best){best=d;bi=i}const w=1/((d+2)*(d+2));sw+=w;sh+=w*p.y});
-  const b=basisHoehe(x,z),steil=clamp(Math.hypot(basisHoehe(x+9,z)-basisHoehe(x-9,z),basisHoehe(x,z+9)-basisHoehe(x,z-9))/18,0,2),natur=b+wellen(x,z)*.5*sm(.02,.2,steil)+grat(x,z)*sm(.4,1.1,steil)*9;if(bi<0)return{d:99,h:natur,i:-1};
+  const b=basisHoehe(x,z),steil=clamp(Math.hypot(basisHoehe(x+9,z)-basisHoehe(x-9,z),basisHoehe(x,z+9)-basisHoehe(x,z-9))/18,0,2),natur=b+wellen(x,z)*.5*sm(.02,.2,steil)+grat(x,z)*sm(.4,1.1,steil)*9;if(bi<0)return{d:99,h:stierBoden(x,z,natur,99),i:-1};
   const p=S[bi],t=TA[bi],lat=(x-p.x)*t.z-(z-p.z)*t.x,d=Math.max(0,Math.sqrt(best)-HB[bi]+HALB-(lat>0?GB[bi]*(SPALT+GEGEN):0)),rh=sh/sw,breit=clamp(12+1.5*Math.abs(b-rh),15,78);
-  return{d,h:lerp(rh-.45*(1-sm(HALB+.8,HALB+4,d)),natur,sm(HALB+4,HALB+4+breit,d)),i:bi}}
+  return{d,h:stierBoden(x,z,lerp(rh-.45*(1-sm(HALB+.8,HALB+4,d)),natur,sm(HALB+4,HALB+4+breit,d)),d),i:bi}}
 // Leitplanken, Mittelstreifen und Tunnelwände: liefert, wohin das Kart quer zur Strasse zurückmuss, sonst null
 function wandWelt(k,l){
   const i=l.i,g=GB[i],aussen=HB[i]+g*(SPALT+GEGEN);if(WELT.tu[i]){if(g>.9){const m=HB[i]+SPALT/2,[a,b]=(k.lat>m?1:0)?[HB[i]+SPALT-.2,aussen+.2]:[-HB[i]-.2,HB[i]+.2];return l.lat<a?a:l.lat>b?b:null}return Math.abs(l.lat)>HB[i]+.2?Math.sign(l.lat)*(HB[i]+.2):null}
   const gleich=WELT.kante[i]===WELT.kante[k.i]&&Math.abs(i-k.i)<12,w=[];if(WELT.plan[i]&1)w.push(-HB[i]-1.7);if(WELT.plan[i]&2)w.push(aussen+1.7);if(g>.85)w.push(HB[i]+SPALT/2);
   if(durchsLoch(k.x,k.z))return null;for(const q of w){const vor=gleich?k.lat:l.lat;if((vor-q)*(l.lat-q)<=0||Math.abs(l.lat-q)<.8)return q+(vor<q?-.8:.8)}return null}
+/* ===== Max, der Uristier: der Holzstier vom Schwingfest in Mollis, geplant auf dem Nätschen über Andermatt. In echt 35,5 m lang, 9,8 m breit, 19,9 m hoch, hier gleich gross.
+   Kopf nach +z. Alle Punkte gelten für die linke Hälfte (x>0), die andere ist gespiegelt. Oben Bretter, in der Mitte stehende Latten, unten offene Lamellen ===== */
+let STIER=null; // {x,y,z,r}: wo er auf dieser Strecke steht
+const beimStier=(x,z,r=0)=>!!STIER&&(x-STIER.x)**2+(z-STIER.z)**2<(23+r)**2;
+const stierBoden=(x,z,h,d)=>{if(!STIER)return h;const q=Math.hypot(x-STIER.x,z-STIER.z);return q>46?h:lerp(h,STIER.y,(1-sm(21,46,q))*sm(HALB+4,HALB+16,d))}; // ebener Platz, die Strasse bleibt, wie sie ist
+const stierAn=()=>{STIER=null;const s=ST.stier;if(!s||ST.italien||ST.venedig)return;const[x,z]=WELT?s:XZ(s[0],s[1]);STIER={x,z,y:boden(x,z).h,r:s[2]}};
+const stierBild=()=>{const M=muster('stier',f=>{
+  const netze={},w=streuung(4711),far=new T.Color(),V=(...a)=>new T.Vector3(...a),L=(a,b,t)=>a.clone().lerp(b,t),mi=p=>V(-p.x,p.y,p.z),e1=V(),e2=V(),e3=V();
+  const vier=(art,a,b,c,d,f,h=1)=>{const n=netze[art]??={p:[],q:[],c:[]};far.set(f).multiplyScalar(h);e3.crossVectors(e1.subVectors(c,a),e2.subVectors(d,b)).normalize();for(const v of[a,b,c,a,c,d]){n.p.push(v.x,v.y,v.z);n.q.push(e3.x,e3.y,e3.z);n.c.push(far.r,far.g,far.b)}};
+  const nach=(a,b,c,d,aus)=>{const n=V().crossVectors(V().subVectors(c,a),V().subVectors(d,b)).normalize();return{n,um:n.dot(aus)<0}}; // aus: ungefähre Richtung nach aussen
+  const FARBE=['#c9a67a','#bd9668','#b3a08a','#cdae86','#a98f72','#c29c6c'];
+  const bretter=(a,b,c,d,aus,breit=1.5)=>{const{um}=nach(a,b,c,d,aus),n=Math.max(1,Math.round(Math.max(a.distanceTo(b),d.distanceTo(c))/breit));for(let k=0;k<n;k++){const u=k/n,v=(k+1)/n,A=L(a,b,u),B=L(a,b,v),C=L(d,c,v),D=L(d,c,u),f=FARBE[w()*6|0],h=.92+w()*.2,z=Math.max(1,Math.round(Math.max(A.distanceTo(D),B.distanceTo(C))/.36));for(let r=0;r<z;r++){const o=r/z,q=(r+1)/z,P=[L(A,D,o),L(B,C,o),L(B,C,q),L(A,D,q)];if(um)P.reverse();vier('putz',...P,f,h*(.86+w()*.24))}}};
+  const latten=(a,b,c,d,aus,takt=.42,dick=.2,farbe='#b98a5a',fuell=.62)=>{ // Latten laufen von der Kante ad zur Kante bc, dahinter dunkles Holz
+    const{n,um}=nach(a,b,c,d,aus);if(um)n.negate();const z=Math.max(1,Math.round(Math.max(a.distanceTo(d),b.distanceTo(c))/takt)),i=p=>p.clone().addScaledVector(n,-dick);const H=[a,b,c,d].map(i);
+    for(let k=0;k<z;k++){const u=(k+.5-fuell/2)/z,v=(k+.5+fuell/2)/z,P=[L(a,d,u),L(b,c,u),L(b,c,v),L(a,d,v)],Q=P.map(i),h=.8+w()*.4,F=(...q)=>um?vier('matt',q[3],q[2],q[1],q[0],farbe,h):vier('matt',...q,farbe,h);const R=[L(H[0],H[3],k/z),L(H[1],H[2],k/z),L(H[1],H[2],(k+1)/z),L(H[0],H[3],(k+1)/z)];if(um)R.reverse();vier('matt',...R,'#4a3522');F(...P);F(Q[0],Q[1],P[1],P[0]);F(P[3],P[2],Q[2],Q[3])}};
+  const Ar=V(1.3,15.3,-17.3),As=V(3.4,13.5,-17.6),Au=V(4,9.3,-17.5),Ai=V(1.9,7.9,-17),Br=V(1.1,17.2,-14.5),Bs=V(4.35,14.3,-14.7),Bu=V(4.75,10.2,-14.5),Cr=V(1.1,17.5,-4),Cs=V(4.75,15,-4),Cu=V(4.8,9,-5),Ck=V(1.6,6.7,-5),
+    Dr=V(1.1,17.7,5),Ds=V(4.75,12.9,4.5),Du=V(4.8,8.3,6),Er=V(1.5,18.7,9.6),Eh=V(2.35,17.3,9.9),J=V(3.35,10.9,10.4),K=V(2.75,13.7,13),Mt=V(1.2,13.4,17.6),Mu=V(1.05,12.2,17.5),Hu=L(Bu,Cu,.42),Hi=V(1.9,7.5,-10.5),Fu=L(Cu,Du,.5),Fi=V(1.9,6.7,1),Tt=V(1.9,6.2,7.6);
+  const v=[V(4.75,0,7.3),V(4.75,0,3),V(2,0,3),V(2,0,7.3)],h=[V(4.6,0,-12.4),V(4.5,0,-17.3),V(2.1,0,-17.3),V(2.1,0,-12.4)],vo=V(0,.2,1),hi=V(0,0,-1),un=V(0,-1,0),ob=V(0,1,0);
+  for(const s of[1,-1]){const m=s>0?p=>p:mi,X=(art,a,b,c,d,aus,...r)=>art(m(a),m(b),m(c),m(d),m(aus),...r),sei=V(1,0,0),inn=V(-1,0,0),schr=V(1,1,0);
+    X(bretter,Ar,Br,Bs,As,schr);X(bretter,Br,Cr,Cs,Bs,schr);X(bretter,Cr,Dr,Ds,Cs,schr);X(bretter,Dr,Er,Eh,Ds,schr);X(bretter,Eh,J,Ds,Ds,sei);
+    X(bretter,Er,Mt,Eh,Eh,V(1,1,.3));X(bretter,Eh,Mt,K,K,sei);X(bretter,Eh,K,J,J,sei);X(bretter,K,Mt,Mu,Mu,sei);X(bretter,K,Mu,J,J,V(1,-.3,0)); // Kopf
+    X(latten,Au,As,Bs,Bu,sei,.34,.12,'#b5895b',.8);X(latten,Bu,Bs,Cs,Cu,sei,.34,.12,'#b5895b',.8);X(latten,Cu,Cs,Ds,Du,sei,.34,.12,'#b5895b',.8); // stehende Latten
+    X(latten,J,Ds,Du,Du,sei);X(latten,J,J,Du,Tt,V(1,-.3,.6));X(latten,Mu,J,Tt,Tt,V(1,-.6,.2));
+    X(latten,Du,Fu,v[1],v[0],sei);X(latten,Tt,Du,v[0],v[3],vo);X(latten,Fi,Tt,v[3],v[2],inn);X(latten,Fu,Fi,v[2],v[1],hi); // Vorderbein
+    X(latten,Bu,Hu,h[0],h[1],sei);X(latten,Au,Bu,h[1],h[1],sei);X(latten,Au,Ai,h[2],h[1],hi);X(latten,Ai,Hi,h[3],h[2],inn);X(latten,Hu,Hi,h[3],h[0],vo); // Hinterbein
+    X(latten,Fu,Fi,Ck,Cu,V(.6,-1,0));X(latten,Cu,Ck,Hi,Hu,V(.6,-1,0)); // Bauch
+    const n=V().crossVectors(V().subVectors(Mt,Eh),V().subVectors(K,Eh)).normalize();if(n.x<0)n.negate();const au=(a,b)=>L(L(Eh,Mt,a),K,b).addScaledVector(n,.06),ag=[au(.1,.3),au(.21,.12),au(.42,.22),au(.33,.4)].map(m);nach(...ag,m(n)).um?vier('matt',ag[3],ag[2],ag[1],ag[0],'#1d140d'):vier('matt',...ag,'#1d140d'); // Auge
+    const ho=[[V(1.75,17.9,9.7),.62],[V(2.9,17.75,9.9),.52],[V(3.75,18.3,10.1),.34],[V(4.1,19.1,10.2),.18],[V(4.15,19.9,10.2),.01]],ring=([p,r],q)=>{const a=q/6*Math.PI*2,t=ho.findIndex(o=>o[0]===p),d=V().subVectors(ho[Math.min(4,t+1)][0],ho[Math.max(0,t-1)][0]).normalize(),z=V(0,0,1),y=V().crossVectors(z,d);return p.clone().addScaledVector(z,Math.cos(a)*r).addScaledVector(y,Math.sin(a)*r)};
+    for(let k=0;k<4;k++)for(let q=0;q<6;q++){const a=m(ring(ho[k],q)),b=m(ring(ho[k],q+1)),c=m(ring(ho[k+1],q+1)),d=m(ring(ho[k+1],q)),mitte=m(L(ho[k][0],ho[k+1][0],.5)),aus=V().addVectors(a,c).multiplyScalar(.5).sub(mitte);nach(a,b,c,d,aus).um?vier('matt',d,c,b,a,'#6e2c1c',.85+(q%3)*.12):vier('matt',a,b,c,d,'#6e2c1c',.85+(q%3)*.12)}
+  }
+  for(const[a,b]of[[Ar,Br],[Br,Cr],[Cr,Dr],[Dr,Er]])bretter(a,b,mi(b),mi(a),ob);bretter(Er,Mt,mi(Mt),mi(Er),V(0,1,.6),9);bretter(Ar,mi(Ar),mi(As),As,hi);latten(As,mi(As),mi(Au),Au,hi);latten(Au,mi(Au),mi(Ai),Ai,V(0,-.4,-1));
+  latten(Mt,mi(Mt),mi(Mu),Mu,vo,.3);latten(Mu,mi(Mu),mi(Tt),Tt,V(0,-1,.5));latten(Tt,mi(Tt),mi(Fi),Fi,un);latten(Fi,mi(Fi),mi(Ck),Ck,un);latten(Ck,mi(Ck),mi(Hi),Hi,un);latten(Hi,mi(Hi),mi(Ai),Ai,un);
+  for(const[art,n]of Object.entries(netze)){const g=new T.BufferGeometry();for(const[k,a]of[['position',n.p],['normal',n.q],['color',n.c]])g.setAttribute(k,new T.Float32BufferAttribute(a,3));mesh(g,vmat(art),0,0,0,f)}
+  const be=mat('#9a978e',{stoff:'stein'});for(const s of[1,-1])for(const[z,l]of[[5.15,5.4],[-14.85,6]])mesh(new T.BoxGeometry(3.8,3,l),be,s*3.4,-1.38,z,f); // Fundamente
+ });
+ if(!M.fertig){const k=(x,z,b,l,u,o,raum)=>({art:'haus',name:'stier',x,z,b,l,u,o,r:0,c:1,s:0,...(raum?{raum}:{})});M.koll=[k(0,-5,4.8,12.6,7.4,17.4,5200),k(0,12.6,2.6,5.1,11,18.4)];for(const s of[1,-1])M.koll.push(k(s*3.4,5.15,1.5,2.3,-3,8,5200),k(s*3.4,-14.85,1.4,2.6,-3,9,5200));M.fertig=true} // vier Beine, Rumpf, Kopf: man kann unten durchfahren
+ return M};
+const stelleStier=()=>setze(stierBild(),[STIER],2600);
 /* --- Bild: Kacheln --- */
 const imFeld=(q,f)=>{const a=welt,b=fest;welt=q;fest=new T.Group();try{return f()}finally{welt=a;fest=b}};
 const kleinteil={};function muster(n,bau){return kleinteil[n]??=(()=>{const g=new T.Group();imFeld(g,()=>{bau(fest);backe(fest,welt)});return Object.assign(g.children.map(o=>[o.geometry,o.material]),{koll:g.userData.koll,tier:/^kuh/.test(n)})})()}
@@ -1730,8 +1770,8 @@ function* baueKachel(k,nah){ // Generator: nach jedem Schritt darf ein Bild geze
       loch=(t,p)=>{const y=t.map(i=>wo.get(i)).find(y=>y!==undefined);if(y===undefined)return false;const h=t.map(i=>p[i*3+1]);return Math.max(...h)>y-.1&&Math.min(...h)<y+HALB+4.5}}}yield;
   const hoeheHier=(x,z,A=H)=>{const u=clamp((x-x0)/c+1,0,m-1.01),v=clamp((z-z0)/c+1,0,m-1.01),a=u|0,b=v|0,s=u-a,t=v-b,i=b*m+a;return lerp(lerp(A[i],A[i+1],s),lerp(A[i+m],A[i+m+1],s),t)};
   imFeld(q,()=>{const o=mesh(g.fertig(loch),mat('#ffffff',{stoff:'gelaende'}));o.castShadow=false;o.renderOrder=6});yield;
-  const l=[];for(let i=0;i<N;i++)if(WELT.ix[i]===i&&S[i].x>=x0&&S[i].x<x0+KACHEL&&S[i].z>=z0&&S[i].z<z0+KACHEL)l.push(i);
-  if(!nah){imFeld(q,()=>strassenNetz(l.filter(i=>(i-WELT.kanten[WELT.kante[i]].von)%5===0),true));yield;if(ST.italien){const bes=[],w=streuung(k.x*7919^k.z*104729);imFeld(q,()=>italHaeuser(x0,z0,w,true,bes));yield;imFeld(q,()=>{italMarken(x0,z0);italPflanzen(x0,z0,rs,hoeheHier,D,bes,true)});return q}const b=[];for(let u=9;u<KACHEL;u+=19)for(let v=9;v<KACHEL;v+=19){const x=x0+u+rs()*9,z=z0+v+rs()*9;if(bodenArt(x,z)!==1||rs()<.12||hoeheHier(x,z,D)<17)continue;const w=.62+rs()*.4,h=hoeheHier(x,z);if(h>ST.alpin||nass(x,z,h))continue;b.push({x,y:h-.6,z,r:rs()*6,s:1.05+rs()*.55,hs:.8+rs()*.2,f:[w,w,w*.92]})}imFeld(q,()=>{if(b.length)viele(tanneG,pflMat(TANNE,true),b,false,0,1e5)});return q}
+  const stierHier=STIER&&STIER.x>=x0&&STIER.x<x0+KACHEL&&STIER.z>=z0&&STIER.z<z0+KACHEL,l=[];for(let i=0;i<N;i++)if(WELT.ix[i]===i&&S[i].x>=x0&&S[i].x<x0+KACHEL&&S[i].z>=z0&&S[i].z<z0+KACHEL)l.push(i);
+  if(!nah){imFeld(q,()=>strassenNetz(l.filter(i=>(i-WELT.kanten[WELT.kante[i]].von)%5===0),true));yield;if(ST.italien){const bes=[],w=streuung(k.x*7919^k.z*104729);imFeld(q,()=>italHaeuser(x0,z0,w,true,bes));yield;imFeld(q,()=>{italMarken(x0,z0);italPflanzen(x0,z0,rs,hoeheHier,D,bes,true)});return q}const b=[];for(let u=9;u<KACHEL;u+=19)for(let v=9;v<KACHEL;v+=19){const x=x0+u+rs()*9,z=z0+v+rs()*9;if(bodenArt(x,z)!==1||rs()<.12||hoeheHier(x,z,D)<17||beimStier(x,z,2))continue;const w=.62+rs()*.4,h=hoeheHier(x,z);if(h>ST.alpin||nass(x,z,h))continue;b.push({x,y:h-.6,z,r:rs()*6,s:1.05+rs()*.55,hs:.8+rs()*.2,f:[w,w,w*.92]})}imFeld(q,()=>{if(b.length)viele(tanneG,pflMat(TANNE,true),b,false,0,1e5);if(stierHier)stelleStier()});return q}
   imFeld(q,()=>strassenNetz(l));yield;
   imFeld(q,()=>{for(const n of WELT.knoten)if(n.x>=x0&&n.x<x0+KACHEL&&n.z>=z0&&n.z<z0+KACHEL)kreiselBild(n);backe(fest,welt);
     const dr=new Set(l);WELT.kanten.forEach(e=>{for(const s of[0,1])if(dr.has(s?e.bis-Math.round(52/DS):e.von+Math.round(52/DS)))wegweiser(e.nr,s)});
@@ -1741,14 +1781,14 @@ function* baueKachel(k,nah){ // Generator: nach jedem Schritt darf ein Bild geze
     if(pf.length){viele(pfostenG,mat('#8b9096',{stoff:'metall'}),pf,true,220,1e5);viele(plankeG,mat('#b7bcc1',{stoff:'metall'}),la,true,600,1e5).forEach(o=>o.userData.rand=true)}});yield;
   const bes=[];if(ST.italien){imFeld(q,()=>italHaeuser(x0,z0,streuung(k.x*7919^k.z*104729),false,bes));yield;imFeld(q,()=>{italMarken(x0,z0);const b=[[],[],[]];for(const o of WELT.boote)if(o.x>=x0&&o.x<x0+KACHEL&&o.z>=z0&&o.z<z0+KACHEL)b[o.n].push(o);b.forEach((l,n)=>setze(booteBild(n),l,700))});yield;for(const m of WELT.marken)bes.push([m.x,m.z]);imFeld(q,()=>italPflanzen(x0,z0,rs,hoeheHier,D,bes,false));yield}else{
   const haeuser=[[],[],[],[]],dorf=(x,z)=>WELT.orte.some(o=>o.voll===o.n&&(o.x-x)**2+(o.z-z)**2<115**2);
-  for(let u=8;u<KACHEL;u+=17)for(let v=8;v<KACHEL;v+=17){const x=x0+u+rs()*7-3,z=z0+v+rs()*7-3,z_=rs(),wo=bodenArt(x,z);if(wo===2?z_<.2:wo||z_<.5||!dorf(x,z))continue;const d=hoeheHier(x,z,D);if(d<16||d>78)continue;const e=[[-6,-6],[6,-6],[-6,6],[6,6]].map(([a,b])=>hoeheHier(x+a,z+b)),y=Math.min(...e);if(Math.max(...e)-y>5||nass(x,z,y))continue;const w=boden(x,z),p=w.i>=0?S[w.i]:S[0];if(WELT.knoten.some(n=>Math.hypot(n.x-x,n.z-z)<34))continue;bes.push([x,z]);haeuser[rs()*4|0].push({x,y:y+.7,z,r:Math.atan2(p.x-x,p.z-z)+(rs()<.3?Math.PI/2:0)})}
-  yield;imFeld(q,()=>haeuser.forEach((h,n)=>setze(hausBild(n),h,900)));yield;
+  for(let u=8;u<KACHEL;u+=17)for(let v=8;v<KACHEL;v+=17){const x=x0+u+rs()*7-3,z=z0+v+rs()*7-3,z_=rs(),wo=bodenArt(x,z);if(wo===2?z_<.2:wo||z_<.5||!dorf(x,z))continue;const d=hoeheHier(x,z,D);if(d<16||d>78||beimStier(x,z,9))continue;const e=[[-6,-6],[6,-6],[-6,6],[6,6]].map(([a,b])=>hoeheHier(x+a,z+b)),y=Math.min(...e);if(Math.max(...e)-y>5||nass(x,z,y))continue;const w=boden(x,z),p=w.i>=0?S[w.i]:S[0];if(WELT.knoten.some(n=>Math.hypot(n.x-x,n.z-z)<34))continue;bes.push([x,z]);haeuser[rs()*4|0].push({x,y:y+.7,z,r:Math.atan2(p.x-x,p.z-z)+(rs()<.3?Math.PI/2:0)})}
+  yield;if(stierHier)imFeld(q,stelleStier);imFeld(q,()=>haeuser.forEach((h,n)=>setze(hausBild(n),h,900)));yield;
   const orte=WELT.orte.filter(o=>o.voll===o.n&&o.x>=x0&&o.x<x0+KACHEL&&o.z>=z0&&o.z<z0+KACHEL),ki=[];for(const o of orte){for(let v=0;v<60;v++){const w=v*2.4,r=26+v*.9,x=o.x+Math.cos(w)*r,z=o.z+Math.sin(w)*r;const d=boden(x,z);if(d.d<24||d.i<0||Math.abs(d.h-S[d.i].y)>4||bes.some(b=>Math.hypot(b[0]-x,b[1]-z)<17)||WELT.knoten.some(n=>Math.hypot(n.x-x,n.z-z)<44)||x<x0||x>x0+KACHEL||z<z0||z>z0+KACHEL)continue;ki.push({x,y:d.h,z,r:0});bes.push([x,z]);break}}
   imFeld(q,()=>setze(muster('kirche',()=>{const b=boden;kircheFlach=true;try{kirche(0,0)}finally{kircheFlach=false}}),ki,1200));yield;
-  const b=[],fe=[];for(let u=5;u<KACHEL;u+=9.5)for(let v=5;v<KACHEL;v+=9.5){const x=x0+u+rs()*8-4,z=z0+v+rs()*8-4,w=bodenArt(x,z),z_=rs(),d=hoeheHier(x,z,D);if(d<RAND+4.5||z_>(w===1?.72:w===2?.05:.02)||bes.some(e=>Math.abs(e[0]-x)<9.5&&Math.abs(e[1]-z)<9.5))continue;const y=hoeheHier(x,z),i=((z-z0)/c+1|0)*m+((x-x0)/c+1|0),st=Math.hypot(H[i+1]-H[i],H[i+m]-H[i])/c;if(nass(x,z,y))continue;
+  const b=[],fe=[];for(let u=5;u<KACHEL;u+=9.5)for(let v=5;v<KACHEL;v+=9.5){const x=x0+u+rs()*8-4,z=z0+v+rs()*8-4,w=bodenArt(x,z),z_=rs(),d=hoeheHier(x,z,D);if(d<RAND+4.5||z_>(w===1?.72:w===2?.05:.02)||bes.some(e=>Math.abs(e[0]-x)<9.5&&Math.abs(e[1]-z)<9.5)||beimStier(x,z,2))continue;const y=hoeheHier(x,z),i=((z-z0)/c+1|0)*m+((x-x0)/c+1|0),st=Math.hypot(H[i+1]-H[i],H[i+m]-H[i])/c;if(nass(x,z,y))continue;
     if(y>ST.alpin||st>1.25||z_<.012&&w<2){if(rs()<(y>ST.alpin?.5:.8))fe.push({x,y:y-.2,z,r:rs()*6,s:.5+rs()*rs()*2});continue}if(z_<.02&&w===0&&rs()<.5)continue;const h=.72+rs()*.5;b.push({x,y:y-.4,z,r:rs()*6,s:.75+rs()*.7,hs:.9+rs()*.35,f:[h*(.9+rs()*.2),h,h*.92]})}
   yield;imFeld(q,()=>{if(b.length)viele(tanneG,pflMat(TANNE,true),staemme(b,'tanne'),true,0,130);if(fe.length)viele(steinG,mat('#ffffff',{stoff:'fels'}),staemme(fe,'fels'),true,500,1e5);
-    const ku=[[],[],[]];if(rs()<.55)for(let v=0;v<12;v++){const x=x0+30+rs()*196,z=z0+30+rs()*196,d=hoeheHier(x,z,D);if(bodenArt(x,z)||d<20||d>55||hoeheHier(x,z)>ST.alpin+20||Math.abs(hoeheHier(x+6,z)-hoeheHier(x-6,z))>3)continue;for(let q=0;q<5;q++){const a=x+rs()*22-11,b=z+rs()*22-11;if(hoeheHier(a,b,D)>14&&!bes.some(e=>Math.hypot(e[0]-a,e[1]-b)<11))ku[q%3].push({x:a,y:hoeheHier(a,b)+.02,z:b,r:rs()*6})}break}ku.forEach((l,n)=>setze(muster('kuh'+n,()=>{const g=bauKuh(n,false,n===1?1:2);fest.add(g)}),l,260))});yield}
+    const ku=[[],[],[]];if(rs()<.55)for(let v=0;v<12;v++){const x=x0+30+rs()*196,z=z0+30+rs()*196,d=hoeheHier(x,z,D);if(bodenArt(x,z)||d<20||d>55||hoeheHier(x,z)>ST.alpin+20||Math.abs(hoeheHier(x+6,z)-hoeheHier(x-6,z))>3)continue;for(let q=0;q<5;q++){const a=x+rs()*22-11,b=z+rs()*22-11;if(hoeheHier(a,b,D)>14&&!beimStier(a,b)&&!bes.some(e=>Math.hypot(e[0]-a,e[1]-b)<11))ku[q%3].push({x:a,y:hoeheHier(a,b)+.02,z:b,r:rs()*6})}break}ku.forEach((l,n)=>setze(muster('kuh'+n,()=>{const g=bauKuh(n,false,n===1?1:2);fest.add(g)}),l,260))});yield}
   const hm=[],st=l.filter(i=>!WELT.tu[i]);for(let v=0;v<st.length*7;v++){const i=st[rs()*st.length|0],s=rs()<.5?1:-1,p=punkt(i,s*(HB[i]+(s>0?GB[i]*(SPALT+GEGEN):0)+1.6+rs()*rs()*13)),d=hoeheHier(p.x,p.z,D);if(d<HALB+1.4)continue;const y=hoeheHier(p.x,p.z);if(y>ST.schnee-14)continue;const q=.7+rs()*.5,al=y>ST.alpin;hm.push({x:p.x,y:y-.06,z:p.z,r:rs()*3,s:.55+rs()*.6,f:ST.italien?[q*1.3,q*1.08,q*.6]:al?[q*1.15,q,q*.72]:[q*.95,q,q*.78]});if(v%900===899)yield}
   k.halme=imFeld(q,()=>hm.length?viele(halmG,pflMat(HALME,false),hm,false,210,86):[]);for(const o of k.halme)o.count=o.userData.voll*STUFE[grafik].gras|0;
   k.feld={h:(x,z)=>hoeheHier(x,z),d:(x,z)=>hoeheHier(x,z,D)};
@@ -2091,7 +2131,7 @@ function weltkarte(auf=$('weltkarte').hidden){
   const wichtig=ST.wichtig,kasten_=[],seite={};
   WELT.orte.forEach(o=>kasten_.push([-o.x-55*u,-o.z-55*u,110*u,110*u,o]));for(const o of[...WELT.orte].sort((a,b)=>(wichtig.indexOf(a.n)+100)%100-(wichtig.indexOf(b.n)+100)%100)){const b=o.n.length*122*u,X=-o.x,Y=-o.z;for(const[a,dx,dy]of[['start',90*u,60*u],['end',-90*u,60*u],['middle',0,-90*u],['middle',0,240*u],['start',85*u,-10*u],['end',-85*u,-10*u],['start',85*u,150*u],['end',-85*u,150*u],['start',30*u,-80*u],['start',30*u,230*u]]){const x0=X+dx-(a==='end'?b:a==='middle'?b/2:0),y0=Y+dy-165*u;if(x0<x||x0+b>x+w||kasten_.some(k=>k[4]!==o&&x0<k[0]+k[2]&&x0+b>k[0]&&y0<k[1]+k[3]&&y0+205*u>k[1]))continue;kasten_.push([x0,y0,b,205*u,null]);seite[o.n]=[a,X+dx,Y+dy];break}}
   V.innerHTML=(ST.venedig?`<rect x="${x}" y="${-y-h}" width="${w}" height="${h}" fill="#3f86a8"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${landPfad()}" fill="#e0cfa8" fill-rule="evenodd" stroke="#5a4a30" stroke-width="3"/><path class="weg" d="${wegPfad()}" stroke="#e0262c" stroke-width="16"/></g>`:`<image href="${reliefBild()}" x="${x}" y="${-y-h}" width="${w}" height="${h}" preserveAspectRatio="none"/><g fill="none" stroke-linejoin="round" stroke-linecap="round">`+wasser().map(s=>`<path d="M${s.p.reduce((t,v,i)=>t+(i%2?` ${-v}L`:v),'').slice(0,-1)}Z" fill="#3f86a8"/>`).join('')+netzPfad().map(([a,d])=>`<path d="${d}" stroke="#17150f" stroke-width="58"/>`).join('')+netzPfad().map(([a,d])=>`<path d="${d}" stroke="${FARBE_[a]}" stroke-width="34"/>`).join('')+`<path class="weg" d="${wegPfad()}" stroke="#e0262c" stroke-width="44"/></g>`)+
-    WELT.orte.map((o,i)=>`<g class="ort${entdeckt.has(o.n)?' da':''}" data-i="${i}" tabindex="0" role="button" aria-label="${o.n}"><circle cx="${-o.x}" cy="${-o.z}" r="${150*u}" fill="transparent"/><circle cx="${-o.x}" cy="${-o.z}" r="${58*u}"/><text ${seite[o.n]?`text-anchor="${seite[o.n][0]}" x="${seite[o.n][1]}" y="${seite[o.n][2]}"`:`class="eng" x="${-o.x+90*u}" y="${-o.z+60*u}"`}>${o.n}</text></g>`).join('')+(freiNetz()?karts.slice(0,1):karts).map(k=>`<path class="ich" transform="translate(${-k.x} ${-k.z}) rotate(${-k.a*180/Math.PI}) scale(${6*u})" d="M0-30L20 22L0 10L-20 22Z" fill="${k.f.farbe}" stroke="#17150f" stroke-width="5"/>`).join('');
+    WELT.orte.map((o,i)=>`<g class="ort${entdeckt.has(o.n)?' da':''}" data-i="${i}" tabindex="0" role="button" aria-label="${o.n}"><circle cx="${-o.x}" cy="${-o.z}" r="${150*u}" fill="transparent"/><circle cx="${-o.x}" cy="${-o.z}" r="${58*u}"/><text ${seite[o.n]?`text-anchor="${seite[o.n][0]}" x="${seite[o.n][1]}" y="${seite[o.n][2]}"`:`class="eng" x="${-o.x+90*u}" y="${-o.z+60*u}"`}>${o.n}</text></g>`).join('')+(STIER?`<g transform="translate(${-STIER.x+190} ${-STIER.z-190})" stroke="#17150f" stroke-width="22" stroke-linejoin="round"><title>Max, der Uristier</title><circle r="135" fill="#f2c230"/><path d="M-42-34C-86-34-92-60-86-96C-64-66-40-62 0-62C40-62 64-66 86-96C92-60 86-34 42-34L30 62L0 82L-30 62Z" fill="#17150f" stroke-width="6"/></g>`:'')+(freiNetz()?karts.slice(0,1):karts).map(k=>`<path class="ich" transform="translate(${-k.x} ${-k.z}) rotate(${-k.a*180/Math.PI}) scale(${6*u})" d="M0-30L20 22L0 10L-20 22Z" fill="${k.f.farbe}" stroke="#17150f" stroke-width="5"/>`).join('');
   for(const g of V.querySelectorAll('.ort')){const f=()=>waehleOrt(WELT.orte[+g.dataset.i]);g.onclick=f;g.onkeydown=e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();f()}}}if(CTF)V.insertAdjacentHTML('beforeend',fahnenSvg(ST.venedig?1.4:5));weltMissionen();karteFreunde();waehleOrt(WELT.ziel?.mission?null:WELT.ziel||null);$('kartezu').focus()}
 function waehleOrt(o){karteWahl=o;for(const g of $('weltbild').querySelectorAll('.ort'))g.classList.toggle('wahl',!!o&&WELT.orte[+g.dataset.i].n===o.n);for(const b of $('missionen').querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',b.dataset.m===o?.m);$('hinspringen').textContent=o?.m?'Mission starten':'Dorthin springen';$('kartetext').textContent=o?.freund?freundText(o):MISSION?`Mission läuft: ${MISSION.o.n}. ${MISSION.o.voll}`:o?.m?`${o.voll} Lohn: ${MISSIONEN[o.m].lohn} bis ${MISSIONEN[o.m].lohn+MISSIONEN[o.m].extra+MISSIONEN[o.m].tempo} Münzen.${geschafft[o.m]?` Schon ${geschafft[o.m]}-mal geschafft.`:''}`:o?`${o.voll||o.n}${WELT.ziel?.n===o.n&&WELT.weg?`, noch ${(WELT.weg.m/1000).toFixed(1)} km`:''}`:`${WELT.orte.filter(o=>entdeckt.has(o.n)).length} von ${WELT.orte.length} Orten entdeckt. Wähle einen Ort${missionFrei()&&auftraege().length?' oder eine Mission':''}.`;$('hinfahren').disabled=$('hinspringen').disabled=!o;$('hinfahren').hidden=$('hinspringen').hidden=!!MISSION}
 function springe(o){if(CTF)return melde(karts[0],'Springen gilt hier nicht!',2);if(netz){const k=karts[0];if(gesucht(k))return melde(k,'Zuerst die Polizei abhängen!',2);if(o.freund)return karts.includes(o.freund)?nebenKart(k,o.freund):undefined;if(k.haft>0)return melde(k,'Zuerst die Strafe absitzen!',2);startAn(o.n);weltTakt(1500,[S[WELT.start.i]]);const b=k.busse,a=k.anzeige;start(k);k.busse=b;k.anzeige=a;return}const h=karts.find(k=>k.haft>0);if(h)return melde(h,'Zuerst die Strafe absitzen!',2);const g=karts.find(gesucht);if(g)return melde(g,'Zuerst die Polizei abhängen!',2);if(MISSION)return melde(karts[0],'Zuerst die Mission beenden!',2);startAn(o.m?o:o.n);weltTakt(1500,[S[WELT.start.i]]);karts.forEach(k=>start(k));for(const v of verkehr)v.weit=true;for(const g of FELDER){g.weit=true;for(const q of g.l){q.g.visible=false;if(q.wagen)q.wagen.visible=false}}for(let v=0;v<40;v++)for(const g of FELDER)if(g.weit)setzeFeld(g,true);if(o.m)missionStart(o,karts[0])}
@@ -4914,6 +4954,7 @@ function nimmGarage(k,g){const n=gueltig(g);if(k.gNetz&&n.w===k.gNetz.w&&n.l===k
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.35','30.12.2026',['Bei Andermatt steht neu Max, der Uristier: der grosse Holzstier vom Schwingfest in Mollis, 20 Meter hoch und gut 35 Meter lang. Du siehst ihn am Gotthard, am Oberalp und in der offenen Schweiz auf dem Nätschen, dort zeigt ihn auch die Karte (M)','Zwischen seinen Beinen kannst du durchfahren']],
   ['1.34','30.12.2026',['Die Menschen sehen echter aus: Wanderer, Schülerlotsen, Kinder, Sennen, Velofahrer, Töfffahrer und Gondolieri haben richtige Gesichter, Hände, Kleider und Frisuren','Sie gehen und rennen natürlich: Die Füsse rollen ab, Knie und Ellbogen beugen sich, die Arme schwingen mit. Im Stand schauen sie sich um und verlagern das Gewicht','Velofahrer treten in die Pedale, Gondolieri führen das Ruder mit beiden Händen, Wanderer gehen am Stock']],
   ['1.33','30.12.2026',['Beim Öffnen ist sofort ein Bild deiner zuletzt gewählten Strecke oder Region zu sehen, statt einer leeren blauen Fläche. Sobald die Landschaft geladen ist, geht es weich in den bewegten Hintergrund über']],
   ['1.32','30.12.2026',['Kühe, Schafe, Rehe, Steinböcke, Fuchs, Barry und Esel sehen echter aus und bewegen sich wie richtige Tiere: Sie gehen, traben und galoppieren mit Gelenken in den Beinen, grasen, schauen sich um, zucken mit den Ohren und wedeln mit dem Schwanz','An Autos, Bussen, Lastwagen, Traktoren, Anhängern, Polizei und Räumfahrzeugen drehen sich die Räder so schnell, wie das Fahrzeug fährt, und lenken in Kurven ein. Karträder haben Profil und Schrift, damit man das Rollen sieht']],

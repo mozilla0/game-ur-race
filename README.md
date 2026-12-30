@@ -157,6 +157,7 @@ Ein zusammenhängendes Netz von rund 72 km Strasse im Spiel, ohne Ladepause: Lin
 
 - **Start:** acht Orte zur Auswahl, von Maseltrangen bis zum Gotthardpass.
 - **Karte:** `M` öffnet die Übersicht. Einen Ort anklicken, dann die Route anzeigen lassen oder direkt hinspringen. 66 Orte lassen sich entdecken, das Spiel merkt sie sich.
+- **Uristier:** Auf dem Nätschen über Andermatt steht Max, der Holzstier vom Schwingfest 2025 in Mollis, in echter Grösse neben den Fahrzeugen (35,5 m lang, 9,8 m breit, 19,9 m hoch). Man kann unter ihm durchfahren.
 - **Reusstal:** Von Flüelen bis Göschenen führt neben der A2 auch die Kantonsstrasse durch alle Dörfer: Altdorf, Schattdorf, Erstfeld, Silenen, Amsteg, Intschi, Gurtnellen und Wassen. Links der Reuss liegen Seedorf und Attinghausen, am Klausen Bürglen und Spiringen, und ab Amsteg geht es über Kehren hinauf nach Bristen.
 - **Kreisel und Wegweiser:** An jeder Verzweigung steht eine Tafel mit den Zielen, grün für die Autobahn, blau für alles andere.
 - **Abseits der Strasse:** Die Wiese ist befahrbar, sehr steile Hänge nicht. `R` stellt das Kart von Spieler 1 zurück auf die Strasse. Am Kartenrand oder wenn ein Kart feststeckt, geschieht das von selbst.
@@ -327,11 +328,11 @@ Den Verbindungsaufbau vermittelt der öffentliche Server von [PeerJS](https://pe
 
 | Strecke | Von – nach | Besonderes |
 |---|---|---|
-| Gotthard | Göschenen – Airolo | Teufelsbrücke, Bahnübergang mit Dorfumfahrung, Kreisel, gepflasterte Tremola |
+| Gotthard | Göschenen – Airolo | Teufelsbrücke, Uristier bei Andermatt, Bahnübergang mit Dorfumfahrung, Kreisel, gepflasterte Tremola |
 | Klausen | Unterschächen – Linthal | sehr schmale Strasse, Abgrund rechts, Postautos, Kühe auf dem Urnerboden |
 | Susten | Wassen – Innertkirchen | vier Tunnel, Steingletscher, viele Töffs |
 | Furka | Realp – Gletsch | Hotel in der Kehre, Rhonegletscher |
-| Oberalp | Andermatt – Sedrun | Oberalpsee mit Leuchtturm |
+| Oberalp | Andermatt – Sedrun | Uristier auf dem Nätschen, Oberalpsee mit Leuchtturm |
 | Grimsel | Gletsch – Guttannen | sechs Kehren zum Totensee, Hospiz, zwei Staumauern, Granittunnel |
 | Linthebene | Schänis – Rapperswil | Rufi, Maseltrangen, Benken und Tuggen, dann Autobahn mit getrennten Fahrbahnen, Linthkanal, vier Tunnel, Obersee und Schloss Rapperswil |
 
