@@ -54,6 +54,20 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 | Steinbock | neben der Strasse und am Berg | leicht weniger Tempo |
 | Bergfuchs | Lenkung, Drift | neben der Strasse |
 
+## Fliegen, surfen, tauchen
+
+<img src="bilder/fliegen.jpg" alt="Fiat 500 mit ausgeklapptem Rotor über der Küste bei Tropea" width="640">
+
+In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Italien:
+
+- **Helikopter:** `C` klappt den Rotor aus, nochmals `C` landet. Vor Hängen und Häusern steigt er von selbst, in Tunneln startet er nicht und auf Dächern landet er nicht.
+- **Surfbrett:** Wer in einen See oder ins Meer fährt, surft von selbst weiter. Am Ufer geht es auf Rädern an Land.
+- **U-Boot:** `Q` taucht ab, die Leertaste taucht auf. Unten leben Fischschwärme und Wasserpflanzen. Der Seegrund ist dafür tiefer als in den Kartendaten.
+
+| | |
+|---|---|
+| **Surfen vor Tropea** ![Fiat 500 auf einem Surfbrett](bilder/surfen.jpg) | **Tauchen im Meer** ![Fiat 500 als U-Boot neben einem Fischschwarm](bilder/tauchen.jpg) |
+
 ## Offene Schweiz
 
 <img src="bilder/schweiz-axenstrasse.jpg" alt="Kart auf der Axenstrasse bei Sisikon mit Blick auf den Urnersee" width="640">
@@ -63,7 +77,7 @@ Ein zusammenhängendes Netz von rund 66 km Strasse im Spiel, ohne Ladepause: Lin
 - **Start:** acht Orte zur Auswahl, von Maseltrangen bis zum Gotthardpass.
 - **Karte:** `M` öffnet die Übersicht. Einen Ort anklicken, dann die Route anzeigen lassen oder direkt hinspringen. 57 Orte lassen sich entdecken, das Spiel merkt sie sich.
 - **Kreisel und Wegweiser:** An jeder Verzweigung steht eine Tafel mit den Zielen, grün für die Autobahn, blau für alles andere.
-- **Abseits der Strasse:** Die Wiese ist befahrbar, sehr steile Hänge nicht. `R` stellt das Kart von Spieler 1 zurück auf die Strasse. Im See, am Kartenrand oder wenn ein Kart feststeckt, geschieht das von selbst.
+- **Abseits der Strasse:** Die Wiese ist befahrbar, sehr steile Hänge nicht. `R` stellt das Kart von Spieler 1 zurück auf die Strasse. Am Kartenrand oder wenn ein Kart feststeckt, geschieht das von selbst.
 - **Verkehr:** Auf Landstrassen und Pässen fahren Traktoren, zum Teil mit Heuballen. Auf der Autobahn halten sich Lastwagen rechts und werden von den schnelleren Autos überholt.
 
 Lage und Höhen stammen aus echten Kartendaten, in der Länge etwa 1:6 und in der Höhe 1:5 verkleinert. Kehren sind grösser gezeichnet, damit sie fahrbar bleiben, und Häuser stehen nur ungefähr dort, wo es Siedlungen gibt.
@@ -217,10 +231,12 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 | Pause | Esc | Esc | Menu/Options |
 | Karte (Freie Fahrt) | M | | |
 | Zurück auf die Strasse (Freie Fahrt) | R | | |
+| Helikopter ein, landen (Freie Fahrt) | C | N | View/Create |
+| Hoch oder Sprung, runter oder abtauchen | Leertaste, Q | Shift rechts, Punkt | RB/R1, Y/△ |
 
 Spieler 3 und 4 fahren mit Handy oder Controller. Fehlt das Gerät, übernimmt der Computer, in der freien Fahrt bleibt das Kart stehen. Controller belegen bei drei oder vier Spielern zuerst diese beiden Plätze, damit die Tastatur für die ersten zwei frei bleibt.
 
-Auf Handy und Tablet gibt es Tasten auf dem Bildschirm: links lenken, rechts Bremse, Drift, Item und Hupe, oben links Pause. Die drei Fächer oben rechts lassen sich direkt antippen. Gas gibt das Kart von selbst.
+Auf Handy und Tablet gibt es Tasten auf dem Bildschirm: links lenken, rechts Bremse, Drift, Item und Hupe, oben links Pause. In der Luft und auf dem Wasser heissen Drift und Hupe «Hoch» und «Runter», die Taste mit dem Helikopter verwandelt das Auto. Die drei Fächer oben rechts lassen sich direkt antippen. Gas gibt das Kart von selbst.
 
 Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
@@ -234,6 +250,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
 - `koerperVon`, `KOLL`, `kollBei`, `prallt`: feste Körper. Häuser werden aus ihren Bauteilen in `fest` abgelesen, neue Gebäude sind darum von selbst fest
 - `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
+- `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
 - `WETTER`: Licht, Nebel, Nässe und Regen pro Wetter
 - `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
 - `STREIFEN`, `HAFT`, `SCHONFRIST`: Fussgängerstreifen, Dauer der Strafe und wie lange es noch reicht
