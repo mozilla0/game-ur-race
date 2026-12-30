@@ -378,6 +378,21 @@ Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. In der Linthebene
 - Bei Turbo und im Zweikampf setzen Streicher, Bläser und Pauken ein.
 - Kurz vor dem Ziel wird das Stück schneller und einen Halbton höher. Wer gewinnt, hört das Alphorn-Finale.
 
+## Autoradio
+
+In der freien Fahrt läuft das Autoradio. Mit `H`, mit einem Tipp auf das Radio-Symbol, mit gehaltenem Steuerkreuz ↑ oder mit **Radio** auf dem Handy schaltest du zum nächsten Sender. Der letzte Sender bleibt gespeichert.
+
+| Sender | Musik | Am Mikrofon |
+|---|---|---|
+| Radio Kuhglocke | Ländler und Schottisch | Vreni |
+| Passrock FM | Rock | Röbi |
+| Radio Gelato | Italo-Disco und Schunkelmusik | Gianna |
+| Welle Nebelhorn | Ska und Surf | Kapitän Knurr |
+| Fahrmusik | das Stück, das mit deinem Tempo mitgeht | niemand |
+| Radio aus | nichts, nur der Motor | niemand |
+
+Vreni, Röbi und die Verkehrszentrale reden Mundart. Zwischen den Stücken reden die Moderatoren, auch über Regen, Schnee, Nacht und die Polizei hinter dir. Wer etwas anstellt, hört davon kurz darauf in der Verkehrsmeldung, mit Ort: gesprengte Häuser, gerammte Busse, gefällte Bäume, durchbrochene Sperren, Verfolgungsjagden und Gefängnis. Alles Gesprochene steht auch als Text am Bildschirm. Online hat jedes Gerät sein eigenes Radio. In den Rennen läuft weiterhin die Musik der Strecke.
+
 ## Klang
 
 - Gegner, Verkehr, Zug, Polizei und Alpabzug hörst du von dort, wo sie sind. Weiter weg klingen sie dumpfer.
@@ -516,6 +531,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `NEUES`: Versionen und Änderungen, die oberste Nummer steht unten im Startdialog. Bei jeder Veröffentlichung oben ergänzen
 - `AUFNAHME` und `MOTORTON`: Tondateien, Schlaufenlänge und Drehzahl der Motoraufnahmen
 - `FREMD`: Motorklang und Lautstärke des Verkehrs, `ECHO`: wie stark die Bergwände antworten
+- `SENDER`, `STUECK`, `TATEN`, `untat`, `funkTakt`: Autoradio mit Sendern, Stücken und Verkehrsmeldungen. Die Texte stehen in `werkzeug/sprecher.py` und in Mundart in `werkzeug/mundart.py`. `sprecher.py` macht daraus die Aufnahmen und `radio/texte.json`
 - `MUSIK` und `musikMischung`: Musikstücke und wann welche Spur zu hören ist
 - `TEILE` und `ABLAUF`: berechnete Ersatzmusik, falls die Dateien fehlen
 - `NAME`: Name des Spiels im Menü
@@ -528,7 +544,7 @@ Die Kontrollschilder im Spiel sind erfunden.
 
 ## Quellen der Aufnahmen und Texturen
 
-Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.de) und wurden für das Spiel zugeschnitten und angepasst.
+Alle ausser der Moderation im Autoradio stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.de) und wurden für das Spiel zugeschnitten und angepasst.
 
 | Datei | Quelle |
 |---|---|
@@ -573,6 +589,7 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 | `blitz` | [Camera](https://opengameart.org/content/camera) von themightyglider |
 | `knall1` bis `knall3` | [Gunshots](https://opengameart.org/content/gunshots) von kurt, tiefer und dumpfer |
 | `stein`, `rumpeln` | [Breaking Rock](https://opengameart.org/content/breaking-rock) von themightyglider, [Stone Door](https://opengameart.org/content/stone-door) von bonebrah |
+| `radio/*.mp3`: Moderation | künstliche Stimmen aus [Coqui TTS](https://github.com/coqui-ai/TTS): Modell `thorsten` (Apache 2.0, Aufnahmen [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0) und Modell `css10` (BSD, Aufnahmen aus [LibriVox](https://librivox.org), gemeinfrei) |
 | Musik: Bläser, Streicher, Klarinette, Pauken | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) von Versilian Studios |
 | Musik: Schlagzeug | [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) von Versilian Studios und Karoryfer Samples |
 | Musik: Gitarren, Bass | [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), [Black And Blue Basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses) von Karoryfer Samples |

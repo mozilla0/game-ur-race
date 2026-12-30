@@ -147,6 +147,7 @@ kbd{font:800 .86em/1 Nunito,sans-serif;padding:3px 8px 4px;border-radius:7px;bac
 body.erst .hud .meldung{top:38%}
 @media(max-width:600px){body.kind #touch #kakt{position:absolute;right:14px;bottom:calc(100% - 42px)}body.kind #touch #khoch{margin-left:0}.hud:not(:only-child) .kindtasten span{font-size:14px;padding:6px 8px;gap:5px}.kindtasten svg{width:24px;height:24px}}
 @media(min-width:900px) and (max-height:899px){#kindertext{display:none}}@media(min-width:900px) and (min-height:431px){.knoepfe #laden,#rolle #laden{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#radio{position:fixed;z-index:4;right:16px;bottom:18px;min-height:0;max-width:min(400px,36vw);padding:7px 14px 7px 10px;display:flex;gap:10px;align-items:center;text-align:left;border-radius:14px;background:#17150fc4;color:var(--f);box-shadow:none;opacity:.7;transition:opacity .25s}#radio[hidden]{display:none}#radio svg{flex:none}#radio>span{min-width:0}#radio b{display:block;font:400 17px/1.15 "Lilita One",sans-serif}#radio span span{display:block;color:#fff;font:600 15px/1.3 Nunito,sans-serif}#radio.auf{opacity:1}body.tasten #radio{right:auto;bottom:auto;left:16px;top:168px;max-width:min(330px,calc(100vw - 32px))}#radio:not(.auf)>span{display:none}#radio:not(.auf){padding:7px 9px}body:not(.tasten) #radio.teil{max-width:min(400px,calc(25vw - 84px))}#radio.redet svg{animation:funk .5s infinite alternate ease-in-out}@keyframes funk{to{transform:scale(1.16) rotate(-5deg)}}@media(prefers-reduced-motion:reduce){#radio.redet svg{animation:none}}
 </style>
 </head>
 <body>
@@ -166,6 +167,7 @@ window.bildDa=Promise.race([b.decode().then(()=>new Promise(f=>requestAnimationF
 <button id="zurueck" class="rund" aria-label="Zurück auf die Strasse (R)" title="Zurück auf die Strasse (R)" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 3.500V8h4.500"/></svg></button>
 <button id="fliegen" class="rund" aria-label="Helikopter (C)" title="Helikopter (C)" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.500h15M11.500 4.500V8M7 13c0-3 2-5 5-5s6 2 6 5.500c0 1.500-1 2.500-2.500 2.500H10c-2 0-3-1-3-3zM7 12 2 10.500M2 8.500v4M13 8v5h5M8 19.500h10M10.500 16v3.500M15 16v3.500"/></svg></button>
 <button id="aussteigen" class="rund" aria-label="Aussteigen (U)" title="Aussteigen (U)" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g></g></svg></button>
+<button id="radio" aria-label="Radio: nächster Sender (H)" title="Nächster Sender (H)" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500h18V20H3zM7 9.500 17 4M13.500 13h4.500M13.500 16.500h4.500"/><circle cx="8" cy="14.750" r="2.300"/></svg><span role="status"><b></b><span></span></span></button>
 <div id="count" class="gross"></div>
 <button id="halt" aria-label="Pause" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
 <section id="album" role="dialog" aria-labelledby="t-album" hidden><div id="albumkopf"><h2 id="t-album">Sammelalbum</h2><p id="albumstand" role="status"></p><div id="albumland" role="group" aria-label="Region"><button data-v="ch">Schweiz<small></small></button><button data-v="it">Italien<small></small></button><button data-v="ve">Venedig<small></small></button></div><button id="albumzu">Schliessen</button></div><ul id="albumbild" tabindex="0" aria-label="Motive"></ul></section>
@@ -230,7 +232,7 @@ window.bildDa=Promise.race([b.decode().then(()=>new Promise(f=>requestAnimationF
         <div id="raumfrei"><button id="raumauf">Raum eröffnen</button><form id="beitritt"><input id="raumcode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code des Raums"><button>Beitreten</button></form></div>
         <div id="raumda" class="paarweise" hidden><button id="raumlink">Link kopieren</button><button id="raumweg" class="rand">Raum verlassen</button></div>
       </div>
-    <div id="l-technik" class="fach" hidden><div class="reihe"><button id="ton" class="zwei">Ton: ein</button><button id="musik" class="zwei">Musik: ein</button><button id="grafik" class="zwei">Grafik: hoch</button></div><button id="einbau" class="zwei" hidden>Als App installieren</button></div>
+    <div id="l-technik" class="fach" hidden><div class="reihe"><button id="ton" class="zwei">Ton: ein</button><button id="musik" class="zwei">Musik: ein</button><button id="sender" class="zwei">Radio</button><button id="grafik" class="zwei">Grafik: hoch</button></div><button id="einbau" class="zwei" hidden>Als App installieren</button></div>
     <div id="l-tasten" class="fach" hidden><table class="tasten">
     <tr><th></th><th>Spieler 1</th><th>Spieler 2</th><th>Controller</th></tr>
     <tr><td>Gas</td><td>W</td><td>↑</td><td>RT/R2, A/✕</td></tr>
@@ -240,7 +242,7 @@ window.bildDa=Promise.race([b.decode().then(()=>new Promise(f=>requestAnimationF
     <tr><td>Item</td><td>E</td><td>Enter</td><td>X/□</td></tr>
     <tr><td>Item wählen</td><td>F</td><td>Komma</td><td>Steuerkreuz ↑↓</td></tr><tr><td>Item direkt</td><td>1, 2, 3</td><td></td><td></td></tr>
     <tr><td>Hupe</td><td>Q</td><td>Punkt</td><td>Y/△</td></tr>
-    <tr><td>Pause</td><td colspan="2">Esc</td><td>Menu/Options</td></tr><tr><td>Karte (Freie Fahrt)</td><td>M</td><td></td><td></td></tr><tr><td>Zurück auf die Strasse</td><td>R</td><td></td><td></td></tr><tr><td>Helikopter ein, landen</td><td>C</td><td>N</td><td>View/Create</td></tr><tr><td>Aussteigen, einsteigen (Freie Fahrt)</td><td>U</td><td>J</td><td>Y/△ halten, einsteigen: Y/△</td></tr><tr><td>Zu Fuss: rennen, springen</td><td>Q, Leertaste</td><td>Punkt, Shift rechts</td><td>RT/R2, A/✕</td></tr><tr><td>Kanone (Freie Fahrt)</td><td>X</td><td>L</td><td>LB/L1</td></tr><tr><td>Bombe (Freie Fahrt)</td><td>V</td><td>K</td><td>Linken Stick drücken</td></tr><tr><td>Foto (Freie Fahrt)</td><td>T</td><td>O</td><td>Rechten Stick drücken</td></tr><tr><td>Sammelalbum</td><td>B</td><td></td><td></td></tr><tr><td>Hoch, runter</td><td>Leertaste, Q</td><td>Shift rechts, Punkt</td><td>RB/R1, Y/△</td></tr><tr><td>Kindermodus: eine Taste für alles</td><td>Leertaste</td><td>Shift rechts, Enter</td><td>A/✕</td></tr><tr><td>Kindermodus: fliegen, landen</td><td>C</td><td>N</td><td>Y/△</td></tr><tr><td>Venedig: Boot wechseln</td><td>C</td><td>N</td><td>View/Create</td></tr><tr><td>Venedig: Sprung, Ruderschlag</td><td>Leertaste</td><td>Shift rechts</td><td>RB/R1</td></tr>
+    <tr><td>Pause</td><td colspan="2">Esc</td><td>Menu/Options</td></tr><tr><td>Karte (Freie Fahrt)</td><td>M</td><td></td><td></td></tr><tr><td>Radio, nächster Sender (Freie Fahrt)</td><td>H</td><td></td><td>Steuerkreuz ↑ halten</td></tr><tr><td>Zurück auf die Strasse</td><td>R</td><td></td><td></td></tr><tr><td>Helikopter ein, landen</td><td>C</td><td>N</td><td>View/Create</td></tr><tr><td>Aussteigen, einsteigen (Freie Fahrt)</td><td>U</td><td>J</td><td>Y/△ halten, einsteigen: Y/△</td></tr><tr><td>Zu Fuss: rennen, springen</td><td>Q, Leertaste</td><td>Punkt, Shift rechts</td><td>RT/R2, A/✕</td></tr><tr><td>Kanone (Freie Fahrt)</td><td>X</td><td>L</td><td>LB/L1</td></tr><tr><td>Bombe (Freie Fahrt)</td><td>V</td><td>K</td><td>Linken Stick drücken</td></tr><tr><td>Foto (Freie Fahrt)</td><td>T</td><td>O</td><td>Rechten Stick drücken</td></tr><tr><td>Sammelalbum</td><td>B</td><td></td><td></td></tr><tr><td>Hoch, runter</td><td>Leertaste, Q</td><td>Shift rechts, Punkt</td><td>RB/R1, Y/△</td></tr><tr><td>Kindermodus: eine Taste für alles</td><td>Leertaste</td><td>Shift rechts, Enter</td><td>A/✕</td></tr><tr><td>Kindermodus: fliegen, landen</td><td>C</td><td>N</td><td>Y/△</td></tr><tr><td>Venedig: Boot wechseln</td><td>C</td><td>N</td><td>View/Create</td></tr><tr><td>Venedig: Sprung, Ruderschlag</td><td>Leertaste</td><td>Shift rechts</td><td>RB/R1</td></tr>
   </table></div>
   </div>
   </div>
@@ -1676,7 +1678,7 @@ function pruefeStreifen(k){ // nach jeder Bewegung: über die Linie gefahren, ob
   if(modus!=='rennen'||art==='zeit'||k.fertig)return;for(const s of STREIFEN){if(Math.abs(s.i-k.i)*DS>14||!gleicheStrasse(k.i,s.i)||k.i>=9000&&!WELT)continue;const p=S[s.i],t=TA[s.i],d=(k.x-p.x)*t.x+(k.z-p.z)*t.z,q=(k.x-p.x)*t.z-(k.z-p.z)*t.x,vor=k.strD?.[0]===s?k.strD[1]:null;k.strD=[s,d];
     if(vor!==null&&Math.abs(vor)>2.6&&Math.abs(vor)<9&&Math.abs(d)<=2.6&&Math.abs(q)<s.h+4&&stoppt(s)&&zeit-(k.schubT??-9)>.6){const u=streifenTakt(s)[0];if(u>SCHONFRIST&&u<stoppDauer(s)-.7)verhafte(k,s,d>vor?1:-1)}return}k.strD=null}
 function verhafte(k,s,r){if(istKind(k)&&!RP){k.v*=.2;return melde(k,'Zuerst anhalten!',1.6)}if(RP)return; // bei Räuber und Polizist verhaftet nur die Polizei
-  const i=s.i-r*Math.round(9/DS),lat=-r*(s.h+4.2),p=punkt(i,lat);k.zelle={x:p.x,z:p.z,y:Math.max(hoehe(p.x,p.z,lageK(p.x,p.z,ix(i))),S[ix(i)].y-.4),a:richtung(ix(i))+(r<0?Math.PI:0),i:s.i,r};k.haft=HAFT;beben(k,.5);stoss(k,[200,80,200]);klangBei('sirene',k);szene(k,.8,k.f.name+' muss ins Gefängnis');netzEv({e:'haft',nr:k.nr,n:s.n,r})}
+  const i=s.i-r*Math.round(9/DS),lat=-r*(s.h+4.2),p=punkt(i,lat);k.zelle={x:p.x,z:p.z,y:Math.max(hoehe(p.x,p.z,lageK(p.x,p.z,ix(i))),S[ix(i)].y-.4),a:richtung(ix(i))+(r<0?Math.PI:0),i:s.i,r};k.haft=HAFT;untat(k,'streifen');beben(k,.5);stoss(k,[200,80,200]);klangBei('sirene',k);szene(k,.8,k.f.name+' muss ins Gefängnis');netzEv({e:'haft',nr:k.nr,n:s.n,r})}
 function haft(k,dt){ // sitzt die Strafe ab, danach geht es hinter dem Streifen weiter
   for(const n of['boost','dreh','schild','immun','msgT','limit','blitz','kmsg','nebel','stossT'])k[n]=Math.max(0,(k[n]||0)-dt);const z=k.zelle;k.haft-=dt;
   if(k.haft>0){Object.assign(k,{x:z.x,z:z.z,y:z.y+.25,v:0,vA:0,a:z.a,va:z.a,nick:0,roll:0,quer:0,rutsch:0,lenk:0,drift:0,lad:0,gas:0,boost:0});if(k.haft<HAFT-.1&&!k.ki)melde(k,`Gefängnis! Noch ${Math.ceil(k.haft)} s`,.2);return}
@@ -2226,7 +2228,7 @@ function verwandle(k,f){
   if(!f){const l=lageWelt(k.x,k.z,k.i);if(WELT.tu[l.i]&&(Math.abs(l.lat)>HB[l.i]||k.y>l.h+2.5)){aufStrasse(k);k.nick=0;melde(k,'Zurück auf der Strasse',1.5);return} // über einem Tunnel gibt es keinen Landeplatz
     k.i=k.hi=l.i;k.lat=l.lat;k.nick=0;klangBei('umbau',k);return}
   k.lat=99;klangBei(war!=='heli'&&f==='surf'||f==='tauch'?'platsch':'umbau',k);if(f==='surf'&&war==='heli')klangBei('platsch',k);
-  if(!k.ki){const T=TIPP[f][+(!!handyFuer(k)||k.pl>0)],n=gelernt[k.nr+f]=(gelernt[k.nr+f]||0)+1;melde(k,n<3&&!touchAn&&!istKind(k)&&!EIN?T:FORMNAME[f],n<3&&!EIN?2.4:1.1)}}
+  untat(k,f);if(!k.ki){const T=TIPP[f][+(!!handyFuer(k)||k.pl>0)],n=gelernt[k.nr+f]=(gelernt[k.nr+f]||0)+1;melde(k,n<3&&!touchAn&&!istKind(k)&&!EIN?T:FORMNAME[f],n<3&&!EIN?2.4:1.1)}}
 function heliTaste(k){
   if(reitet(k)||zuFuss(k))return;if(k.m.anh)return melde(k,'Mit Anhänger fliegt es nicht!',1.4);
   if(k.dreh>0||k.haft>0)return;if(beladen(k)&&MISSION.D.flug)return melde(k,MISSION.D.flug,1.6);if(zugTaste(k))return;if(k.form==='heli'){k.land=!k.land;melde(k,k.land?'Landen …':'Weiterfliegen',1.1);return}
@@ -2784,6 +2786,7 @@ function handyDaten(h,m){
   else if(m.k==='item'){if([0,1,2].includes(m.v)&&ITEMS.includes(m.it))h.wurf=[m.v,m.it]}
   else if(m.k==='form')h.form=true;
   else if(m.k==='um')h.um=true;
+  else if(m.k==='radio'){if(WELT&&modus==='rennen'&&!angehalten)senderWeiter()}
   else if(m.k==='schuss'&&(m.v==='ka'||m.v==='bo'||m.v==='fo'))h.schuss=m.v;
   else if(m.k==='weiter'&&film)filmEnde();
   else if(m.k==='weiter'&&imMenu&&!$('weiter').hidden)weiterKlick();
@@ -2805,7 +2808,7 @@ setInterval(()=>handy.forEach((h,nr)=>{ // Stand ans Handy melden und stille Ver
 /* ===== Eingabe ===== */
 const T_=new Set(),touch={};
 const TAB=[{g:'KeyW',b:'KeyS',l:'KeyA',r:'KeyD',d:['Space'],i:['KeyE'],w:'KeyF',n:['Digit1','Digit2','Digit3'],h:'KeyQ',f:'KeyC',ka:'KeyX',bo:'KeyV',fo:'KeyT',u:'KeyU'},{g:'ArrowUp',b:'ArrowDown',l:'ArrowLeft',r:'ArrowRight',d:['ShiftRight','Slash'],i:['Enter'],w:'Comma',h:'Period',f:'KeyN',ka:'KeyL',bo:'KeyK',fo:'KeyO',u:'KeyJ'}];
-addEventListener('keydown',e=>{if(film){if(/Escape|Enter|Space/.test(e.code)){e.preventDefault();if(!e.repeat&&film.lauf>.8)filmEnde()}return}if(e.code==='Escape'&&!e.repeat)pause();if(WELT&&modus==='rennen'&&!e.repeat){if(e.code==='KeyM')weltkarte();if(e.code==='KeyR'&&!angehalten)aufStrasse(karts[0])}if(modus==='rennen'&&!$('menu').hidden===false){if(/Arrow|Space|Slash|Enter/.test(e.code))e.preventDefault()}T_.add(e.code)});
+addEventListener('keydown',e=>{if(film){if(/Escape|Enter|Space/.test(e.code)){e.preventDefault();if(!e.repeat&&film.lauf>.8)filmEnde()}return}if(e.code==='Escape'&&!e.repeat)pause();if(WELT&&modus==='rennen'&&!e.repeat){if(e.code==='KeyM')weltkarte();if(e.code==='KeyH'&&!angehalten)senderWeiter();if(e.code==='KeyR'&&!angehalten)aufStrasse(karts[0])}if(modus==='rennen'&&!$('menu').hidden===false){if(/Arrow|Space|Slash|Enter/.test(e.code))e.preventDefault()}T_.add(e.code)});
 addEventListener('keyup',e=>T_.delete(e.code));addEventListener('blur',()=>T_.clear());
 document.querySelectorAll('#touch button').forEach(b=>{const s=v=>e=>{e.preventDefault();touch[b.dataset.t]=v};b.onpointerdown=s(true);b.onpointerup=b.onpointercancel=b.onpointerleave=s(false);b.oncontextmenu=e=>e.preventDefault()});
 const tDrift=document.querySelector('#touch [data-t=drift]'),tHupe=document.querySelector('#touch [data-t=hupe]'),tBremse=document.querySelector('#touch [data-t=bremse]'),tKan=document.querySelector('#touch [data-t=kanone]');$('halt').onclick=()=>pause();
@@ -2821,7 +2824,7 @@ function eingabe(k,ps){
   if(k.pl===0&&solo){e.gas=Math.max(e.gas,+h('ArrowUp'));e.br=Math.max(e.br,+h('ArrowDown'));e.l=e.l||(+h('ArrowLeft'))-(+h('ArrowRight'))}
   const y=handyFuer(k),p=padFuer(k,ps);
   if(y){const m=y.e;e.l+=m[0];e.gas=Math.max(e.gas,m[1]);e.br=Math.max(e.br,m[2]);e.d=e.d||m[3];e.i=e.i||m[4]||y.item;e.h=e.h||m[5];y.item=false;if(y.form){e.f=true;y.form=false}if(y.um){e.u=true;y.um=false}if(y.schuss){e[y.schuss]=true;y.schuss=''}if(y.wurf){const n=k.items[y.wurf[0]]===y.wurf[1]?y.wurf[0]:k.items.indexOf(y.wurf[1]);if(n>=0)e.n=n;y.wurf=null}}
-  if(p){const b=n=>p.buttons[n]?.value||0,x=p.axes[0]||0;
+  if(p){const b=n=>p.buttons[n]?.value||0,x=p.axes[0]||0;if(WELT)radioPad(k,b(12)>.4);
     e.gas=Math.max(e.gas,b(7),b(0));e.br=Math.max(e.br,b(6),b(1));if(Math.abs(x)>.14)e.l=-Math.sign(x)*Math.pow((Math.abs(x)-.14)/.86,1.3);e.l+=b(14)-b(15);
     if(istKind(k))e.u=b(8)>.4||fuss&&b(3)>.4;else if(b(3)>.4){if(fuss)e.u=true;else{k.yS??=zeit;if(zeit-k.yS>.45)e.u=true}}else k.yS=null;if(fuss&&!istKind(k)){const t=w=>Math.abs(w)>.16?w:0,vor=-t(p.axes[1]||0)+b(12)-b(13);e.gas=Math.max(0,vor);e.br=Math.max(0,-vor);e.l=-t(x)+b(14)-b(15);e.dreh=t(p.axes[2]||0);e.d=e.d||b(0)>.4;e.h=e.h||b(7)>.4||b(1)>.4||b(5)>.4;e.f=e.i=false;e.bo=b(10)>.4;e.fo=b(11)>.4;return e.l=clamp(e.l,-1,1),e}
     e.d=e.d||b(5)>.4||!WELT&&b(4)>.4;e.ka=e.ka||WELT&&b(4)>.4;e.bo=e.bo||b(10)>.4||!WELT&&b(11)>.4;e.fo=e.fo||b(11)>.4;e.i=e.i||b(2)>.4;e.h=e.h||b(3)>.4;e.f=e.f||b(8)>.4;e.w=e.w||(b(13)>.4?1:b(12)>.4?-1:0)}
@@ -2953,7 +2956,7 @@ function verkehrston(t,an){
 function klangBei(n,k,laut=1){if(!(CTF&&k.ki)&&(!solo||!k.pl))return klang(n,k,A,undefined,laut);const l=hoerbar(k.x,k.z,75);if(l>.02)klang(n,null,A,undefined,l,[k.x,k.z])} // im Einzelspiel klingen Gegner von dort, wo sie sind
 function ducken(a,t,tiefe=.45){const g=a.duck.gain;g.cancelScheduledValues(t);g.setTargetAtTime(tiefe,t,.015);g.setTargetAtTime(1,t+.16,.22)} // die Musik macht kurz Platz
 function tonRegler(){
-  if(!A)return;const t=ac.currentTime,an=tonAn&&modus==='rennen'&&!angehalten;A.welt.gain.setTargetAtTime(an?.62:0,t,.05);A.fx.gain.setTargetAtTime(tonAn?1.5:0,t,.03);
+  if(!A)return;const t=ac.currentTime,an=tonAn&&modus==='rennen'&&!angehalten;A.welt.gain.setTargetAtTime(an?funkRedet()?.44:.62:0,t,.05);A.fx.gain.setTargetAtTime(tonAn?1.5:0,t,.03);
   const a=karts[0],leise=Math.sqrt(2/Math.max(2,karts.length)),S=(x,w,z=.06)=>x.setTargetAtTime(w,t,z);verkehrston(t,an);
   A.karts.forEach((m,i)=>{const k=karts[i];if(!k)return S(m.laut.gain,0,.1);let nah=leise;
     if((solo||CTF&&k.ki)&&i){const l=ortung(k.x,k.z);nah=clamp(1-l.w/85,0,1)**2*.85;m.dop=doppler(m,l,t);S(m.pan.pan,l.pan);S(m.fern.frequency,l.tief)}else{m.dop=1;S(m.pan.pan,solo?0:karts.length>1?m.seite:0);S(m.fern.frequency,20000)}
@@ -3004,7 +3007,8 @@ const TEILE={
 const ABLAUF=['vers','refrain','vers','refrain','alphorn','refrain'];
 let mSchritt=0,mZeit=0;
 function musikTakt(){
-  if(!A)return;const t=ac.currentTime,an=tonAn&&musikAn&&modus==='rennen'&&!angehalten;A.musik.gain.setTargetAtTime(an?mus?.b?.5:.44:0,t,an?.1:.25);if(finQ?.g&&!(tonAn&&musikAn))finaleStopp();
+  if(!A)return;const t=ac.currentTime,an=tonAn&&musikAn&&modus==='rennen'&&!angehalten&&!funkDran();A.musik.gain.setTargetAtTime(an?mus?.b?.5:.44:0,t,an?.1:.25);if(finQ?.g&&!(tonAn&&musikAn))finaleStopp();
+  if(funkTakt(t))return;
   if(modus==='rennen')ladeMusik(ST.musik||wo());if(mus?.b){if(modus!=='rennen')return musikStopp();if(an&&!mus.q)musikStart();if(mus.q&&!angehalten)musikRegler(t);return}if(!mus?.fehlt)return;
   if(!an){if(angehalten)mZeit=0;else if(modus!=='rennen'){mSchritt=0;mZeit=0}return}
   if(mZeit<t-.2)mZeit=t+.06;while(mZeit<t+.16){musikNote(A,mSchritt,mZeit);mSchritt++;mZeit+=S16}
@@ -3176,7 +3180,7 @@ function bewegeRufe(dt){
     k.stehT=Math.abs(k.v)<1&&!(k.haft>0)&&!k.form?(k.stehT||0)+dt:0;if(!WELT&&k.stehT>9&&!(k.msgT>0)){k.stehT=-25;melde(k,ziehe(LANGSAM),2.2)}
     if(WELT)continue;for(const o of karts){if(o===k||!o.ki||o.fertig)continue;const v=o.prog>k.prog?1:-1,alt=(o.vorn??={})[k.nr];if(alt&&alt!==v&&zeit>6&&Math.hypot(o.x-k.x,o.z-k.z)<16&&!(k.neckT>zeit&&k.neckT<zeit+9)&&!(k.dreh>0||o.dreh>0)){if(rufe(o,ziehe(v>0?SCHREI.vorbei:SCHREI.ueberholt),'kart'))k.neckT=zeit+7}o.vorn[k.nr]=v}}}
 function schimpfe(k,o,wucht){ // Kart oder Boot k rammt o: der Fahrer ruft aus
-  const pol=istPol(o)||o.art==='polizei';rufe(o,ziehe(pol?SCHREI.polizei:SCHREI[ST.italien||ST.venedig?'it':'ch']),o.art,wucht>9);
+  untat(k,TATART[o.art]);const pol=istPol(o)||o.art==='polizei';rufe(o,ziehe(pol?SCHREI.polizei:SCHREI[ST.italien||ST.venedig?'it':'ch']),o.art,wucht>9);
   if(!k.ki&&!k.fern&&!(k.msgT>0&&/Polizei|Busse|Gefängnis|STOPP/.test(k.msg))){const l=SCHIMPF[o.art]||SCHIMPF.auto;melde(k,`«${ziehe(l)}»`,2)}}
 
 /* ===== Bomben und Kanonenkugeln: fast alles lässt sich sprengen =====
@@ -3399,7 +3403,7 @@ function bewegeSprengung(dt){bewegeKugeln(dt);bewegeWracks(dt);bewegeTrumm(dt);b
 
 /* ===== Rennen ===== */
 let remp=0,modus='demo',solo=false,touchAn=false,angehalten=false,zeit=0,cd=0,endeT=0,letzterCd=0;
-const melde=(k,t,s=1.4)=>{k.msg=FRECH[t]?ziehe(FRECH[t]):t;k.msgT=FRECH[t]&&k.msg.length>18?Math.max(s,1.7):s};
+const melde=(k,t,s=1.4)=>{funkText(k,t);k.msg=FRECH[t]?ziehe(FRECH[t]):t;k.msgT=FRECH[t]&&k.msg.length>18?Math.max(s,1.7):s};
 function treffer(k,txt){if(k.fern||k.dreh>0||k.immun>0)return;if(k.schild>0){k.schild=0;k.immun=1;melde(k,'Schild weg');klang('schildweg',k);return}k.dreh=1.1;k.immun=2.4;k.drift=0;k.lad=0;k.boost=0;k.v*=.35;beben(k,.8);melde(k,txt);if(k.ki)rufe(k,ziehe(SCHREI.gegner),'kart',true);szene(k,.88,`${k.f.name}: ${txt}`);klang('aufprall',k);stoss(k,[140,50,90])}
 function benutze(k,n=k.iw){
   const it=k.items[n];if(!it)return;k.items.splice(n,1);if(n<k.iw||k.iw>=k.items.length)k.iw=Math.max(0,k.iw-1);const d={id:k.nr+'-'+(++itemNr)};
@@ -4306,7 +4310,7 @@ function jageStern(o,k){ // Polizeiboot bei Fahndung: gibt nicht nach Zeit auf
 function einsperren(k){ // Zelle an der nächsten Strasse, wo Platz ist
   const i0=WELT.tu[k.i]||k.form?naheStrasse(k.x,k.z):ix(k.i);let z=null;for(let q=0;q<90&&!z;q+=3)for(const i of[ix(i0+q),ix(i0-q)]){if(z||WELT.tu[i]||bisKnoten(i)<26||imSpritz(S[i].x,S[i].z,11))continue;for(const r of[1,-1]){if(r<0&&GB[i]>.02)continue;const p=punkt(i,-r*(HB[i]+4.2)),y=hoehe(p.x,p.z,lageK(p.x,p.z,i)),w=wasserBei(p.x,p.z);if(Math.abs(y-S[i].y)>2.2||w!==null&&y<w+.3||[...kollBei(p.x,p.z)].some(c=>!c.weg&&bisKoll(c,p.x,p.z)<3.4))continue;z={x:p.x,z:p.z,y:Math.max(y,S[i].y-.4),a:richtung(i)+(r<0?Math.PI:0),i,r};break}}
   if(!z){const p=punkt(i0,-(HB[i0]+4.2));z={x:p.x,z:p.z,y:Math.max(hoehe(p.x,p.z,lageK(p.x,p.z,i0)),S[i0].y-.4),a:richtung(i0),i:i0,r:1}}
-  Object.assign(k,{zelle:z,haft:HAFT,form:k.form==='fuss'?'fuss':'',vy:0,roll:0,quer:0,land:false,hochBis:null,cy:undefined,camA:z.a,boost:0,dreh:0,zuO:null,hopp:null,schwimmt:false});beben(k,.5);stoss(k,[200,80,200]);klangBei('sirene',k);szene(k,.9,k.f.name+' ist verhaftet');netzEv({e:'zelle',nr:k.nr,x:r2(z.x),y:r2(z.y),z:r2(z.z),a:r3(z.a),i:z.i,r:z.r})}
+  untat(k,'knast');Object.assign(k,{zelle:z,haft:HAFT,form:k.form==='fuss'?'fuss':'',vy:0,roll:0,quer:0,land:false,hochBis:null,cy:undefined,camA:z.a,boost:0,dreh:0,zuO:null,hopp:null,schwimmt:false});beben(k,.5);stoss(k,[200,80,200]);klangBei('sirene',k);szene(k,.9,k.f.name+' ist verhaftet');netzEv({e:'zelle',nr:k.nr,x:r2(z.x),y:r2(z.y),z:r2(z.z),a:r3(z.a),i:z.i,r:z.r})}
 function verhaftet(k,b){k.busse=(k.busse||0)+b;k.boost=0;if(ST.venedig){k.v=0;klang('sirene',k);melde(k,`Erwischt! ${b} Euro Busse`,2.8)}else einsperren(k)}
 function erwischt(k){const b=fd(k).s*(ST.venedig?50:100);fahndungWeg(k);k.fern?netzAn(k.nr,{t:'knast',b}):verhaftet(k,b)}
 function fahndungTakt(dt){ // einmal pro Schritt, nach allen Karts
@@ -5856,6 +5860,7 @@ const einstiegNeu=()=>lies('einstieg','')==='',einstiegZuerst=n=>n===1&&!netz&&a
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.45','30.12.2026',['Autoradio in der freien Fahrt: Radio Kuhglocke, Passrock FM, Radio Gelato und Welle Nebelhorn, mit neuen Stücken und frechen Moderatoren. Mit H schaltest du um','Vreni, Röbi und die Verkehrszentrale reden Schweizerdeutsch. Die Zentrale meldet, was du angestellt hast, und nennt auch den Ort','Wer lieber die Musik von früher hört, wählt den Sender «Fahrmusik»']],
   ['1.44','30.12.2026',['Freie Fahrt: Neu gibt es Spritzwerke. Mit Fahndungssternen hineinfahren, neue Farbe holen, und die Polizei erkennt dich nicht mehr. Das kostet 10 Münzen pro Stern, ohne Sterne ist die neue Farbe gratis','58 Hallen in der Schweiz, in Italien und schwimmend in Venedig. Ein rosa Pfeil unter den Sternen zeigt zur nächsten, auf der Karte sind sie rosa','Auch ausgeliehene Fahrzeuge lassen sich umspritzen: Wie wäre es mit einem Postauto in Pink?']],
   ['1.43','30.12.2026',['Freie Fahrt: Mit U steigst du aus und gehst zu Fuss, rennst, springst und schwimmst, auch über die Brücken von Venedig (Spieler 2: J, Controller: Y halten)','Du kannst fast jedes Fahrzeug ausleihen: Auto, Postauto, Lastwagen, Traktor, Schneepflug, Velo, Töff, Vespa, Ape und in Venedig alle Boote vom Wassertaxi bis zum Vaporetto. Die Fahrer steigen aus und spazieren weiter','Zug, Seilbahn und Schlitten gehen auch zu Fuss, und alles funktioniert online und im Kindermodus']],
   ['1.42','30.12.2026',['Neu im Menü: Erste Fahrt. In acht kurzen Schritten lernst du fliegen, tauchen, fotografieren und die Kanone abfeuern. Beim ersten Mal gibt es 100 Münzen','Kindermodus für die Kleinen: Das Auto gibt selbst Gas und hilft beim Lenken, eine einzige Taste macht immer, was gerade passt. Für jeden Spieler einzeln einschaltbar, auch mit Handy als Controller und online']],
@@ -5929,7 +5934,7 @@ function steuerung(pl,ps){ // Womit lenkt dieser Spieler? Gleiche Verteilung wie
   if(pl>1)return`Spieler ${pl+1} braucht ein Handy oder einen Controller. Sonst fährt der Computer.`;
   if(einer&&matchMedia('(pointer:coarse)').matches)return'Du fährst mit den Tasten auf dem Bildschirm.';
   return wer+(einer?' mit der Tastatur: W A S D oder Pfeiltasten.':pl?' mit den Pfeiltasten.':' mit W A S D.')+' Handy oder Controller gehen auch.'}
-function zeigeTechnik(){neben('a-technik',['ton','musik','grafik'].map(n=>$(n).textContent).join(', '));neben('a-tasten','Tastatur und Controller')}
+function zeigeTechnik(){zeigeSender();neben('a-technik',['ton','musik','grafik'].map(n=>$(n).textContent).join(', '));neben('a-tasten','Tastatur und Controller')}
 function zeigeSteuerung(ps=pads()){const hz=handy.filter(Boolean).length;neben('handyan',hz?hz+' verbunden':'QR-Code scannen');let zu=padFehler;try{zu=zu||(document.featurePolicy&&!document.featurePolicy.allowsFeature('gamepad'))}catch(e){}
   setz($('pads'),steuerung(fuer,ps)+(zu&&!handy.some(Boolean)?' Controller sind in dieser Ansicht gesperrt, öffne dafür das Spiel direkt im Browser.':''))}
 function setzeStaerke(v){if(netz&&!netz.chef)return;staerke=v;merke('staerke',v);zeigeWahl()}
@@ -6284,6 +6289,69 @@ $('raumauf').onclick=raumAuf;$('raumweg').onclick=()=>raumWeg();
 $('beitritt').onsubmit=e=>{e.preventDefault();const c=$('raumcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6)return onlineText('Der Code hat sechs Zeichen.');raumRein(c)};
 $('raumlink').onclick=async()=>{const u=(location.protocol==='https:'&&location.hostname.endsWith('.github.io')?location.origin+location.pathname:HANDY.seite.replace('controller.html',''))+'#online='+netz.code;let t='Link kopiert';try{await navigator.clipboard.writeText(u)}catch(e){t='Link: '+u}$('raumlink').textContent=t;setTimeout(()=>$('raumlink').textContent='Link kopieren',t.length>20?15000:2500)};
 addEventListener('pagehide',()=>{if(netz&&!netz.chef)netz.k.close();else if(netz)netzAlle({t:'raus',x:'Der Gastgeber hat das Spiel geschlossen.'})});
+/* ===== Autoradio in der freien Fahrt =====
+   Vier Sender mit eigenen Stücken und Moderation, dazu die Fahrmusik von früher und «aus». SENDER und STUECK legen fest, was läuft.
+   Die Texte stehen mit Anfang und Länge in radio/texte.json, gesprochen hat sie werkzeug/sprecher.py. untat(k,art) merkt sich eine Untat, die Verkehrszentrale macht daraus eine Meldung mit Ort.
+   Jedes Gerät hat sein eigenes Radio, online geht nichts über das Netz. */
+const STUECK={stubete:['Stubete im Stall',58.18181405895692],klausen:['Klausen-Ländler',29.09090702947846],kehrenrock:['Haarnadelrock',55.6521768707483],gotthard:['Gotthard-Hammer',49.23077097505669],grimsel:['Grimsel-Kracher',46.82927437641723],gelato:['Disco-Kugel Vanille',62.950816326530614],italien:['Zitronen-Schunkler',59.178072562358274],nebelska:['Nebel-Ska',48],oberalp:['Bergsee-Surfer',45.17646258503402]}; // Titel, Länge der Schlaufe in Sekunden
+const SENDER=[{id:'kuh',n:'Radio Kuhglocke',f:'#8fd14f',l:['stubete','klausen']},{id:'rock',n:'Passrock FM',f:'#ff6a3d',l:['kehrenrock','gotthard','grimsel']},{id:'gelato',n:'Radio Gelato',f:'#ff9dc0',l:['gelato','italien']},{id:'nebel',n:'Welle Nebelhorn',f:'#6cc6ff',l:['nebelska','oberalp']},{id:'fahr',n:'Fahrmusik',f:'#ffd21f',t:'geht mit deinem Tempo mit'},{id:'aus',n:'Radio aus',f:'#b9b4a8',t:'nur der Motor singt'}];
+// Wie dringend eine Untat gemeldet wird. Ab 3 kommt sie schon bald, der Rest wartet länger
+const TATEN={haus:5,knast:5,polizei:4,sperre:4,weg:4,jagd:4,streifen:4,wagen:3,bus:3,boot:2,lkw:2,traktor:2,velo:2,auto:1,baum:1,knall:1,heli:1,surf:1,tauch:1};
+const TATART={auto:'auto',wagen:'auto',lkw:'lkw',pflug:'lkw',bus:'bus',traktor:'traktor',velo:'velo',toeff:'velo',polizei:'polizei',vpol:'polizei',vpolt:'polizei',vgondel:'boot',vtaxi:'boot',vlast:'boot',vvapo:'boot',vsanit:'boot',vjet:'boot'};
+const TATTEXT=[[/^(Haus|Brücke) gesprengt|Campanile/,'haus'],[/^(Bus|Traktor) gesprengt|^Volltreffer|^Die Polizei fliegt|^Polizeihelikopter/,'wagen'],[/versenkt|Schiffbruch/,'boot'],[/^(\d+ )?B(aum|äume) gefällt/,'baum'],[/^Rumms!|Treffer!$|^Fels gesprengt/,'knall'],[/^Sperre /,'sperre'],[/^Abgehängt/,'weg'],[/^(Zwei|Drei|Vier|Fünf) Sterne/,'jagd'],[/^Erwischt/,'knast']];
+const FUNK={s:null,spr:new Map(),lied:new Map(),taten:[],rede:[],qu:[],bis:0,letzte:-99,tatT:0,gehoert:new Set(),schildT:0};
+let senderWahl=lies('sender','');
+const senderJetzt=()=>SENDER.find(s=>s.id===senderWahl)||SENDER.find(s=>s.id===(ST?.italien||ST?.venedig?'gelato':'kuh')),funkDran=()=>modus==='rennen'&&!film&&!!WELT&&senderJetzt().id!=='fahr'&&!FUNK.fehlt,funkRedet=()=>!!A&&FUNK.s!==null&&ac.currentTime<FUNK.bis;
+function untat(k,art){ // Untat merken
+  if(!k||k.ki||k.fern||!WELT||modus!=='rennen'||!TATEN[art])return;FUNK.tatT=zeit;if((art==='heli'||art==='surf'||art==='tauch')&&FUNK.gehoert.has(art))return;
+  let ort=null,d=1e9;for(const o of WELT.orte){const e=Math.hypot(o.x-k.x,o.z-k.z);if(e<d){d=e;ort=o.n}}const alt=FUNK.taten.find(q=>q.art===art);if(alt)Object.assign(alt,{ort,t:zeit});else FUNK.taten.push({art,ort,t:zeit})}
+function funkText(k,t){if(WELT&&typeof t==='string')for(const[r,a]of TATTEXT)if(r.test(t))return untat(k,a)}
+function funkLade(n,lied){ // Sprache mit halber Abtastrate, das spart Speicher
+  const M=lied?FUNK.lied:FUNK.spr;if(!M.has(n)){if(lied&&M.size>1)M.delete(M.keys().next().value);
+    const p=fetch(lied?`musik/radio-${n}.mp3`:`radio/${n}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(n))).then(b=>(lied?ac:new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,22050)).decodeAudioData(b));p.catch(()=>M.delete(n));M.set(n,p)}return M.get(n)}
+const funkLand=()=>'orte-'+(ST.venedig?'ve':ST.italien?'it':'ch');
+function funkStopp(){const F=FUNK,t=ac.currentTime;F.s=null;if(F.q){F.g.gain.setTargetAtTime(0,t,.06);F.q.stop(t+.5);F.q=null}for(const q of F.qu)try{q.stop()}catch(e){}F.qu=[];F.rede=[];F.bis=0;F.folgt=null}
+function funkLied(id,b,ab){const F=FUNK,t=ac.currentTime+.04,L=STUECK[id][1];if(F.q){F.g.gain.setTargetAtTime(0,t,.3);F.q.stop(t+2)}
+  F.g=A.G(0,A.radioM);F.g.gain.setTargetAtTime(1,t,.12);const q=F.q=ac.createBufferSource();q.buffer=b;q.loop=true;q.loopStart=VORLAUF;q.loopEnd=VORLAUF+L;q.connect(F.g);q.start(t,VORLAUF+ab);F.id=id;F.ende=t+L*(L<35?2:1)-ab;F.folgt=null;F.schildT=t+5}
+async function funkStart(S){ // Sender einschalten: das Stück läuft schon
+  const F=FUNK;funkStopp();F.s=S.id;const ich=F.marke={};if(!A.radio){A.radio=A.G(0,A.duck);A.radioM=A.G(.5,A.radio);A.radioS=A.G(1.05,A.radio)}
+  try{const id=ziehe(S.l),[b,x]=await Promise.all([funkLade(id,true),F.texte||fetch('radio/texte.json').then(r=>r.ok?r.json():Promise.reject(Error('texte')))]);F.texte=x;if(F.marke!==ich)return;
+    funkLied(id,b,Math.random()*STUECK[id][1]*.4);F.gruss=ac.currentTime+2.4;await Promise.all([funkLade(S.id),funkLade('verkehr'),funkLade(funkLand())]);if(F.marke===ich)F.bereit=ich}
+  catch(e){if(F.marke!==ich)return;funkStopp();F.fehlt=true;setTimeout(()=>F.fehlt=false,30000);console.info('Radio nicht geladen, es läuft die Fahrmusik.')}}
+async function funkSprich(l,gong){ // l: [Datei, [Anfang, Dauer, Text], Text dazu], lückenlos hintereinander
+  const F=FUNK,ich=F.marke;F.bis=ac.currentTime+99;let bs;try{bs=await Promise.all(l.map(e=>funkLade(e[0])))}catch(e){F.bis=0;return}if(F.marke!==ich)return;
+  let t=ac.currentTime+.35;F.qu=[];F.rede=[];if(gong){[523,659,784].forEach((f,i)=>{const g=A.G(0,A.radioS),o=ac.createOscillator();o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.17);g.gain.linearRampToValueAtTime(.16,t+i*.17+.015);g.gain.exponentialRampToValueAtTime(.001,t+i*.17+.55);o.connect(g);o.start(t+i*.17);o.stop(t+i*.17+.6)});t+=.85}
+  l.forEach(([d,[ab,dauer,text],dazu],i)=>{const q=ac.createBufferSource();q.buffer=bs[i];q.connect(A.radioS);q.start(t,Math.max(0,ab-.03),dauer+.1);F.qu.push(q);F.rede.push([t,t+dauer+.25,dazu||text,d==='verkehr'||d.startsWith('orte')]);t+=dauer+(dazu&&d.startsWith('orte')?.04:.32)});F.bis=t}
+function funkSpruch(S){const X=FUNK.texte[S.id],k=karts[0],r=Math.random(),a=r<.55&&gesucht(k)?'jagd':r<.5&&WT.schnee>.3?'schnee':r<.5&&WT.regen>.3?'regen':r<.3&&WT.nacht>.5?'nacht':r<.5&&zeit-FUNK.tatT>150?'ruhig':'so';return[S.id,ziehe(X[a]||X.so)]}
+function funkMeldung(){ // höchstens zwei Untaten, die schlimmste zuerst
+  const F=FUNK,V=F.texte.verkehr,O=F.texte[funkLand()],l=F.taten.filter(q=>V[q.art]).sort((a,b)=>TATEN[b.art]-TATEN[a.art]).slice(0,2),aus=[['verkehr',ziehe(V.auf)]];F.taten.length=0;
+  for(const q of l){F.gehoert.add(q.art);const s=ziehe(V[q.art]),o=O[q.ort]?.[0];if(!o)continue;const t=o[2]+' '+s[2];aus.push([funkLand(),o,t],['verkehr',s,t])}
+  aus.push(['verkehr',ziehe(V.schluss)]);return aus}
+function funkTakt(t){ // true: das Radio bestimmt, was zu hören ist
+  const F=FUNK,S=senderJetzt(),dran=funkDran(),an=dran&&tonAn&&musikAn&&!angehalten&&!zuFussAlle();if(A.radio)A.radio.gain.setTargetAtTime(an?1:0,t,an?.08:.15);funkSchild(S,t);
+  if(!dran){if(F.s!==null)funkStopp();return false}musikStopp();if(S.id==='aus'){if(F.s!==null)funkStopp();return true}
+  if(F.s!==S.id){if(an)funkStart(S);return true}if(!F.q)return true;
+  const redet=t<F.bis;A.radioM.gain.setTargetAtTime(redet?.13:.5,t,redet?.12:.5);F.taten=F.taten.filter(q=>zeit-q.t<100&&q.t<=zeit);
+  if(t>F.ende-14&&!F.folgt){const l=S.l.filter(n=>n!==F.id);F.folgt=l[Math.random()*l.length|0];funkLade(F.folgt,true).catch(()=>{})}
+  if(redet||!an||F.bereit!==F.marke)return true;
+  if(F.neu){const id=F.neu;F.neu=null;const ich=F.marke;funkLade(id,true).then(b=>{if(F.marke===ich)funkLied(id,b,0)}).catch(()=>{if(F.marke===ich)F.ende=ac.currentTime+STUECK[F.id][1]});F.ende=t+30;return true}
+  if(F.gruss&&t>F.gruss){F.gruss=0;funkSprich([[S.id,ziehe(F.texte[S.id].an)]]);return true}
+  const s=Math.max(0,...F.taten.map(q=>TATEN[q.art])),warte=s>2?38:75,reif=s&&zeit-Math.max(...F.taten.map(q=>q.t))>2.5&&!(karts[0].haft>0&&s<5);
+  if(reif&&t-F.letzte>warte&&!F.gruss){F.letzte=t;funkSprich(funkMeldung(),true);return true}
+  if(t>F.ende){F.neu=F.folgt;F.ende=1e9;funkSprich([funkSpruch(S),[S.id,ziehe(F.texte[S.id]['lied.'+F.folgt])]])}
+  return true}
+function senderWeiter(r=1){if(!musikAn)$('musik').click();const n=SENDER.indexOf(senderJetzt());senderWahl=SENDER[(n+r+SENDER.length)%SENDER.length].id;merke('sender',senderWahl);zeigeSender();
+  if(!A)return;const t=ac.currentTime;FUNK.schildT=t+4;if(tonAn&&modus==='rennen'&&!angehalten){const g=A.G(0,A.duck),b=A.B('bandpass',1500,.8,g),q=ac.createBufferSource();q.buffer=A.rau;q.connect(b);b.frequency.setValueAtTime(700,t);b.frequency.exponentialRampToValueAtTime(3600,t+.3);g.gain.setValueAtTime(.12,t);g.gain.setTargetAtTime(0,t+.2,.05);q.start(t,Math.random());q.stop(t+.5)}}
+let padRadio=0;function radioPad(k,an){ // Steuerkreuz hoch halten
+  if(k.pl)return;const j=performance.now();if(!an)padRadio=0;else if(!padRadio)padRadio=j;else if(padRadio>0&&j-padRadio>600){padRadio=-1;senderWeiter()}}
+const zuFussAlle=()=>typeof zuFuss==='function'&&karts.every(k=>k.ki||k.fern||zuFuss(k)); // wer aussteigt, hört das Radio nicht mehr
+function funkSchild(S,t){ // Anzeige: Sender und Stück, beim Reden der Text dazu
+  const e=$('radio'),zu=modus!=='rennen'||!WELT||!!film||angehalten||!tonAn||!musikAn||zuFussAlle();if(e.hidden!==zu)e.hidden=zu;if(zu)return;
+  const F=FUNK,r=F.s===S.id&&F.rede.find(q=>t>=q[0]-.05&&t<q[1]),auf=!!r||t<F.schildT,n=r?.[3]?'Verkehrszentrale':S.n,x=r?r[2]:S.t||(F.q&&F.s===S.id?STUECK[F.id][0]:F.fehlt?'Kein Empfang':'…'),w=n+x+auf+B.length;if(e.dataset.w===w)return;e.dataset.w=w;
+  e.className=(auf?'auf':'')+(r?' redet':'')+(B.length>1?' teil':'');e.style.setProperty('--f',r?.[3]?'#ffd21f':S.f);e.querySelector('b').textContent=n;e.querySelector('span span').textContent=x}
+function zeigeSender(){$('sender').textContent='Radio: '+(senderJetzt().id==='aus'?'aus':senderJetzt().n)}
+$('radio').onclick=()=>{senderWeiter();document.activeElement?.blur()};$('sender').onclick=()=>senderWeiter();
+
 let gemerkt;try{gemerkt=localStorage.getItem('strecke')}catch(e){}{const s=gemerkt in STRECKEN?gemerkt:'gotthard';if(art==='frei'&&location.hash.startsWith('#online='))art='rennen';if(art==='frei'){waehle(s);art='frei';stelleWelt()}else waehle(s)}
 try{if(sessionStorage.getItem('raum')){klappe('handy');handyStart()}}catch(e){}
 {const c=(location.hash.match(/^#online=([A-Za-z0-9]{6})$/)||[])[1];if(c){klappe('online');raumRein(c.toUpperCase())}}

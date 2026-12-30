@@ -1,5 +1,5 @@
-// Macht das Spiel offline spielbar. Neue Dateien in sounds, start, texturen, musik oder welt hier eintragen, sonst fehlen sie offline, bis sie einmal geladen wurden.
-const LAGER='kehrenkoenig-40',je=(ordner,endung,namen)=>namen.split(' ').map(n=>`${ordner}/${n}.${endung}`);
+// Macht das Spiel offline spielbar. Neue Dateien in sounds, start, texturen, musik, radio oder welt hier eintragen, sonst fehlen sie offline, bis sie einmal geladen wurden.
+const LAGER='kehrenkoenig-41',je=(ordner,endung,namen)=>namen.split(' ').map(n=>`${ordner}/${n}.${endung}`);
 const KERN=['./',
   'controller.html',
   'manifest.webmanifest',
@@ -19,11 +19,11 @@ const KERN=['./',
   ...je('start','webp','ch furka gotthard grimsel it klausen linth oberalp susten ve'),
   ...je('texturen','webp','asphalt fels gras gras-richtung himmel-grau himmel-schoen kies pflaster tannen tannen-richtung wiese'),
   ...je('sounds','mp3','alphorn bahn baumbruch baumfall baumstoss blech1 blech2 blitz diesel donner1 donner2 fahrtwind fiat-1 fiat-2 fiat-3 fiat-4 fiat-hupe fiat-start glocke1 glocke2 horn0 horn1 horn2 horn3 hupe kaese kies kiste knall1 knall2 knall3 kuh1 kuh2 los meer motor-hoch motor-leerlauf motor-mittel motor-tief motor-voll nebel oel pflaster postauto regen reifen rollen rumpeln runde schild schildweg schramm sirene start stein toeff treichel1 treichel2 treichel3 turbo velo voegel vorbei wind ziel zikaden zug zughorn')];
-const MUSIK=je('musik','mp3','finale furka-basis furka-git furka-hitze furka-lead furka-schlag gotthard-basis gotthard-git gotthard-hitze gotthard-lead gotthard-schlag grimsel-basis grimsel-git grimsel-hitze grimsel-lead grimsel-schlag italien-basis italien-git italien-hitze italien-lead italien-schlag klausen-basis klausen-git klausen-hitze klausen-lead klausen-schlag oberalp-basis oberalp-git oberalp-hitze oberalp-lead oberalp-schlag susten-basis susten-git susten-hitze susten-lead susten-schlag');
+const MUSIK=je('musik','mp3','finale furka-basis furka-git furka-hitze furka-lead furka-schlag gotthard-basis gotthard-git gotthard-hitze gotthard-lead gotthard-schlag grimsel-basis grimsel-git grimsel-hitze grimsel-lead grimsel-schlag italien-basis italien-git italien-hitze italien-lead italien-schlag klausen-basis klausen-git klausen-hitze klausen-lead klausen-schlag oberalp-basis oberalp-git oberalp-hitze oberalp-lead oberalp-schlag susten-basis susten-git susten-hitze susten-lead susten-schlag radio-gelato radio-gotthard radio-grimsel radio-italien radio-kehrenrock radio-klausen radio-nebelska radio-oberalp radio-stubete').concat(je('radio','mp3','gelato kuh nebel orte-ch orte-it orte-ve rock verkehr'),'radio/texte.json');
 
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(LAGER).then(c=>c.addAll(KERN.map(u=>new Request(u,{cache:'reload'})))))});
 addEventListener('activate',e=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith('kehrenkoenig-')&&n!==LAGER)await caches.delete(n);await clients.claim()})()));
-// Die Musik (13 MB) kommt erst ganz ins Lager, wenn das Spiel als App installiert ist
+// Musik und Radio (25 MB) kommen erst ganz ins Lager, wenn das Spiel als App installiert ist
 addEventListener('message',e=>{if(e.data==='alles')e.waitUntil(caches.open(LAGER).then(async c=>{for(const u of MUSIK)if(!await c.match(u))await c.add(u).catch(()=>{})}))});
 
 addEventListener('fetch',e=>{

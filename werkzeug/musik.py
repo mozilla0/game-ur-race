@@ -1,5 +1,6 @@
 # Rechnet die Musikspuren im Ordner musik aus CC0-Instrumentenaufnahmen.
 # Aufruf:  PROBEN=/pfad/zu/den/aufnahmen python3 werkzeug/musik.py musik gotthard klausen ...   oder   ... musik finale
+# Autoradio: erst die Stücke rechnen, dann   ... musik radio stubete kehrenrock gelato nebelska klausen gotthard grimsel italien oberalp
 # Im Ordner PROBEN liegen Klone von sgossner/VSCO-2-CE, sfzinstruments/virtuosity_drums, sfzinstruments/hungarian_zither,
 # sfzinstruments/karoryfer.black-and-green-guitars und sfzinstruments/karoryfer.black-and-blue-basses. Braucht numpy, scipy, soundfile und ffmpeg.
 # Die Stücke selbst stehen in stuecke.py.
@@ -71,11 +72,22 @@ class Zupf: # berechnet: angezupfte Saiten nach Karplus und Strong. Die Mandolin
             while t<d:h=s.schlag(m,.5);a=int((t+rng.normal(0,.003)*(i>0))*SR);a=max(0,a);u=h[:n-a];y[a:a+len(u)]+=u*(1 if i==0 else .55+.12*(i%2)+.12*np.sin(t/d*np.pi));t+=1/12.5;i+=1
         else:h=s.schlag(m,1.6)[:n];y[:len(h)]=h
         R=int(max(rel,.09)*SR);y[-R:]*=np.cos(np.linspace(0,np.pi/2,R))**2;return(y*min(.13/(np.sqrt((y[:SR//3]**2).mean())+1e-6),.9/(np.abs(y).max()+1e-6)))[:,None].astype('f4')
+class Synth: # berechnet: Sägezähne aus Obertönen für die Italo-Disco
+    laut=.5
+    def __init__(s,art):s.art=art
+    def ton(s,m,d,rel=.06,an=0):
+        rel={'flaeche':.35,'saege':.14}.get(s.art,.05);n=int((d+rel)*SR);t=np.arange(n)/SR;y=np.zeros(n);f=hz(m);vib=.004*np.sin(2*np.pi*5.4*t)*np.clip(t*3-.4,0,1) if s.art=='saege' else 0
+        for c in{'synthbass':(0,),'zupfsynth':(-5,5),'saege':(-9,0,9),'flaeche':(-12,-4,5,13)}[s.art]:
+            p=rng.random()*6.28;ph=2*np.pi*f*2**(c/1200)*(t+(np.cumsum(vib)/SR if s.art=='saege' else 0))
+            for k in range(1,int(min(30,7500/f))+1):
+                hu={'synthbass':np.exp(-t*(2+k*1.6)),'zupfsynth':np.exp(-t*(5+k*1.1)),'saege':.35+.65*np.exp(-t*k*.8),'flaeche':1/(1+(f*k/1500)**2)}[s.art];y+=np.sin(k*(ph+p))/k*hu
+        e=np.clip(t/{'flaeche':.18,'saege':.012}.get(s.art,.003),0,1)*np.clip((n/SR-t)/rel,0,1);y=y*e;return(y/(np.sqrt((y[:SR//3]**2).mean())+1e-6)*.11)[:,None].astype('f4')
 V='VSCO-2-CE/';NR=r'_([A-G]#?\d)_'
 I={}
 def ins(n):
     if n in I:return I[n]
     if n in('akkordeon','mandoline','gitarre','kontra'):I[n]=Akkordeon() if n=='akkordeon' else Zupf(n);return I[n]
+    if n in('synthbass','zupfsynth','saege','flaeche'):I[n]=Synth(n);return I[n]
     G='karoryfer.black-and-green-guitars/Samples/black/'
     D={'git':(G+'ord/*_f_*.wav',r'_([a-g]b?\d)_'),'gst':(G+'stac/*.wav',r'_([a-g]b?\d)_'),
      'bass':('karoryfer.black-and-blue-basses/Samples/darkblack/reg/*_f_*.wav',r'_([a-g]b?\d)_'),
@@ -220,6 +232,8 @@ def rendere(name,ziel):
             if art=='quetsch': # Akkordeon hält den Akkord, mit einem Balgdruck pro Schunkelschlag
                 for s in(0,6):
                     for i in qu:sp[zi].dazu(ins('akkordeon').ton(r0+12+i,s16*5.4,.08,.05),z(b,s),lv*(1 if s==0 else .75),-.25)
+            if art=='synthflaeche':
+                for i in qu:sp[zi].dazu(ins('flaeche').ton(r0+12+i,tl*.98),z(b,0),lv)
             if art=='triolen': # Tarantella-Läufe in Achteln
                 for j,i in enumerate([12,qu[2],qu[1],qu[2],12,12+qu[1]]):sp[zi].dazu(ins('mandoline').ton(r0+24+i,s16*1.8,.08),z(b,j*2)+hum(.003),lv*(1 if j%3==0 else .7),.35)
             if art=='nach': # Nachschlag im Ländler
@@ -236,6 +250,7 @@ def rendere(name,ziel):
         out[k]=hell(x,{'schlag':7,'basis':5}.get(k,4))
     ZIEL={'basis':.12,'schlag':.115,'git':.085,'lead':.088,'hitze':.085};
     for k in out:out[k]*=ZIEL[k]*q.get('pegel',{}).get(k,1)/(np.sqrt((out[k]**2).mean())+1e-9)
+    assert all(abs(noten(m[4])[1]%T)<1e-6 for m in q['lead']+q.get('hitze',[])),name
     ges=sum(out.values());sp_=np.percentile(np.abs(ges),99.95);f=.8/sp_
     for k in out:out[k]=np.clip(np.tanh(out[k]*f*1.0),-.97,.97)
     v=int(.12*SR);os.makedirs(ziel,exist_ok=True)
@@ -256,6 +271,13 @@ def finale(ziel): # Alphorn-Finale für den Sieg
     for k,m in enumerate((67,71,74,79,83,86)):S.dazu(ins('zither').ton(m,2.5,.4),(14+k*.12)*b+.05,.7,.3)
     x=S.x[:int(12.8*SR)];h=halltext(3.2);x=x+.5*np.stack([signal.fftconvolve(x[:,c],h[:,c])[:len(x)] for c in(0,1)],1);x[-SR:]*=np.linspace(1,0,SR)[:,None]**2
     x=hell(x,3);x=np.tanh(x/np.percentile(np.abs(x),99.9)*.9);sf.write(ziel+'/finale.wav',x*.95,SR);subprocess.run(['ffmpeg','-v','error','-y','-i',ziel+'/finale.wav','-c:a','libmp3lame','-b:a','96k',ziel+'/finale.mp3'],check=True);os.remove(ziel+'/finale.wav')
+def radio(ziel,namen): # alle fünf Spuren fest gemischt in einer Datei, für das Autoradio. Die Spuren müssen schon in ziel liegen
+    for n in namen:
+        x=0
+        for k,v in(('basis',1),('schlag',.95),('git',.85),('lead',1.05),('hitze',.45)):
+            r=subprocess.run(['ffmpeg','-v','error','-i',f'{ziel}/{n}-{k}.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True);x=x+np.frombuffer(r.stdout,'f4').reshape(-1,2)*v
+        x=x/np.sqrt((x**2).mean())*.17;x=np.tanh(x*1.1)/1.1;sf.write(f'{ziel}/r.wav',x,SR);subprocess.run(['ffmpeg','-v','error','-y','-i',f'{ziel}/r.wav','-c:a','libmp3lame','-b:a','96k',f'{ziel}/radio-{n}.mp3'],check=True);os.remove(f'{ziel}/r.wav');print('radio',n,len(x)/SR,os.path.getsize(f'{ziel}/radio-{n}.mp3')//1024,'kB',flush=True)
 if __name__=='__main__':
+    if 'radio' in sys.argv:radio(sys.argv[1],sys.argv[3:]);sys.exit()
     if 'finale' in sys.argv:finale(sys.argv[1]);sys.exit()
     for n in sys.argv[2:]:rendere(n,sys.argv[1])

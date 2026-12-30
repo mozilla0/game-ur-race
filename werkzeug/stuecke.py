@@ -75,3 +75,42 @@ stueck('italien',bpm=146,takt=12,form='ABCBDB',clean=True,gitlaut=.3,sanft=True,
   (32,'geige',1.1,0,'A5.6 F5.4 G5.2 | A5.8 C6.4 | G5.6 E5.4 F5.2 | G5.12 | G#5.6 E5.4 F5.2 | G#5.8 B5.4 | A5.6 C6.4 B5.2 | G#5.10 -.2',{'an':.04,'rel':.15}),
   (32,'klar',.6,0,'C5.6 A4.4 C5.2 | F5.8 A5.4 | E5.6 C5.4 D5.2 | E5.12 | D5.6 B4.4 D5.2 | E5.8 G#5.4 | E5.6 E5.6 | E5.10 -.2',{'an':.03,'pan':-.3})],
  hitze=[],auto=[('basis','quetsch',.3),('hitze','triolen',.8)],pegel={'git':.85,'schlag':.6,'hitze':.7,'lead':1.2})
+# ===== Eigene Stücke für das Autoradio =====
+# Radio Edelwyss: Schottisch mit Akkordeon, Klarinette und Tuba
+stueck('stubete',bpm=132,takt=16,form='ABCB',clean=True,gitlaut=.22,sanft=True,instr={'git':'gitarre','bass':'kontra'},
+ akk='G G D7 D7 D7 D7 G G  C C G G D7 D7 G G  C C G7 G7 G7 G7 C C  C C G G D7 D7 G G',
+ drums={'A':{'kick':'o.......o.......','snl':'....g.......g...','hh_':'....o.......o...'},'B':{'kick':'x.......x.......','snl':'....o.......o.g.','hh_':'x...o...x...o...','tambourine':'....o.......o...'},'C':{'kick':'o.......o.......','tambourine':'....o.......o...'}},
+ bass={'A':'0.......5.......','B':'0.......5...3...','C':'0.......5.......'},git={'A':'....c.......c...','B':'....c...c...c...','C':'....c.......c.c.'},
+ lead=[(0,'akkordeon',1.0,0,'D5.2 G5.2 B5.2 G5.2 D6.4 B5.4 | C6.2 B5.2 A5.2 B5.2 G5.4 D5.4 | F#5.2 A5.2 C6.2 A5.2 D6.4 C6.4 | B5.2 A5.2 G5.2 F#5.2 A5.8 | D5.2 F#5.2 A5.2 F#5.2 C6.4 A5.4 | E6.2 D6.2 C6.2 B5.2 A5.4 F#5.4 | G5.2 B5.2 D6.2 B5.2 A5.2 F#5.2 E5.2 F#5.2 | G5.4 B5.4 G5.4 -.4',{'leg':.86,'pan':-.15}),
+  (8,'klar',1.1,0,'E5.4 G5.4 C6.6 B5.2 | A5.4 G5.4 E5.8 | D5.4 G5.4 B5.6 A5.2 | G5.4 B5.4 D6.8 | C6.4 A5.4 F#5.4 A5.4 | D6.4 C6.4 A5.4 F#5.4 | G5.2 A5.2 B5.2 C6.2 D6.4 F#5.4 | G5.8 G5.4 -.4',{'mal':2,'nach':16,'leg':.9,'pan':.15}),
+  (8,'akkordeon',.6,0,'C5.4 E5.4 G5.6 G5.2 | F5.4 E5.4 C5.8 | B4.4 D5.4 G5.6 F#5.2 | D5.4 G5.4 B5.8 | A5.4 F#5.4 D5.4 F#5.4 | A5.4 A5.4 F#5.4 D5.4 | D5.2 F#5.2 G5.2 A5.2 B5.4 D5.4 | D5.8 D5.4 -.4',{'mal':2,'nach':16,'leg':.9,'pan':-.25}),
+  (16,'zither',1.2,0,'E5.6 F5.2 G5.4 C6.4 | B5.4 A5.4 G5.8 | F5.6 G5.2 A5.4 D6.4 | B5.4 A5.4 G5.8 | D5.4 G5.4 B5.6 D6.2 | F6.4 E6.4 D6.4 B5.4 | C6.2 B5.2 C6.2 D6.2 E6.4 G5.4 | C6.8 C6.4 -.4',{'rel':.3,'pan':.1}),
+  (16,'geige',.6,0,'G4.16 | D5.16 | D5.16 | B4.16 | B4.16 | D5.16 | E5.8 E5.8 | E5.12 -.4',{'an':.04,'pan':-.3})],
+ hitze=[],pegel={'schlag':.55,'hitze':0,'lead':1.2,'git':.9})
+# Passrock FM: gerader Rock mit Kuhglocke
+stueck('kehrenrock',bpm=138,takt=16,form='VRVR',
+ akk='A A D A A A G D  F G A A F G E E  A A D A A A G D  F G A A F G A A',
+ drums={'V':{'kick':'x.....x.x.......','sn':'....X.......X...','hh_':'x.o.x.o.x.o.x.o.','cowbell':'x...x...x...x...'},'R':{'kick':'x.x...x.x.x...x.','sn':'....X.......X...','hho':'x...x...x...x...','tambourine':'..x...x...x...x.'}},
+ bass={'V':'0.0...0.0.0.7.5.','R':'0.0.0.0.0.0.5.7.'},
+ git={'V':'c..m0.3.5...3.0.c..m0.3.c...7.5.','R':'c.....c.c.....mm'},
+ lead=[(8,'git',.9,0,'C5.6 D5.2 F5.8 | D5.6 E5.2 G5.8 | E5.4 A5.4 C6.4 A5.4 | G5.6 E5.2 A5.8 | C5.6 D5.2 F5.4 A5.4 | B5.6 A5.2 G5.4 D5.4 | E5.12 G5.2 A5.2 | B5.16',{'amp':11}),
+  (24,'git',.9,0,'C5.6 D5.2 F5.8 | D5.6 E5.2 G5.8 | E5.4 A5.4 C6.4 A5.4 | G5.6 E5.2 A5.8 | F5.4 A5.4 C6.6 A5.2 | B5.4 D6.4 B5.4 G5.4 | A5.12 G5.2 E5.2 | A5.16',{'amp':11}),
+  (16,'git',.6,0,'-.8 E5.2 G5.2 A5.4 | -.16 | -.8 F#5.2 A5.2 D6.4 | A5.8 G5.4 E5.4 | -.8 E5.2 G5.2 A5.4 | C6.4 A5.4 G5.4 E5.4 | D5.8 B4.8 | D5.4 F#5.4 A5.8',{'amp':9})],hitze=[],pegel={'hitze':0})
+# Radio Gelato: Italo-Disco, alles berechnete Synthesizer, dazu echtes Schlagzeug
+stueck('gelato',bpm=122,takt=16,form='ABAB',clean=True,gitlaut=.2,sanft=True,instr={'git':'zupfsynth','bass':'synthbass'},
+ akk='Am F C G Am F C G  Dm G C Am Dm E7 Am Am  Am F C G Am F C G  Dm G C Am Dm E7 Am E7',
+ drums={'A':{'kick':'X...X...X...X...','snl':'....x.......x...','hho':'..x...x...x...x.','shaker':'xoxoxoxoxoxoxoxo'},'B':{'kick':'X...X...X...X...','sn':'....x.......x...','hho':'..x...x...x...x.','hh_':'x.o.x.o.x.o.x.o.','tambourine':'....x.......x..x'}},
+ bass={'A':'0.8.0.8.0.8.0.8.','B':'0.8.0.8.0.8.5.7.'},git={'A':'c..c..c...c..c..','B':'..c...c...c...c.'},
+ lead=[(0,'saege',1.0,0,'E5.4 A5.2 B5.2 C6.6 B5.2 | A5.4 F5.4 C5.8 | E5.4 G5.2 A5.2 G5.6 E5.2 | D5.12 -.4 | E5.4 A5.2 B5.2 C6.6 D6.2 | E6.4 C6.4 A5.8 | G5.4 E5.2 G5.2 C6.4 C6.4 | B5.12 -.4',{'mal':2,'nach':16}),
+  (8,'saege',1.0,0,'F5.4 A5.4 D6.6 C6.2 | B5.4 G5.4 D6.8 | C6.4 G5.4 E6.6 D6.2 | C6.8 A5.8 | F5.4 A5.4 D6.4 F6.4 | E6.6 D6.2 B5.4 G#5.4 | A5.4 C6.4 E6.8 | A5.12 -.4',{'mal':2,'nach':16}),
+  (16,'mandoline',.5,0,'A5.8 E5.8 | F5.8 A5.8 | G5.8 E5.8 | D5.8 G5.8 | A5.8 C6.8 | C6.8 A5.8 | G5.8 E5.8 | D5.8 G5.8',{'pan':.3})],
+ hitze=[],auto=[('basis','synthflaeche',.3)],pegel={'hitze':0,'git':.7,'lead':.95})
+# Welle Nebelhorn: Ska mit Trompete und Posaune
+stueck('nebelska',bpm=160,takt=16,form='VRVR',clean=True,gitlaut=.3,githall=.9,
+ akk='D D G A D D A D  G A F#m Bm Em A D D  D D G A D D A D  G A F#m Bm Em A D D',
+ drums={'V':{'kick':'x.......x.......','snl':'....x.......x...','hh_':'..x...x...x...x.'},'R':{'kick':'x...x...x...x...','sn':'....x.......x...','hho':'..x...x...x...x.','cowbell':'x...x...x...x...'}},
+ bass={'V':'0...3...5...3...','R':'0...3...5...8...'},git={'V':'..c...c...c...c.','R':'..c...c...c...cc'},
+ lead=[(0,'trp',.9,0,'A4.4 D5.4 F#5.6 E5.2 | D5.4 A4.4 F#4.8 | G4.4 B4.4 D5.6 B4.2 | C#5.4 E5.4 A4.8 | A4.4 D5.4 F#5.6 G5.2 | A5.4 F#5.4 D5.8 | E5.4 C#5.4 A4.4 C#5.4 | D5.8 D5.4 -.4',{'mal':2,'nach':16,'leg':.8,'pan':-.15}),
+  (8,'trp',.9,0,'B4.4 D5.4 G5.6 F#5.2 | E5.4 C#5.4 A4.8 | A4.4 C#5.4 F#5.6 E5.2 | D5.4 B4.4 F#4.8 | G4.4 B4.4 E5.6 D5.2 | C#5.4 E5.4 G5.4 E5.4 | F#5.4 E5.2 D5.2 A4.4 C#5.4 | D5.8 D5.4 -.4',{'mal':2,'nach':16,'leg':.8,'pan':-.15}),
+  (8,'pos',.8,0,'D4.4 B3.4 B3.6 D4.2 | C#4.4 A3.4 E3.8 | F#3.4 A3.4 C#4.6 C#4.2 | B3.4 F#3.4 D3.8 | E3.4 G3.4 B3.6 B3.2 | A3.4 C#4.4 E4.4 C#4.4 | D4.4 C#4.2 B3.2 F#3.4 G3.4 | F#3.8 F#3.4 -.4',{'mal':2,'nach':16,'leg':.8,'pan':.25})],
+ hitze=[],pegel={'hitze':0,'lead':1.1})

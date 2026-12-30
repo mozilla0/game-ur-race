@@ -66,6 +66,7 @@ input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;te
 #lenk span{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:15px;color:#cfc9b8}
 #weg{position:absolute;inset:0;background:#17150fe0;display:grid;place-content:center;text-align:center;padding:24px;font-size:20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#kopf{gap:7px}#kopf button{padding-left:10px;padding-right:10px;font-size:14px}#kopf .gross{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -92,7 +93,7 @@ input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;te
   </div>
 </div></main>
 <section id="pult" hidden aria-label="Steuerung">
-  <div id="kopf"><span class="name"><i></i><b id="name"></b></span><span class="gross" id="platz"></span><span class="gross" id="tempo"></span><button id="form" hidden>Helikopter</button><button id="um" hidden>Aussteigen</button><button class="schuss" data-s="ka" hidden>Kanone</button><button class="schuss" data-s="bo" hidden>Bombe</button><button class="schuss" data-s="fo" hidden>Foto</button><button id="pause">Pause</button></div>
+  <div id="kopf"><span class="name"><i></i><b id="name"></b></span><span class="gross" id="platz"></span><span class="gross" id="tempo"></span><button id="form" hidden>Helikopter</button><button id="um" hidden>Aussteigen</button><button class="schuss" data-s="ka" hidden>Kanone</button><button class="schuss" data-s="bo" hidden>Bombe</button><button class="schuss" data-s="fo" hidden>Foto</button><button class="schuss" data-s="ra" hidden>Radio</button><button id="pause">Pause</button></div>
   <div id="lenk"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="rad" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><circle r="50"/><path d="M-46 4H46M0 6V46"/><path d="M0-50V-49" stroke="#d8232a" stroke-width="15"/></g></svg><span id="lenktext"></span></div>
   <button class="t" id="hupe" tabindex="-1">Hupe</button>
   <button class="t" id="item" tabindex="-1">Item</button>
@@ -195,7 +196,7 @@ function zeige(){
 $('eingabe').onsubmit=e=>{e.preventDefault();code=sauber($('code').value);if(code.length<6)return melde('Der Code hat sechs Zeichen.',true);history.replaceState(null,'','#'+code);$('code').blur();stand=null;verbinde()};
 for(const[id,k]of[['arten','art'],['staerken','staerke']])for(const b of $(id).children)b.onclick=()=>sende({k,v:b.dataset.v});
 for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{voll();sende({k:'los',v:+b.dataset.n})};
-$('weiter').onclick=()=>{voll();sende({k:'weiter'})};$('pause').onclick=()=>sende({k:'pause'});$('form').onclick=()=>sende({k:'form'});$('um').onclick=()=>sende({k:'um'});for(const b of document.querySelectorAll('.schuss'))b.onpointerdown=()=>{tipp();sende({k:'schuss',v:b.dataset.s})};
+$('weiter').onclick=()=>{voll();sende({k:'weiter'})};$('pause').onclick=()=>sende({k:'pause'});$('form').onclick=()=>sende({k:'form'});$('um').onclick=()=>sende({k:'um'});for(const b of document.querySelectorAll('.schuss'))b.onpointerdown=()=>{tipp();sende(b.dataset.s==='ra'?{k:'radio'}:{k:'schuss',v:b.dataset.s})};
 
 /* ===== Bildschirm wach und gross ===== */
 let wach=null;
