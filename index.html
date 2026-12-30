@@ -181,7 +181,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
     </div>
     <div id="l-rennen" class="fach" hidden>
       <div class="wahl drei" id="staerken" role="group" aria-label="Stärke des Computers"><button class="zwei" data-v="leicht">Leicht</button><button class="zwei" data-v="mittel">Mittel</button><button class="zwei" data-v="schwer">Schwer</button></div>
-      <div class="wahl drei" id="wetter" role="group" aria-label="Wetter"><button class="zwei" data-v="schoen">Schön</button><button class="zwei" data-v="regen">Regen</button><button class="zwei" data-v="nebel">Nebel</button><button class="zwei" data-v="nacht">Nacht</button><button class="zwei" data-v="gewitter">Gewitter</button><button class="zwei" data-v="zufall">Zufall</button></div>
+      <div class="wahl drei" id="wetter" role="group" aria-label="Wetter"><button class="zwei" data-v="schoen">Schön</button><button class="zwei" data-v="regen">Regen</button><button class="zwei" data-v="nebel">Nebel</button><button class="zwei" data-v="nacht">Nacht</button><button class="zwei" data-v="gewitter">Gewitter</button><button class="zwei" data-v="schnee">Schnee</button><button class="zwei" data-v="schneenacht">Schneenacht</button><button class="zwei" data-v="zufall">Wechselhaft</button></div>
     </div>
     <div id="handy" hidden><div id="qr"></div><div><span id="handytext" role="status"></span><ul id="handys"></ul></div></div>
     <div id="online" hidden>
@@ -440,13 +440,13 @@ function rauschBild(n=512){ // kachelbar: R Wolken, G feines Korn, B Steinzellen
     const cx=u*K|0,cy=v*K|0;let d1=9,d2=9;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const p=zp[(cy+j+K)%K*K+(cx+i+K)%K],e=Math.hypot(cx+i+p[0]-u*K,cy+j+p[1]-v*K);if(e<d1){d2=d1;d1=e}else if(e<d2)d2=e}
     d[o]=clamp((s/.97-.18)*1.55,0,1)*255;d[o+1]=clamp((q/.93-.15)*1.42,0,1)*255;d[o+2]=clamp((d2-d1)*1.5,0,1)*255;d[o+3]=clamp((gg/.94-.35)*1.7,0,1)*255}
   const t=new T.DataTexture(d,n,n);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t}
-const U={uN:{value:rauschBild()},uZeit:{value:0},uSchnee:{value:120},uAlpin:{value:80},uMeer:{value:0},uHalb:{value:5.5},uEis:{value:new T.Vector4(0,0,1,0)},uFoto:{value:0},uNass:{value:0},uNacht:{value:0},uGrau:{value:0},uDunst:{value:0},uBlitz:{value:0},uHell:{value:1},uDF:{value:new T.Color('#aebfcd')},uLin:{value:0},uSonnig:{value:1},uHimmel:{value:0},uHS:{value:null},uHG:{value:null},uPflanze:{value:0},uTR:{value:null},uGR:{value:null}};
+const U={uN:{value:rauschBild()},uZeit:{value:0},uSchnee:{value:120},uAlpin:{value:80},uMeer:{value:0},uHalb:{value:5.5},uEis:{value:new T.Vector4(0,0,1,0)},uFoto:{value:0},uNass:{value:0},uNacht:{value:0},uGrau:{value:0},uDunst:{value:0},uBlitz:{value:0},uHell:{value:1},uDF:{value:new T.Color('#aebfcd')},uLin:{value:0},uSonnig:{value:1},uDecke:{value:0},uFlocke:{value:0},uRT:{value:0},uRaeum:{value:null},uHimmel:{value:0},uHS:{value:null},uHG:{value:null},uPflanze:{value:0},uTR:{value:null},uGR:{value:null}};
 // Fototexturen: Farbe plus Höhe im Alphakanal. Bis sie geladen sind (oder wenn sie fehlen), gelten die berechneten Muster
 {const leer=new T.DataTexture(new Uint8Array([128,128,128,192]),1,1);leer.needsUpdate=true;const namen={uA:'asphalt',uW:'wiese',uF:'fels',uK:'kies',uP:'pflaster'},lader=new T.TextureLoader();for(const n in namen)U[n]={value:leer};
  Promise.all(Object.entries(namen).map(async([n,d])=>{const t=await lader.loadAsync(`texturen/${d}.webp`);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return[n,t]})).then(l=>{for(const[n,t]of l)U[n].value=t;U.uFoto.value=1}).catch(()=>console.info('Texturen nicht geladen, das Spiel nimmt die berechneten Muster.'))}
 // Himmelsfotos und fotografierte Pflanzen, unabhängig von den Belägen
 const fotoLader=new T.TextureLoader();let pflanzenDa=()=>{};
-Promise.all(['himmel-schoen','himmel-grau'].map(n=>fotoLader.loadAsync(`texturen/${n}.webp`))).then(l=>{for(const t of l){t.wrapS=T.RepeatWrapping;t.minFilter=T.LinearFilter;t.generateMipmaps=false}[U.uHS.value,U.uHG.value]=l;U.uHimmel.value=1;for(const k in umgebungen){umgebungen[k].dispose();delete umgebungen[k]}umgebung(Object.keys(WETTER).find(k=>WETTER[k]===WT))}).catch(()=>{});
+Promise.all(['himmel-schoen','himmel-grau'].map(n=>fotoLader.loadAsync(`texturen/${n}.webp`))).then(l=>{for(const t of l){t.wrapS=T.RepeatWrapping;t.minFilter=T.LinearFilter;t.generateMipmaps=false}[U.uHS.value,U.uHG.value]=l;U.uHimmel.value=1;for(const k in umgebungen){umgebungen[k].dispose();delete umgebungen[k]}umgebung(wid)}).catch(()=>{});
 Promise.all(['tannen','tannen-richtung','gras','gras-richtung'].map(n=>fotoLader.loadAsync(`texturen/${n}.webp`))).then(l=>{l.forEach((t,i)=>{t.anisotropy=4;if(!(i%2))t.colorSpace=T.SRGBColorSpace});pflanzenDa(l)}).catch(()=>{});
 // Himmel mit Sonne und ziehenden Wolken
 const himmel=new T.Mesh(new T.SphereGeometry(1,48,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,toneMapped:true,uniforms:{...U,uS:{value:SONNE}},
@@ -468,8 +468,9 @@ const himmel=new T.Mesh(new T.SphereGeometry(1,48,24),new T.ShaderMaterial({side
   }`}));
 himmel.frustumCulled=false;himmel.renderOrder=9; // zuletzt gezeichnet, damit verdeckter Himmel nichts kostet
 scene.add(himmel);
-const umgebungen={};function umgebung(id){if(!umgebungen[id]){const p=new T.PMREMGenerator(renderer),h=new T.Scene();const m=himmel.clone();m.material=himmel.material.clone();m.material.uniforms={...U,uS:{value:SONNE}};m.material.toneMapped=false;m.scale.setScalar(5);
-  m.material.vertexShader='varying vec3 vR;void main(){vR=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';m.material.depthTest=false;h.add(m);const alt=renderer.toneMapping;renderer.setScissorTest(false);umgebungen[id]=p.fromScene(h,.02).texture;renderer.toneMapping=alt;renderer.setScissorTest(true);p.dispose()}scene.environment=umgebungen[id]}umgebung('schoen');
+const umgebungen={};let pmrem=null;function umgebungMisch(){umgebungen.misch?.dispose();delete umgebungen.misch;umgebung('misch')}
+function umgebung(id){if(!umgebungen[id]){const p=pmrem??=new T.PMREMGenerator(renderer),h=new T.Scene();const m=himmel.clone();m.material=himmel.material.clone();m.material.uniforms={...U,uS:{value:SONNE}};m.material.toneMapped=false;m.scale.setScalar(5);
+  m.material.vertexShader='varying vec3 vR;void main(){vR=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';m.material.depthTest=false;h.add(m);const alt=renderer.toneMapping;renderer.setScissorTest(false);umgebungen[id]=p.fromScene(h,.02).texture;renderer.toneMapping=alt;renderer.setScissorTest(true)}scene.environment=umgebungen[id]}umgebung('schoen');
 
 // Dunst: gegen die Sonne heller und wärmer, gilt für alle Materialien
 T.ShaderChunk.fog_pars_vertex=`#ifdef USE_FOG
@@ -486,7 +487,7 @@ T.ShaderChunk.fog_fragment=`#ifdef USE_FOG
 gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(fogColor,vec3(1.,.93,.82),pow(s,4.)*.65*smoothstep(.590,.605,fogColor.b)),1.-exp(-fogDensity*fogDensity*vFogDepth*vFogDepth));}
 #endif`;
 // Oberflächen: Fototexturen und Muster liegen im Shader über der Weltposition
-const KOPF=`uniform sampler2D uN;uniform float uMeer,uZeit,uSchnee,uAlpin,uHalb,uNass,uSonnig;uniform vec4 uEis;uniform sampler2D uA,uW,uF,uK,uP;uniform float uFoto;varying vec3 vW,vG;
+const KOPF=`uniform sampler2D uN;uniform float uMeer,uZeit,uSchnee,uAlpin,uHalb,uNass,uSonnig;uniform float uDecke,uFlocke;uniform highp float uRT;uniform highp sampler2D uRaeum;uniform vec4 uEis;uniform sampler2D uA,uW,uF,uK,uP;uniform float uFoto;varying vec3 vW,vG;
 vec4 foto(sampler2D t,vec2 p,vec3 m){vec4 a=texture2D(t,p);return vec4(a.rgb/m,a.a*2.-1.5);} // Farbe im Verhältnis zum Mittelwert, Höhe um 0
 #define FA vec3(.052,.0464,.0378)
 #define FW vec3(.1263,.1609,.0347)
@@ -512,6 +513,7 @@ const STOFF={
  stein:{r:.93,farbe:`vec3 q=abs(normalize(vG));vec2 p=q.y>.6?vW.xz:vec2(q.x>q.z?vW.z:vW.x,vW.y);float ro=floor(p.y*1.75);p.x+=mod(ro,2.)*.45+hs(vec2(ro,1.))*.3;vec2 z=vec2(p.x*1.05,p.y*1.75),fz=fract(z);float fu=smoothstep(0.,.07,fz.x)*smoothstep(1.,.93,fz.x)*smoothstep(0.,.10,fz.y)*smoothstep(1.,.90,fz.y);vec4 k=tri(.5);c*=(.58+.55*hs(floor(z)))*(.7+.45*k.g)*mix(.42,1.,fu);hB=fu*.05+k.g*.02;`},
  fels:{r:.96,farbe:FELS+`c=fels*1.15;hB=fh*.45;hG=fg*.35;`},
  laub:{r:.9,laub:1},
+ schnee:{r:.8,farbe:`vec4 a=texture2D(uN,vW.xz*.09),b=texture2D(uN,vW.xz*.7),k=texture2D(uN,vW.xz*3.7);float ri=sin(vW.x*3.1+vW.z*5.3+a.r*14.);c=mix(vec3(.50,.60,.76),vec3(.78,.85,.95),clamp(a.r*.5+b.g*.4+ri*.14,0.,1.))*(.9+.14*k.g)*mix(.48,1.,smoothstep(.82,1.,normalize(vG).y+(b.r-.5)*.05));hB=b.r*.05+k.g*.012+ri*.03;`},
  wasser:{r:.07,m:.05,e:1.5,farbe:`vec2 p=vW.xz*.09;float a=texture2D(uN,p+uZeit*.010).r,b=texture2D(uN,p*2.7-uZeit*.017).r;hB=(a*.6+b*.4)*.16;c*=.75+.5*a;`},
  see:{r:.16,m:.02,e:.62,farbe:`vec2 p=vW.xz*.05;float a=texture2D(uN,p+uZeit*.008).r,b=texture2D(uN,p*2.7-uZeit*.014).r;hB=(a*.6+b*.4)*.14;c*=.75+.5*a;`},
  gelaende:{r:.97,farbe:FELS+`
@@ -526,7 +528,7 @@ const STOFF={
   if(uMeer>0.){float sa=smoothstep(2.5,1.1,vW.y+(g3.r-.5)*.35)*(1.-fw)*(1.-weg*.7);c=mix(c,vec3(.52,.44,.30)*(.72+.34*g3.g+.2*g4.g)*mix(.5,1.,smoothstep(-.1,.5,vW.y)),sa);}
   float sn=smoothstep(uSchnee-16.,uSchnee+14.,vW.y+(g2.r-.5)*52.+(f2.r-.5)*20.)*smoothstep(.50,.74,hang+(g3.r-.5)*.2)*(1.-weg);
   float eis=uEis.w>0.?smoothstep(1.,.72,length((vW.xz-uEis.xy)/uEis.zw)+(g2.r-.5)*.3):0.;vec3 ec=mix(vec3(.33,.55,.66),vec3(.86,.92,.95),clamp(g2.a*.5+g3.r*.7,0.,1.))*(.7+.4*g3.b);
-  float sg=smoothstep(110.,150.,vD);c=mix(c,vec3(.20,.185,.135)*(.55+.5*g2.r+.4*g3.g),sg);sn*=1.-sg;c=mix(c,vec3(.86,.89,.94)*(.86+.18*g3.g),sn);c=mix(c,ec,eis);rf=mix(rf,.55,max(sn,eis));
+  float sg=smoothstep(110.,150.,vD);c=mix(c,vec3(.20,.185,.135)*(.55+.5*g2.r+.4*g3.g),sg);sn*=1.-sg;sn=max(sn,uDecke>0.?smoothstep(.10,.55,uDecke*1.75-.12+(g2.r-.5)*.55+(g3.g-.5)*.3)*smoothstep(.40,.68,hang+(g3.r-.5)*.18)*(1.-.12*weg)*(1.-sg):0.);c=mix(c,vec3(.86,.89,.94)*(.86+.18*g3.g)*mix(1.,.90+.16*g1.r,uDecke),sn);c=mix(c,ec,eis);rf=mix(rf,.55,max(sn,eis));
   hB=mix(mix(gh,fh,fw),ki.a*.075,weg*uFoto)*(1.-sn*.7)+eis*g3.b*.5;hG=fg*fw*(1.-sn*.6)*(1.-weg);c*=(1.-.26*uNass*(1.-sn))*wolke();rf-=.22*uNass;`},
  strasse:{r:.9,farbe:`float art=vU.z;vec2 p=vU.xy;vec4 a1=texture2D(uN,vW.xz*.06),a2=texture2D(uN,vW.xz*.55),a3=texture2D(uN,vW.xz*3.1);
   if(art<.5){vec4 as=vec4(1.,1.,1.,0.);if(uFoto>0.){as=foto(uA,vW.xz*.42,FA);as.rgb*=mix(vec3(1.),foto(uA,mat2(.6,.8,-.8,.6)*vW.xz*.11,FA).rgb,.5);}
@@ -539,22 +541,30 @@ const STOFF={
   else if(art<2.5){float ab=smoothstep(.30,.52,a2.g*.6+a3.g*.45);c=mix(vec3(.09),c*(.72+.3*a1.r),.35+.65*ab);rf=.62;}
   else if(art<3.5){float ro=floor(vW.y*2.);vec2 z=vec2(p.y*.95+mod(ro,2.)*.5,vW.y*2.),q=fract(z);float fu=smoothstep(0.,.07,q.x)*smoothstep(1.,.93,q.x)*smoothstep(0.,.11,q.y)*smoothstep(1.,.89,q.y);c=vec3(.27,.265,.25)*(.55+.62*hs(floor(z)))*(.7+.45*a3.g)*mix(.4,1.,fu);hB=fu*.05;}
   else{vec2 z=vec2(p.y/.42,p.x/.4);float fu=smoothstep(0.,.08,fract(z.x))*smoothstep(1.,.92,fract(z.x));c=vec3(.21,.205,.195)*(.65+.45*hs(vec2(floor(z.x),4.)))*(.75+.4*a3.g)*mix(.45,1.,fu);hB=fu*.03;}
-  if(uNass>0.){float pf=smoothstep(.38,.56,a1.r*.55+a2.r*.42+(art<.5?.13*exp(-pow((abs(abs(p.x)-uHalb*.47)-.72)*2.,2.)):0.));c*=mix(1.,mix(.62,.40,pf),uNass);rf=mix(rf,mix(.36,.05,pf),uNass);hB*=1.-.92*pf*uNass;}c*=wolke();`}
+  if(uNass>0.){float pf=smoothstep(.38,.56,a1.r*.55+a2.r*.42+(art<.5?.13*exp(-pow((abs(abs(p.x)-uHalb*.47)-.72)*2.,2.)):0.));c*=mix(1.,mix(.62,.40,pf),uNass);rf=mix(rf,mix(.36,.05,pf),uNass);hB*=1.-.92*pf*uNass;}
+  if(uDecke>0.&&(art<2.5||art>3.5)){ // Schneedecke, geräumt nach Spur und Zeit
+   highp float ri=max(0.,floor(vI.x+.5));vec2 rz=texelFetch(uRaeum,ivec2(int(mod(ri,1024.)),int(ri/1024.)),0).rg;highp vec2 al=uRT-rz;vec2 rk=step(.5,rz)*(1.-smoothstep(45.,105.,al)*min(1.,uFlocke*2.));
+   float tun=step(1e7,rz.r),n=a1.r*.45+a2.r*.35+a3.g*.2,ge=vI.x<-.5?.6:mix(rk.x,rk.y,smoothstep(-.09,.09,vI.y+(a2.g-.5)*.12));ge=max(ge,tun);if(art>3.5)ge*=mix(.35,1.,tun);
+   float fs=exp(-pow((abs(abs(p.x)-uHalb*.47)-.72)*2.3,2.))*(art<.5?1.:0.),dick=uDecke*(1.-ge*.97),sd=smoothstep(.22,.60,dick*1.25+(n-.5)*.75*(1.-ge*.6)-fs*.20*(1.-.4*uDecke));
+   float weht=uFlocke*(1.-tun)*smoothstep(.52,.78,texture2D(uN,vW.xz*vec2(.045,.16)+uZeit*vec2(-.19,-.30)).r*.7+texture2D(uN,vW.xz*vec2(.13,.33)+uZeit*vec2(-.45,-.62)).g*.3); // Schneefahnen im Wind
+   vec3 sf=mix(vec3(.80,.84,.90)*(.86+.18*a3.g),vec3(.52,.56,.61)*(.8+.35*a3.g),fs*(.75-.25*uDecke));float na=uDecke*(1.-sd)*(1.-tun);
+   c*=1.-.32*na;rf=mix(rf,.34,na*.75);c=mix(c,sf,max(sd,weht*.38));rf=mix(rf,.58,sd);hB=mix(hB,a2.g*.035+a3.g*.014-fs*.03,sd);}
+  c*=wolke();`}
 };
 const matten=new Map();
 function stoffMat(art,o={}){
   const d=STOFF[art]||STOFF.matt,m=new T[d.cc?'MeshPhysicalMaterial':'MeshStandardMaterial']({roughness:d.r,metalness:d.m||0,envMapIntensity:d.e||.55,...(d.cc?{clearcoat:1,clearcoatRoughness:.06}:{}),...o});m.userData.art=art;
   if(d.farbe||d.laub){const obj=/vO/.test(d.farbe||''),D=art==='gelaende',R=art==='strasse';
     m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
-      const va=(obj?'varying vec3 vO;':'')+(D?'varying float vD;':'')+(R?'varying vec3 vU,vC;':'');
-      s.vertexShader='varying vec3 vW,vG;'+va+(D?'attribute float aD;':'')+(R?'attribute vec3 aU;':'')+'\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+      const va=(obj?'varying vec3 vO;':'')+(D?'varying float vD;':'')+(R?'varying vec3 vU,vC;varying highp vec2 vI;':'');
+      s.vertexShader='varying vec3 vW,vG;'+va+(D?'attribute float aD;':'')+(R?'attribute vec3 aU;attribute vec2 aI;':'')+'\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
         vec4 w_=vec4(transformed,1.);vec3 g_=objectNormal;
         #ifdef USE_INSTANCING
         w_=instanceMatrix*w_;g_=mat3(instanceMatrix)*g_;
         #endif
-        vW=(modelMatrix*w_).xyz;vG=mat3(modelMatrix)*g_;${obj?'vO=position;':''}${D?'vD=aD;':''}${R?'vU=aU;vC=color;':''}`);
+        vW=(modelMatrix*w_).xyz;vG=mat3(modelMatrix)*g_;${obj?'vO=position;':''}${D?'vD=aD;':''}${R?'vU=aU;vC=color;vI=aI;':''}`);
       s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+KOPF+va)
-        .replace('#include <color_fragment>',`#include <color_fragment>\nfloat dreck=0.,hB=0.,hG=0.,rf=${d.r.toFixed(2)};{vec3 c=diffuseColor.rgb;${d.farbe||''}diffuseColor.rgb=c;}`)
+        .replace('#include <color_fragment>',`#include <color_fragment>\nfloat dreck=0.,hB=0.,hG=0.,rf=${d.r.toFixed(2)};{vec3 c=diffuseColor.rgb;${d.farbe||''}${/^(holz|ziegel|stein|putz|fels)$/.test(art)?'if(uDecke>0.){float o=smoothstep(.42,.72,normalize(vG).y+(texture2D(uN,vW.xz*.4).g-.5)*.35)*smoothstep(.08,.5,uDecke);c=mix(c,vec3(.84,.87,.92)*(.88+.16*texture2D(uN,vW.xz*.9).g),o);hB*=1.-.8*o;}':''}diffuseColor.rgb=c;}`)
         .replace('#include <roughnessmap_fragment>','float roughnessFactor=rf;').replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>'+(d.cc?'\nmaterial.clearcoat*=1.-dreck;':''))
         .replace('#include <normal_fragment_maps>',d.laub?'normal=normalize(vNormal);':'#include <normal_fragment_maps>\n{float px=length(fwidth(vW));normal=beule(normal,hB/(1.+px*px*'+(D||R?'500.':'160.')+')+hG*exp(-length(vViewPosition)*.006)/(1.+px*px*24.));}')};
     m.customProgramCacheKey=()=>'stoff-'+art}
@@ -623,9 +633,9 @@ const pflVertex=baum=>`#include <uv_vertex>
  if(uPflanze>.5){vec3 o=instanceMatrix[3].xyz;${baum?'float z=floor(fract(sin(dot(o.xz,vec2(12.98,78.23)))*4375.85)*3.);vMapUv=vec2((uv.x+aT.z)/3.,(uv.y+2.-z)/3.);':''}}
  #endif`,pflWind=baum=>`#include <begin_vertex>
  #ifdef USE_INSTANCING
- {vec3 o=instanceMatrix[3].xyz;float w=sin(uZeit*${baum?'1.3':'2.6'}+o.x*.13+o.z*.09)+.5*sin(uZeit*${baum?'2.9':'5.7'}+o.x*.4);transformed.xz+=w*${baum?'.0007*position.y*position.y':'.09*position.y'}*vec2(1.,.6);}
+ {vec3 o=instanceMatrix[3].xyz;float w=sin(uZeit*${baum?'1.3':'2.6'}+o.x*.13+o.z*.09)+.5*sin(uZeit*${baum?'2.9':'5.7'}+o.x*.4);transformed.xz+=w*${baum?'.0007*position.y*position.y':'.09*position.y'}*vec2(1.,.6);${baum?'':'transformed.y*=max(0.,1.-1.2*uDecke);'}}
  #endif`;
-const pflanzenM={};function pflMat(t,baum){if(pflanzenM[baum])return pflanzenM[baum];const m=new T.MeshStandardMaterial({map:t,alphaTest:.03,side:T.DoubleSide,alphaToCoverage:true,roughness:.86,envMapIntensity:.5}),kopf='attribute vec3 aT;uniform float uZeit,uPflanze;\n';
+const pflanzenM={};function pflMat(t,baum){if(pflanzenM[baum])return pflanzenM[baum];const m=new T.MeshStandardMaterial({map:t,alphaTest:.03,side:T.DoubleSide,alphaToCoverage:true,roughness:.86,envMapIntensity:.5}),kopf='attribute vec3 aT;uniform float uZeit,uPflanze,uDecke;\n';
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{uRi:baum?U.uTR:U.uGR});
     s.vertexShader=kopf+'varying vec3 vT,vN2,vK,vW;varying float vUnten;\n'+s.vertexShader.replace('#include <uv_vertex>',pflVertex(baum)).replace('#include <begin_vertex>',pflWind(baum)).replace('#include <project_vertex>',`#include <project_vertex>
       vUnten=uv.y;vec4 w_=vec4(transformed,1.);mat3 d_=mat3(1.);
@@ -633,12 +643,13 @@ const pflanzenM={};function pflMat(t,baum){if(pflanzenM[baum])return pflanzenM[b
       w_=instanceMatrix*w_;d_=mat3(instanceMatrix);
       #endif
       vW=(modelMatrix*w_).xyz;vT=normalize(d_*vec3(aT.x,0.,aT.y));vN2=normalize(d_*vec3(-aT.y,0.,aT.x));vK=cameraPosition-vW;`);
-    s.fragmentShader='#undef OPAQUE\nuniform float uPflanze,uSonnig,uZeit,uLin;uniform sampler2D uRi,uN;varying vec3 vT,vN2,vK,vW;varying float vUnten;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    s.fragmentShader='#undef OPAQUE\nuniform float uPflanze,uSonnig,uZeit,uLin,uDecke;uniform sampler2D uRi,uN;varying vec3 vT,vN2,vK,vW;varying float vUnten;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
       {float a=diffuseColor.a,q;{vec3 n=normalize(vN2),h=cross(n,normalize(vT)),b=vK-h*dot(vK,h);q=abs(dot(b,n))/max(length(b),1e-4);}vec2 g=fwidth(vMapUv)*vec2(textureSize(map,0));a*=1.+.28*clamp(log2(max(g.x,g.y)),0.,3.5);
        diffuseColor.a=clamp((a-.45)/max(fwidth(a),.08)+.5,0.,1.)*mix(1.,smoothstep(.12,.42,q+.25*texture2D(uN,vW.xy*.9).g),${baum?'uPflanze':'0.'});
        diffuseColor.rgb*=mix(vec3(1.),${baum?'vec3(1.22,1.12,1.02)':'mix(vec3(1.9,2.0,1.35),vec3(1.45,1.5,1.05),vUnten)'},uPflanze);
        ${baum?'':'diffuseColor.rgb=mix(vec3(.088,.108,.034)*(.55+.9*texture2D(uN,vW.xz*.37).g),diffuseColor.rgb,mix(1.,smoothstep(.0,.42,vUnten),uPflanze));'}
-       diffuseColor.rgb*=1.-uSonnig*.42*smoothstep(.46,.66,texture2D(uN,vW.xz*.0021+uZeit*vec2(.0011,.0006)).r);}`)
+       diffuseColor.rgb*=1.-uSonnig*.42*smoothstep(.46,.66,texture2D(uN,vW.xz*.0021+uZeit*vec2(.0011,.0006)).r);
+       if(uDecke>0.){float n=texture2D(uN,vW.xz*.23+vW.y*.31).g,o=${baum?'uPflanze>.5?texture2D(uRi,vMapUv).y*2.-1.:.3':'.4+.6*vUnten'};diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.84,.90),smoothstep(-.05,.65,o+(n-.5)*.8)*uDecke*${baum?'.86':'.9'});}}`)
      .replace('#include <opaque_fragment>','#include <opaque_fragment>\nif(uLin<.5)gl_FragColor.a=1.;') // im Zwischenbild glättet der Alphawert die Ränder
      .replace('#include <normal_fragment_maps>',`normal=normalize(vNormal);
       if(uPflanze>.5){vec3 n=texture2D(uRi,vMapUv).xyz*2.-1.;float v=sign(dot(vK,vN2));vec3 w=normalize(vT*n.x+vec3(0.,1.,0.)*n.y+vN2*v*max(n.z,.1));normal=normalize(mix(normal,(viewMatrix*vec4(w,0.)).xyz,${baum?'.8':'.5'}));}`)};
@@ -720,15 +731,15 @@ function baueWelt(){
   for(const i of ki)for(const l of HALB<4.2?[-.45,.45]:[-.57,0,.57]){const p=punkt(i,l*HALB),o=mesh(kasten(1.3,1.3,1.3,.16),new T.MeshStandardMaterial({color:'#ffc81a',emissive:'#7a4b00',emissiveIntensity:.55,roughness:.25,metalness:.2}),p.x,p.y+1.3,p.z);
     for(const r of[0,1,2]){const b=mesh(new T.BoxGeometry(1.34,.2,1.34),mat('#17150f',{stoff:'lack'}),0,0,0,o);if(r==1)b.rotation.x=Math.PI/2;if(r==2)b.rotation.z=Math.PI/2}backe(o,o);
     kisten.push({o,x:p.x,z:p.z,weg:0})}
-}
+  schneeNeu()}
 let strasseM=null;
 function baueStrasse(){ // Band aus Querstreifen; aU = [quer, längs, Belag]
-  const pos=[],nor=[],uvw=[],col=[],c=new T.Color(),liste=[];for(let i=0;i<N-1;i++)liste.push(i);if(DORF)for(let j=0;j<DORF.m-1;j++)liste.push(Q0+j);
+  const pos=[],nor=[],uvw=[],col=[],ai=[],c=new T.Color(),liste=[];for(let i=0;i<N-1;i++)liste.push(i);if(DORF)for(let j=0;j<DORF.m-1;j++)liste.push(Q0+j);
   const drin=(i,l)=>{if(!DORF)return false;const p=punkt(i,l);if(i<Q0){if(i<DORF.a-2||i>DORF.b+2)return false;return nahe(p,Q0,Q0+DORF.m-1)<HALB-.2}return nahe(p,DORF.a-3,DORF.b+3)<HALB-.2};
   const nr=new Map(),norm=i=>{i=ix(i);if(!nr.has(i)){const p=S[ix(i+1)],q=S[ix(i-1)],t=TA[i],s=(p.y-q.y)/(Math.hypot(p.x-q.x,p.z-q.z)||1);nr.set(i,new T.Vector3(-t.x*s,1,-t.z*s).normalize())}return nr.get(i)};
   const an=(i,l,dy)=>{const v=punkt(i,l);v.y+=dy;return v};
   const vier=(i,a,b,a2,b2,f,art,dy,dyb=dy,vx=0)=>{const p=an(i,a,dy),q=an(i,b,dyb),r=an(i+1,a2,dy),s=an(i+1,b2,dyb),w=art===3,t=TA[ix(i)],sg=Math.sign(a)||1,n0=w?new T.Vector3(t.z*sg,0,-t.x*sg):norm(i),n1=w?n0:norm(i+1),L=i*DS,L1=L+DS;c.set(f);
-    const V=[[p,n0,a,L],[q,n0,b,L],[r,n1,a2,L1],[s,n1,b2,L1]];for(const k of[0,1,2,1,3,2]){const[v,n,x,y]=V[k];pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);uvw.push(x-vx,y,art);col.push(c.r,c.g,c.b)}};
+    const V=[[p,n0,a,L],[q,n0,b,L],[r,n1,a2,L1],[s,n1,b2,L1]];for(const k of[0,1,2,1,3,2]){const[v,n,x,y]=V[k];pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);uvw.push(x-vx,y,art);ai.push(i+(k>1),gb(i)>.01&&x>HB[i]+.9?1:gb(i)>.5?-1:x/HALB);col.push(c.r,c.g,c.b)}};
   for(const i of liste){const D=i>=Q0,H=HB[i],K=HB[ix(i+1)],st=D||i>=TREMOLA;
     vier(i,H,-H,K,-K,D?'#a08d78':'#000000',st?1:0,D?(nahe(punkt(i,0),DORF.a-3,DORF.b+3)<HALB*1.8?-.06:.02):.05);
     for(const s of[1,-1]){if(drin(i,s*(H+.4)))continue;if(s>0)vier(i,H+.8,H,K+.8,K,'#ffffff',4,.07);else vier(i,-H,-H-.8,-K,-K-.8,'#ffffff',4,.07);
@@ -741,7 +752,7 @@ function baueStrasse(){ // Band aus Querstreifen; aU = [quer, längs, Belag]
       if(u>.5&&w>.5){L(a+.4,a2+.4,.08);L(b-.4,b2-.4,.08);if(i%6<2)L(m,(a2+b2)/2,.075)}}}
   }
   const karo=i0=>{for(let r=0;r<2;r++){const n=Math.round(HALB*2),b=HALB*2/n;for(let k=0;k<n;k++)vier(i0+r,HALB-k*b,HALB-(k+1)*b,HALB-k*b,HALB-(k+1)*b,(r+k)%2?'#17150f':'#ffffff',2,.075)}};karo(20);karo(ZIEL);
-  const g=new T.BufferGeometry();for(const[n,a]of[['position',pos],['normal',nor],['aU',uvw],['color',col]])g.setAttribute(n,new T.Float32BufferAttribute(a,3));
+  const g=new T.BufferGeometry();for(const[n,a]of[['position',pos],['normal',nor],['aU',uvw],['color',col]])g.setAttribute(n,new T.Float32BufferAttribute(a,3));g.setAttribute('aI',new T.Float32BufferAttribute(ai,2));
   const m=strasseM=stoffMat('strasse',{vertexColors:true,side:T.DoubleSide,envMapIntensity:.55+WT.nass*.75});{const o=mesh(g,m);o.castShadow=false;o.renderOrder=5}
 }
 const beimGleis=(x,z,b)=>{const g=gleis(x,z);return g.u>BAHN.west-16&&g.u<BAHN.ost+20&&Math.abs(g.q)<b+4};
@@ -1121,11 +1132,11 @@ function baueVerkehr(){
       verkehr.push(o)}}
   let n=0;for(let k=0;k<V.velo;k++){const gegen=k%2===1;for(let j=0;j<(k%3)+1;j++)verkehr.push({art:'velo',i0:190+k*(AB?AB[0]-240:L)/V.velo+j*3.4/DS,s:gegen?-1:1,lat:(gegen?1:-1)*(HALB-.85),velo:bauVelo(tri[n++%6]),hops:0})}
   for(const s of[1,-1])for(let k=0,m=s>0?V.toeff||0:Math.ceil((V.toeff||0)*.6);k<m;k++)verkehr.push({art:'toeff',i0:(s>0?260:330)+k*L/m,s,lat:s>0?0:HALB*.4,velo:bauToeff(tri[(k*2+(s>0?1:4))%6]),hops:0,len:2.6});
-  bauPolizei();
+  bauPolizei();bauePfluege();
   verkehr.forEach(o=>o.i=o.i0);
 }
 /* Wegschubsen: sx, sv = Versatz quer zur Strasse und sein Tempo, dv = Tempoänderung in Fahrtrichtung, sw, wv = Schleudern */
-const MASSE={lkw:18,traktor:4.5,bus:12,wagen:3,auto:1.3,polizei:1.5,toeff:.3,velo:.1}; // in Tonnen, das Kart zählt als 1
+const MASSE={lkw:18,pflug:14,traktor:4.5,bus:12,wagen:3,auto:1.3,polizei:1.5,toeff:.3,velo:.1}; // in Tonnen, das Kart zählt als 1
 function schub(o,q,l,w,netzweit){ // q: quer (+ nach links), l: längs in Fahrtrichtung des Fahrzeugs, w: Drehung
   const dazu=(a=0,b)=>a*b>0?Math.sign(b)*Math.max(Math.abs(a),Math.abs(b)):a+b; // Nachschieben macht nicht immer schneller
   o.sv=clamp(dazu(o.sv,q),-11,11);o.dv=clamp(dazu(o.dv,l),-24,20);o.wv=clamp((o.wv||0)+w,-9,9);o.schreck=1.4;o.hops=Math.max(o.hops,.45);if(netzweit)netzEv({e:'schub',n:verkehr.indexOf(o),q:r2(q),l:r2(l),w:r2(w)})}
@@ -1154,9 +1165,9 @@ function ramme(k,o,p,n){if(Math.abs(k.v)<3)k.schubT=zeit; // wer steht und gesch
   if(!schwer){k.v-=(vonHinten?rel:Math.sign(vl)*wucht*.35)*(1-weich)*(k.schild>0?.4:1)*(.5+.55*(1-weich)**2);k.stossT=.22;k.stossL=-seite*clamp(wucht*.12*M,.4,7);stoss(k,Math.round(clamp(35+wucht*7*(1.2-weich),40,190)))}
   if(!(solo&&k.pl&&Math.hypot(karts[0].x-k.x,karts[0].z-k.z)>60)){klangBei(wucht>12||schwer?'aufprall':'rempler',k);klangBei(ST.italien&&(o.art==='auto'||o.art==='toeff')?'fiathupe':o.art==='bus'&&!ST.italien?'postauto':o.teile&&o.art!=='polizei'?'hupe':o.art==='velo'?'velo':'rempler',k)}
   const ka=clamp(wucht/24,.12,1);beben(k,ka*(.45+.55*(1-weich)));if(o.art!=='velo')rumms((k.x*.35+p.x*.65),k.y+.95,(k.z*.35+p.z*.65),schwer?1:ka,farbeVon(o),Math.sin(k.va)*k.v*.6,Math.cos(k.va)*k.v*.6);
-  szene(k,.2+ka*.75+(schwer?.3:0),`${k.f.name} ${{bus:ST.italien?'trifft den Bus':'trifft das Postauto',lkw:'trifft einen Lastwagen',traktor:'trifft einen Traktor',polizei:'rammt die Polizei',velo:'streift ein Velo',toeff:ST.italien?'streift eine Vespa':'trifft einen Töff',wagen:'trifft einen Wohnwagen'}[o.art]||'rammt ein Auto'}`);
-  if(schwer&&!k.immun)treffer(k,o.art==='bus'?ST.italien?'Achtung, Bus!':'Achtung, Postauto!':'Gegenverkehr!');
-  else if(!k.msgT&&!k.ki)melde(k,o.art==='polizei'?'Hoppla, die Polizei!':o.art==='bus'?'Postauto geschubst!':o.art==='lkw'?'Uff, ein Lastwagen!':o.art==='traktor'?'Traktor geschubst!':o.art==='velo'?'Klingeling!':o.art==='toeff'?'Brumm!':wucht>14?'Weggeschubst!':'Tuuut!',1);
+  szene(k,.2+ka*.75+(schwer?.3:0),`${k.f.name} ${{bus:ST.italien?'trifft den Bus':'trifft das Postauto',lkw:'trifft einen Lastwagen',traktor:'trifft einen Traktor',pflug:'trifft das Räumfahrzeug',polizei:'rammt die Polizei',velo:'streift ein Velo',toeff:ST.italien?'streift eine Vespa':'trifft einen Töff',wagen:'trifft einen Wohnwagen'}[o.art]||'rammt ein Auto'}`);
+  if(schwer&&!k.immun)treffer(k,o.art==='bus'?ST.italien?'Achtung, Bus!':'Achtung, Postauto!':o.art==='pflug'?'Achtung, Schneepflug!':'Gegenverkehr!');
+  else if(!k.msgT&&!k.ki)melde(k,o.art==='polizei'?'Hoppla, die Polizei!':o.art==='bus'?'Postauto geschubst!':o.art==='lkw'?'Uff, ein Lastwagen!':o.art==='traktor'?'Traktor geschubst!':o.art==='pflug'?'Rumms, der Schneepflug!':o.art==='velo'?'Klingeling!':o.art==='toeff'?'Brumm!':wucht>14?'Weggeschubst!':'Tuuut!',1);
 }
 /* ===== Alpabzug und Steinschlag: Ort und Ablauf folgen aus der Saat und der Rennzeit, online sehen darum alle dasselbe ===== */
 let saat=1;const wuerfel=n=>{let a=(saat^Math.imul(n+1,2654435761))>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -1204,7 +1215,7 @@ const umHerde=(o,dt)=>{let z=0;if(zug&&modus==='rennen'){const h=zug.i-zug.s*16/
 function bewegeVerkehr(dt){
   if(WELT)return weltVerkehr(dt);
   for(const o of verkehr){rolleAus(o,dt);
-    if(o.art==='polizei'){bewegePolizei(o,dt);continue}
+    if(o.art==='polizei'){bewegePolizei(o,dt);continue}if(o.art==='pflug'&&!pflugTakt(o,dt))continue;
     umHerde(o,dt);const a=Math.round(o.i),steig=(S[ix(a+4)].y-S[ix(a-4)].y)/(8*DS)*o.s;let v=o.v||clamp(6.5-steig*28,4.2,11);if(o.art==='toeff')v=clamp(VK[ix(a)]*.8,8,o.s>0?17:14);if(o.art==='auto')v=Math.min(v,clamp(VK[ix(a)]*.75,6,99));if(AB&&a>AB[0]&&a<AB[2])v*=1.6; // auf der Autobahn geht es schneller
     if(o.len)for(const q of verkehr)if(q!==o&&q.s===o.s&&q.len&&Math.abs(q.lat-o.lat)<1){const d=(q.i-o.i)*o.s*DS;if(d>0&&d<q.len+16)v=Math.min(v,Math.max(0,q.vi??8)*clamp((d-q.len-2)/7,0,1.15))}
     if(o.s<0&&HALB<4.7&&o.teile&&!o.platz&&karts.some(k=>{const d=(o.i-k.hi)*DS;return d>-6&&d<50}))o.platz=.3;
@@ -1213,7 +1224,7 @@ function bewegeVerkehr(dt){
     {const h=haltVor(o.i,o.s);if(h!==null)v=Math.min(v,h<.6?0:Math.sqrt(12*h))}
     if(!frei)v=0;if(o.schreck)v*=1-.55/(1+MASSE[o.art]*.25);v=Math.max(-9,v+(o.dv||0));if(!frei&&o.dv)v=Math.min(v,0);o.vi=v;o.i+=o.s*v*dt/DS;{const e=veloEnde(o);if(o.i>e)o.i=40;if(o.i<40)o.i=e}o.hops=Math.max(0,o.hops-dt);o.platz=Math.max(0,(o.platz||0)-dt);o.weg=lerp(o.weg||0,o.platz?HALB*(o.teile?.2:.06):0,1-Math.exp(-3*dt));
     const setz3=(g,i,n=0)=>{const la=j=>drueben(o,j)+o.lat+(n?o.sz||0:o.sx||0)+(o.um||0)-o.s*(o.weg||0)-o.s*kreisel(j)*(o.teile?9.4:8.6),p=aufWiese(punkt(i,la(i)),i,la(i)),q=aufWiese(punkt(i+o.s*1.2,la(i+o.s*1.2)),i+o.s*1.2,la(i+o.s*1.2));g.position.set(p.x,p.y+.05,p.z);g.scale.setScalar(clamp(Math.min(o.i-40,veloEnde(o)-o.i)*DS/9,.01,1));g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z)+(o.sw||0)*(n?-.45:1),0);return p};
-    if(o.teile){o.k=o.teile.map((g,n)=>{const p=setz3(g,o.i-o.s*n*(o.abst||5.9)/DS,n);if(o.hops)g.position.y+=Math.abs(Math.sin(o.hops*9))*.7/(1+MASSE[o.art]);return p})}
+    if(o.teile){o.k=o.teile.map((g,n)=>{const p=setz3(g,o.i-o.s*n*(o.abst||5.9)/DS,n);if(o.hops)g.position.y+=Math.abs(Math.sin(o.hops*9))*.7/(1+MASSE[o.art]);return p});if(o.art==='pflug')pflugArbeit(o,dt)}
     else{const p=setz3(o.velo.g,o.i);o.k=[p];o.ph=(o.ph||0)+v*dt;o.velo.r.forEach(r=>r.rotation.x=o.ph/.45);o.velo.b.forEach((b,n)=>{if(o.art==='toeff')return;b.rotation.x=Math.sin(o.ph*1.1+n*Math.PI)*.5;b.position.y=.88+Math.cos(o.ph*1.1+n*Math.PI)*.1});
       {const kr=wrapA(richtung(o.i+6)-richtung(o.i-2));o.velo.g.rotation.z=o.hops?Math.sin(o.hops*16)*.35:o.art==='toeff'?clamp(-kr*1.6,-.6,.6)*o.s:Math.sin(o.ph*1.1)*.04}}
   }
@@ -1287,7 +1298,7 @@ const haltVor=(i,s,weit=30,ab=6.5)=>{for(const o of STREIFEN){const d=(o.i-i)*s*
    Die Daten macht werkzeug/schweiz.py. Alle Strassen liegen hintereinander in S, TA, HB und so weiter, dazwischen ist eine Lücke:
    WELT.ix führt jeden Punkt der Lücke auf das nächste Strassenende. Gelände, Strassen und Häuser entstehen in Kacheln rund um die Karts. */
 const SCHWEIZ={name:'Offene Schweiz',frei:true,tal:true,musik:'gotthard',halb:5,rand:9.4,tannen:0,basis:400,mass:5,schnee:425,alpin:290,start:'',ziel:'',verkehr:{},p:[],zonen:[],orte:[],doerfer:[],kirchen:[],seen:[],bruecken:[],tunnel:[],kuehe:[],radar:[],text:'Alles verbunden, ohne Ladepause: Linthebene, Einsiedeln, Schwyz, Axenstrasse und die Pässe bis Airolo.'};
-const ITALIEN={...SCHWEIZ,name:'Offenes Italien',italien:true,musik:'italien',basis:0,schnee:2000,alpin:340,trocken:46,text:'Im alten Fiat 500 der Amalfiküste entlang, durch Kalabrien nach Tropea und die Kehren hinauf ins Bergdorf Grimaldi.'};
+const ITALIEN={...SCHWEIZ,ohneSchnee:true,name:'Offenes Italien',italien:true,musik:'italien',basis:0,schnee:2000,alpin:340,trocken:46,text:'Im alten Fiat 500 der Amalfiküste entlang, durch Kalabrien nach Tropea und die Kehren hinauf ins Bergdorf Grimaldi.'};
 const REGION={ch:Object.assign(SCHWEIZ,{dateien:['strassen.json','gelaende.bin'],merk:'startort',starts:['Maseltrangen','Rapperswil','Einsiedeln','Schwyz','Sisikon','Altdorf','Göschenen','Gotthardpass'],wichtig:['Rapperswil','Maseltrangen','Einsiedeln','Schwyz','Altdorf','Gotthardpass','Airolo','Glarus','Göschenen','Andermatt','Klausenpass','Furkapass','Oberalppass','Pragelpass','Sisikon','Pfäffikon','Brunnen','Linthal']}),
   it:Object.assign(ITALIEN,{dateien:['italien.json','italien.bin'],merk:'startort-it',starts:['Tropea','Amalfi','Positano','Grimaldi','Campora San Giovanni','Pizzo','Ravello','Salerno'],wichtig:['Tropea','Amalfi','Grimaldi','Positano','Salerno','Cosenza','Pizzo','Amantea','Lamezia Terme','Sorrento','Ravello','Capo Vaticano']})};
 let WELT=null,region='ch'; // welches Land in der freien Fahrt offen ist
@@ -1354,10 +1365,10 @@ function gitter(x0,z0,n,c,H,D,rock){ // Netz aus Höhen mit einem Rand von einem
     for(const[f,r]of[[a=>[a,0],1],[a=>[a,n],0],[a=>[0,a],0],[a=>[n,a],1]])for(let a=0;a<n;a++){const s=p.length/3,A=f(a),B=f(a+1);v(...A);v(...B);v(...A,rock);v(...B,rock);r?id.push(s,s+1,s+2,s+1,s+3,s+2):id.push(s,s+2,s+1,s+1,s+2,s+3)}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(q,3));g.setAttribute('aD',new T.Float32BufferAttribute(d,1));g.setIndex(id);return g}}}
 function strassenNetz(liste,grob){ // wie baueStrasse, aber für einzelne Stücke. grob: nur der Belag, für die Ferne
-  const pos=[],nor=[],uvw=[],col=[],c=new T.Color(),W=WELT;if(!liste.length)return null;
-  const quad=(P,n0,n1,U,f,art)=>{c.set(f);for(const k of[0,1,2,1,3,2]){const v=P[k],n=k<2?n0:n1;pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);uvw.push(U[k][0],U[k][1],art);col.push(c.r,c.g,c.b)}};
+  const pos=[],nor=[],uvw=[],col=[],ai=[],c=new T.Color(),W=WELT;if(!liste.length)return null;
+  const quad=(P,n0,n1,U,f,art)=>{c.set(f);for(const k of[0,1,2,1,3,2]){const v=P[k],n=k<2?n0:n1;pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);uvw.push(U[k][0],U[k][1],art);ai.push(U[k][2],U[k][3]);col.push(c.r,c.g,c.b)}};
   const norm=i=>{const a=S[ix(i+1)],b=S[ix(i-1)],t=TA[ix(i)],s=(a.y-b.y)/(Math.hypot(a.x-b.x,a.z-b.z)||1);return new T.Vector3(-t.x*s,1,-t.z*s).normalize()},an=(i,l,dy)=>{const v=punkt(i,l);v.y+=dy;return v};
-  const sch=grob?5:1,vier=(i,a,b,a2,b2,f,art,dy,dyb=dy,vx=0)=>{const j=ix(i+sch),w=art===3,t=TA[i],sg=Math.sign(a)||1,n0=w?new T.Vector3(t.z*sg,0,-t.x*sg):norm(i),n1=w?n0:norm(j),L=(i%6000)*DS,L1=L+sch*DS;quad([an(i,a,dy),an(i,b,dyb),an(j,a2,dy),an(j,b2,dyb)],n0,n1,[[a-vx,L],[b-vx,L],[a2-vx,L1],[b2-vx,L1]],f,art)};
+  const sch=grob?5:1,vier=(i,a,b,a2,b2,f,art,dy,dyb=dy,vx=0)=>{const j=ix(i+sch),w=art===3,t=TA[i],sg=Math.sign(a)||1,n0=w?new T.Vector3(t.z*sg,0,-t.x*sg):norm(i),n1=w?n0:norm(j),L=(i%6000)*DS,L1=L+sch*DS,se=x=>GB[i]>.01&&x>HB[i]+.9?1:GB[i]>.5?-1:x/HALB;quad([an(i,a,dy),an(i,b,dyb),an(j,a2,dy),an(j,b2,dyb)],n0,n1,[[a-vx,L,i,se(a)],[b-vx,L,i,se(b)],[a2-vx,L1,j,se(a2)],[b2-vx,L1,j,se(b2)]],f,art)};
   for(const i of liste){const e=W.kanten[W.kante[i]],r=bisKnoten(i),j=ix(i+sch);if(j===i)continue;const b0=BREIT[e.art],H=W.tu[i]?HALB:b0,K=W.tu[j]?HALB:b0,u=GB[i],w=GB[j],gegen=(dy,dyr)=>{const a=H+SPALT*u,b=a+GEGEN*u,a2=K+SPALT*w,b2=a2+GEGEN*w,m=(a+b)/2;vier(i,b,a,b2,a2,'#000000',0,dy,dy,m);return[a,b,a2,b2,m]};
     if(grob){if(W.tu[i]===2)continue;vier(i,H,-H,K,-K,'#000000',0,.9);if(u>.05)gegen(.9);continue}
     if(r<KREISEL-1.5)continue;const hoch=.04+(W.kante[i]%5)*.003;vier(i,H,-H,K,-K,'#000000',0,hoch);const nahK=r<KREISEL+2;
@@ -1365,10 +1376,10 @@ function strassenNetz(liste,grob){ // wie baueStrasse, aber für einzelne Stück
       if(e.art==='a'||e.art==='h'||r<60&&e.art==='p'){const a=s*(H-.32),b=s*(H-.48),a2=s*(K-.32),b2=s*(K-.48);s>0?vier(i,a,b,a2,b2,'#eeeee8',2,.075):vier(i,b,a,b2,a2,'#eeeee8',2,.075)}}
     if(!nahK&&e.art!=='d'&&(VK[i]<18&&u<.05||i%6<2))vier(i,.075,-.075,.075,-.075,'#f1f0ea',2,.075);
     if(u>.01||w>.01){const[a,b,a2,b2,m]=gegen(.045),L=(x,x2,d)=>vier(i,x+d,x-d,x2+d,x2-d,'#eeeee8',2,.075);vier(i,b,b,b2,b2,'#ffffff',3,.045,-1.6);vier(i,a,a,a2,a2,'#ffffff',3,.045,-1.1);if(u>.5&&w>.5){L(a+.4,a2+.4,.08);L(b-.4,b2-.4,.08);if(i%6<2)L(m,(a2+b2)/2,.075)}}}
-  const g=new T.BufferGeometry();for(const[n,a]of[['position',pos],['normal',nor],['aU',uvw],['color',col]])g.setAttribute(n,new T.Float32BufferAttribute(a,3));const o=mesh(g,strasseM);o.castShadow=false;o.renderOrder=5;return o}
+  const g=new T.BufferGeometry();for(const[n,a]of[['position',pos],['normal',nor],['aU',uvw],['color',col]])g.setAttribute(n,new T.Float32BufferAttribute(a,3));g.setAttribute('aI',new T.Float32BufferAttribute(ai,2));const o=mesh(g,strasseM);o.castShadow=false;o.renderOrder=5;return o}
 function kreiselBild(k){ // Knoten: runde Fläche mit Insel und Fahne
   const n=48,pos=[],nor=[],uvw=[],col=[],y=k.h+.085;for(let q=0;q<n;q++){const a=q/n*Math.PI*2,b=(q+1)/n*Math.PI*2;for(const[r,s]of[[0,a],[KREISEL,b],[KREISEL,a]]){const x=k.x+Math.cos(s)*r,z=k.z+Math.sin(s)*r;pos.push(x,y,z);nor.push(0,1,0);uvw.push(r*.2,s*9,0);col.push(0,0,0)}}
-  const g=new T.BufferGeometry();for(const[n,a]of[['position',pos],['normal',nor],['aU',uvw],['color',col]])g.setAttribute(n,new T.Float32BufferAttribute(a,3));const o=mesh(g,strasseM);o.castShadow=false;o.renderOrder=5;
+  const g=new T.BufferGeometry();for(const[n,a]of[['position',pos],['normal',nor],['aU',uvw],['color',col]])g.setAttribute(n,new T.Float32BufferAttribute(a,3));g.setAttribute('aI',new T.Float32BufferAttribute(new Float32Array(pos.length/3*2).fill(-1),2));const o=mesh(g,strasseM);o.castShadow=false;o.renderOrder=5;
   if(ST.italien&&/Grimaldi/.test(k.n)&&!/A2/.test(k.n)){imFeld(welt,()=>setze(brunnenBild(),[{x:k.x,y:k.h,z:k.z,r:0}]));return}
   mesh(new T.CylinderGeometry(INSEL,INSEL+.1,.5,40),mat('#a9a79f',{stoff:'stein'}),k.x,k.h+.2,k.z,fest);mesh(new T.SphereGeometry(INSEL-.4,32,8,0,7,0,.5).scale(1.95,1.1,1.95),mat('#4c6a2a'),k.x,k.h-5.0,k.z,fest);
   mesh(new T.CylinderGeometry(.07,.1,9,10),mat('#d6d9dc',{stoff:'metall'}),k.x,k.h+4.6,k.z,fest);if(ST.italien){['#0c8a45','#f4f5f0','#c8202f'].forEach((f,q)=>mesh(new T.BoxGeometry(1.1,2.2,.06),mat(f,{stoff:'stoff'}),k.x-.6-q*1.1,k.h+7.8,k.z,fest));return}mesh(new T.BoxGeometry(2.4,2.4,.06),mat('#d8232a',{stoff:'stoff'}),k.x-1.25,k.h+7.8,k.z,fest);for(const[a,b]of[[1.5,.44],[.44,1.5]])mesh(new T.BoxGeometry(a,b,.1),mat('#ffffff',{stoff:'stoff'}),k.x-1.25,k.h+7.8,k.z,fest)}
@@ -1432,7 +1443,7 @@ function ferneNetz(){ // das ganze Land grob, ohne die Kacheln, die es schon gen
 function baueSchweiz(){ // Gegenstück zu baueWelt
   strasseM=stoffMat('strasse',{vertexColors:true,side:T.DoubleSide,envMapIntensity:.55+WT.nass*.75});herde.length=0;leute=[];zug=null;hang=[];tafeln=[];steinO=null;baueLeben.alm=[];halme=[];
   for(const s of WELT.seen){const f=new T.Shape();for(let i=0;i<s.p.length;i+=2)i?f.lineTo(-s.p[i],-s.p[i+1]):f.moveTo(-s.p[i],-s.p[i+1]);const o=mesh(new T.ShapeGeometry(f).rotateX(-Math.PI/2),mat(ST.italien?'#0f5f7e':'#12475c',{stoff:'see',side:T.DoubleSide}),0,s.h,0);o.castShadow=false;if(ST.italien)o.frustumCulled=false}
-  baueTunnel();backe(fest,welt);kollHin(welt.userData.koll);baueWeltVerkehr();baueStreifen();fernBauen()}
+  baueTunnel();backe(fest,welt);kollHin(welt.userData.koll);baueWeltVerkehr();baueStreifen();fernBauen();schneeNeu()}
 /* ===== Italien: gleiche freie Fahrt, eigene Landschaft, und alle fahren den alten Fiat 500 =====
    Die Daten macht werkzeug/italien.py. Das Meer ist eine Ebene auf Höhe 0, Grimaldi steht Haus für Haus in WELT.dorf. */
 const italMusterN={};
@@ -1563,15 +1574,16 @@ function baueWeltVerkehr(){
   if(ST.italien){const i0=WELT.start.i,neu=(art,o)=>verkehr.push({art,i0,i:i0,s:1,lat:0,hops:0,weit:true,...o}),fa=['#e9dfc3','#b3221d','#7fb0cc','#6f9a74','#23507f','#c9c5ba','#d98a3a'],pr=['CS','CZ','VV','SA','NA','RC'],sch=k=>`${pr[k%6]}·${100+k*137%900} ${10+k*37%90}`;
     for(let k=0;k<11;k++)neu('auto',{v:10+k%4,len:4.2,farbe:fa[k%7],teile:[bauFiatAuto(fa[k%7],sch(k))]});for(let k=0;k<7;k++)neu('auto',{v:12+k%4,len:5,farbe:fa[(k+3)%7],teile:[bauAuto(fa[(k+3)%7],'I',1+k%3)]});for(let k=0;k<4;k++){const f=['#5f8f8a','#e9dfc3','#3f6fa0','#8fae6a'][k];neu('auto',{v:7.5,len:4,ape:true,farbe:f,teile:[bauApe(f)]})}
     for(let k=0;k<4;k++){const f=['#c21f26','#e9e7e0','#23507f','#d79c10'][k];neu('lkw',{v:9.5,len:15.5,abst:6.4,farbe:f,teile:bauLkw(f,k)})}for(let k=0;k<2;k++)neu('traktor',{v:6,len:8.5,abst:4.9,farbe:'#b3161d',teile:bauTraktor(k?'#d9731c':'#b3161d',true)});for(let k=0;k<3;k++)neu('bus',{v:11,len:10.5,abst:4,farbe:'#2b5fa3',teile:[bauBus(['TROPEA','AMALFI','GRIMALDI'][k],'#2b5fa3'),new T.Group()]});
-    for(let k=0;k<7;k++)neu('toeff',{v:10+k%3*2,len:2.4,velo:bauVespa(['#8fc0b0','#b3221d','#e9dfc3','#7fb0cc','#d9c04a','#f1ede2','#6f9a74'][k])});for(let k=0;k<3;k++)neu('velo',{v:5.5,len:2,velo:bauVelo(['#c4264f','#1c86ad','#d79c10'][k])});return}
+    for(let k=0;k<7;k++)neu('toeff',{v:10+k%3*2,len:2.4,velo:bauVespa(['#8fc0b0','#b3221d','#e9dfc3','#7fb0cc','#d9c04a','#f1ede2','#6f9a74'][k])});for(let k=0;k<3;k++)neu('velo',{v:5.5,len:2,velo:bauVelo(['#c4264f','#1c86ad','#d79c10'][k])});for(let k=0;k<2;k++)neu('pflug',{v:9.5,len:9,abst:4,farbe:'#f06a10',teile:[bauPflug(),new T.Group()]});return}
   const autos=['#23507f','#6e1f28','#3f5f49','#c9c5ba','#b55413','#2c343d','#5a8398'],bunt=['#c4264f','#1c86ad','#5f3bb8','#d79c10','#22875a','#e0631a'],kt=['UR','SZ','GL','SG','ZH','TI','GR','LU'],i0=WELT.start.i,neu=(art,o)=>verkehr.push({art,i0,i:i0,s:1,lat:0,hops:0,weit:true,...o});
   for(let k=0;k<17;k++){const land=Math.random()<.75?'CH':herkunft();neu('auto',{v:12+k%4,len:5,farbe:autos[k%7],teile:[bauAuto(autos[k%7],land,k%4,land==='CH'?`${kt[k%8]}·99${k%10} ${100+k*37%900}`:LAND[land][2])]})}
   for(let k=0;k<7;k++){const f=['#c21f26','#e9e7e0','#23507f','#d79c10','#22875a'][k%5];neu('lkw',{v:9.5,len:15.5,abst:6.4,farbe:f,teile:bauLkw(f,k)})}
   for(let k=0;k<6;k++){const f=['#2f7a35','#b3161d','#2f7a35','#1f5fae'][k%4],w=k%2===0;neu('traktor',{v:5.6+k%3*.5,len:w?8.5:4,abst:4.9,farbe:f,teile:bauTraktor(f,w)})}
   for(let k=0;k<3;k++)neu('bus',{v:11,len:10.5,abst:4,teile:[bauBus(['EINSIEDELN','SCHWYZ','ALTDORF'][k]),new T.Group()]});
   for(let k=0;k<2;k++){const land=herkunft();neu('wagen',{v:10.5,len:11.5,abst:5.9,farbe:autos[k],teile:[bauAuto(autos[k],land),bauWohnwagen(bunt[k],land)]})}
+  for(let k=0;k<5;k++)neu('pflug',{v:9.5,len:9,abst:4,farbe:'#f06a10',teile:[bauPflug(),new T.Group()]});
   for(let k=0;k<5;k++)neu('velo',{v:5.5,len:2,velo:bauVelo(bunt[k])});for(let k=0;k<4;k++)neu('toeff',{v:17,len:2.6,velo:bauToeff(bunt[k+1])})}
-const ERLAUBT={auto:'ahpd',lkw:'aaah',traktor:'hpd',bus:'hp',wagen:'ahp',velo:'hpd',toeff:'ahpd'};
+const ERLAUBT={pflug:'ahp',auto:'ahpd',lkw:'aaah',traktor:'hpd',bus:'hp',wagen:'ahp',velo:'hpd',toeff:'ahpd'};
 const darf=(o,i)=>ERLAUBT[o.art].includes(WELT.kanten[WELT.kante[i]].art)&&!(WELT.tu[i]&&(o.art==='velo'||o.art==='traktor'));
 function setzeAus(o,sofort){ // neu beginnen, ausser Sichtweite eines Karts
   const k=karts[Math.random()*karts.length|0],kand=[],R=360,a=Math.floor(k.x/FELD_),b=Math.floor(k.z/FELD_),gleich=WELT.tu[k.i]?i=>WELT.kante[i]===WELT.kante[k.i]:()=>true;
@@ -1589,7 +1601,7 @@ function inKreisel(o){ // Ausfahrt wählen und den Bogen vorbereiten (Gegenuhrze
   o.kn={n,a0,d,l:d*11.2+9,w:0,von,nach,s:o.s,s2}}
 function weltVerkehr(dt){
   const nahK=(p,w)=>karts.some(k=>(k.x-p.x)**2+(k.z-p.z)**2<w*w);
-  for(const o of verkehr){const alle=o.teile||[o.velo.g];if(o.weit){for(const g of alle)g.visible=false;o.k=null;if(Math.random()>(o.art==='traktor'?.3:.1)||!setzeAus(o,zeit<.5))continue}
+  for(const o of verkehr){const alle=o.teile||[o.velo.g];if(o.weit){for(const g of alle)g.visible=false;o.k=null;if(o.art==='pflug'&&(!schneit()||SCHNEED<.12)||Math.random()>(o.art==='traktor'||o.art==='pflug'?.3:.1)||!setzeAus(o,zeit<.5))continue;if(o.art==='pflug'){o.rAlt=undefined;o.gesagt=false}}
     rolleAusWelt(o,dt);o.alter+=dt;o.hops=Math.max(0,o.hops-dt);o.platz=Math.max(0,(o.platz||0)-dt);const i=ix(Math.round(o.i)),e=WELT.kanten[WELT.kante[i]],g=GB[i],auto_=e.art==='a',steig=(S[ix(i+4)].y-S[ix(i-4)].y)/(8*DS)*o.s;
     let v=o.v*(auto_?o.art==='lkw'?1.35:o.art==='auto'||o.art==='toeff'?1.75:1.5:1);if(o.art==='velo')v=clamp(6.5-steig*28,3.6,11);else if(o.art==='lkw')v*=clamp(1-Math.max(0,steig)*3,.55,1);if(!auto_||GB[i]<.5)v=Math.min(v,clamp(VK[ix(i+o.s*5)]*.72,5.5,99));
     if(o.kn){v=Math.min(v,6.8);const p=o.k?.[0];if(p){const g=(o.teile?.[0]||o.velo.g).rotation.y,a=Math.sin(g),b=Math.cos(g);for(const q of[...verkehr,...karts]){if(q===o||q.weit||q.art&&(!q.k||q.kn?.n!==o.kn.n))continue;const z=q.k?.[0]||q,dx=z.x-p.x,dz=z.z-p.z,d=dx*a+dz*b;if(d>0&&d<11&&Math.abs(dx*b-dz*a)<2.4)v=Math.min(v,Math.max(q.art?1:0,(d-5.5)*1.2))}}}else{const rest=(o.s>0?e.bis-o.i:o.i-e.von)*DS-KREISEL;v=Math.min(v,Math.sqrt(6.5**2+2*4.5*Math.max(0,rest)));
@@ -1609,6 +1621,7 @@ function weltVerkehr(dt){
     const P=ortVon(o,0);if(!nahK(P,430)||isNaN(P.x)){o.weit=true;continue}const gr=clamp(o.alter*1.5,.02,1);
     const stelle=(g,n)=>{const z=n*(o.abst||0),p=n?ortVon(o,z):P,q=ortVon(o,z+1.6);g.visible=true;g.scale.setScalar(gr);g.position.set(p.x,p.y+.05,p.z);g.rotation.order='YXZ';g.rotation.set(-Math.atan2(p.y-q.y,1.6),Math.atan2(p.x-q.x,p.z-q.z)+(o.sw||0)*(n?-.45:1),0);if(o.hops)g.position.y+=Math.abs(Math.sin(o.hops*9))*.7/(1+MASSE[o.art]);return p};
     if(o.teile)o.k=o.teile.map(stelle);else{const p=stelle(o.velo.g,0);o.k=[p];o.ph=(o.ph||0)+o.vi*dt;o.velo.r.forEach(r=>r.rotation.x=o.ph/.45);o.velo.b.forEach((b,n)=>{if(o.art==='toeff')return;b.rotation.x=Math.sin(o.ph*1.1+n*Math.PI)*.5;b.position.y=.88+Math.cos(o.ph*1.1+n*Math.PI)*.1});const kr=wrapA(richtung(ix(i+6))-richtung(ix(i-2)));o.velo.g.rotation.z=o.hops?Math.sin(o.hops*16)*.35:o.art==='toeff'&&!o.kn?clamp(-kr*1.6,-.6,.6)*o.s:0}
+    if(o.art==='pflug')pflugArbeit(o,dt);
     o.lat=o.kn?0:spurLat(o,ix(Math.round(o.i)))}}
 function rolleAusWelt(o,dt){const l=o.lat;o.i=clamp(o.i,0,N-1);rolleAus(o,dt);o.lat=l}
 /* --- Freie Fahrt --- */
@@ -1746,7 +1759,7 @@ let unterW=null; // merkt sich Nebel und Licht der Oberfläche, solange ein Bild
 function tauchBlick(c){
   if(!c){if(unterW){scene.fog.color.copy(unterW.f);U.uDF.value.copy(unterW.u);U.uDunst.value=unterW.d;himmelslicht.intensity=unterW.h;sonne.intensity=unterW.s;unterW=null}return}
   if(!WELT||film)return;const w=wasserBei(c.position.x,c.position.z);if(w===null||c.position.y>=w)return;const t=clamp((w-c.position.y)/22,0,1),hell=1-WT.nacht*.75-WT.grau*.25;
-  unterW={f:scene.fog.color.clone(),u:U.uDF.value.clone(),d:U.uDunst.value,h:himmelslicht.intensity,s:sonne.intensity};scene.fog.color.setRGB(.02+.03*(1-t),.17-.09*t,.22-.10*t).multiplyScalar(hell);U.uDF.value.copy(scene.fog.color);U.uDunst.value=1;scene.fog.density=.03+.012*t;sonne.intensity*=.55-.3*t;regenO.visible=false}
+  unterW={f:scene.fog.color.clone(),u:U.uDF.value.clone(),d:U.uDunst.value,h:himmelslicht.intensity,s:sonne.intensity};scene.fog.color.setRGB(.02+.03*(1-t),.17-.09*t,.22-.10*t).multiplyScalar(hell);U.uDF.value.copy(scene.fog.color);U.uDunst.value=1;scene.fog.density=.03+.012*t;sonne.intensity*=.55-.3*t;regenO.visible=flockO.visible=false}
 let seeleben=null;
 function baueSeeleben(){ // vier Fischschwärme und ein Feld Wasserpflanzen, die dem U-Boot folgen
   const f=new T.LatheGeometry([[0,.62],[.09,.56],[.17,.36],[.2,.12],[.15,-.18],[.06,-.42],[.05,-.48],[.2,-.7],[0,-.62]].reverse().map(q=>new T.Vector2(...q)),12).rotateX(Math.PI/2),p=f.attributes.position;for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)*(p.getZ(i)<-.45?.12:.5));f.computeVertexNormals();
@@ -1908,7 +1921,7 @@ function bewegeBaeume(dt){
 function baeumeNeu(){ // vor jedem Rennen steht der Wald wieder
   for(const c of WACKEL.keys())baumZeigen(c,true);WACKEL.clear();for(const c of GEFAELLT.values())if(c.o_)baumZeigen(c,true);GEFAELLT.clear();fallL.forEach((f,i)=>{fallL[i]={t:-1}});for(const o of[strunkO,splitterO,...TOPF.values()])leer(o)}
 const farbeVon=o=>o.farbe||{bus:'#f5b800',polizei:'#f4f6f8'}[o.art]||'#8f959b';
-const SPUR=900,spurG=new T.BufferGeometry();spurG.setAttribute('position',new T.BufferAttribute(new Float32Array(SPUR*18),3));const spurO=new T.Mesh(spurG,new T.MeshBasicMaterial({color:'#050505',transparent:true,opacity:.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));spurO.frustumCulled=false;scene.add(spurO);let spurI=0;
+const SPUR=1800,spurG=new T.BufferGeometry();spurG.setAttribute('position',new T.BufferAttribute(new Float32Array(SPUR*18),3));const spurO=new T.Mesh(spurG,new T.MeshBasicMaterial({color:'#050505',transparent:true,opacity:.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));spurO.frustumCulled=false;scene.add(spurO);let spurI=0;
 function spur(a,b,br){const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.02||l>3)return;const nx=-dz/l*br,nz=dx/l*br,p=spurG.attributes.position,o=spurI*6,h=.035;[[a.x+nx,a.y,a.z+nz],[a.x-nx,a.y,a.z-nz],[b.x+nx,b.y,b.z+nz],[a.x-nx,a.y,a.z-nz],[b.x-nx,b.y,b.z-nz],[b.x+nx,b.y,b.z+nz]].forEach((v,i)=>p.setXYZ(o+i,v[0],v[1]+h,v[2]));p.needsUpdate=true;spurI=(spurI+1)%SPUR}
 const ALLE=FAHRER.map((f,nr)=>({nr,f,m:bauKart(f,nr),cam:new T.PerspectiveCamera(64,1,.35,2600)}));let karts; // karts: wer gerade mitfährt. k.nr = Fahrer, k.pl = Platz des Spielers (0 bis 3)
 const lies=(k,std)=>{try{return localStorage.getItem(k)??std}catch(e){return std}},merke=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -1931,10 +1944,12 @@ const WETTER={
   regen:{so:.95,sf:'#d3dbe4',hi:1,nebel:'#8c99a5',dicht:.0042,grau:1,nacht:0,dunst:.5,nass:1,regen:.75,licht:.5,text:'Nasse Strasse, weniger Halt!'},
   nebel:{so:.8,sf:'#e4e6e8',hi:1.05,nebel:'#b9c2c9',dicht:.0125,grau:.9,nacht:0,dunst:1,nass:.3,regen:0,licht:.65,text:'Dichter Nebel!'},
   nacht:{so:.8,sf:'#9db8ff',hi:.3,nebel:'#0d1728',dicht:.0021,grau:0,nacht:1,dunst:.35,nass:0,regen:0,licht:1},
-  gewitter:{so:.35,sf:'#8fa6d8',hi:.32,nebel:'#121a25',dicht:.0050,grau:1,nacht:.8,dunst:.5,nass:1,regen:1,licht:1,blitz:1,text:'Gewitter, nasse Strasse!'}};
-let wetter=lies('wetter','zufall'),WT=WETTER.schoen,blitzT=9,donnerT=0,blitzHell=0;if(wetter!=='zufall'&&!Object.hasOwn(WETTER,wetter))wetter='zufall';
-const griff=k=>WT.nass&&!imTunnel(k.hi)?1-WT.nass*.36:1; // Bodenhaftung
-const wetterRennen=()=>{if(art==='zeit')return'schoen';if(wetter!=='zufall')return wetter;const l=Object.keys(WETTER).filter(n=>WETTER[n]!==WT);return l[Math.random()*l.length|0]};
+  gewitter:{so:.35,sf:'#8fa6d8',hi:.32,nebel:'#121a25',dicht:.0050,grau:1,nacht:.8,dunst:.5,nass:1,regen:1,licht:1,blitz:1,text:'Gewitter, nasse Strasse!'},
+  schnee:{so:1.05,sf:'#dfe7f2',hi:1.02,nebel:'#bcc6d0',dicht:.0068,grau:1,nacht:0,dunst:.75,nass:.2,regen:0,schnee:1,licht:.6,text:'Schneefall, die Strasse wird glatt!'},
+  schneenacht:{so:.7,sf:'#a9bfec',hi:.42,nebel:'#141d2b',dicht:.0058,grau:1,nacht:.9,dunst:.5,nass:.2,regen:0,schnee:1,licht:1,text:'Schneefall, die Strasse wird glatt!'}};
+for(const w of Object.values(WETTER)){w.schnee??=0;w.blitz??=0}
+let wetter=lies('wetter','zufall'),wid='schoen',WT={...WETTER.schoen},blitzT=9,donnerT=0,blitzHell=0;if(wetter!=='zufall'&&!Object.hasOwn(WETTER,wetter))wetter='zufall';
+const wetterRennen=()=>{wechselhaft=art!=='zeit'&&wetter==='zufall';if(art==='zeit')return'schoen';if(!wechselhaft)return wetter;const l=Object.keys(WETTER).filter(n=>n!==wid&&!(ST?.ohneSchnee&&WETTER[n].schnee)&&(!NACHTWETTER.includes(n)||Math.random()<.4));return l[Math.random()*l.length|0]}; // Wechselhaft: Anfang gewürfelt, danach planeWetter()
 const lampen=[0,1].map(()=>{const l=new T.SpotLight('#ffe6bd',0,85,.52,.75,1);l.visible=false;scene.add(l,l.target);return l}); // eigenes Kart und der nächste Gegner
 const LAMPEN=420,lampG=new T.BufferGeometry();for(const[n,z]of[['position',3],['farbe',3],['weg',4]])lampG.setAttribute(n,new T.BufferAttribute(new Float32Array(LAMPEN*z),z));
 const lampO=new T.Points(lampG,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uH:{value:700},uL:{value:1},uD:{value:.001},uLin:U.uLin},vertexShader:'attribute vec3 farbe;attribute vec4 weg;varying vec3 c;uniform float uH,uL,uD;void main(){vec3 z=cameraPosition-position;float d=length(z),f=smoothstep(-.05,.75,dot(z/d,weg.xyz));c=farbe*f*uL*exp(-uD*uD*d*d*.35);vec4 p=viewMatrix*vec4(position+z/d*.25,1.);gl_Position=projectionMatrix*p;gl_PointSize=c.r+c.g+c.b<.02?0.:clamp(weg.w*(.45+.55*f)*uH/max(1.,-p.z),2.5,190.);}',
@@ -1944,16 +1959,118 @@ const kegelO=(()=>{const c=document.createElement('canvas');c.width=64;c.height=
 const TROPFEN=1300,regenG=new T.BufferGeometry();{const p=new Float32Array(TROPFEN*6),e=new Float32Array(TROPFEN*2);for(let i=0;i<TROPFEN;i++){for(let j=0;j<3;j++)p[i*6+j]=p[i*6+3+j]=Math.random();e[i*2+1]=1}regenG.setAttribute('position',new T.BufferAttribute(p,3));regenG.setAttribute('ende',new T.BufferAttribute(e,1))}
 const regenO=new T.LineSegments(regenG,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:{value:0},uV:{value:new T.Vector3()},uF:{value:new T.Color()},uR:{value:1},uLin:U.uLin},vertexShader:'attribute float ende;uniform float uT;uniform vec3 uV;varying float a;void main(){vec3 b=vec3(38.,20.,38.),w=vec3(2.5,-25.,1.5);vec3 p=mod(position*b+w*uT-cameraPosition,b)-b*.5;vec3 v=w-uV;p-=v*ende*.024;p+=cameraPosition;vec4 q=viewMatrix*vec4(p,1.);a=(1.-ende*.8)*smoothstep(.6,3.,-q.z)*smoothstep(20.,9.,-q.z);gl_Position=projectionMatrix*q;}',
   fragmentShader:'varying float a;uniform vec3 uF;uniform float uR,uLin;void main(){gl_FragColor=vec4(uF*mix(1.,.8,uLin),a*mix(.8,.55,uLin)*uR);}'}));regenO.frustumCulled=false;regenO.visible=false;scene.add(regenO);
-function setzeWetter(id){
-  if(WT===WETTER[id])return;const w=WT=WETTER[id];sonne.intensity=w.so;sonne.color.set(w.sf);himmelslicht.intensity=w.hi;scene.fog.color.set(w.nebel);scene.fog.density=w.dicht;
-  renderer.toneMappingExposure=1.16*(1+w.nacht*1.15);U.uSonnig.value=+(w.so>2);U.uGrau.value=w.grau;U.uNacht.value=w.nacht;U.uDunst.value=w.dunst;U.uNass.value=w.nass;U.uDF.value.set(w.nebel);U.uHell.value=1-w.nacht*.96-(w.grau*(1-w.nacht))*.2;U.uBlitz.value=0;blitzT=5+Math.random()*7;donnerT=blitzHell=0;umgebung(id);if(strasseM)strasseM.envMapIntensity=.55+w.nass*.75;
-  const f=vmat('fenster');f.emissive.set('#ffb45a');f.emissiveIntensity=w.nacht>.5?1.5:w.licht>.6?.5:0; // beleuchtete Fenster
-  lampen.forEach((l,i)=>{l.visible=w.nacht>.5});lampO.visible=w.licht>0;lampO.material.uniforms.uL.value=.35+w.licht*.75;lampO.material.uniforms.uD.value=w.dicht;kegelO.visible=w.nacht>.5;regenO.visible=w.regen>0;regenO.material.uniforms.uR.value=w.regen;regenO.material.uniforms.uF.value.set(w.nacht>.5?'#8fa3bd':'#dfe8ef')}
+/* ===== Wetterwechsel, Schneedecke, Räumdienst ===== */
+// WT ist das Wetter im Augenblick (beim Wechsel eine Mischung), wid das Ziel, SCHNEED die Schneedecke von 0 bis 1
+const TAGWETTER=['schoen','regen','nebel','schnee'],NACHTWETTER=['nacht','gewitter','schneenacht'],WECHSELZEIT=14;
+let wechselhaft=false,WECHSEL=null,wMisch=null,SCHNEED=0;
+const schneit=()=>WT.schnee>.12;
+function wetterAn(){ // überträgt WT auf Licht, Nebel und Shader
+  const w=WT;sonne.intensity=w.so;sonne.color.set(w.sf);himmelslicht.intensity=w.hi;scene.fog.color.set(w.nebel);scene.fog.density=w.dicht;
+  renderer.toneMappingExposure=1.16*(1+w.nacht*1.15);U.uSonnig.value=sm(1.2,3.6,w.so);U.uGrau.value=w.grau;U.uNacht.value=w.nacht;U.uDunst.value=w.dunst;U.uNass.value=w.nass;U.uFlocke.value=w.schnee;U.uDF.value.set(w.nebel);U.uHell.value=1-w.nacht*.96-(w.grau*(1-w.nacht))*.2;if(strasseM)strasseM.envMapIntensity=.55+w.nass*.75;
+  const f=vmat('fenster');f.emissive.set('#ffb45a');f.emissiveIntensity=w.nacht>.5?1.5:sm(.55,.7,w.licht)*.5; // beleuchtete Fenster
+  lampen.forEach(l=>{l.visible=w.nacht>.5});lampO.visible=w.licht>.02;lampO.material.uniforms.uL.value=(.35+w.licht*.75)*Math.min(1,w.licht*4);lampO.material.uniforms.uD.value=w.dicht;kegelO.visible=w.nacht>.5;regenO.visible=w.regen>.02;regenO.material.uniforms.uR.value=w.regen;regenO.material.uniforms.uF.value.set(w.nacht>.5?'#8fa3bd':'#dfe8ef');
+  flockO.visible=w.schnee>.02;flockO.material.uniforms.uR.value=w.schnee;flockO.material.uniforms.uF.value.set(w.nacht>.5?'#9fb0c8':'#f7f9fc')}
+function setzeWetter(id){ // sofort, ohne Übergang
+  wid=id;wMisch=null;WT={...WETTER[id]};SCHNEED=WT.schnee?(modus==='demo'?.9:.55):0;U.uDecke.value=SCHNEED;U.uBlitz.value=0;blitzT=5+Math.random()*7;donnerT=blitzHell=0;wetterAn();umgebung(id)}
+function wechsleWetter(id){if(id===wid)return;const von={...WT,sf:new T.Color(WT.sf),nebel:new T.Color(WT.nebel)};wid=id;wMisch={von,t:0,n:0};WT={...WT,sf:new T.Color(),nebel:new T.Color(),text:WETTER[id].text};
+  if(WT.text)for(const k of karts)if(!k.ki&&!k.fern&&!k.fertig)melde(k,WT.text,2.4)}
+const deckeNass=()=>SCHNEED<.4&&WT.schnee<.05?Math.min(1,SCHNEED*4):0; // Tauwetter macht nass
+function mischeWetter(dt){
+  const m=wMisch,b=WETTER[wid],u=sm(0,1,(m.t+=dt)/WECHSELZEIT);
+  for(const n of['so','hi','dicht','grau','nacht','dunst','licht','regen','schnee','blitz'])WT[n]=lerp(m.von[n]||0,b[n]||0,u);
+  WT.nass=lerp(m.von.nass,b.nass,b.nass<m.von.nass?sm(0,1,m.t/(WECHSELZEIT*2.6)):u); // die Strasse trocknet langsam
+  WT.sf.set(b.sf).lerp(m.von.sf,1-u);WT.nebel.set(b.nebel).lerp(m.von.nebel,1-u);if(m.t<WECHSELZEIT||m.t>=WECHSELZEIT*2.6)wetterAn();else{U.uNass.value=WT.nass;if(strasseM)strasseM.envMapIntensity=.55+WT.nass*.75}
+  if(m.n<4&&m.t<WECHSELZEIT&&u>(m.n+1)/5){m.n++;umgebungMisch()}
+  if(m.t>=WECHSELZEIT&&m.n<9){m.n=9;umgebung(wid)}
+  if(m.t>=WECHSELZEIT*2.6){wMisch=null;WT={...b};wetterAn()}}
+const wetterDauer=(r,id)=>(WELT?90:40)+r()*(WELT?70:25)+(WETTER[id].schnee?25:0);
+function planeWetter(){if(!wechselhaft){WECHSEL=null;return}const r=wuerfel(77);WECHSEL={r,t:(WELT?50:22)+r()*15+(WETTER[wid].schnee?35:0)}} // Ablauf folgt aus der Saat, online sehen alle dasselbe
+function naechstesWetter(r){const l=(NACHTWETTER.includes(wid)?NACHTWETTER:TAGWETTER).filter(n=>n!==wid&&!(ST.ohneSchnee&&WETTER[n].schnee)),g=l.map(n=>WETTER[n].schnee?ST.tal&&!WELT?1:2:1);let u=r()*g.reduce((a,b)=>a+b);return l[g.findIndex(x=>(u-=x)<0)]||l[0]}
+function wetterTakt(dt){ // Wechsel, Schneedecke, Räumfahrzeuge, Verwehungen
+  if(film){blinke();return}
+  if(modus==='demo'||cd<=0){
+    if(WECHSEL&&modus==='rennen'&&zeit>=WECHSEL.t&&!wMisch){const id=naechstesWetter(WECHSEL.r);wechsleWetter(id);WECHSEL.t=zeit+wetterDauer(WECHSEL.r,id)}
+    if(wMisch)mischeWetter(dt);
+    SCHNEED=clamp(SCHNEED+dt*(WT.schnee>.05?WT.schnee/45:-(WT.regen>.1?1/25:WT.so>2?1/40:1/75)),0,1);U.uDecke.value=SCHNEED;U.uNass.value=Math.max(WT.nass,deckeNass())}
+  U.uRT.value=raeumUhr();if(raeumNeu&&(raeumT-=dt)<=0){raeumT=.2;raeumNeu=false;if(U.uRaeum.value)U.uRaeum.value.needsUpdate=true}
+  bewegeWehen(dt);bewegeKorn(dt);blinke()}
+/* Geräumte Strecke: pro Strassenpunkt und Spur (0 = in Fahrtrichtung, 1 = Gegenspur) die Zeit der letzten Räumung, 0 = nie, 1e8 = Tunnel */
+const RBREIT=1024;let raeumD=new Float32Array(2),raeumNeu=false,raeumT=0;
+const raeumUhr=()=>zeit+1000;
+function raeumLeer(){const h=Math.ceil(S.length/RBREIT);if(raeumD.length!==h*RBREIT*2){U.uRaeum.value?.dispose();raeumD=new Float32Array(h*RBREIT*2);const t=U.uRaeum.value=new T.DataTexture(raeumD,RBREIT,h,T.RGFormat,T.FloatType);t.internalFormat='RG32F'}
+  raeumD.fill(0);for(const[a,b]of TUNNEL)for(let i=Math.max(0,a-1);i<=b+1;i++)raeumD[i*2]=raeumD[i*2+1]=1e8;U.uRaeum.value.needsUpdate=true}
+function raeume(i,s,t=raeumUhr()){i=ix(Math.round(i));const n=i*2+(s>0?0:1);if(raeumD[n]<t){raeumD[n]=t;raeumNeu=true}}
+const geraeumt=(i,lat)=>{const v=raeumD[ix(Math.round(i))*2+(lat<0?0:1)]||0;return v<.5?0:v>1e7?1:1-sm(45,105,raeumUhr()-v)*Math.min(1,WT.schnee*2)}; // Salz wirkt 45 Sekunden voll, dann schneit es wieder zu
+const glaette=k=>SCHNEED<.02||imTunnel(k.hi)?0:sm(.12,.65,SCHNEED)*(1-(Math.abs(k.lat)>HB[ix(k.i)]+(GB[ix(k.i)]>.5?99:.6)?0:geraeumt(k.i,k.lat))*.92);
+const griff=k=>imTunnel(k.hi)?1:1-Math.max(WT.nass*.36,glaette(k)*.60,SCHNEED*.18); // Bodenhaftung
+/* Schneeflocken */
+const FLOCKEN=6500,flockO=(()=>{const g=new T.BufferGeometry(),p=new Float32Array(FLOCKEN*3),e=new Float32Array(FLOCKEN);for(let i=0;i<FLOCKEN;i++){for(let j=0;j<3;j++)p[i*3+j]=Math.random();e[i]=Math.random()}g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('art',new T.BufferAttribute(e,1));
+  const o=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:{value:0},uH:{value:700},uF:{value:new T.Color()},uR:{value:1},uLin:U.uLin},vertexShader:'attribute float art;uniform float uT,uH,uR;varying float a;void main(){vec3 b=vec3(34.,17.,34.);vec3 p=position*b+vec3(4.2,-2.6-1.6*art,2.4)*uT;p.x+=sin(uT*1.3+art*40.)*.5;p.z+=cos(uT*1.1+art*70.)*.5;p=mod(p-cameraPosition,b)-b*.5+cameraPosition;vec4 q=viewMatrix*vec4(p,1.);a=smoothstep(.8,2.6,-q.z)*smoothstep(18.,11.,-q.z)*step(art,.25+.75*uR);gl_Position=projectionMatrix*q;gl_PointSize=a<=0.?0.:clamp((.045+.065*fract(art*7.))*uH/max(.6,-q.z),1.6,20.);}',
+    fragmentShader:'varying float a;uniform vec3 uF;uniform float uR,uLin;void main(){float l=length(gl_PointCoord-.5)*2.;float w=smoothstep(1.,.25,l)*a*min(1.,uR*1.6);if(w<.01)discard;gl_FragColor=vec4(uF*mix(1.,.9,uLin),w*.9);}'}));o.frustumCulled=false;o.visible=false;scene.add(o);return o})();
+/* Körner: Salz aus dem Streuteller und Schnee von der Schaufel */
+const KORN=700,kornL=[...Array(KORN)].map(()=>({t:0})),kornG=new T.BufferGeometry();kornG.setAttribute('position',new T.BufferAttribute(new Float32Array(KORN*3),3));kornG.setAttribute('g',new T.BufferAttribute(new Float32Array(KORN),1));let kornI=0,kornDa=false;
+const kornO=new T.Points(kornG,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uH:{value:700},uHell:U.uHell},vertexShader:'attribute float g;uniform float uH;void main(){vec4 p=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=g<=0.?0.:clamp(g*uH/max(.6,-p.z),1.3,16.);}',fragmentShader:'uniform float uHell;void main(){float l=length(gl_PointCoord-.5)*2.;if(l>1.)discard;gl_FragColor=vec4(vec3(.95,.96,1.)*max(.25,uHell),1.-l*l*.6);}'}));kornO.frustumCulled=false;kornO.visible=false;scene.add(kornO);
+function korn(x,y,z,vx,vy,vz,g,t=.9){Object.assign(kornL[kornI=(kornI+1)%KORN],{x,y,z,vx,vy,vz,g,t,b:y-1.1});kornDa=true}
+function bewegeKorn(dt){if(!kornDa)return;const p=kornG.attributes.position,q=kornG.attributes.g;kornDa=false;kornL.forEach((o,i)=>{if(o.t>0){kornDa=true;o.t-=dt;o.vy-=11*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.z+=o.vz*dt;if(o.y<o.b){o.y=o.b;o.vy*=-.3;o.vx*=.6;o.vz*=.6}p.setXYZ(i,o.x,o.y,o.z)}q.setX(i,o.t>0?o.g:0)});p.needsUpdate=q.needsUpdate=true;kornO.visible=kornDa}
+/* Schneeverwehungen: Buckel vom Strassenrand in die Fahrbahn. Lage fest pro Strecke, Höhe folgt der Schneedecke, das Räumfahrzeug schiebt sie weg */
+let WEHEN=[],wehT=0;
+function planeWehen(){
+  WEHEN=[];const L=Math.round((WELT?95:85)/DS),ende=WELT?N:ZIEL-60;for(let i=WELT?20:75;i<ende;i+=L){const r=(n=>()=>(n=Math.imul(n^n>>>15,2246822519)+0x9E3779B9|0,((n^n>>>13)>>>0)/4294967296))(i*7919+13);r();if(r()>.55)continue;const j=i+(r()*L*.5|0),w=26/DS;
+    if(ix(j)!==j||WELT&&(bisKnoten(j)<50||WELT.kanten[WELT.kante[j]].art==='a')||GB[j]>.02||TUNNEL.some(([a,b])=>j>a-w&&j<b+w)||BRUECKE.some(b=>Math.abs(j-b)<w)||EIG[j][2]>.03||EIG[j][4]||DORF&&j>DORF.a-w&&j<DORF.b+w||KREIS&&Math.abs(j-KREIS.i)<w*1.5||BAHN&&Math.abs(j-BAHN.i)<w||AB&&j>AB[0]-w&&j<AB[2]+w||STREIFEN.some(s=>Math.abs(s.i-j)<w)||kisten.some(k=>!WELT&&(k.x-S[j].x)**2+(k.z-S[j].z)**2<200))continue;
+    WEHEN.push({i:j,s:r()<.5?1:-1,m:6+r()*5,b:HB[j]*(.55+r()*.3),h:.75+r()*.4,x:S[j].x,z:S[j].z,ph:r()*9,o:null,g:0})}}
+const wehHoch=(w,m,e)=>{const u=Math.abs(m)/w.m;if(u>=1||e>=w.b||e<=-1.7)return 0;const v=e>0?1-e/w.b:1;return w.h*(1-u*u)**1.5*v*v*(3-2*v)*(e<0?Math.min(1,(1.7+e)/1.2):1)*(.88+.12*Math.sin(m*1.1+w.ph))}; // m längs, e Abstand vom Strassenrand nach innen
+function baueWehe(w){const nx=9,nz=15,p=[],id=[],H=HB[ix(w.i)];for(let a=0;a<nz;a++)for(let b=0;b<nx;b++){const m=(a/(nz-1)*2-1)*w.m,e=-1.7+b/(nx-1)*(w.b+1.7),i=w.i+m/DS,lat=w.s*(H-e),q=aufWiese(punkt(i,lat),i,lat),rn=a===0||a===nz-1||b===nx-1||b===0;p.push(q.x,q.y+.05+wehHoch(w,m,e)-(rn?.12:0),q.z)}
+  for(let a=0;a<nz-1;a++)for(let b=0;b<nx-1;b++){const i=a*nx+b;w.s<0?id.push(i,i+nx,i+1,i+1,i+nx,i+nx+1):id.push(i,i+1,i+nx,i+1,i+nx+1,i+nx)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(id);g.computeVertexNormals();w.o=mesh(g,mat('#ffffff',{stoff:'schnee'}));w.o.renderOrder=6;
+  for(const m of[-1,1]){const i=w.i+m*(w.m+.5)/DS,lat=w.s*(H+.55),q=aufWiese(punkt(i,lat),i,lat);for(let n=0;n<5;n++)mesh(new T.CylinderGeometry(.045,.045,.5,8),mat(n%2?'#f4f2ec':'#e8431a'),q.x,q.y+.25+n*.5,q.z,w.o)}} // Schneestangen an beiden Enden
+function bewegeWehen(dt){
+  const hoch=sm(.3,.85,SCHNEED);if((wehT-=dt)<=0){wehT=.35;for(const w of WEHEN){const d=hoch>0?Math.min(...karts.map(k=>Math.hypot(k.x-w.x,k.z-w.z))):1e9;w.nah=d<240;if(!w.o&&w.nah)baueWehe(w);else if(w.o&&d>330){w.o.removeFromParent();w.o.traverse(o=>o.geometry.dispose());w.o=null;w.g=0}}}
+  for(const w of WEHEN)if(w.o){const z=hoch*(1-geraeumt(w.i,w.s));w.g+=clamp(z-w.g,-1.6*dt,.4*dt);if(w.neu!==false&&w.nah)w.g=z;w.neu=false;w.o.visible=w.g>.04;w.o.position.y=-(1-w.g)*w.h*1.1;if(schneit()&&w.nah&&w.g>.4&&grafik>0&&Math.random()<dt*5){const q=punkt(w.i+zf_(-.6,.6)*w.m/DS,w.s*(HB[ix(w.i)]-w.b*.25));rauch(q.x,q.y+w.h*w.g*.8,q.z,zf_(2,4),zf_(.2,.8),zf_(1,2.5),1.3,1.5,0)}}}
+function inWehe(k){if(SCHNEED<.3)return 0;for(const w of WEHEN)if(w.g>.2&&Math.abs(w.i-k.i)*DS<w.m+2)return clamp(wehHoch(w,(k.i-w.i)*DS,HB[ix(w.i)]-w.s*k.lat)*w.g*2.2,0,1);return 0}
+function schneeFahrt(k,dt){ // Verwehung bremst, mit Turbo pflügt man hindurch
+  const t=inWehe(k);if(t>.12&&k.v>7){k.v=Math.max(7,k.v*Math.exp(-(k.boost>0?.35:1.9)*t*dt));if(!(k.wehe>0)){if(!k.fern)klangBei('rempler',k);beben(k,.3+t*.3);stoss(k,70);if(!k.ki&&!k.msgT)melde(k,'Schneeverwehung!',1.1)}k.wehe=.5;if(grafik>0)for(let q=0;q<2;q++)rauch(k.x+zf_(-1,1),k.y+.5,k.z+zf_(-1,1),Math.sin(k.va)*k.v*.5+zf_(-3,3),zf_(1.5,4),Math.cos(k.va)*k.v*.5+zf_(-3,3),.7,1.9,0);
+    if(grafik>0)korn(k.x,k.y+.5,k.z,Math.sin(k.va)*k.v*.8+zf_(-4,4),zf_(3,6),Math.cos(k.va)*k.v*.8+zf_(-4,4),.12)}else k.wehe=(k.wehe||0)-dt}
+/* Räumfahrzeug: orange, Schaufel vorn, Streuteller hinten, Rundumlicht auf dem Dach */
+const lichtBild=(malen,n=128)=>{const c=document.createElement('canvas');c.width=c.height=n;malen(c.getContext('2d'),n);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};let blinkM=null;
+function bauPflug(){
+  const g=new T.Group(),K=new T.Group(),P=profilTeil,or=mat('#f06a10',{stoff:'lack'}),sw=mat('#1d1f22',{stoff:'plastik'}),gl=mat('#18222b',{stoff:'glas'}),e=mat('#9ba0a5',{stoff:'metall'}),hell=mat('#f3f6fa',{stoff:'glas'}),rot=mat('#a3161b',{stoff:'glas'}),we=mat('#f1efe8',{stoff:'lack'});welt.add(g);g.add(K);
+  P(K,.95,.3,6.4,0,.78,-.4,sw,.05);P(K,2.3,1.5,1.9,0,1.75,1.75,or,.16);P(K,2.16,.85,1.7,0,2.75,1.62,or,.2);P(K,2.0,.78,.08,0,2.62,2.5,gl,.03);P(K,2.32,.12,1.95,0,3.2,1.6,or,.05);P(K,1.7,.42,.08,0,1.45,2.72,sw,.03);P(K,2.3,.36,.3,0,.85,2.6,sw,.06);
+  for(const s of[-1,1]){P(K,.06,.68,1.05,s*1.1,2.64,1.75,gl,.02);P(K,.3,.6,.1,s*1.36,2.5,2.45,sw,.04);P(K,.36,.24,.08,s*.84,1.1,2.76,hell,.03);P(K,.26,.2,.08,s*.8,3.05,2.52,hell,.03);rad(K,s*1.0,.52,1.6,1.5,6,1.2);rad(K,s*.98,.52,-1.5,1.5,6,1.7);rad(K,s*.98,.52,-2.7,1.5,6,1.7);P(K,.3,.16,.06,s*.95,.98,-3.72,rot,.02)}
+  P(K,2.3,.2,4.3,0,1.15,-1.5,sw,.04); // Pritsche mit Salzsilo
+  {const f=new T.Shape();f.moveTo(-.55,0);f.lineTo(.55,0);f.lineTo(1.12,1.25);f.lineTo(1.12,1.6);f.lineTo(-1.12,1.6);f.lineTo(-1.12,1.25);f.closePath();mesh(new T.ExtrudeGeometry(f,{depth:3.6,bevelEnabled:false}),or,0,1.25,-3.35,K);mesh(new T.SphereGeometry(1,20,8,0,7,0,1.57).scale(1.0,.32,1.7),mat('#e9ebee'),0,2.8,-1.55,K)}
+  for(let q=0;q<4;q++)for(const s of[-1,1])P(K,.07,1.5,.09,s*.92,2.0,-3.1+q*1.05,sw,.02);
+  P(K,.5,.7,.4,0,1.0,-3.75,e,.05);mesh(new T.CylinderGeometry(.42,.42,.06,24),e,0,.52,-3.95,K);
+  for(let q=0;q<6;q++){const p=mesh(new T.PlaneGeometry(.36,.3),q%2?we:mat('#c4152a',{stoff:'lack'}),-.9+q*.36,1.42,-3.72,K);p.rotation.y=Math.PI} // Warnstreifen am Heck
+  {const b=new T.Group();b.position.set(0,.62,3.75);b.rotation.y=.42;K.add(b);const m=mat('#f2a413',{stoff:'lack',side:T.DoubleSide});mesh(new T.CylinderGeometry(.72,.72,3.3,20,1,true,-2.5,1.9).rotateZ(Math.PI/2),m,0,.12,.45,b).rotation.x=0;mesh(kasten(3.3,.1,.1,.03),e,0,-.5,.12,b);for(const s of[-1,1]){mesh(kasten(.05,1.0,.5,.02),m,s*1.63,-.02,.02,b);mesh(new T.CylinderGeometry(.03,.03,.9,8),mat('#c4152a'),s*1.55,.95,0,b)}for(const s of[-.5,.5])mesh(kasten(.14,.14,1.3,.03),sw,s,-.1,-.6,b)}
+  P(K,1.7,.1,.34,0,3.3,1.5,sw,.03);backe(K,K);
+  const t=tafelBild(ST.italien?'SERVIZIO NEVE':'WINTERDIENST','#f06a10','#ffffff',768,110);for(const s of[-1,1]){const p=mesh(new T.PlaneGeometry(2.7,.38),t,s*1.135,2.66,-1.55,g);p.rotation.y=s*Math.PI/2}
+  blinkM??={glanz:lichtBild((q,n)=>{const v=q.createRadialGradient(n/2,n/2,1,n/2,n/2,n/2);v.addColorStop(0,'#fff4d8');v.addColorStop(.14,'#ffb03a');v.addColorStop(.45,'#ff7a0055');v.addColorStop(1,'#ff6a0000');q.fillStyle=v;q.fillRect(0,0,n,n)}),
+    kegel:lichtBild((q,n)=>{const d=q.createImageData(n,n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const a=x/n*2-1,b=y/n*2-1,r=Math.hypot(a,b),w=Math.abs(a)/(r||1),f=Math.max(0,1-r)**1.4*(.12+.88*w**14)*Math.min(1,r*5),i=(y*n+x)*4;d.data[i]=255;d.data[i+1]=112;d.data[i+2]=6;d.data[i+3]=255*f}q.putImageData(d,0,0)})};
+  const licht=[-1,1].map(s=>{const m=new T.MeshBasicMaterial({color:'#ff8a10'});mesh(new T.CylinderGeometry(.13,.15,.26,16),m,s*.72,3.48,1.5,g).castShadow=false;const sp=new T.Sprite(new T.SpriteMaterial({map:blinkM.glanz,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));sp.position.set(s*.72,3.52,1.5);g.add(sp);return{m,sp,s}});
+  const boden_=new T.Mesh(new T.PlaneGeometry(19,19).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:blinkM.kegel,transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}));boden_.position.y=.16;g.add(boden_);g.userData.licht={licht,boden:boden_};return g}
+function blinke(){const t=ruhig?performance.now()/2600:performance.now()/1000;for(const o of verkehr)if(o.art==='pflug'&&o.teile[0].visible){const L=o.teile[0].userData.licht,nacht=WT.nacht>.5;L.licht.forEach((l,n)=>{const f=Math.max(0,Math.cos(t*8.5+n*Math.PI))**2;l.m.color.setRGB(.55+.9*f,.2+.55*f,.02+.25*f);l.sp.scale.setScalar(.7+f*(nacht?5:4));l.sp.material.opacity=.25+.75*f});L.boden.rotation.y=t*4.2;L.boden.material.opacity=nacht?.6:.75}}
+function pflugArbeit(o,dt){ // räumt und salzt, wo es gerade fährt
+  const i=o.i+o.s*3.6/DS,a=o.rAlt??i;o.rAlt=i;if(!o.kn&&Math.abs(i-a)<8)for(let q=0,n=Math.ceil(Math.abs(i-a))+1;q<=n;q++)raeume(lerp(a,i,q/n),o.s);
+  const p=o.k&&o.k[0],g=o.teile[0];if(!p||!grafik||!karts.some(k=>(k.x-p.x)**2+(k.z-p.z)**2<9000))return;const w=g.rotation.y,vx=Math.sin(w),vz=Math.cos(w),v=o.vi||0; // rechts = (-vz, vx)
+  if(!film&&modus==='rennen'&&!o.gesagt)for(const k of karts)if(!k.ki&&!k.fern&&!k.fertig&&!k.msgT&&(k.x-p.x)**2+(k.z-p.z)**2<2600){melde(k,o.s>0||WELT?'Winterdienst: dahinter ist geräumt':'Achtung, Räumfahrzeug!',2);o.gesagt=true}
+  o.kz=(o.kz||0)+dt*70;while(o.kz>1){o.kz--;const q=Math.random()*6.3,r=2.5+Math.random()*4;korn(p.x-vx*3.95,p.y+.55,p.z-vz*3.95,vx*v*.4+Math.sin(q)*r,.4+Math.random()*1.2,vz*v*.4+Math.cos(q)*r,.045+Math.random()*.03,.8)}
+  if(v>2&&SCHNEED>.15){o.sz_=(o.sz_||0)+dt*26*SCHNEED;while(o.sz_>1){o.sz_--;const x=p.x+vx*4.1-vz*1.5,z=p.z+vz*4.1+vx*1.5,r=3+Math.random()*3;rauch(x,p.y+.55,z,-vz*r+vx*v*.6,1.2+Math.random()*2,vx*r+vz*v*.6,.8,1.6,0);korn(x,p.y+.6,z,-vz*r*1.3+vx*v*.6,2+Math.random()*2.5,vx*r*1.3+vz*v*.6,.1+Math.random()*.09)}}}
+function pflugStart(o,i){Object.assign(o,{i,aus:false,rAlt:undefined,gesagt:false,sx:0,sv:0,sw:0,wv:0,sz:0,dv:0,schreck:0,weg:0,platz:0,vi:o.v});const t=raeumUhr();for(let q=-4;q<(o.s>0?70:260)/DS;q++)raeume(i-o.s*q,o.s,t-Math.max(0,q)*DS/o.v)} // die Spur dahinter ist schon geräumt
+function pflugTakt(o,dt){ // Rennen: taucht bei Schneefall vor dem Feld auf. false: gerade keines da
+  const chef=!netz||netz.chef,h=karts.filter(k=>!k.fertig).map(k=>k.hi);
+  if(!o.aus&&(o.i>ZIEL-16||o.i<46||h.length&&(Math.min(...h)-o.i)*DS>(o.s>0?130:70)||!schneit()&&SCHNEED<.12)){o.aus=true;o.wann=6+Math.random()*8}
+  if(!o.aus)return true;o.i=-500;o.k=[];o.teile[0].visible=false;
+  if(modus==='rennen'&&chef&&art!=='zeit'&&cd<=0&&schneit()&&SCHNEED>.12&&h.length&&(o.wann-=dt)<0){const f=Math.max(...karts.filter(k=>!k.ki&&!k.fertig).map(k=>k.hi),Math.min(...h)),i=Math.round(f+(o.s>0?120+o.nr_*70:300)/DS);
+    if(i>60&&i<ZIEL-90/DS&&!imTunnel(i)&&!verkehr.some(q=>q!==o&&q.s===o.s&&q.teile&&Math.abs(q.i-i)*DS<16)){pflugStart(o,i);o.teile[0].visible=true;netzEv({e:'pflug',n:verkehr.indexOf(o),i});return true}o.wann=1.5}
+  return false}
+function bauePfluege(){for(const[n,s]of[[0,1],[1,-1],[2,1]]){const g=bauPflug();g.visible=false;verkehr.push({art:'pflug',i0:-500,s,lat:-s*HALB*.45,v:9,len:9,abst:4,nr_:n,farbe:'#f06a10',teile:[g,new T.Group()],k:[],hops:0,aus:true,wann:n*9})}}
+function schneeNeu(){raeumLeer();planeWehen();for(const w of WEHEN)w.o=null}
 function wetterBlick(k){ // vor jedem Bild pro Spieler
-  if(WT.regen){const u=regenO.material.uniforms;regenO.visible=!imTunnel(k.hi);u.uT.value=performance.now()/1000%3800;u.uV.value.set(Math.sin(k.va)*k.v,0,Math.cos(k.va)*k.v)}
+  if(WT.schnee>.02){const u=flockO.material.uniforms;flockO.visible=!imTunnel(k.hi);u.uT.value=performance.now()/1000%3600}
+  if(WT.regen>.02){const u=regenO.material.uniforms;regenO.visible=!imTunnel(k.hi);u.uT.value=performance.now()/1000%3800;u.uV.value.set(Math.sin(k.va)*k.v,0,Math.cos(k.va)*k.v)}
   if(!lampen[0].visible)return;const b=karts.filter(o=>o!==k).sort((a,b)=>Math.hypot(a.x-k.x,a.z-k.z)-Math.hypot(b.x-k.x,b.z-k.z))[0];
   [k,b].forEach((o,i)=>{const l=lampen[i];if(!o||i&&Math.hypot(o.x-k.x,o.z-k.z)>90){l.intensity=0;return}const s=Math.sin(o.a),c=Math.cos(o.a),n=Math.tan(o.nick||0);l.intensity=i?60:105;l.position.set(o.x+s*1.1,o.y+1.25,o.z+c*1.1);l.target.position.set(o.x+s*18,o.y+n*18-.9,o.z+c*18);l.target.updateMatrixWorld();l.updateMatrixWorld()})}
-const LAMPENORT={lkw:[.86,.98,2.6,1,.98,-2.2],traktor:[.3,1.55,1.9,.98,1.3,-1.8],auto:[.66,.79,2.2,.76,.85,-2.25],polizei:[.66,.79,2.2,.76,.85,-2.25],wagen:[.66,.79,2.2,.76,.85,-2.25],bus:[.85,.95,4.95,1,1.1,-4.9],toeff:[0,1,.8,0,.9,-1.12],velo:[0,1.0,.5,0,.85,-.55],haenger:[0,0,0,.9,.9,-2.4],kart:[.45,.62,1.95,.5,.62,-1.72]};
+const LAMPENORT={pflug:[.84,1.1,2.8,.95,.98,-3.75],lkw:[.86,.98,2.6,1,.98,-2.2],traktor:[.3,1.55,1.9,.98,1.3,-1.8],auto:[.66,.79,2.2,.76,.85,-2.25],polizei:[.66,.79,2.2,.76,.85,-2.25],wagen:[.66,.79,2.2,.76,.85,-2.25],bus:[.85,.95,4.95,1,1.1,-4.9],toeff:[0,1,.8,0,.9,-1.12],velo:[0,1.0,.5,0,.85,-.55],haenger:[0,0,0,.9,.9,-2.4],kart:[.45,.62,1.95,.5,.62,-1.72]};
 const lampM=new T.Object3D(),lampV=new T.Vector3(),lampE=new T.Euler();
 function bewegeLampen(){
   const P=lampG.attributes.position,C=lampG.attributes.farbe,W=lampG.attributes.weg;let n=0,kz=0;
@@ -1964,9 +2081,9 @@ function bewegeLampen(){
   for(const k of karts){lampE.set(-k.nick,k.a+(k.slip||0),0,'YXZ');auto({visible:true,scale:{x:1},rotation:lampE,position:k.m.g.position},'kart',true,k.gas<.1)}
   for(let i=n;i<LAMPEN&&C.getX(i)+C.getY(i)>0;i++)C.setXYZ(i,0,0,0);P.needsUpdate=C.needsUpdate=W.needsUpdate=true;kegelO.count=kz;kegelO.instanceMatrix.needsUpdate=true}
 function bewegeWetter(dt){
-  if(WT.licht)bewegeLampen();
+  wetterTakt(dt);if(WT.licht>.02)bewegeLampen();
   if(modus==='rennen'&&WT.text&&zeit-dt<1.1&&zeit>=1.1)for(const k of karts)if(!k.ki&&!k.fern)melde(k,WT.text,2);
-  if(!WT.blitz)return;if((blitzT-=dt)<0){blitzT=7+Math.random()*11;blitzHell=1;donnerT=.5+Math.random()*2.2;donnerL=clamp(1.25-donnerT*.3,.3,1)}
+  if(!(WT.blitz>.5))return;if((blitzT-=dt)<0){blitzT=7+Math.random()*11;blitzHell=1;donnerT=.5+Math.random()*2.2;donnerL=clamp(1.25-donnerT*.3,.3,1)}
   if(donnerT>0&&(donnerT-=dt)<=0)klang('donner',null,A,undefined,donnerL);
   blitzHell=Math.max(0,blitzHell-dt*1.7);const f=blitzHell*(blitzHell>.55&&blitzHell<.72?.25:1)*(ruhig?.15:1);U.uBlitz.value=f;himmelslicht.intensity=WT.hi+f*2.6}
 let donnerL=1;
@@ -2170,7 +2287,7 @@ function computer(k,dt){
   if(OFFEN&&k.i<Q0&&k.i>N-32)return {gas:0,br:k.v>1.5?1:0,l:0,d:false,i:false};
   // Hindernisse voraus sammeln und die freieste Linie wählen
   const hin=[],vor=(i,lat,m,b=1.9)=>{if((i>=Q0)!==(k.i>=Q0))return;const d=OFFEN?i-k.i:(i-k.i+N)%N;if(d*DS>-3&&d*DS<m)hin.push([lat,b])};
-  for(const c of kuehe)vor(c.i,c.lat+Math.cos(c.ph)*2,36);for(const o of oel)vor(o.i,o.lat,28);for(const c of herde)if(c.da)vor(c.i,c.lat,48,1.75);for(const o of steine)if(o.da)vor(o.i,o.lat,34,1.6);
+  for(const c of kuehe)vor(c.i,c.lat+Math.cos(c.ph)*2,36);for(const o of oel)vor(o.i,o.lat,28);for(const c of herde)if(c.da)vor(c.i,c.lat,48,1.75);if(SCHNEED>.3)for(const w of WEHEN)if(w.g>.3)vor(w.i,w.s*(HB[ix(w.i)]-w.b*.3),45,w.b*.45+.9);for(const o of steine)if(o.da)vor(o.i,o.lat,34,1.6);
   for(const o of verkehr)vor(o.i-(o.s>0&&o.art==='wagen'?6/DS:0),o.lat+drueben(o,o.i)+(o.sx||0)+(o.um||0),o.s<0?62:34,o.art==='auto'?2.5:o.teile?2.9:2);
   if(BAHN){ // vor der Gabelung entscheiden
     if(k.i<DORF.a-3)k.dorf=BAHN.warnt||BAHN.auf-BAHN.t>0&&BAHN.auf-BAHN.t<4||k.laune<.25?1:0;
@@ -2179,9 +2296,10 @@ function computer(k,dt){
   if(hin.length){let best=-1e9;for(let q=-.75;q<=.76;q+=.25){const l=q*HALB,f=Math.min(...hin.map(([a,b])=>Math.min(0,Math.abs(a-l)-b)));const w=f*10-Math.abs(l-k.lat)*.25;if(w>best){best=w;spur=l}}}
   const zi=voraus(k,(OFFEN?7.5+k.v*.42:10+k.v*.45)/DS),z=punkt(zi,lerp(spur,-12+spur*.4,kreisel(zi))),w=wrapA(Math.atan2(z.x-k.x,z.z-k.z)-k.a);
   const kf=k.ki&&modus!=='demo'?KI[staerke].k:1;let ziel=99;for(let m=0;m<45;m+=3){const i=ix(Math.round(voraus(k,m/DS)));ziel=Math.min(ziel,Math.sqrt((VK[i]*kf)**2+2*17*m))}
-  if(WT.nass&&griff(k)<1)ziel*=1-WT.nass*.12;
+  ziel*=1-(1-griff(k))*.34;
   if(BAHN&&BAHN.zu>.2&&k.i<Q0){const m=(BAHN.i-k.i)*DS-9;if(m>-1&&m<45)ziel=Math.min(ziel,Math.sqrt(Math.max(0,2*17*(m-1))))}
   let halt=null;{const h=haltVor(k.i,1,55,5);if(h===null)k.durch=0;else{if(!k.durch)k.durch=h<k.v*k.v/22&&h/Math.max(k.v,1)<SCHONFRIST-.5?1:2;if(k.durch===2){halt=h;k.boost=0;ziel=Math.min(ziel,h<1.5?0:Math.sqrt(2*9*(h-1)))}}} // knapp davor noch durch, sonst anhalten
+  if(SCHNEED>.3)for(const w of WEHEN)if(w.g>.3&&w.i>k.i&&(w.i-k.i)*DS<9&&inWehe({i:w.i,lat:k.lat})>.3)ziel=Math.min(ziel,24);
   RADAR.forEach((r,n)=>{if(r.an&&k.brav?.[n]&&(r.i>=Q0)===(k.i>=Q0)){const m=(r.i-k.i)*DS;if(m>-2&&m<45)ziel=Math.min(ziel,Math.sqrt(11.5**2+2*12*Math.max(0,m-3)))}});
   return {gas:k.v>ziel||(Math.abs(w)>.55&&k.v>19)?0:1,br:halt!==null&&k.v>ziel?1:k.v>ziel+2.5||(Math.abs(w)>1&&k.v>15)?.6:0,l:clamp(w*2.6,-1,1),d:false,i:setztEin(k)};
 }
@@ -2275,7 +2393,7 @@ function ortung(x,z){
 // Tonhöhe beim Näherkommen und Entfernen, aus der Änderung des Abstands
 function doppler(o,l,t){const d=t-(o.dT||0);if(o.dB!==l.b||d>.3||d<=0){o.dv_=0;o.dB=l.b;o.dT=t;o.dW=l.w;return 1}if(d>.008){o.dv_+=(clamp((l.w-o.dW)/d,-70,70)-o.dv_)*Math.min(1,d*9);o.dT=t;o.dW=l.w}return 300/(300+o.dv_)}
 // Motoren und Reifen der nächsten Fahrzeuge, höchstens fünf gleichzeitig
-const FREMD={lkw:['diesel',.7,.7],traktor:['diesel',.66,.6],bus:['diesel',.62,.75],wagen:['diesel',.5,.95],auto:['motor-tief',.42,.85],polizei:['motor-mittel',.5,1.05],toeff:['toeff',.75,1.7]};
+const FREMD={pflug:['diesel',.72,.68],lkw:['diesel',.7,.7],traktor:['diesel',.66,.6],bus:['diesel',.62,.75],wagen:['diesel',.5,.95],auto:['motor-tief',.42,.85],polizei:['motor-mittel',.5,1.05],toeff:['toeff',.75,1.7]};
 function verkehrston(t,an){
   const a=A,nah=[];if(an&&a.auf)for(const o of verkehr){const p=o.k&&o.k[0],f=FREMD[o.art];if(!p||!f||o.aus)continue;const l=ortung(p.x,p.z);if(l.w<95)nah.push([o,l])}
   nah.sort((x,y)=>x[1].w-y[1].w);nah.length=Math.min(nah.length,5);
@@ -2297,7 +2415,7 @@ function tonRegler(){
   if(BAHN&&BAHN.u>-900){const u=clamp(BAHN.u-23,-80,14),x=BAHN.x+BAHN.qx*u,z=BAHN.z+BAHN.qz*u,l=ortung(x,z);S(A.zug.gain,hoerbar(x,z,110)*2.4,.12);S(A.zugP.pan,l.pan);S(A.zugF.frequency,l.tief);if(A.zugQ)S(A.zugQ.playbackRate,doppler(A.zug,l,t))}else S(A.zug.gain,0,.12);
   S(A.bergIn.gain,ST&&!karts.some(k=>(!solo||!k.pl)&&tun(k))?1:0,.08);S(A.dumpf.frequency,solo&&modus==='rennen'&&a.nebel>0?1500:20000,.25);
   A.hallIn.gain.setTargetAtTime(solo&&tun(a)?.75:!solo&&karts.some(tun)?.3:schl(a)?.14:.06,t,.08);
-  const oben=ST?clamp((a.y-ST.alpin+25)/45,0,1):0,frei=tun(a)?0:1;A.wind.gain.setTargetAtTime(frei*(.10+oben*.5),t,.8);A.voegel.gain.setTargetAtTime(WT.nacht||WT.regen?0:frei*(1-oben)*(ST?.italien?.14:.3),t,.8);if(A.zik){A.zik.gain.setTargetAtTime(ST?.italien&&!WT.nacht&&!WT.regen?frei*.2:0,t,.8);A.meer.gain.setTargetAtTime(ST?.italien?frei*meerRauschen(a,t)*.75:0,t,.6)}A.regen.gain.setTargetAtTime(WT.regen*(frei?.85:.12),t,.15);
+  const oben=ST?clamp((a.y-ST.alpin+25)/45,0,1):0,frei=tun(a)?0:1;A.wind.gain.setTargetAtTime(frei*(.10+oben*.5+WT.schnee*.35),t,.8);A.voegel.gain.setTargetAtTime(WT.nacht>.3||WT.regen>.1||WT.schnee>.1?0:frei*(1-oben)*(ST?.italien?.14:.3),t,.8);if(A.zik){A.zik.gain.setTargetAtTime(ST?.italien&&!WT.nacht&&!WT.regen?frei*.2:0,t,.8);A.meer.gain.setTargetAtTime(ST?.italien?frei*meerRauschen(a,t)*.75:0,t,.6)}A.regen.gain.setTargetAtTime(WT.regen*(frei?.85:.12),t,.15);
   if(an&&!ST.italien&&Math.random()<.005&&!tun(a))klang('glocke'); // ferne Kuhglocken
   if(an)for(const k of karts)if(!(solo&&k.pl))for(const o of verkehr){const d=(o.i-k.hi)*DS;if(o.vorD&&o.vorD[k.nr]>0&&d<=0&&d>-6&&Math.abs(k.v)>9)klang('vorbei',k,A,undefined,o.teile?.75:.4,o.k&&o.k[0]&&[o.k[0].x,o.k[0].z]);(o.vorD=o.vorD||[])[k.nr]=d}
 }
@@ -2449,7 +2567,7 @@ function fahre(k,e,dt){
   const fi=ST.italien;let max=F.tempo*bahn*W.t*(fi?.86:1)*ki*(k.boost>0?F.boost:1)*(wiese&&k.boost<=0?F.wiese*W.g:1);
   if(k.limit>0)max=Math.min(max,LIMIT/3.6);
   if(k.v>max)k.v=Math.max(max,k.v-(wiese?26:14)*dt);
-  else k.v=Math.min(max,k.v+(k.boost>0?42:F.beschl*W.b*(fi?.8:1)*e.gas*(1.15-k.v/max*.75))*dt);
+  else k.v=Math.min(max,k.v+(k.boost>0?42:F.beschl*W.b*(fi?.8:1)*e.gas*(1-glaette(k)*.32)*(1.15-k.v/max*.75))*dt);
   if(e.br)k.v=k.v>0?Math.max(0,k.v-F.bremse*(.4+.6*griff(k))*e.br*dt)-(k.v<.5&&!e.gas?1:0)*dt:Math.max(-8,k.v-10*e.br*dt);
   else if(!e.gas&&k.boost<=0)k.v-=Math.sign(k.v)*Math.min(Math.abs(k.v),7*dt);
   if(modus==='rennen'&&k.v>4&&!k.limit){const h=Math.sin(k.nick);k.v-=h*(h>0?W.h:1)*4.2*dt}
@@ -2465,6 +2583,7 @@ function fahre(k,e,dt){
   const dreh=k.drift?k.drift*F.driftBasis+k.lenk*F.driftLenk:k.lenk*F.lenken*W.l*(1-.22*clamp(k.v/F.tempo,0,1));
   k.a+=dreh*clamp(k.v/9,-1,1)*dt;
   k.va+=wrapA(k.a-k.va)*(1-Math.exp(-(k.drift?F.gripDrift:F.gripNormal)*griff(k)*dt));
+  schneeFahrt(k,dt);
   const px=k.x,pz=k.z;k.x+=Math.sin(k.va)*k.v*dt;k.z+=Math.cos(k.va)*k.v*dt;
   if(k.stossT>0){const r=richtung(k.i);k.x+=Math.cos(r)*k.stossL*dt;k.z-=Math.sin(r)*k.stossL*dt}
   if(KREIS){const dx=k.x-KREIS.x,dz=k.z-KREIS.z,d=Math.hypot(dx,dz),m=KREIS.ri+1.1;
@@ -2550,9 +2669,10 @@ function zeige(k,dt){
   if(WELT||m.form)zeigeForm(k,dt);
   // Rauch, Staub, Reifenspuren
   const rutscht=(k.drift&&v>11)||k.dreh>0||(k.gas<.1&&(k.fed||0)>.07&&v>7),ri=k.a+k.slip,c=Math.cos(ri),s=Math.sin(ri),hr=[-1,1].map(q=>({x:k.x+c*q*.95-s*.95,y:k.y-Math.sin(k.nick)*.95,z:k.z-s*q*.95-c*.95}));
-  if(rutscht&&!ab&&k.spA)hr.forEach((p,i)=>spur(k.spA[i],p,.17));k.spA=hr;
+  const sg=k.form?0:glaette(k);if(sg>.3){const d=k.spB?Math.hypot(hr[0].x-k.spB[0].x,hr[0].z-k.spB[0].z):9;if(d>.8){if(d<3&&!ab)hr.forEach((p,i)=>spur(k.spB[i],p,.15));k.spB=hr}k.spA=hr} // im Schnee bleibt immer eine Spur
+  else{k.spB=null;if(rutscht&&!ab&&k.spA)hr.forEach((p,i)=>spur(k.spA[i],p,.17));k.spA=hr}
   if(dt&&grafik>0){k.rz=(k.rz||0)+dt*(rutscht?38:ab&&v>4?34:k.boost>0?16:0);while(k.rz>1){k.rz--;const p=hr[Math.random()*2|0];rauch(p.x,p.y+.15,p.z,zf_(-1,1)-Math.sin(k.a)*1.5,zf_(.4,1.3),zf_(-1,1)-Math.cos(k.a)*1.5,ab?.9:1.2,ab?1.5:1.7,ab?1:0)}
-    if(WT.nass>.5&&v>9&&griff(k)<1){k.gz=(k.gz||0)+dt*v*1.1;while(k.gz>1){k.gz--;const p=hr[Math.random()*2|0];rauch(p.x,p.y+.1,p.z,zf_(-1.6,1.6)+Math.sin(k.va)*v*.45,zf_(.8,2.4),zf_(-1.6,1.6)+Math.cos(k.va)*v*.45,.5,1.05,0)}}}
+    if((sg>.3&&v>6||WT.nass>.5&&v>9)&&griff(k)<1){k.gz=(k.gz||0)+dt*v*1.1;while(k.gz>1){k.gz--;const p=hr[Math.random()*2|0];rauch(p.x,p.y+.1,p.z,zf_(-1.6,1.6)+Math.sin(k.va)*v*.45,zf_(.8,2.4),zf_(-1.6,1.6)+Math.cos(k.va)*v*.45,.5,1.05,0)}}}
   // Kamera
   k.camA+=wrapA((k.dreh>0?k.va:k.a)-k.camA)*(1-Math.exp(-6*dt));
   const weit=k.kamZ=lerp(k.kamZ||5.7,FORM[k.form]?.kam||5.7,1-Math.exp(-2.5*dt)),frei=Math.max(1.9,kameraFrei(k.x,k.y+1.6,k.z,-Math.sin(k.camA),-Math.cos(k.camA),weit)),D=k.camD=Math.min(frei,lerp(k.camD??5.7,weit,1-Math.exp(-3*dt))),x=k.x-Math.sin(k.camA)*D,z=k.z-Math.cos(k.camA)*D,gy=k.form?Math.max(grund(x,z),k.form==='tauch'?-1e9:(wasserBei(x,z)??-1e9)-.3):hoehe(x,z,lageK(x,z,k.i));
@@ -2668,7 +2788,7 @@ function zeichne(){
       if(!$('menu').hidden){if(W>600){const m=(W-$('menu').offsetWidth)/2;if(m>230)c.setViewOffset(W,H,-(W-m)/2,0,W,H);else c.clearViewOffset()}else c.setViewOffset(W,H,0,H*.36,W,H)}}
     else c.clearViewOffset();
     c.updateProjectionMatrix();zeigeGebiete(c.position,Math.tan(c.fov/115)/.52);const f=62*2/sonne.shadow.mapSize.x*4,qx=Math.round((k.x+Math.sin(k.camA)*26)/f)*f,qz=Math.round((k.z+Math.cos(k.camA)*26)/f)*f,qy=Math.round(k.y/2)*2;sonne.target.position.set(qx,qy,qz);sonne.position.copy(SONNE).multiplyScalar(190).add(sonne.target.position);sonne.target.updateMatrixWorld();
-    const nb=nebelDichte(k);scene.fog.density=WT.dicht*(WT===WETTER.nebel?1:weitsicht)+nb*.05;if(WELT&&c.far<8000)c.far=8000;else if(!WELT&&c.far>2600)c.far=2600;wetterBlick(k);tauchBlick(c);if(NACH&&STUFE[grafik].nach)NACH.male(c,k,b,y,STUFE[grafik].nach);else renderer.render(scene,c);tauchBlick(null);scene.fog.density=WT.dicht;if(k.h.n.style.opacity!=nb)k.h.n.style.opacity=nb});
+    const nb=nebelDichte(k);scene.fog.density=WT.dicht*lerp(weitsicht,1,sm(.0045,.012,WT.dicht))+nb*.05;if(WELT&&c.far<8000)c.far=8000;else if(!WELT&&c.far>2600)c.far=2600;wetterBlick(k);tauchBlick(c);if(NACH&&STUFE[grafik].nach)NACH.male(c,k,b,y,STUFE[grafik].nach);else renderer.render(scene,c);tauchBlick(null);scene.fog.density=WT.dicht;if(k.h.n.style.opacity!=nb)k.h.n.style.opacity=nb});
   if(modus==='demo')return;if(WELT)zeigeKarteWelt();if(touchAn){const t=TASTENTEXT[karts[0].form||''];setz(tDrift,t[0]);setz(tHupe,t[1])}
   karts.forEach((k,i)=>{const h=k.h;if(!WELT){punkte[i].setAttribute('cx',-k.x);punkte[i].setAttribute('cy',-k.z)}if(!B[i])return;
     setz(h.r,k.form==='tauch'?`${Math.max(0,Math.round((k.grund-k.y)*ST.mass))} m tief`:OFFEN?`${Math.round(ST.basis+k.y*ST.mass)} m ü. M.`:`Runde ${Math.min(F.runden,Math.max(1,Math.floor(k.prog/N)+1))}/${F.runden}`);setz(h.z,WELT?hudWelt(k):zf(k.fertig||zeit)+geistAbstand(k));
@@ -2691,7 +2811,7 @@ function los(n,h,N){ // N: Startmeldung im Online-Rennen
   if(!N)besetze(s?(art==='zeit'||WELT?1:4):n);baueKarte();filmNeu();
   MESS.ruhe=2500;solo=s;touchAn=s&&matchMedia('(pointer:coarse)').matches&&!pads().length&&!handy.some(Boolean);modus='rennen';angehalten=false;tonStart();finaleStopp();musikStopp();
   while(oel.length)oelWeg(0);while(laibe.length)laibWeg(0);stossw.forEach(w=>w.t=0);kisten.forEach(b=>b.weg=0);kuehe.forEach(c=>c.ph=c.ph0??=c.ph);baeumeNeu();
-  verkehr.forEach(o=>{o.i=o.i0;if(o.art==='polizei')Object.assign(o,{aus:true,letzt:0,wann:12+Math.random()*22});Object.assign(o,{sx:0,sv:0,sw:0,wv:0,sz:0,dv:0,schreck:0,um:0,sperre:null})});karts.forEach(k=>k.rT_=0);saat=N?N.sa>>>0:Math.random()*4e9>>>0;zeit=0;lebenNeu();if(BAHN){bahnNeu();radarNeu();if(art==='zeit'){BAHN.auf=1e9;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)})}if(N){BAHN.auf=N.auf;RADAR.forEach((r,i)=>{r.an=!!N.r[i];r.teile.forEach(o=>o.visible=r.an)})}}geistNeu();karts.forEach(k=>{k.ki=s&&k.pl>0&&!k.fern;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
+  verkehr.forEach(o=>{o.i=o.i0;if(o.art==='polizei')Object.assign(o,{aus:true,letzt:0,wann:12+Math.random()*22});if(o.art==='pflug'&&!WELT)Object.assign(o,{aus:true,wann:o.nr_*8});Object.assign(o,{sx:0,sv:0,sw:0,wv:0,sz:0,dv:0,schreck:0,um:0,sperre:null})});karts.forEach(k=>k.rT_=0);saat=N?N.sa>>>0:Math.random()*4e9>>>0;zeit=0;SCHNEED=WT.schnee?.55:0;raeumLeer();planeWetter();lebenNeu();if(BAHN){bahnNeu();radarNeu();if(art==='zeit'){BAHN.auf=1e9;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)})}if(N){BAHN.auf=N.auf;RADAR.forEach((r,i)=>{r.an=!!N.r[i];r.teile.forEach(o=>o.visible=r.an)})}}geistNeu();karts.forEach(k=>{k.ki=s&&k.pl>0&&!k.fern;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
   zeit=0;remp=0;if(WELT){WELT.ziel=WELT.weg=null;for(const o of verkehr)o.weit=true;for(const k of karts)k.beiOrt=null}cd=N?(N.st-uhr())/1000:WELT?0:3.6;if(ST.italien)anlassen();letzterCd=4;endeT=0;$('menu').hidden=true;document.activeElement?.blur();ansicht();wachhalten();
 }
 function titel(t){neues(false);$('titel').textContent=t;$('titel').hidden=t===NAME;$('logo').hidden=t!==NAME;$('a-haupt').hidden=t===NAME;$('haupt').hidden=t!==NAME;if(t!==NAME)klappe()} // im Startmenü das Logo, sonst Text
@@ -2810,6 +2930,7 @@ function zeitErgebnis(k){
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.14','30.12.2026',['Das Wetter wechselt während der Fahrt, neu mit Schneefall bei Tag und Nacht','Auf Schnee wird die Strasse glatt, Schneeverwehungen bremsen dich','Räumfahrzeuge mit orangem Blinklicht räumen und streuen Salz: Dahinter hast du wieder Halt']],
   ['1.13','30.12.2026',['Freie Fahrt: Auf Knopfdruck (C) wird dein Auto zum Helikopter und fliegt über die ganze Karte','Auf Seen und Meer surfst du, mit Q tauchst du als U-Boot ab, mit Fischen und Wasserpflanzen']],
   ['1.12','30.12.2026',['Häuser, Kirchen und Felsen sind fest: Wer hineinfährt, prallt ab','Bäume knicken um, wenn du schnell genug bist. Dicke Stämme brauchen mehr Tempo','Neue Geräusche für brechendes Holz']],
   ['1.11','30.12.2026',['Freie Fahrt in Italien: Amalfiküste, Tropea und die Bergstrasse nach Grimaldi','Alle fahren den alten Fiat 500 mit Zweizylinder, Faltdach und eigener Hupe','Italienische Schunkelmusik, Zikaden und Meeresrauschen']],
@@ -2987,7 +3108,7 @@ function vomChef(m){
   else if(m.t==='lobby'&&Array.isArray(m.wer)&&FAHRER[m.du]){const neu=netz.nr!==m.du||!netz.wer.length;netz.nr=m.du;netz.wer=m.wer.filter(d=>FAHRER[d]);eigenesKart(m.du);
     if(modus!=='rennen'&&netz.phase!=='lade'){if(Object.hasOwn(STRECKEN,m.s)&&(STRECKEN[m.s]!==ST||neu&&!feier))stelleStrecke(m.s);onlineText(m.l?'Gerade läuft ein Rennen. Beim nächsten bist du dabei.':`Du bist im Raum ${netz.code}${netz.k.direkt?'':' (über Internet-Umweg)'}. Der Gastgeber wählt die Strecke und startet.`)}
     zeigeRaum()}
-  else if(m.t==='lade'&&Object.hasOwn(STRECKEN,m.s)){netz.phase='lade';stelleStrecke(m.s);setzeWetter(Object.hasOwn(WETTER,m.w)?m.w:'schoen');onlineText('Gleich geht es los …');netz.k.send({t:'bereit'})}
+  else if(m.t==='lade'&&Object.hasOwn(STRECKEN,m.s)){netz.phase='lade';stelleStrecke(m.s);wechselhaft=!!m.x;setzeWetter(Object.hasOwn(WETTER,m.w)?m.w:'schoen');onlineText('Gleich geht es los …');netz.k.send({t:'bereit'})}
   else if(m.t==='los'&&netz.phase==='lade')netzLos(m);
   else if(m.t==='erg'){if(modus==='rennen')karts.forEach(k=>{k.msgT=0;k.fern=false});modus='demo';netz.phase='menu';ansicht();filmDann(()=>{if(Array.isArray(m.f)&&m.f.every(d=>FAHRER[d]))feiere(m.f.map(d=>ALLE[d]));
     menue(String(m.ti),m.tx?String(m.tx):'',null,Array.isArray(m.li)?m.li.map(([a,b])=>[String(a),String(b)]):null)});onlineText(m.w?'Der Gastgeber startet die nächste Etappe.':'Der Gastgeber startet das nächste Rennen.')}
@@ -2997,7 +3118,7 @@ function vomChef(m){
 }
 /* --- Start --- */
 function netzStarte(){if(!netz.chef||modus==='rennen'||netz.phase==='lade')return;cup=null;if(art==='cup'){cup={n:1,et:0,p:{},folge:[...CUP]}}netzLade(cup?cup.folge[0]:wo())}
-function netzLade(s){if(!netz.chef||netz.phase==='lade')return;netz.phase='lade';for(const g of netz.gaeste.values())g.bereit=false;const w=wetterRennen();netzAlle({t:'lade',s,w});stelleStrecke(s);setzeWetter(w);onlineText('Warte, bis alle geladen haben …');const n=netz;clearTimeout(n.frist);n.frist=setTimeout(()=>{if(netz===n&&n.phase==='lade'){for(const g of n.gaeste.values())if(!g.bereit&&g.nr>=0)gastWeg(g);netzBereit()}},25000);netzBereit()}
+function netzLade(s){if(!netz.chef||netz.phase==='lade')return;netz.phase='lade';for(const g of netz.gaeste.values())g.bereit=false;const w=wetterRennen();netzAlle({t:'lade',s,w,x:+wechselhaft});stelleStrecke(s);setzeWetter(w);onlineText('Warte, bis alle geladen haben …');const n=netz;clearTimeout(n.frist);n.frist=setTimeout(()=>{if(netz===n&&n.phase==='lade'){for(const g of n.gaeste.values())if(!g.bereit&&g.nr>=0)gastWeg(g);netzBereit()}},25000);netzBereit()}
 function netzBereit(){
   if(!netz?.chef||netz.phase!=='lade'||[...netz.gaeste.values()].some(g=>g.nr>=0&&!g.bereit))return;clearTimeout(netz.frist);
   const m=[netz.nr,...[...netz.gaeste.values()].filter(g=>g.nr>=0).map(g=>g.nr)],mi=l=>l.map(d=>[Math.random(),d]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -3029,7 +3150,8 @@ function nimmWelt(w){
 }
 function nimmEv(m){
   const k=ALLE[m.nr],id=String(m.id);
-  if(m.e==='polizei'){if(!netz.chef&&(m.s===1||m.s===-1)&&Number.isFinite(m.i))polizeiStart(polizei(),m.s,clamp(m.i,42,ZIEL-12))}
+  if(m.e==='pflug'){const o=verkehr[m.n];if(!netz.chef&&o?.art==='pflug'&&Number.isFinite(m.i)){pflugStart(o,clamp(m.i,47,ZIEL-20));o.teile[0].visible=true}}
+  else if(m.e==='polizei'){if(!netz.chef&&(m.s===1||m.s===-1)&&Number.isFinite(m.i))polizeiStart(polizei(),m.s,clamp(m.i,42,ZIEL-12))}
   else if(m.e==='kiste'&&kisten[m.n])kisten[m.n].weg=4;
   else if(m.e==='oelweg'){const n=oel.findIndex(o=>o.id===id);if(n>=0)oelWeg(n)}
   else if(m.e==='laibweg'){const n=laibe.findIndex(o=>o.id===id);if(n>=0)laibWeg(n,true)}
@@ -3064,7 +3186,7 @@ let vor=0,manuell=false;
 function takt(t){if(manuell)return;if(vor&&!document.hidden)messe(t-vor);requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);vor=t;padMenue();
   if(!angehalten)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}netzUhr();zeichne()}
 requestAnimationFrame(takt);
-window.spiel={KOLL,GEFAELLT,prallt,knicke,baeumeNeu,kollBei,fallL,get ST(){return ST},setzeRegion(n){region=n;return stelleWelt()},boden,basisHoehe,STREIFEN,GRUPPEN,streifenTakt,stoppDauer,verhafte,get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,setzeWetter,setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
+window.spiel={KOLL,GEFAELLT,prallt,knicke,baeumeNeu,kollBei,fallL,get ST(){return ST},setzeRegion(n){region=n;return stelleWelt()},boden,basisHoehe,STREIFEN,GRUPPEN,streifenTakt,stoppDauer,verhafte,get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,verwandle,wasserBei,grund,setzeWetter,wechsleWetter,geraeumt,glaette,griff,inWehe,raeume,pflugStart,get WEHEN(){return WEHEN},get SCHNEED(){return SCHNEED},set SCHNEED(v){SCHNEED=v},get wid(){return wid},get WECHSEL(){return WECHSEL},setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
 </script>
 </body>
 </html>

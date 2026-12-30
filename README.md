@@ -136,9 +136,11 @@ Wer im Weg steht, lässt sich wegschubsen. Dabei zählt das Gewicht: Velos und T
 
 ## Wetter
 
-Im Menü lässt sich unter **Gegner und Wetter** das Wetter wählen: Schön, Regen, Nebel, Nacht, Gewitter oder Zufall. Online gilt die Wahl des Gastgebers, im Zeitfahren ist es immer schön.
+Im Menü lässt sich unter **Gegner und Wetter** das Wetter wählen: Schön, Regen, Nebel, Nacht, Gewitter, Schnee, Schneenacht oder Wechselhaft. Bei **Wechselhaft** ändert sich das Wetter während der Fahrt, mit weichem Übergang. Online gilt die Wahl des Gastgebers, im Zeitfahren ist es immer schön.
 
 - **Regen und Gewitter:** Die Strasse ist rutschig, der Bremsweg länger und die Karts ziehen Gischt hinter sich her. Auch die Computergegner fahren vorsichtiger.
+- **Schnee:** Landschaft und Strasse werden nach und nach weiss, die Strasse wird glatt. Schneeverwehungen ragen in die Fahrbahn und bremsen, rot-weisse Stangen markieren sie. Mit Turbo pflügst du hindurch. Nach dem Schneefall taut es wieder.
+- **Winterdienst:** Bei Schneefall sind Räumfahrzeuge mit orangem Blinklicht unterwegs, räumen ihre Spur und streuen Salz. Dahinter greift die Strasse wieder, bis sie nach ein bis zwei Minuten zugeschneit ist.
 - **Nebel:** Kurven und Gegenverkehr tauchen erst spät auf.
 - **Nacht:** Karts und Verkehr fahren mit Licht, in den Häusern brennen die Lampen.
 
@@ -211,6 +213,7 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 | **Linthebene: durch Maseltrangen** ![Kart in Maseltrangen](bilder/maseltrangen.jpg) | **Linthebene: Autobahn bei Schmerikon** ![Kart auf der Autobahn mit getrennten Fahrbahnen](bilder/autobahn.jpg) |
 | **Regen in der Schöllenen** ![Karts auf nasser Strasse](bilder/regen.jpg) | **Nebel auf dem Urnerboden** ![Karts im Nebel](bilder/nebel.jpg) |
 | **Nachtfahrt am Susten** ![Kart mit Licht in der Nacht](bilder/nacht.jpg) | **Gewitter an der Grimsel** ![Karts im Gewitter](bilder/gewitter.jpg) |
+| **Schneeverwehung am Gotthard** ![Kart auf verschneiter Strasse vor einer Schneeverwehung](bilder/schnee.jpg) | **Räumfahrzeug in der Schneenacht** ![Räumfahrzeug mit orangem Blinklicht räumt die Strasse](bilder/schneepflug.jpg) |
 | **Alpabzug vor dem Hotel Belvédère** ![Geschmückte Kühe zwischen den Karts](bilder/alpabzug.jpg) | **Vom Steinschlag getroffen** ![Kart dreht sich nach einem Steinschlag](bilder/steinschlag.jpg) |
 | **Gegenverkehr an der Grimsel** ![Auto mit Wohnwagen kommt entgegen](bilder/gegenverkehr.jpg) | **Polizei im Einsatz** ![Polizeiauto neben einem Kart](bilder/polizei.jpg) |
 | **Splitscreen am Klausen** ![Zwei Spieler im Splitscreen](bilder/splitscreen.jpg) | **Zu viert am Oberalp** ![Vier Spieler im Splitscreen](bilder/vier.jpg) |
@@ -251,7 +254,9 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `koerperVon`, `KOLL`, `kollBei`, `prallt`: feste Körper. Häuser werden aus ihren Bauteilen in `fest` abgelesen, neue Gebäude sind darum von selbst fest
 - `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
-- `WETTER`: Licht, Nebel, Nässe und Regen pro Wetter
+- `WETTER`: Licht, Nebel, Nässe, Regen und Schnee pro Wetter
+- `planeWetter`, `wechsleWetter`, `wetterTakt`: Wetterwechsel während der Fahrt. `ohneSchnee` bei einer Strecke hält den Schnee aus «Wechselhaft» heraus
+- `SCHNEED`, `glaette`, `raeume`, `WEHEN`, `bauPflug`: Schneedecke, Glätte, geräumte Spuren, Verwehungen und Räumfahrzeuge
 - `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
 - `STREIFEN`, `HAFT`, `SCHONFRIST`: Fussgängerstreifen, Dauer der Strafe und wie lange es noch reicht
 - `szene`, `filmWahl`, `filmBlick`: Auswahl und Kameras der Wiederholung
