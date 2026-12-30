@@ -1340,7 +1340,36 @@ function blase(k){ // Alphorn: wer davor steht, fliegt zur Seite. Verkehr und K�
 function neble(k){const v=vorne(k);for(const o of v.length?v:karts.filter(o=>o!==k&&!o.fertig&&(k.prog-o.prog)*DS<60)){if(o.fern)continue;if(o.schild>0){o.schild=0;melde(o,'Schild weg');klang('schildweg',o)}else{o.nebel=5.5;melde(o,'Nebel!');klang('nebel',o)}}}
 const nebelDichte=k=>clamp(Math.min(k.nebel/1.2,(5.5-k.nebel)*2.5),0,1);
 const nuetzlich=k=>{const v=vorne(k);return k.item==='kaese'||k.item==='alphorn'?v.some(o=>(o.prog-k.prog)*DS<34):k.item==='nebel'?v.length>0:true}; // für den Computer
-const oel=[],oelG=new T.CircleGeometry(1.7,32).rotateX(-Math.PI/2),oelM=new T.MeshStandardMaterial({color:'#07060a',roughness:.04,metalness:.4,envMapIntensity:1.6});
+const oel=[],OELR=2.25;
+// Öllache: unregelmässiger Rand mit Spritzern, spiegelnde Oberfläche und Regenbogenfilm, dessen Farben mit Dicke und Blickwinkel wechseln
+const oelM=new T.MeshStandardMaterial({color:'#050406',roughness:.05,metalness:0,envMapIntensity:2.4,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});
+oelM.onBeforeCompile=s=>{s.uniforms.uN=U.uN;s.uniforms.uHell=U.uHell;s.uniforms.uZeit=U.uZeit;
+  s.vertexShader='attribute vec3 ort;varying vec3 vO;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO=ort;');
+  s.fragmentShader='uniform sampler2D uN;uniform float uHell,uZeit;varying vec3 vO;\nfloat dicke,film_;vec3 film;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    vec2 p=vO.xy,n1=texture2D(uN,p*.11+vO.z).rg-.5,n2=texture2D(uN,p*.37+vO.z*1.7).rg-.5;float wi=atan(p.y,p.x),r=length(p);
+    float rand=.70+(.075*sin(wi*2.+vO.z*9.)+.06*sin(wi*3.-vO.z*23.)+.035*sin(wi*5.+vO.z*41.)+.02*sin(wi*9.+vO.z*77.))*smoothstep(.05,.6,r);
+    dicke=(rand-r)*2.2+(n1.x+n2.y*.5)*.16;
+    for(int i=0;i<11;i++){float f=float(i),h=fract(sin(f*17.3+vO.z*61.)*4375.5),g=fract(h*57.31),w=f*.571+h*.5;vec2 q=p-vec2(cos(w),sin(w))*(.80+h*.13);dicke=max(dicke,(.022+g*.05-length(q))*7.);}
+    float aus=fwidth(dicke)+.02;diffuseColor.a=smoothstep(-aus,aus*1.5,dicke)*.97;if(diffuseColor.a<.01)discard;dicke=clamp(dicke,0.,1.6);`)
+   .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+    roughnessFactor=mix(.16,.045,smoothstep(0.,.25,dicke));`)
+   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+    {float co=abs(dot(normal,normalize(vViewPosition)));vec2 q=p*1.9+vO.z*40.;for(int i=0;i<4;i++){float f=float(i);q+=vec2(sin(q.y*(1.1+f*.35)+f*2.1+uZeit*.05),cos(q.x*(1.2+f*.3)-f*1.3))*(.55-f*.08);}float sch=.5+.5*sin(q.x+q.y*.6); // Schlieren
+     float ph=.12+min(dicke,1.1)*1.05+sch*.85+co*.5;film=.5+.5*cos(6.2832*(ph*vec3(.86,1.05,1.28)+vec3(.02,.0,.03)));film=mix(vec3(dot(film,vec3(.3,.5,.2))),film,.72);
+     film_=smoothstep(.07,.24,dicke)*(1.-.88*smoothstep(.35,.95,dicke*.75+(sch-.5)*.75));}`)
+   .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+    {vec3 g=reflectedLight.indirectSpecular;float m=max(g.r,max(g.g,g.b));g*=.30/(.30+m);reflectedLight.indirectSpecular=g*mix(vec3(.5),film*2.1,film_*.92);} // heller Himmel überstrahlt die Farben nicht
+    reflectedLight.directSpecular*=mix(vec3(1.),film*1.8,film_*.6);
+    reflectedLight.indirectDiffuse+=film*film_*(.03+.09*uHell);`)};
+const doseG=[new T.CylinderGeometry(.19,.19,.46,20),new T.CylinderGeometry(.193,.193,.2,20,1,true),new T.CylinderGeometry(.2,.2,.03,20),new T.CylinderGeometry(.045,.06,.09,12)];
+function oelfleck(x,z,l0){ // liegt auf der Strasse auf, auch in der Steigung, daneben eine umgekippte Öldose
+  const R=8,W=36,pos=[0,0,0],ort=[0,0],ix_=[],saat=Math.random(),y0=hoehe(x,z,l0),o=new T.Group();ort.push(saat);
+  for(let a=1;a<=R;a++)for(let w=0;w<W;w++){const c=Math.cos(w/W*Math.PI*2)*a/R,s=Math.sin(w/W*Math.PI*2)*a/R,X=x+c*OELR,Z=z+s*OELR;pos.push(c*OELR,hoehe(X,Z,lageK(X,Z,l0.i))-y0,s*OELR);ort.push(c,s,saat);const n=(w+1)%W,k=1+(a-1)*W;if(a===1)ix_.push(0,k+n,k+w);else ix_.push(k-W+w,k-W+n,k+w,k-W+n,k+n,k+w)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('ort',new T.Float32BufferAttribute(ort,3));g.setIndex(ix_);g.computeVertexNormals();
+  o.position.set(x,y0+.04,z);welt.add(o);const f=mesh(g,oelM,0,0,0,o);f.receiveShadow=true;f.renderOrder=6;o.lache=f;
+  const w=saat*6.28,dx=Math.cos(w)*1.05,dz=Math.sin(w)*1.05,X=x+dx,Z=z+dz,d=new T.Group();d.position.set(dx,hoehe(X,Z,lageK(X,Z,l0.i))-y0+.19,dz);d.rotation.set(0,Math.PI/2-w+.5,0);o.add(d);const lie=new T.Group();lie.rotation.set(-Math.PI/2,0,0);d.add(lie);
+  mesh(doseG[0],mat('#e0a51c',{stoff:'lack'}),0,0,0,lie);mesh(doseG[1],mat('#a3161b',{stoff:'lack'}),0,0,0,lie);for(const h of[-.23,.23])mesh(doseG[2],mat('#9ba0a5',{stoff:'metall'}),0,h,0,lie);mesh(doseG[3],mat('#1d1f22',{stoff:'plastik'}),.08,.28,0,lie);return o}
+function oelWeg(n){const o=oel.splice(n,1)[0].o;o.removeFromParent();o.lache.geometry.dispose()}
 /* ===== Handy als Controller ===== */
 // Das Handy öffnet controller.html und verbindet sich über WebRTC direkt mit dieser Seite. Der PeerJS-Server vermittelt nur den Aufbau.
 const HANDY={seite:'https://mozilla0.github.io/game-ur-race/controller.html',vermittler:{}, // vermittler: eigener PeerJS-Server, gleich wie in controller.html
@@ -1720,7 +1749,7 @@ function wirke(k,it,d){
   if(it==='kaese')rolle(k,d);
   if(it==='alphorn')blase(k);
   if(it==='nebel')neble(k);
-  if(it==='oel'){const l=lageK(d.x,d.z,d.i),o=mesh(oelG,oelM,d.x,hoehe(d.x,d.z,l)+.09,d.z);oel.push({o,x:d.x,z:d.z,i:l.i,lat:l.lat,t:30,id:d.id})}
+  if(it==='oel'){const l=lageK(d.x,d.z,d.i),o=oelfleck(d.x,d.z,l);oel.push({o,x:d.x,z:d.z,i:l.i,lat:l.lat,t:30,id:d.id})}
 }
 function hupen(k,an,dt){ // wer hupt, bekommt Platz: Verkehr rückt nach rechts, Kühe machen vorwärts
   if(k.ki&&modus==='rennen'&&k.v>5&&!k.hupt&&Math.random()<dt*1.5)for(const o of verkehr)if(o.s>0&&o.i>k.hi&&(o.i-k.hi)*DS<26){an=true;k.hupT=.35;break}
@@ -1805,7 +1834,7 @@ function schritt(dt){
   if(BAHN)bewegeBahn(dt);bewegeLeben(dt);bewegeVerkehr(dt);
   for(const r of RADAR)if(r.t>0&&(r.t-=dt)<=0)r.li.color.set('#6d7178');
   for(const b of kisten){b.weg=Math.max(0,b.weg-dt);b.o.visible=!b.weg;b.o.rotation.y+=dt*1.6}
-  for(let i=oel.length;i--;){oel[i].t-=dt;if(oel[i].t<0){oel[i].o.removeFromParent();oel.splice(i,1)}}
+  for(let i=oel.length;i--;){const o=oel[i],g=o.t-=dt,z=Math.min(1,.35+(30-g)*1.6,.05+g*2);if(g<0)oelWeg(i);else o.o.lache.scale.set(z,1,z)}
   if(feier)return bewegeFeier(dt);
   if(los){bewegeLaibe(dt);geistTakt()}
   if(los)for(const k of karts){
@@ -1813,7 +1842,7 @@ function schritt(dt){
     if(modus==='rennen'&&!solo&&k.pl>1)k.ki=!handy[k.pl]&&!padFuer(k,ps); // Kart 3 und 4 ohne Gerät fährt der Computer
     fahre(k,k.ki||k.fertig||modus==='demo'?computer(k,dt):eingabe(k,ps),dt);
     for(const b of kisten)if(!b.weg&&(b.x-k.x)**2+(b.z-k.z)**2<4.6){b.weg=4;netzEv({e:'kiste',n:kisten.indexOf(b)});if(!k.item){k.item=zieh(k);klang('kiste',k)}}
-    for(let i=oel.length;i--;){const o=oel[i];if((o.x-k.x)**2+(o.z-k.z)**2<4.4&&!k.immun){o.o.removeFromParent();oel.splice(i,1);netzEv({e:'oelweg',id:o.id});treffer(k,'Ausgerutscht!')}}
+    for(let i=oel.length;i--;){const o=oel[i];if((o.x-k.x)**2+(o.z-k.z)**2<4.4&&!k.immun){oelWeg(i);netzEv({e:'oelweg',id:o.id});treffer(k,'Ausgerutscht!')}}
     for(const c of kuehe)if((c.x-k.x)**2+(c.z-k.z)**2<4.6&&!k.immun){c.hops=.6;klang('kuh',k);treffer(k,'Muuuh!')}
     for(const o of verkehr)if(o.k)o.k.forEach((p,n)=>{if((p.x-k.x)**2+(p.z-k.z)**2<(o.teile?5.52:2.4))ramme(k,o,p,n)});
     if(modus==='rennen')trifftLeben(k);
@@ -1974,7 +2003,7 @@ function los(n,h,N){ // N: Startmeldung im Online-Rennen
   else handy.forEach((h,i)=>{const f=handy.indexOf(null);if(h&&i>=n&&f>=0&&f<n)handyPlatz(h,f)});
   if(!N)besetze(s?(art==='zeit'?1:4):n);baueKarte();filmNeu();
   MESS.ruhe=2500;solo=s;touchAn=s&&matchMedia('(pointer:coarse)').matches&&!pads().length&&!handy.some(Boolean);modus='rennen';angehalten=false;tonStart();finaleStopp();musikStopp();
-  for(const o of oel)o.o.removeFromParent();oel.length=0;while(laibe.length)laibWeg(0);stossw.forEach(w=>w.t=0);kisten.forEach(b=>b.weg=0);kuehe.forEach(c=>c.ph=c.ph0??=c.ph);
+  while(oel.length)oelWeg(0);while(laibe.length)laibWeg(0);stossw.forEach(w=>w.t=0);kisten.forEach(b=>b.weg=0);kuehe.forEach(c=>c.ph=c.ph0??=c.ph);
   verkehr.forEach(o=>{o.i=o.i0;if(o.art==='polizei')Object.assign(o,{aus:true,letzt:0,wann:12+Math.random()*22});Object.assign(o,{sx:0,sv:0,sw:0,wv:0,sz:0,dv:0,schreck:0,um:0,sperre:null})});karts.forEach(k=>k.rT_=0);saat=N?N.sa>>>0:Math.random()*4e9>>>0;zeit=0;lebenNeu();if(BAHN){bahnNeu();radarNeu();if(art==='zeit'){BAHN.auf=1e9;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)})}if(N){BAHN.auf=N.auf;RADAR.forEach((r,i)=>{r.an=!!N.r[i];r.teile.forEach(o=>o.visible=r.an)})}}geistNeu();karts.forEach(k=>{k.ki=s&&k.pl>0&&!k.fern;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
   zeit=0;remp=0;cd=N?(N.st-uhr())/1000:3.6;letzterCd=4;endeT=0;$('menu').hidden=true;document.activeElement?.blur();ansicht();wachhalten();
 }
@@ -2133,7 +2162,7 @@ function stelleStrecke(id){
   filmEnde();FILM.b.length=0;$('nochmal').hidden=true;feierEnde();
   for(const n in STRECKEN)$('s-'+n).setAttribute('aria-pressed',n===id);
   MESS.ruhe=2500;modus='demo';angehalten=false;titel(NAME);$('text').hidden=true;$('streckentext').textContent=STRECKEN[id].text;$('rang').hidden=true;$('weiter').hidden=true;
-  if(ST!==STRECKEN[id]){ST=STRECKEN[id];for(const o of oel)o.o.removeFromParent();oel.length=0;laibe.length=0;baueKurve();baueWelt();baueKarte();stelleGrafik();if(BAHN)bahnNeu()}
+  if(ST!==STRECKEN[id]){ST=STRECKEN[id];while(oel.length)oelWeg(0);laibe.length=0;baueKurve();baueWelt();baueKarte();stelleGrafik();if(BAHN)bahnNeu()}
   karts.forEach(k=>{start(k);k.v=15;k.ki=false;k.msgT=0});ansicht();merke('strecke',id);zeigeWahl()
 }
 for(const n in STRECKEN)$('s-'+n).onclick=()=>waehle(n);
@@ -2290,7 +2319,7 @@ function nimmEv(m){
   const k=ALLE[m.nr],id=String(m.id);
   if(m.e==='polizei'){if(!netz.chef&&(m.s===1||m.s===-1)&&Number.isFinite(m.i))polizeiStart(polizei(),m.s,clamp(m.i,42,ZIEL-12))}
   else if(m.e==='kiste'&&kisten[m.n])kisten[m.n].weg=4;
-  else if(m.e==='oelweg'){const n=oel.findIndex(o=>o.id===id);if(n>=0){oel[n].o.removeFromParent();oel.splice(n,1)}}
+  else if(m.e==='oelweg'){const n=oel.findIndex(o=>o.id===id);if(n>=0)oelWeg(n)}
   else if(m.e==='laibweg'){const n=laibe.findIndex(o=>o.id===id);if(n>=0)laibWeg(n,true)}
   else if(m.e==='hupe'&&k?.fern)k.hupN=.3;
   else if(m.e==='rempel'){const z=ALLE[m.ziel];if(karts.includes(z)&&!z.fern&&!(z.rT_>zeit)&&Number.isFinite(m.l)){z.rT_=zeit+.5;schubse(z,clamp(m.l,-20,20));klang('rempler')}}

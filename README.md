@@ -58,7 +58,7 @@ Nach dem Ziel laufen die besten Szenen des Rennens nochmals aus Fernsehkameras: 
 
 ## Items
 
-Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hinten liegt, bekommt eher Aufholhilfen.
+Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn und Nebel. Wer hinten liegt, bekommt eher Aufholhilfen. Den Ölfleck erkennst du am Regenbogenschimmer und an der umgekippten Öldose.
 
 ## Online spielen
 
