@@ -73,6 +73,18 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 | Steinbock | neben der Strasse und am Berg | leicht weniger Tempo |
 | Bergfuchs | Lenkung, Drift | neben der Strasse |
 
+## Aussteigen und umsteigen
+
+<img src="bilder/umsteigen.jpg" alt="Zu Fuss in Altdorf und auf einer Brücke in Venedig, im ausgeliehenen Postauto und in der Gondel auf die Eggberge" width="100%">
+
+In der freien Fahrt steigst du mit `U` aus (Spieler 2 mit `J`, Controller Y/△ halten, am Bildschirm der Knopf mit dem Männchen) und gehst als dein Tier zu Fuss weiter:
+
+- **Zu Fuss:** gehen, rennen, springen und schwimmen, mit Schwimmring. Am Kai in Venedig zieht sich die Figur von selbst hoch. Kommt ein Auto, springt sie zur Seite, verletzt wird niemand.
+- **Ausleihen:** Neben einem Fahrzeug nochmals `U`: Autos, Wohnwagen, Lastwagen, Postautos, Traktoren, Schneepflüge, Velos und Töffs, in Italien Fiat 500, Vespa und Ape, in Venedig Gondel, Wassertaxi, Lastkahn, Vaporetto, Ambulanz, Wassertöff und Polizeiboot. Jedes fährt sich anders. Der Fahrer steigt aus, macht einen Spruch und spaziert weiter. Wer ein Polizeiboot nimmt, hat einen Fahndungsstern.
+- **Eigenes Fahrzeug:** bleibt stehen, bis du zurückkommst. Zu Fuss setzt dich `R` sofort wieder hinein.
+- **Zug, Seilbahn, Schlitten:** gehen auch zu Fuss.
+- **Nicht möglich** beim Aussteigen: Capture the Flag, Räuber und Polizist, während einer Mission und in der ersten Fahrt.
+
 ## Fliegen, surfen, tauchen
 
 <img src="bilder/fliegen.jpg" alt="Fiat 500 mit ausgeklapptem Rotor über der Küste bei Tropea" width="640">
@@ -423,6 +435,8 @@ Diese sieben Strecken sind nachempfunden und stark verkleinert. Sie beruhen nich
 | Pause | Esc | Esc | Menu/Options |
 | Karte (Freie Fahrt) | M | | |
 | Zurück auf die Strasse (Freie Fahrt) | R | | |
+| Aussteigen, einsteigen (Freie Fahrt) | U | J | Y/△ halten, zu Fuss Y/△ |
+| Zu Fuss: rennen, springen | Q, Leertaste | Punkt, Shift rechts | RT/R2, A/✕ |
 | Kanone (Freie Fahrt) | X | L | LB/L1 |
 | Bombe (Freie Fahrt) | V | K | Linken Stick drücken |
 | Foto (Freie Fahrt) | T | O | Rechten Stick drücken |
@@ -447,6 +461,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
 - `kindEingabe`, `kindWas`, `kindLenken`, `kindHalt`: Kindermodus. `kindWas` entscheidet, was die eine Taste tut, `kindLenken` ist die Lenkhilfe
+- `LEIH`, `steigAus`, `steigEin`, `laufeFuss`, `bodenFuss`, `PARKT`, `liefere`: Aussteigen und Umsteigen. `LEIH` hat pro Fahrzeugart Mass, Fahrverhalten und Sitzplatz, `PARKT` sind die abgestellten Fahrzeuge
 - `SCHRITTE`, `einstiegStart`: Erste Fahrt. Ein neuer Schritt ist ein Eintrag in `SCHRITTE`
 - `ladeBahnen`, `baueBahnen`, `stelleZuege`, `mitfahren`, `zugFahrt`, `seilFahrt`, `schlittenFahrt`: Zug, Seilbahnen und Schlitten. Züge und Kabinen stehen nach der gemeinsamen Uhr, darum sehen online alle dasselbe. `trassenBoden` ebnet den Boden unter Gleis und Schlittelweg ein. Gleis und Wege in `welt/bahn.json` plant `werkzeug/bahn/plan.py`
 - `bauPolizei`, `bauAlfa`, `bauFiatCarabinieri`: Streifenwagen, in der Schweiz ein Kombi, in Italien Alfa Romeo und Fiat 500 der Carabinieri. Bei Räuber und Polizist fährt die Polizei in Italien den Alfa
