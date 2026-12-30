@@ -71,6 +71,19 @@ In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Süditalien 
 |---|---|
 | **Surfen vor Tropea** ![Fiat 500 auf einem Surfbrett](bilder/surfen.jpg) | **Tauchen im Meer** ![Fiat 500 als U-Boot neben einem Fischschwarm](bilder/tauchen.jpg) |
 
+## Missionen und Münzen
+
+<img src="bilder/missionen.jpg" alt="Vier Missionen: Käse auf dem Kart, Wanderer am Seil unter dem Helikopter, Schatztruhe am Seegrund, Gondelfahrt durch Venedig" width="100%">
+
+In der freien Fahrt (ohne Capture the Flag, nicht online) warten Missionen. Goldene Ringe mit Lichtstrahl zeigen den Start, die Karte (`M`) listet alle auf: anwählen und **Mission starten**, oder selbst hinfahren.
+
+- **Käse über den Gotthard:** fünf Laibe von Göschenen über die Passhöhe nach Airolo. Jeder harte Stoss kostet einen Laib. Fliegen gilt nicht.
+- **Wanderer retten:** mit dem Helikopter ab Andermatt. Ruhig über dem Wanderer schweben, bis er am Seil oben ist, dann beim H landen. Er sitzt jedes Mal woanders fest.
+- **Schatz im Urnersee:** bei Flüelen ins Wasser fahren, abtauchen, Truhe holen, auftauchen. Der Inhalt ist eine Überraschung.
+- **Gondelfahrt für zwei:** in Venedig ab Rialto. Wer nirgends anstösst, bekommt mehr Trinkgeld.
+
+Dafür gibt es **Münzen**, dazu einen Tempobonus. Scheitern kann man nicht. Im Splitscreen spielen alle zusammen in das gleiche Konto. Es wird im Browser gespeichert und gilt für dieses Gerät.
+
 ## Capture the Flag
 
 <img src="bilder/fahnenjagd.jpg" alt="Kart mit erbeuteter blauer Fahne auf dem Heimweg, oben der Punktestand" width="640">
