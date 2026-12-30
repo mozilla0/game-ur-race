@@ -338,6 +338,18 @@ Lage und Höhen stammen aus echten Kartendaten, in der Länge etwa 1:6 und in de
 | **Silenen im Reusstal** ![Kart auf der Kantonsstrasse in Silenen, rechts daneben die Autobahn](bilder/schweiz-reusstal.jpg) | **Wassen** ![Kart auf der Kantonsstrasse in Wassen, links die Autobahn](bilder/schweiz-wassen.jpg) |
 | **Furkapass** ![Kart auf der Passstrasse zur Furka](bilder/schweiz-furka.jpg) | **Karte mit Route** ![Übersichtskarte mit Strassennetz und Orten](bilder/schweiz-karte.jpg) |
 
+## Sehenswürdigkeiten
+
+<img src="bilder/sehenswuerdigkeiten.jpg" alt="Telldenkmal in Altdorf, Suworow-Denkmal in der Schöllenen, Kloster Einsiedeln, Schloss Rapperswil, Markusdom und Uhrturm in Venedig" width="100%">
+
+In der freien Fahrt stehen bekannte Bauwerke an ihrem Ort, vereinfacht nachgebaut:
+
+- **Schweiz:** Telldenkmal in Altdorf, Suworow-Denkmal und Teufelsstein in der Schöllenen, Kloster Einsiedeln, Tellskapelle, Schillerstein, Schloss Rapperswil, Rathaus Schwyz, Stadtkirche Glarus, Kirche Wassen, Turm von Hospental und Hotel Belvédère.
+- **Süditalien:** Castello Murat in Pizzo, Villa Rufolo in Ravello und der Turm von Cetara.
+- **Venedig:** Markusdom, Campanile, Uhrturm, die zwei Säulen, Dogenpalast, Seufzerbrücke, Tor zum Arsenal, Salute, San Giorgio und Redentore.
+
+Beim ersten Besuch erscheint ein kurzer Satz dazu. Die grosse Karte (`M`) zeigt alle, besuchte sind gelb.
+
 ## Zug, Seilbahn und Schlitten
 
 <img src="bilder/zug.jpg" alt="Kart auf dem Autowagen im Bahnhof Altdorf, auf dem Zugdach, in der Gondel zu den Eggbergen und als Schlitten auf dem Gemsstock" width="100%">
@@ -625,6 +637,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `MOTIV`, `BAUART`, `ALBUM`, `knipse`: Sammelalbum mit Motiven, Modellen, Standorten und Fotos
 - `CODE`, `codeAn`, `codeWirke`, `codeVor`, `codeNach`, `codeBild`, `codeWelt`: Geheimcodes. Ein neuer Code ist ein Eintrag in `CODE`, `codeOrt` sagt, in welchen Fahrten sie gelten
 - `KAPITEL`, `coupStart`, `coupTakt`, `rede`: der grosse Coup. Ein Kapitel ist eine Liste von Schritten, `beimCoup` hält den Platz der Käserei frei
+- `MALE`, `malKasten`, `stelleMale`, `malTakt`: Sehenswürdigkeiten. Eine neue ist ein Eintrag in `MALE` mit einem Modell, `beimMal` hält ihren Platz frei von Häusern, Bäumen und Rampen
 - `spritzOrte`, `spritzTakt`, `umspritzen`: Spritzwerke, `imSpritz` hält ihren Platz frei von Häusern und Bäumen
 - `STERNE`, `JAGD`, `tat`, `fahndungTakt`, `stelleSperre`: Verfolgungsjagd mit Fahndungssternen, Verfolgern, Sperren und Helikopter
 - `rampen`, `rampenFahrt`, `luftFahrt`, `landen`, `stuntTakt`, `knappVorbei`: Stuntrampen, Flug mit Zeitlupe, Landung, Punkte und Combos. Die Plätze folgen allein aus den Kartendaten
