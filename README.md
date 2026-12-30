@@ -99,6 +99,20 @@ In der freien Fahrt sind in der Schweiz, in Italien und in Venedig je zwölf Mot
 
 Bei Capture the Flag gibt es keine Fotos.
 
+## Verfolgungsjagd
+
+<img src="bilder/verfolgungsjagd.jpg" alt="Strassensperre am Urnersee, Polizeihelikopter mit Scheinwerfer in der Nacht, Kanalsperre in Venedig und ein Postauto im Gefängnis" width="100%">
+
+Wer in der freien Fahrt zu viel in die Luft sprengt, wird von der Polizei gesucht. Oben stehen die Fahndungssterne, auf der kleinen Karte blinken die Verfolger blau und rot.
+
+- **Sterne:** einer bis fünf, je nach Schaden. Häuser und Polizeiautos zählen am meisten, Bäume am wenigsten. Mehr Sterne heisst mehr und schnellere Verfolger.
+- **Sperren:** ab zwei Sternen stehen Streifenwagen und Latten quer auf der Strasse. Durch die Latten kann man durchbrechen, das kostet etwas Tempo.
+- **Helikopter:** ab vier Sternen, oder wenn man selbst fliegt oder surft. Nachts sucht er mit dem Scheinwerfer. In Venedig gibt es keinen.
+- **Entkommen:** 11 bis 19 Sekunden ausser Sicht bleiben, je nach Sternen. Dann blinken die Sterne. Unter Wasser sieht einen niemand.
+- **Erwischt:** wer stehen bleibt und Polizei neben sich hat, sitzt 10 Sekunden im Gefängnis und bekommt 100 Franken Busse pro Stern. In Venedig sind es 50 Euro pro Stern ohne Gefängnis. Münzen kostet es keine.
+
+In Italien fahren die Carabinieri, in Venedig kommen Polizeiboote und Kanalsperren. Solange man gesucht wird, geht kein Sprung auf der Karte. Bei Capture the Flag gibt es keine Fahndung.
+
 ## Garage
 
 <img src="bilder/garage.jpg" alt="Die Garage mit Postauto, Traktor, Pistenfahrzeug und goldenem Kart auf der Drehscheibe" width="100%">
@@ -372,6 +386,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
 - `explodiere`, `einsturz`, `raeumeAb`, `SPRENG`: Bomben, Kanonenkugeln und alles, was davon kaputtgeht
 - `MOTIV`, `BAUART`, `ALBUM`, `knipse`: Sammelalbum mit Motiven, Modellen, Standorten und Fotos
+- `STERNE`, `JAGD`, `tat`, `fahndungTakt`, `stelleSperre`: Verfolgungsjagd mit Fahndungssternen, Verfolgern, Sperren und Helikopter
 - `CTF`, `fahnenTakt`, `fahnenFahrer`: Capture the Flag mit Basen, Fahnen und Computerfahrern
 - `netzLadeWelt`, `nimmFahnen`, `packeVerkehr`, `fremderVerkehr`, `knalle`: Capture the Flag online, gemeinsamer Verkehr und gemeinsame Zerstörung
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
