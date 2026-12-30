@@ -87,6 +87,10 @@ K={
  'runde':lambda:fanfare([1,1.5],.35),'ziel':lambda:hall(fanfare([1,1.26,1.5,2,1.5,2],.85),.8,.2),
  'blitz':lambda:rand(oga('camera__photo.ogg',.1),.001,.05),
  'knall1':lambda:knall(.10,.72),'knall2':lambda:knall(.55,.62),'knall3':lambda:knall(.90,.8),
+ # Bäume und Häuser
+ 'baumbruch':lambda:rand(mische((0,.8,norm(an(oga('impactwood14.flac')))),(.02,1,norm(an(oga('crack03.flac',0,1.6)))),(.10,.8,norm(an(oga('crack07.flac')))),(.45,.5,norm(rate(an(oga('crack04.flac',0,1.3)),.8)))),.001,.4),
+ 'baumfall':lambda:rand(hall(rand(mische((0,.55,norm(oga('rustle03.flac',.05,1.2))),(.12,1,norm(oga('chop-tree-fall.ogg',1.5,2.5))),(.14,.8,norm(tief(rate(an(oga('impactwood10.flac')),.55),900))),(.3,.4,norm(oga('rustle07.flac',.1,1.6)))),.03,.5),.9,.15,2600)[:int(2.8*SR)],.001,.5),
+ 'baumstoss':lambda:rand(mische((0,1,norm(tief(rate(an(oga('impactwood14.flac')),.75),2600))),(.05,.35,norm(oga('rustle13.flac',.2,1.4)))),.001,.4),
  # Items
  'kiste':lambda:rand(mische((0,.6,norm(an(lade(VD+'agogo/Agogo_Low_v2_rr1_Close.wav')))),(.09,.6,norm(an(lade(VD+'agogo/Agogo_High_v2_rr1_Close.wav')))),(.18,.5,rand(norm(an(lade(VD+'triangle/Triangle1_Hit_v2_rr1_Close.wav')))[:int(.8*SR)],.001,.5)))[:int(1.1*SR)],.001,.5),
  'turbo':lambda:mische((0,1,rand(norm(oga('rocket-launch__launch__launch__launch.wav',.95,2.5)),.03,.9)),(0,.55,rand(norm(rate(an(oga('moving-boulder__boulder_drop_0.ogg')),.7)),.001,.2))),

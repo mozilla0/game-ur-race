@@ -45,6 +45,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 - **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung. Die Linthebene ist kein Pass und zählt nicht zum Cup.
 - **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
 - **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz oder durch Süditalien, allein oder zu viert im Splitscreen. Online gibt es diesen Modus nicht.
+- **Feste Häuser, fällbare Bäume:** An Häusern, Kirchen und Felsen prallt man ab. Bäume brechen, wenn der Schwung reicht: ein dünner ab etwa 18 km/h, ein dicker ab etwa 52 km/h. Im Boost und mit Schild geht es leichter. Beim nächsten Start steht der Wald wieder. In den Rennen stehen Bäume und Häuser hinter der Leitplanke.
 
 | Fahrer | Stärke | Schwäche |
 |---|---|---|
@@ -74,6 +75,8 @@ Lage und Höhen stammen aus echten Kartendaten, in der Länge etwa 1:6 und in de
 
 ## Italien im Fiat 500
 
+<img src="bilder/baum-faellen.jpg" alt="Fiat 500 knickt bei Tropea eine Pinie um, der Strunk bleibt stehen" width="640">
+
 <img src="bilder/italien-amalfi.jpg" alt="Gelber Fiat 500 auf der Amalfitana, vorne Positano am Hang" width="640">
 
 In der freien Fahrt lässt sich oben zwischen **Schweiz im Kart** und **Italien im Fiat 500** wählen. In Italien fahren alle Spieler den alten Fiat 500 (1957 bis 1975), mit offenem Faltdach, Zweizylinder und eigener Hupe. Er ist etwas gemütlicher als das Kart.
@@ -81,7 +84,7 @@ In der freien Fahrt lässt sich oben zwischen **Schweiz im Kart** und **Italien 
 - **Amalfiküste:** Sorrent, Positano, Amalfi, Ravello, der Valico di Chiunzi und Salerno.
 - **Kalabrien:** die Küstenstrasse über Pizzo nach Tropea und Capo Vaticano, dazu die Autobahn A2 bis Cosenza.
 - **Bergstrasse:** von Campora San Giovanni die Kehren hinauf über Aiello Calabro nach Grimaldi (Provinz Cosenza).
-- **Grimaldi:** Das Strassennetz des Dorfs stammt aus OpenStreetMap und ist fast in Originalgrösse. Dort sind nur 29 Gebäude erfasst, darum hat `werkzeug/italien.py` rund 1100 weitere Häuser entlang der echten Gassen aufgestellt. Hauswände im Dorf sind fest.
+- **Grimaldi:** Das Strassennetz des Dorfs stammt aus OpenStreetMap und ist fast in Originalgrösse. Dort sind nur 29 Gebäude erfasst, darum hat `werkzeug/italien.py` rund 1100 weitere Häuser entlang der echten Gassen aufgestellt. Wie überall sind die Hauswände fest.
 - **Unterwegs:** alte Fiat 500, Vespas, dreirädrige Kleinlaster mit Zitronen und blaue Busse. Zikaden zirpen, am Ufer rauscht das Meer.
 
 Ausserhalb von Grimaldi gilt der gleiche Massstab wie in der Schweiz. Die Amalfiküste ist näher an Kalabrien gerückt, damit die Fahrt dazwischen nicht zu lang wird.
@@ -229,6 +232,8 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
 - `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
+- `koerperVon`, `KOLL`, `kollBei`, `prallt`: feste Körper. Häuser werden aus ihren Bauteilen in `fest` abgelesen, neue Gebäude sind darum von selbst fest
+- `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
 - `WETTER`: Licht, Nebel, Nässe und Regen pro Wetter
 - `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
 - `STREIFEN`, `HAFT`, `SCHONFRIST`: Fussgängerstreifen, Dauer der Strafe und wie lange es noch reicht
@@ -276,6 +281,8 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 | `kuh2` | [Cow mooing in south of France](https://freesound.org/people/felix.blume/sounds/163727/) von felix.blume |
 | `hupe` | [car-horn](https://freesound.org/people/krissyeliot/sounds/125520/) von krissyeliot |
 | `blech1`, `blech2` | [Metal Impact Sounds](https://opengameart.org/content/metal-impact-sounds) von BMacZero, [Crash Collision](https://opengameart.org/content/crash-collision) und [Metal clang, explosions, zing](https://opengameart.org/content/metal-clang-explosions-zing) von qubodup |
+| `baumbruch`, `baumstoss` | [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) und [20 rustles (dry leaves)](https://opengameart.org/content/20-rustles-dry-leaves) von qubodup |
+| `baumfall` | [Tree Chop, Fall, Thud](https://opengameart.org/content/tree-chop-fall-thud) von kheetor, dazu die beiden Sammlungen von qubodup |
 | `schramm` | [Scrapes](https://opengameart.org/content/scrapes) von AntumDeluge |
 | `regen` | [AMB Rain Loop 1](https://opengameart.org/content/amb-rain-loop-1) von Kresiek The Furry |
 | `donner1`, `donner2` | [Lightening](https://freesound.org/people/chrscrwfrd18/sounds/156999/) und [Thunder](https://freesound.org/people/chrscrwfrd18/sounds/156993/) von chrscrwfrd18 |
