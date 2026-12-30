@@ -605,7 +605,7 @@ function vereinfacht(g,w){
   const p=g.attributes.position,x=g.index.array,F=new Map(),z=new Uint32Array(p.count),l=[];for(let i=0;i<p.count;i++){const k=(Math.round(p.getX(i)/w)+512)*1048576+(Math.round(p.getY(i)/w)+512)*1024+Math.round(p.getZ(i)/w)+512,a=F.get(k);if(a===undefined)F.set(k,z[i]=i);else z[i]=a}
   for(let i=0;i<x.length;i+=3){const a=z[x[i]],b=z[x[i+1]],c=z[x[i+2]];if(a!==b&&b!==c&&a!==c)l.push(a,b,c)}
   const n=new T.BufferGeometry();for(const a of['position','normal','color'])n.setAttribute(a,g.attributes[a]);n.setIndex(l);n.boundingSphere=g.boundingSphere;return n}
-function fernBauen(){ferne=[...verkehr.flatMap(o=>o.teile||[o.velo.g]),...kuehe.map(c=>c.g),...herde.map(c=>c.g)].map(g=>{const l=[];g.traverse(o=>{if(o.isMesh&&o.geometry.index&&o.geometry.attributes.color&&o.geometry.index.count>300){o.geometry.computeBoundingSphere();l.push({o,nah:o.geometry,weit:vereinfacht(o.geometry,.1)})}});return{g,l,weit:false}})}
+function fernBauen(){ferne=[...(WELT?FELDER.flatMap(g=>g.l.flatMap(q=>q.wagen?[q.g,q.wagen]:[q.g])):[]),...verkehr.flatMap(o=>o.teile||[o.velo.g]),...kuehe.map(c=>c.g),...herde.map(c=>c.g)].map(g=>{const l=[];g.traverse(o=>{if(o.isMesh&&o.geometry.index&&o.geometry.attributes.color&&o.geometry.index.count>300){o.geometry.computeBoundingSphere();l.push({o,nah:o.geometry,weit:vereinfacht(o.geometry,.1)})}});return{g,l,weit:false}})}
 const viele=(g,m,liste,schatten=true,weit=0,feld=110)=>{const d=new T.Object3D(),c=new T.Color(),F=new Map();for(const e of liste){const k=Math.floor(e.x/feld)+'/'+Math.floor(e.z/feld);if(!F.has(k))F.set(k,[]);F.get(k).push(e)}
   return[...F.values()].map(l=>{const o=new T.InstancedMesh(g,m,l.length);
     l.forEach((e,i)=>{d.position.set(e.x,e.y,e.z);d.rotation.set(e.n||0,e.r||0,0,'YXZ');d.scale.set(e.s||1,(e.s||1)*(e.hs||1),e.sz||e.s||1);d.updateMatrix();o.setMatrixAt(i,d.matrix);if(e.f)o.setColorAt(i,c.setRGB(...e.f));if(e.k){e.k.o_=o;e.k.i=i}});
@@ -970,7 +970,7 @@ function rad(g,x,y,z,r=1,sp=5,breit=1){const s=Math.sign(x)||1,o=new T.Group();o
   mesh(REIFEN,mat('#17181a',{stoff:'gummi'}),0,0,0,o);mesh(FELGE,mat('#4a4e54',{stoff:'metall'}),0,0,0,o);mesh(NABE,e,0,0,0,o);for(let q=0;q<sp;q++)mesh(SPEICHE,e,0,0,0,o).rotation.x=q*Math.PI*2/sp;return o}
 function radhaus(g,x,y,z,r,m,dunkel){for(const s of[-1,1]){const c=mesh(new T.CircleGeometry(r,22,-.12,Math.PI+.24),dunkel,s*x,y,z,g);c.rotation.y=s*Math.PI/2;c.castShadow=false;const t=mesh(new T.TorusGeometry(r,.02,6,24,Math.PI+.1).rotateZ(-.05),m,s*x,y,z,g);t.rotation.y=Math.PI/2}}
 const kapsel=(r,l,s=12)=>new T.CapsuleGeometry(r,l,4,s);
-function bauKuh(n,schmuck){ // Braunvieh, Fleckvieh oder dunkelbraun. Mit Schmuck: Alpabzug, dann laufen die Beine einzeln
+function bauKuh(n,schmuck,lauf=schmuck){ // Braunvieh, Fleckvieh oder dunkelbraun. Mit Schmuck: Alpabzug, dann laufen die Beine einzeln
   const g=new T.Group(),k=new T.Group(),u=1.2;g.add(k);welt.add(g);const art=n%3,w=art===1?mat('#efe9de',{stoff:'fleck'}):mat(art?'#6f4026':'#8a7562',{stoff:'fell'}),kopf=art===1?mat('#e9e2d6',{stoff:'fell'}):w,hell=mat('#d8ccb8',{stoff:'fell'}),h=mat('#e6d9bd'),rosa=mat('#c7958a'),maul=mat(art===1?'#c99a90':'#3a302c'),d=mat('#231d1a'),sp=mat('#1b1512'),huf=mat('#2a2320',{stoff:'fell'}),L=(R,m,z=14,o=k,f=3)=>{const a=mesh(leib(R.map(q=>q.map(v=>v*u)),z,f),m,0,0,0,o);return a};
   L([[0,1.13,-1.05,.08,.10,.12],[0,1.12,-1.0,.19,.20,.26],[0,1.11,-.84,.275,.25,.36],[0,1.08,-.58,.29,.27,.40],[0,1.03,-.22,.335,.31,.45],[0,1.0,.14,.345,.34,.46],[0,1.02,.44,.295,.355,.43],[0,1.07,.68,.235,.33,.40],[0,1.14,.86,.175,.27,.34],[0,1.20,1.02,.135,.20,.27],[0,1.29,1.17,.115,.155,.20],[0,1.36,1.29,.10,.12,.14]],w,24);
   // Kopf, Maul, Augen, Ohren, Hörner
@@ -984,7 +984,7 @@ function bauKuh(n,schmuck){ // Braunvieh, Fleckvieh oder dunkelbraun. Mit Schmuc
   mesh(new T.SphereGeometry(.2*u,18,14),rosa,0,.66*u,-.55*u,k).scale.set(.95,.8,1.15);for(const s of[-1,1])for(const z of[-.63,-.47])L([[s*.08,.54,z,.022,.022],[s*.085,.46,z,.014,.014]],rosa,8);
   L([[0,1.3,-.98,.05,.04],[0,1.28,-1.08,.034,.034],[0,1.1,-1.13,.026,.026],[0,.8,-1.12,.022,.022],[0,.62,-1.11,.02,.02]],w,10);L([[0,.66,-1.11,.02,.02],[0,.54,-1.11,.05,.045],[0,.42,-1.1,.035,.03],[0,.34,-1.09,.006,.006]],huf,10);L([[0,1.1,1.02,.02,.05,.10],[0,.92,.86,.028,.06,.12],[0,.74,.68,.02,.05,.06]],w,10);
   // Beine: vorn und hinten verschieden, gespaltene Klauen
-  const beine=[];for(const s of[-1,1])for(const v of[1,0]){let o=k,ab=q=>q;if(schmuck){o=new T.Group();const x=s*.17,y=.98,z=v?.62:-.74;o.position.set(x*u,y*u,z*u);k.add(o);ab=q=>[q[0]-x,q[1]-y,q[2]-z,...q.slice(3)];beine.push({o,ph:v?(s>0?0:Math.PI):(s>0?Math.PI*.55:Math.PI*1.55)})}
+  const beine=[];for(const s of[-1,1])for(const v of[1,0]){let o=k,ab=q=>q;if(lauf){o=new T.Group();const x=s*.17,y=.98,z=v?.62:-.74;o.position.set(x*u,y*u,z*u);k.add(o);ab=q=>[q[0]-x,q[1]-y,q[2]-z,...q.slice(3)];beine.push({o,ph:v?(s>0?0:Math.PI):(s>0?Math.PI*.55:Math.PI*1.55)})}
     const R=v?[[s*.17,1.05,.60,.10,.14,.16],[s*.19,.86,.61,.105,.12,.13],[s*.185,.68,.60,.075,.078,.085],[s*.175,.50,.61,.06,.062,.058],[s*.175,.44,.61,.056,.058,.052],[s*.175,.30,.60,.038,.04,.042],[s*.175,.17,.60,.047,.05,.05],[s*.175,.10,.62,.043,.045,.045]]:[[s*.15,1.10,-.70,.12,.20,.22],[s*.19,.90,-.70,.115,.18,.20],[s*.195,.72,-.72,.085,.12,.12],[s*.185,.57,-.82,.058,.07,.065],[s*.18,.48,-.86,.056,.058,.062],[s*.18,.32,-.83,.04,.042,.045],[s*.18,.17,-.80,.048,.05,.05],[s*.18,.10,-.78,.043,.045,.045]];
     L(R.map(ab),art===1&&!v?mat('#efe9de',{stoff:'fell'}):art===1?mat('#efe9de',{stoff:'fell'}):w,12,o,2);const z=v?.62:-.78,x=s*(v?.175:.18);for(const q of[-1,1])L([[x+q*.026,.115,z,.028,.045,.045],[x+q*.028,.06,z+.012,.034,.058,.05],[x+q*.028,.004,z+.02,.036,.072,.05]].map(ab),huf,10,o,1)}
   // Halsband und Glocke
@@ -1248,6 +1248,8 @@ function bauPerson(jacke,hose,haar,o={}){ // Kind mit Schulthek und Leuchtband o
   if(o.lotse){for(const y of[1.02,1.22])L([[0,y-.03,0,.192,.138,.142],[0,y+.03,0,.194,.139,.142]],licht,20,1);mesh(new T.CylinderGeometry(.118,.124,.09,22),mat('#ff7a1a',{stoff:'stoff'}),0,1.87,0,f);mesh(kasten(.2,.02,.12,.008),mat('#ff7a1a',{stoff:'stoff'}),0,1.835,.14,f);
     const k=arme[1];mesh(new T.CylinderGeometry(.018,.018,.5,8),mat('#f0eee6',{stoff:'plastik'}),0,-.70,.05,k);const t=bildMat(256,256,q=>{q.fillStyle='#d8232a';q.beginPath();q.arc(128,128,126,0,7);q.fill();q.fillStyle='#fff';q.beginPath();q.arc(128,128,96,0,7);q.fill();q.fillStyle='#17150f';q.font='900 70px Arial,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText('STOP',128,132)});
     const d=mesh(new T.CylinderGeometry(.27,.27,.03,28).rotateX(Math.PI/2),mat('#d8232a',{stoff:'plastik'}),0,-1.15,.05,k);for(const s of[-1,1]){const b=mesh(new T.CircleGeometry(.265,28),t,0,-1.15,.05+s*.018,k);b.rotation.set(0,s<0?Math.PI:0,Math.PI)}}
+  else if(o.wander){const ru=mat(o.thek,{stoff:'stoff'});mesh(kasten(.32,.50,.20,.07),ru,0,1.22,-.22,f);mesh(kasten(.26,.14,.08,.03),mat('#3a3f46',{stoff:'stoff'}),0,1.12,-.34,f);mesh(new T.CylinderGeometry(.07,.07,.36,14).rotateZ(Math.PI/2),mat('#6a7a4a',{stoff:'stoff'}),0,1.52,-.23,f);for(const s of[-1,1])L([[s*.12,1.46,-.12,.025,.012],[s*.13,1.47,.02,.025,.012],[s*.13,1.36,.125,.025,.012],[s*.13,1.12,.13,.025,.012],[s*.15,1.02,-.08,.02,.01]],ru,8);
+    if(!o.zopf){const hu=mat('#c9b78c',{stoff:'stoff'});mesh(new T.CylinderGeometry(.10,.122,.11,20),hu,0,1.885,-.005,f);mesh(new T.CylinderGeometry(.20,.21,.015,24),hu,0,1.835,-.005,f)}}
   else{mesh(kasten(.30,.36,.17,.05),mat(o.thek||'#c4264f',{stoff:'stoff'}),0,1.2,-.2,f);mesh(kasten(.26,.05,.02,.01),licht,0,1.2,-.292,f);const b=mesh(new T.ConeGeometry(.13,.2,3).scale(1,1,.12),licht,0,1.17,.142,f);b.rotation.x=Math.PI}
   backe(f,f);const b=[-1,1].map(s=>{const x=new T.Group();x.position.set(s*.088,.88,0);g.add(x);L([[0,.02,0,.088,.098],[0,-.2,.01,.078,.088],[0,-.42,.015,.06,.066],[0,-.76,.0,.05,.054]],ho,12,3,x);mesh(leib([[0,-.72,-.02,.05,.055],[0,-.80,.0,.052,.06],[0,-.83,.09,.048,.04],[0,-.845,.18,.036,.02]],12,3),mat('#e9e7e0',{stoff:'stoff'}),0,0,0,x);return backe(x,x)});
   g.scale.setScalar(o.gr||1);return{g,b,arme}}
@@ -1419,6 +1421,7 @@ function* baueKachel(k,nah){ // Generator: nach jedem Schritt darf ein Bild geze
     const ku=[[],[],[]];if(rs()<.55)for(let v=0;v<12;v++){const x=x0+30+rs()*196,z=z0+30+rs()*196,d=hoeheHier(x,z,D);if(bodenArt(x,z)||d<20||d>55||hoeheHier(x,z)>ST.alpin+20||Math.abs(hoeheHier(x+6,z)-hoeheHier(x-6,z))>3)continue;for(let q=0;q<5;q++){const a=x+rs()*22-11,b=z+rs()*22-11;if(hoeheHier(a,b,D)>14&&!bes.some(e=>Math.hypot(e[0]-a,e[1]-b)<11))ku[q%3].push({x:a,y:hoeheHier(a,b)+.02,z:b,r:rs()*6})}break}ku.forEach((l,n)=>setze(muster('kuh'+n,()=>{const g=bauKuh(n);fest.add(g)}),l,260))});yield}
   const hm=[],st=l.filter(i=>!WELT.tu[i]);for(let v=0;v<st.length*7;v++){const i=st[rs()*st.length|0],s=rs()<.5?1:-1,p=punkt(i,s*(HB[i]+(s>0?GB[i]*(SPALT+GEGEN):0)+1.6+rs()*rs()*13)),d=hoeheHier(p.x,p.z,D);if(d<HALB+1.4)continue;const y=hoeheHier(p.x,p.z);if(y>ST.schnee-14)continue;const q=.7+rs()*.5,al=y>ST.alpin;hm.push({x:p.x,y:y-.06,z:p.z,r:rs()*3,s:.55+rs()*.6,f:ST.italien?[q*1.3,q*1.08,q*.6]:al?[q*1.15,q,q*.72]:[q*.95,q,q*.78]});if(v%900===899)yield}
   k.halme=imFeld(q,()=>hm.length?viele(halmG,pflMat(HALME,false),hm,false,210,86):[]);for(const o of k.halme)o.count=o.userData.voll*STUFE[grafik].gras|0;
+  k.feld={h:(x,z)=>hoeheHier(x,z),d:(x,z)=>hoeheHier(x,z,D)};
   k.kisten=[];for(const i of l)if((i-WELT.kanten[WELT.kante[i]].von)%170===90&&!WELT.tu[i]&&VK[i]>24&&bisKnoten(i)>60)for(const u of GB[i]>.9?[-.57,0,.57,'g']:[-.5,0,.5]){const p=punkt(i,u==='g'?HB[i]+SPALT+GEGEN/2:u*HB[i]),o=new T.Group();for(const[g,ma]of kisteBild())mesh(g,ma,0,0,0,o);o.position.set(p.x,p.y+1.3,p.z);q.add(o);k.kisten.push({o,x:p.x,z:p.z,weg:0})}
   return q}
 const halmG=karten(1.9,.72,2),pfostenG=new T.BoxGeometry(.12,1.1,.1),plankeG=(()=>{const W=new T.Shape();[[0,-.16],[.05,-.12],[.05,-.04],[0,0],[.05,.04],[.05,.12],[0,.16],[-.03,.16],[.01,.11],[.01,.05],[-.04,0],[.01,-.05],[.01,-.11],[-.03,-.16]].forEach((p,i)=>i?W.lineTo(...p):W.moveTo(...p));return new T.ExtrudeGeometry(W,{depth:1,bevelEnabled:false}).translate(0,0,-.5)})();
@@ -1429,7 +1432,7 @@ function weltTakt(ms,punkte){ // hält die Kacheln rund um die Karts bereit, hö
   const W=WELT,t0=performance.now(),da=()=>performance.now()-t0<ms,ab=(x,z)=>{let m=1e9;for(const p of punkte){const dx=Math.max(x*KACHEL-p.x,0,p.x-(x+1)*KACHEL),dz=Math.max(z*KACHEL-p.z,0,p.z-(z+1)*KACHEL);m=Math.min(m,Math.hypot(dx,dz))}return m};let neu=false;
   do{if(!W.arbeit){let best=null,bw=1e9;const R=5,nah=grafik>1?190:150,weit=grafik>1?1150:800;for(const p of punkte){const a=Math.floor(p.x/KACHEL),b=Math.floor(p.z/KACHEL);for(let x=a-R;x<=a+R;x++)for(let z=b-R;z<=b+R;z++){const d=ab(x,z);if(d>weit)continue;const n=x+'/'+z,k=W.kacheln.get(n),soll=d<nah?2:1;if(k&&k.stufe>=soll)continue;const w=d+(soll===2?0:180);if(w<bw){bw=w;best={x,z,n,soll}}}}
       if(!best)break;const k={x:best.x,z:best.z};W.arbeit={...best,neu:k,g:baueKachel(k,best.soll===2)}}
-    const r=W.arbeit.g.next();if(r.done){const a=W.arbeit,k=W.kacheln.get(a.n)||{x:a.x,z:a.z,stufe:0};weltWeg(k,r.value);k.stufe=a.soll;k.halme=a.neu.halme;k.kisten=a.neu.kisten;if(k.kisten)kisten.push(...k.kisten);welt.add(k.g);if(a.soll===2)kollHin(k.g.userData.koll);W.kacheln.set(a.n,k);W.arbeit=null;halme=[...W.kacheln.values()].flatMap(k=>k.halme||[]);neu=true}
+    const r=W.arbeit.g.next();if(r.done){const a=W.arbeit,k=W.kacheln.get(a.n)||{x:a.x,z:a.z,stufe:0};weltWeg(k,r.value);k.stufe=a.soll;k.halme=a.neu.halme;k.feld=a.neu.feld;k.kisten=a.neu.kisten;if(k.kisten)kisten.push(...k.kisten);welt.add(k.g);if(a.soll===2)kollHin(k.g.userData.koll);W.kacheln.set(a.n,k);W.arbeit=null;halme=[...W.kacheln.values()].flatMap(k=>k.halme||[]);neu=true}
   }while(da());
   for(const[n,k]of W.kacheln){const d=ab(k.x,k.z);if(d>1400){weltWeg(k);W.kacheln.delete(n);neu=true}else if(k.stufe===2&&d>420){k.stufe=0}} // wird als grobe Kachel neu gebaut
   if(neu)ferneNetz()}
@@ -1443,7 +1446,7 @@ function ferneNetz(){ // das ganze Land grob, ohne die Kacheln, die es schon gen
 function baueSchweiz(){ // Gegenstück zu baueWelt
   strasseM=stoffMat('strasse',{vertexColors:true,side:T.DoubleSide,envMapIntensity:.55+WT.nass*.75});herde.length=0;leute=[];zug=null;hang=[];tafeln=[];steinO=null;baueLeben.alm=[];halme=[];
   for(const s of WELT.seen){const f=new T.Shape();for(let i=0;i<s.p.length;i+=2)i?f.lineTo(-s.p[i],-s.p[i+1]):f.moveTo(-s.p[i],-s.p[i+1]);const o=mesh(new T.ShapeGeometry(f).rotateX(-Math.PI/2),mat(ST.italien?'#0f5f7e':'#12475c',{stoff:'see',side:T.DoubleSide}),0,s.h,0);o.castShadow=false;if(ST.italien)o.frustumCulled=false}
-  baueTunnel();backe(fest,welt);kollHin(welt.userData.koll);baueWeltVerkehr();baueStreifen();fernBauen();schneeNeu()}
+  baueTunnel();backe(fest,welt);kollHin(welt.userData.koll);baueWeltVerkehr();baueStreifen();baueFelder();fernBauen();schneeNeu()}
 /* ===== Italien: gleiche freie Fahrt, eigene Landschaft, und alle fahren den alten Fiat 500 =====
    Die Daten macht werkzeug/italien.py. Das Meer ist eine Ebene auf Höhe 0, Grimaldi steht Haus für Haus in WELT.dorf. */
 const italMusterN={};
@@ -1624,6 +1627,99 @@ function weltVerkehr(dt){
     if(o.art==='pflug')pflugArbeit(o,dt);
     o.lat=o.kn?0:spurLat(o,ix(Math.round(o.i)))}}
 function rolleAusWelt(o,dt){const l=o.lat;o.i=clamp(o.i,0,N-1);rolleAus(o,dt);o.lat=l}
+/* ===== Leben abseits der Strasse: Wanderer, Tiere und Traktoren in der offenen Schweiz =====
+   FELDER hält feste Gruppen. Jede sucht sich rund um die Karts einen passenden Platz (feldAn: Gelände der feinen Kachel, kollBei: Hindernisse) und zieht um, sobald alle weit weg sind. */
+const FELDER=[],FELDWEIT=270;
+const WESEN={ // art: Untergrund (0 Wiese, 1 Wald, 2 Siedlung), steil: höchstes Gefälle, geh und lauf: Tempo, scheu: Fluchtabstand, r: Grösse beim Zusammenstoss
+  wanderer:{art:[0,1],steil:.6,geh:1.35,lauf:5,scheu:0,r:1.3,ab:13},
+  kuh:{art:[0],steil:.35,geh:.7,lauf:4.5,scheu:11,r:2,ab:16,auf:20,ruf:'Muuuh!'},
+  schaf:{art:[0],steil:.5,geh:.6,lauf:6,scheu:17,r:1.3,ab:16,auf:60,ruf:'Mäh!'},
+  reh:{art:[0],steil:.6,geh:.8,lauf:12,scheu:42,r:1.2,ab:24,auf:0,ruf:'Reh verscheucht!',wald:true},
+  bock:{art:[0,1],steil:1.3,geh:.7,lauf:7,scheu:20,r:1.4,ab:16,von:-15,ruf:'Achtung, Steinbock!'},
+  traktor:{art:[0],steil:.14,geh:3.4,scheu:0,r:2.3,ab:20,auf:-40}};
+function feldAn(x,z){return WELT.kacheln.get(Math.floor(x/KACHEL)+'/'+Math.floor(z/KACHEL))?.feld}
+function begehbar(w,x,z,rand=1.2){ // Höhe, falls die Stelle zur Art passt, sonst null
+  const f=feldAn(x,z);if(!f||!w.art.includes(bodenArt(x,z))||f.d(x,z)<w.ab)return null;const y=f.h(x,z);if(w.auf!==undefined&&y>ST.alpin+w.auf||w.von!==undefined&&y<ST.alpin+w.von||y>ST.schnee+40)return null;
+  if(Math.hypot(f.h(x+2,z)-f.h(x-2,z),f.h(x,z+2)-f.h(x,z-2))/4>w.steil||nass(x,z,y))return null;const m=wasserBei(x,z);if(m!==null&&y<m+.4)return null;for(const h of kollBei(x,z)){if(h.weg||h.u>y+3||h.o<y)continue;const dx=x-h.x,dz=z-h.z;if(h.q!==undefined?dx*dx+dz*dz<(h.q+rand)**2:Math.abs(h.c*dx-h.s*dz)<h.b+rand&&Math.abs(h.s*dx+h.c*dz)<h.l+rand)return null}return y}
+const freieBahn=(w,a,b,x,z,rand)=>{const n=Math.ceil(Math.hypot(x-a,z-b)/3);for(let q=1;q<=n;q++)if(begehbar(w,lerp(a,x,q/n),lerp(b,z,q/n),rand)===null)return false;return true};
+function bauTier(art,n){ // Schaf, Reh oder Steinbock. Beine paarweise, die Nase zeigt nach +z
+  const g=new T.Group(),f=new T.Group();welt.add(g);g.add(f);const L=(R,m,z=12,o=f,q=3)=>mesh(leib(R,z,q),m,0,0,0,o),fell=c=>mat(c,{stoff:'fell'}),auge=mat('#120d0b',{stoff:'glas'}),huf=fell('#2a2320');let h,bm,bx,vz,hz,dick=1;
+  if(art==='schaf'){const w=fell(n%7===3?'#4a3d34':'#e6dfcf'),k=fell(n%3?'#e9e2d4':'#2b2623');h=.46;bm=k;bx=.13;vz=.27;hz=-.30;
+    L([[0,.66,-.56,.05,.06],[0,.68,-.50,.19,.19,.19],[0,.68,-.28,.265,.25,.25],[0,.67,.0,.28,.255,.27],[0,.69,.28,.25,.245,.24],[0,.76,.46,.17,.19,.20],[0,.84,.55,.09,.10,.10]],w,18);L([[0,.90,.50,.075,.08],[0,.95,.60,.082,.085,.09],[0,.90,.74,.062,.06,.07],[0,.85,.83,.045,.04,.045],[0,.84,.86,.01,.01]],k,14);L([[0,1.02,.48,.05,.03],[0,1.04,.56,.075,.05],[0,1.0,.64,.04,.03]],w,10);
+    for(const s of[-1,1]){L([[s*.06,.97,.57,.02,.02],[s*.14,.95,.56,.04,.018],[s*.20,.91,.56,.01,.008]],k,8);mesh(new T.SphereGeometry(.014,8,6),auge,s*.066,.955,.66,f)}}
+  else if(art==='reh'){const w=fell('#9a6236'),hell=fell('#e9dcc6');h=.68;bm=w;bx=.09;vz=.32;hz=-.36;dick=.8;
+    L([[0,.92,-.56,.05,.06],[0,.92,-.48,.13,.15,.18],[0,.90,-.26,.155,.155,.19],[0,.87,.02,.155,.16,.18],[0,.90,.30,.14,.16,.19],[0,1.02,.44,.09,.12,.14],[0,1.22,.55,.06,.07,.08],[0,1.36,.60,.055,.05,.06]],w,18);L([[0,1.40,.56,.055,.055],[0,1.43,.65,.066,.062,.07],[0,1.38,.77,.045,.045,.05],[0,1.34,.86,.032,.03,.034],[0,1.335,.885,.01,.01]],w,14);mesh(new T.SphereGeometry(.024,8,6),huf,0,1.35,.885,f);mesh(new T.SphereGeometry(.1,12,8),hell,0,.95,-.53,f).scale.set(.9,1,.5);
+    for(const s of[-1,1]){L([[s*.045,1.47,.59,.02,.02],[s*.10,1.56,.56,.038,.016],[s*.135,1.64,.54,.008,.006]],w,8);mesh(new T.SphereGeometry(.017,8,6),auge,s*.058,1.44,.70,f);if(n%3===0)L([[s*.03,1.48,.62,.012,.012],[s*.06,1.60,.60,.01,.01],[s*.07,1.70,.64,.003,.003]],huf,6)}}
+  else{const w=fell('#75593f'),d=fell('#4a3728'),ho=mat('#5a4c3c');h=.58;bm=d;bx=.13;vz=.34;hz=-.38;dick=1.25;
+    L([[0,.90,-.62,.05,.06],[0,.90,-.54,.17,.17,.2],[0,.88,-.28,.21,.19,.24],[0,.86,.04,.225,.20,.25],[0,.92,.34,.20,.21,.25],[0,1.06,.50,.13,.15,.17],[0,1.22,.60,.09,.09,.10]],w,18);L([[0,1.24,.55,.08,.08],[0,1.27,.66,.09,.085,.09],[0,1.20,.79,.062,.06,.065],[0,1.14,.89,.045,.04,.045],[0,1.13,.92,.01,.01]],w,14);L([[0,1.13,.80,.035,.03],[0,1.03,.80,.025,.025],[0,.97,.79,.004,.004]],d,8);
+    for(const s of[-1,1]){L([[s*.05,1.33,.62,.035,.045],[s*.09,1.55,.58,.032,.042],[s*.14,1.73,.42,.028,.036],[s*.19,1.78,.20,.02,.026],[s*.22,1.70,.03,.006,.008]],ho,10,f,4);L([[s*.07,1.30,.58,.018,.018],[s*.15,1.30,.55,.032,.014],[s*.20,1.27,.54,.006,.005]],w,8);mesh(new T.SphereGeometry(.016,8,6),auge,s*.075,1.28,.72,f)}}
+  backe(f,f);const b=[0,1].map(p=>{const o=new T.Group();o.position.y=h;g.add(o);for(const[s,z]of p?[[-1,vz],[1,hz]]:[[1,vz],[-1,hz]]){const v=z>0;L([[s*bx,.10,z,.055*dick,.085*dick],[s*bx,-.12,z+(v?0:-.03),.042*dick,.05*dick],[s*bx,-h*.52,z+(v?.01:-.06),.028*dick,.03*dick],[s*bx,-h+.07,z+(v?0:-.02),.024*dick,.026*dick]],bm,8,o,2);L([[s*bx,-h+.07,z+(v?0:-.02),.028*dick,.03*dick],[s*bx,-h,z+(v?.015:-.005),.034*dick,.042*dick]],huf,8,o,1)}return backe(o,o)});
+  return{g,f,b:b.map((o,q)=>({o,ph:q*Math.PI})),gross:h}}
+function baueFelder(){
+  FELDER.length=0;const jacken=['#c4264f','#1c86ad','#e0631a','#2f8a4a','#7a4ab8','#d79c10'],hosen=['#4a4a52','#6a5a44','#31435c'],haut=['#d9aa86','#e3bd9c','#8a5a3c'],haare=['#5a3a22','#c89a50','#2a211c','#a8a39a'];
+  const neu=(art,l)=>{const g={art,w:WESEN[art],weit:true,l:l.map(q=>({x:0,y:0,z:0,a:0,v:0,ph:Math.random()*6,...q})),t:0,x:0,z:0};for(const q of g.l)q.g.visible=false;FELDER.push(g)};let n=0;
+  for(const m of[2,3,2,1]){neu('wanderer',[...Array(m)].map((_,q)=>{const k=n++,p=bauPerson(jacken[k%6],hosen[k%3],haare[k%4],{wander:true,zopf:k%3===1,haut:haut[k%3],thek:jacken[(k+2)%6],gr:m===3&&q===2?.72:.92+k%3*.04});return{g:p.g,person:p}}))}
+  neu('kuh',[0,1,2,3].map(q=>{const g=bauKuh(q,false,true);return{g,beine:g.userData.beine}}));
+  for(const m of[6,5])neu('schaf',[...Array(m)].map((_,q)=>{const p=bauTier('schaf',q);return{g:p.g,beine:p.b,f:p.f}}));for(const m of[3,2])neu('reh',[...Array(m)].map((_,q)=>{const p=bauTier('reh',q);return{g:p.g,beine:p.b,f:p.f}}));neu('bock',[0,1,2].map(q=>{const p=bauTier('bock',q);return{g:p.g,beine:p.b,f:p.f}}));
+  for(const f of['#2f7a35','#b3161d','#1f5fae']){const t=bauTraktor(f,true);neu('traktor',[{g:t[0],wagen:t[1]}])}}
+const imStall=g=>g.art==='kuh'||g.art==='schaf'||g.art==='traktor'; // bei Schnee bleiben Weidetiere und Feldarbeit zu Hause
+function setzeFeld(g,sofort){ // passenden Platz rund um ein Kart suchen
+  if(g.art==='bock'&&ST.italien||SCHNEED>.4&&imStall(g))return false;const k=karts[Math.random()*karts.length|0],w=g.w;for(let v=0;v<8;v++){const r=(sofort?35:95)+Math.random()*(sofort?150:90),a=Math.random()*Math.PI*2,x=k.x+Math.sin(a)*r,z=k.z+Math.cos(a)*r,y=begehbar(w,x,z,2);
+    if(y===null||y>k.y+60||y<k.y-60||karts.some(q=>Math.hypot(q.x-x,q.z-z)<(sofort?30:85))||FELDER.some(q=>q!==g&&!q.weit&&Math.hypot(q.x-x,q.z-z)<(q.art===g.art?75:38)))continue;
+    if(w.wald&&![0,1,2,3,4,5].some(q=>bodenArt(x+Math.sin(q)*38,z+Math.cos(q)*38)===1))continue;
+    if(g.art==='traktor'){const b=bahnen(w,x,z,Math.random()*Math.PI);if(!b)continue;g.b=b;const q=g.l[0];Object.assign(q,{x:b.p[0][0],z:b.p[0][1],a:b.a,wa:b.a,v:0});g.n=0}
+    else{const a=Math.random()*6;g.l.forEach((q,n)=>{let p=[x,z];for(let u=0;u<6;u++){const r=n?g.art==='wanderer'?1.2:2.5+Math.random()*(5+g.l.length):0,c=Math.random()*7,s=[x+Math.sin(c)*r,z+Math.cos(c)*r];if(begehbar(w,...s)!==null&&!g.l.slice(0,n).some(o=>Math.hypot(o.x-s[0],o.z-s[1])<1.6)){p=s;break}}Object.assign(q,{x:p[0],z:p[1],a:a+(g.art==='wanderer'?0:Math.random()*6),v:0,ziel:null,t:Math.random()*4,hops:0,flucht:0,ruf:0})})}
+    Object.assign(g,{x,z,weit:false,alter:0,ziel:null,t:0});return true}return false}
+function bahnen(w,x,z,a){ // rechteckiges Feld: fünf Bahnen, die der Traktor hin und her abfährt
+  const s=Math.sin(a),c=Math.cos(a),o=(l,q)=>[x+s*l+c*q,z+c*l-s*q],L=26;for(let l=-L-9;l<=L+9;l+=5)for(let q=-15;q<=15;q+=5)if(begehbar(w,...o(l,q),1.6)===null)return null;
+  const p=[];[0,2,4,1,3].forEach((n,k)=>{const q=(n-2)*5.6,r=k%2?-1:1;p.push(o(-L*r,q),o(L*r,q))});return{a,p}}
+function feldHoehe(q){const f=feldAn(q.x,q.z);return f?f.h(q.x,q.z):q.y}
+function bewegeFelder(dt){
+  if(!WELT||!FELDER.length)return;
+  for(const[nr,g]of FELDER.entries()){const an=modus==='rennen'&&(grafik>0||nr%2===0); // auf schwachen Geräten nur jede zweite Gruppe
+    if(g.weit){if(!an||Math.random()>(zeit<.5?1:.08)||!setzeFeld(g,zeit<.5))continue}
+    let d=1e9,k=null;for(const q of karts){const w=Math.hypot(q.x-g.x,q.z-g.z);if(w<d){d=w;k=q}}
+    if(!an||d>FELDWEIT||SCHNEED>.4&&imStall(g)&&d>120||!feldAn(g.x,g.z)){g.weit=true;for(const q of g.l){q.g.visible=false;if(q.wagen)q.wagen.visible=false}continue}
+    g.alter+=dt;const gr=clamp(g.alter*1.5,.02,1);if(g.art==='traktor')feldTraktor(g,dt,gr);else if(g.art==='wanderer')feldWanderer(g,dt,gr);else feldTiere(g,dt,gr);
+    let x=0,z=0;for(const q of g.l){x+=q.x;z+=q.z}g.x=x/g.l.length;g.z=z/g.l.length}}
+function schritt1(g,q,dt,ziel,tempo,dreh){ // Richtung und Tempo angleichen, einen Schritt weit gehen, wo es geht
+  if(ziel){const a=Math.atan2(ziel[0]-q.x,ziel[1]-q.z);q.a+=clamp(wrapA(a-q.a),-dreh*dt,dreh*dt)}q.v+=clamp((ziel?tempo:0)-q.v,-9*dt,(tempo>3?12:3)*dt);if(q.v<.02){q.v=0;return true}
+  const x=q.x+Math.sin(q.a)*q.v*dt,z=q.z+Math.cos(q.a)*q.v*dt;if(begehbar({...g.w,ab:g.w.ab-3,steil:g.w.steil+.25,art:[0,1]},x,z,.3)===null){q.v=0;q.ziel=null;return false}q.x=x;q.z=z;return true}
+function zeigeWesen(q,gr,y){q.y=q.y&&Math.abs(q.y-y)<4?lerp(q.y,y,.35):y;q.g.visible=true;q.g.scale.setScalar(gr*(q.person?.gr||1));q.g.position.set(q.x,q.y+(q.hops>0?Math.sin(q.hops/.5*Math.PI)*.8:0),q.z);q.g.rotation.y=q.a}
+function feldTiere(g,dt,gr){
+  const w=g.w;for(const q of g.l){let k=null,d=1e9;for(const o of karts){const e=Math.hypot(o.x-q.x,o.z-q.z,o.y-q.y);if(e<d){d=e;k=o}}
+    q.t-=dt;q.hops=Math.max(0,(q.hops||0)-dt);q.ruf=Math.max(0,(q.ruf||0)-dt);const scheu=w.scheu*(k.hupt?1.8:1)*(Math.abs(k.v)<2?.35:1);
+    if(d<scheu){if(!(q.flucht>0)&&g.art==='reh'&&d<w.scheu&&!g.gesehen&&!k.ki){g.gesehen=1}q.flucht=1.6+Math.random()}
+    if(q.flucht>0){q.flucht-=dt;if(!q.ziel||!(q.fT>0)){q.fT=.35;const weg=Math.atan2(q.x-k.x,q.z-k.z);q.ziel=null;for(const u of[0,.5,-.5,1,-1,1.6,-1.6]){const a=weg+u+(Math.random()-.5)*.3,x=q.x+Math.sin(a)*9,z=q.z+Math.cos(a)*9;if(begehbar({...w,ab:w.ab-2,art:[0,1]},x,z,.6)!==null){q.ziel=[x,z];break}}}q.fT-=dt;schritt1(g,q,dt,q.ziel,w.lauf,7);if(q.flucht<=0)q.ziel=null}
+    else{if(q.t<0){q.t=3+Math.random()*7;q.ziel=null;if(Math.random()<.6)for(let v=0;v<4;v++){const a=Math.random()*7,r=3+Math.random()*7,x=lerp(q.x,g.x,.25)+Math.sin(a)*r,z=lerp(q.z,g.z,.25)+Math.cos(a)*r;if(freieBahn(w,q.x,q.z,x,z,.8)){q.ziel=[x,z];break}}}if(q.ziel&&Math.hypot(q.ziel[0]-q.x,q.ziel[1]-q.z)<.7)q.ziel=null;schritt1(g,q,dt,q.ziel,w.geh,1.4)}
+    for(const o of g.l)if(o!==q){const x=q.x-o.x,z=q.z-o.z,e=Math.hypot(x,z),m=w.r*.85;if(e<m&&e>.01){q.x+=x/e*(m-e)*.1;q.z+=z/e*(m-e)*.1}}
+    q.ph+=q.v*dt*(q.v>3?2.6:5.2);const s=clamp(q.v*.6,0,.62);for(const b of q.beine)b.o.rotation.x=Math.sin(q.ph+b.ph)*s;zeigeWesen(q,gr,feldHoehe(q)+(q.v>3&&g.art!=='kuh'?Math.abs(Math.sin(q.ph*.5))*(g.art==='reh'?.55:.18):0));
+    const f=feldAn(q.x,q.z);if(f){const l=.5,s=Math.sin(q.a)*l,c=Math.cos(q.a)*l;q.g.rotation.order='YXZ';q.g.rotation.x=lerp(q.g.rotation.x,-Math.atan2(f.h(q.x+s,q.z+c)-f.h(q.x-s,q.z-c),2*l)*.8,.2)}
+    if(q.f)q.f.rotation.x=lerp(q.f.rotation.x,!q.v&&q.t>1.5&&g.art!=='bock'?.16:0,1-Math.exp(-3*dt)); // grasen
+  }}
+function feldWanderer(g,dt,gr){
+  const w=g.w,v0=g.l[0];g.t-=dt;let k=null,d=1e9;for(const o of karts){const e=Math.hypot(o.x-g.x,o.z-g.z,o.y-v0.y);if(e<d){d=e;k=o}}
+  const gruss=d<26&&Math.abs(k.v)<14||d<16;if(!g.ziel&&g.t<0&&!gruss){for(let v=0;v<6&&!g.ziel;v++){const a=v0.a+(Math.random()-.5)*(v<3?1.6:6.2),r=14+Math.random()*26,x=v0.x+Math.sin(a)*r,z=v0.z+Math.cos(a)*r;if(freieBahn(w,v0.x,v0.z,x,z,1.3))g.ziel=[x,z]}if(!g.ziel)g.t=2}
+  if(g.ziel&&Math.hypot(g.ziel[0]-v0.x,g.ziel[1]-v0.z)<1.2){g.ziel=null;g.t=Math.random()<.35?4+Math.random()*5:0}
+  g.l.forEach((q,n)=>{const dx=q.x-k.x,dz=q.z-k.z,e=Math.hypot(dx,dz)||.01,s=Math.sin(k.va),c=Math.cos(k.va),vor=dx*s+dz*c,quer=dx*c-dz*s;q.hops=Math.max(0,(q.hops||0)-dt);q.ruf=Math.max(0,(q.ruf||0)-dt);
+    let ziel=null,tempo=w.geh;if(Math.abs(k.v)>3&&Math.abs(k.y-q.y)<5&&vor>-1&&vor<Math.max(7,k.v*.9)&&Math.abs(quer)<2.6)q.weg=[(quer>=0?1:-1),.55,c,s,vor<8];if(q.weg&&(q.weg[1]-=dt)>0){const u=q.weg[0];ziel=[q.x+q.weg[2]*u*4,q.z-q.weg[3]*u*4];tempo=w.lauf;if(!q.hops&&q.weg[4]){q.hops=.5;q.weg[4]=false}if(!(g.ruf>zeit)&&!k.ki&&e<12){g.ruf=zeit+6;melde(k,['He, Achtung!','Hier ist ein Wanderweg!','Langsam, bitte!'][Math.random()*3|0],1.6)}}
+    else{q.weg=null;if(!gruss){if(!n)ziel=g.ziel;else{const a=v0.a,h=1.5*Math.ceil(n/2),b=n%2?.9:-.9,x=v0.x-Math.sin(a)*h+Math.cos(a)*b,z=v0.z-Math.cos(a)*h-Math.sin(a)*b,f=Math.hypot(x-q.x,z-q.z);if(f>.5){ziel=[x,z];tempo=w.geh*clamp(.7+f*.35,.7,2)}}}}
+    schritt1(g,q,dt,ziel,tempo,q.weg?14:3.5);if(gruss&&!q.weg)q.a+=clamp(wrapA(Math.atan2(k.x-q.x,k.z-q.z)-q.a),-3*dt,3*dt);
+    if(e<1.7&&Math.abs(k.y-q.y)<3&&!(k.haft>0)){q.x=k.x+dx/e*1.7;q.z=k.z+dz/e*1.7;if(Math.abs(k.v)>6)k.v*=Math.exp(-3*dt)} // niemand kommt unter die Räder
+    q.ph+=q.v*dt*(q.v>3?2.6:4.4);const p=q.person,u=Math.sin(q.ph)*clamp(q.v*.42,0,.8);p.b[0].rotation.x=u;p.b[1].rotation.x=-u;const wink=gruss&&!q.weg&&n%2===0;q.wi=lerp(q.wi||0,wink?1:0,1-Math.exp(-6*dt));p.arme[0].rotation.x=-u*.8-.25*(1-q.wi);p.arme[1].rotation.x=(u*.8-.25)*(1-q.wi);p.arme[1].rotation.z=q.wi*(2.6+Math.sin(zeit*8+n)*.3);if(p.stock){p.stock[1].visible=q.wi<.15}
+    zeigeWesen(q,gr,feldHoehe(q)+.02)})}
+function feldTraktor(g,dt,gr){ // fährt die Bahnen ab, der Heuwagen folgt an der Deichsel
+  const q=g.l[0],P=g.b.p,k0=karts.reduce((a,k)=>Math.min(a,(()=>{const x=k.x-q.x,z=k.z-q.z,v=x*Math.sin(q.a)+z*Math.cos(q.a);return v>0&&v<13&&Math.abs(x*Math.cos(q.a)-z*Math.sin(q.a))<2.6?v:1e9})()),1e9);
+  let n=g.n%P.length;const A=P[n-n%2],B=P[n-n%2+1],lx=B[0]-A[0],lz=B[1]-A[1],L=Math.hypot(lx,lz);let ziel;
+  if(n%2){const u=((q.x-A[0])*lx+(q.z-A[1])*lz)/L;if(u>=L){g.n=(g.n+1)%P.length;ziel=P[g.n%P.length]}else{const v=Math.min(L+4,Math.max(0,u)+8);ziel=[A[0]+lx/L*v,A[1]+lz/L*v]}}else{ziel=P[n];if(Math.hypot(ziel[0]-q.x,ziel[1]-q.z)<4.5)g.n++}
+  const soll=k0<1e9?Math.max(0,(k0-5)*.7):n%2?g.w.geh:2.6;q.v+=clamp(soll-q.v,-6*dt,1.5*dt);const kr=clamp(wrapA(Math.atan2(ziel[0]-q.x,ziel[1]-q.z)-q.a)*1.4,-1,1)/4.2;q.a+=kr*q.v*dt;q.x+=Math.sin(q.a)*q.v*dt;q.z+=Math.cos(q.a)*q.v*dt;
+  const hx=q.x-Math.sin(q.a)*1.3,hz=q.z-Math.cos(q.a)*1.3;q.wa+=Math.sin(q.a-q.wa)*q.v*dt/3.6;const wx=hx-Math.sin(q.wa)*3.6,wz=hz-Math.cos(q.wa)*3.6;q.wx=wx;q.wz=wz;
+  const stelle=(o,x,z,a,l)=>{const f=feldAn(x,z)||feldAn(q.x,q.z),s=Math.sin(a),c=Math.cos(a),v=f.h(x+s*l,z+c*l),h=f.h(x-s*l,z-c*l),li=f.h(x+c,z-s),re=f.h(x-c,z+s);o.visible=true;o.scale.setScalar(gr);o.position.set(x,(v+h)/2+.03,z);o.rotation.order='YXZ';o.rotation.set(-Math.atan2(v-h,2*l),a,Math.atan2(li-re,2))};stelle(q.g,q.x,q.z,q.a,1.2);stelle(q.wagen,wx,wz,q.wa,1);q.y=q.g.position.y;
+  if(grafik>0&&q.v>1&&(g.staub=(g.staub||0)+dt*5)>1){g.staub=0;const s=Math.random()<.5?1:-1;rauch(q.x-Math.sin(q.a)*.8+Math.cos(q.a)*s,q.y+.2,q.z-Math.cos(q.a)*.8-Math.sin(q.a)*s,zf_(-.4,.4),zf_(.2,.7),zf_(-.4,.4),1.6,1.3,1)}}
+function trifftFelder(k){ // Kart gegen Tiere und Traktoren auf dem Feld, Wanderer weichen selbst aus
+  if(!WELT)return;for(const g of FELDER){if(g.weit||g.art==='wanderer'||Math.hypot(g.x-k.x,g.z-k.z)>60)continue;for(const q of g.l){
+    if(g.art==='traktor'){for(const[x,z,r,l]of[[q.x+Math.sin(q.a)*.9,q.z+Math.cos(q.a)*.9,2,1],[q.x-Math.sin(q.a)*.6,q.z-Math.cos(q.a)*.6,2.3,1],[q.wx+Math.sin(q.wa),q.wz+Math.cos(q.wa),2.2],[q.wx-Math.sin(q.wa),q.wz-Math.cos(q.wa),2.2]]){const dx=k.x-x,dz=k.z-z,d=Math.hypot(dx,dz)||.01;if(d>=r||Math.abs(k.y-q.y)>3)continue;k.x=x+dx/d*r;k.z=z+dz/d*r;const auf=-(Math.sin(k.va)*dx+Math.cos(k.va)*dz)/d*k.v;if(auf>2){k.v*=auf>9?.25:.6;if(!(q.ruf>zeit)){q.ruf=zeit+1.2;klangBei(auf>9?'aufprall':'rempler',k);klangBei('hupe',k);beben(k,clamp(auf/22,.15,1));rumms((k.x+x)/2,k.y+.8,(k.z+z)/2,clamp(auf/24,.1,1),null,0,0);if(!k.ki)melde(k,'Traktor auf dem Feld!',1.5)}}}continue}
+    if(k.immun||q.ruf>0||Math.abs(k.y-q.y)>2.5||(q.x-k.x)**2+(q.z-k.z)**2>(g.w.r)**2)continue;q.ruf=1.5;q.hops=.5;q.flucht=2.5;q.ziel=null;if(g.art==='kuh'){klang('kuh',k);if(Math.abs(k.v)>4)treffer(k,g.w.ruf)}else if(Math.abs(k.v)>2){k.v*=.6;beben(k,.3);klangBei('rempler',k);if(!k.ki)melde(k,g.w.ruf,1.3)}}}}
 /* --- Freie Fahrt --- */
 const entdeckt=new Set((()=>{try{return JSON.parse(localStorage.getItem('entdeckt')||'[]')}catch(e){return[]}})());
 function aufStrasse(k,i=null){ // zurück auf die nächste Strasse, in Fahrtrichtung
@@ -1664,7 +1760,7 @@ function weltkarte(auf=$('weltkarte').hidden){
     WELT.orte.map((o,i)=>`<g class="ort${entdeckt.has(o.n)?' da':''}" data-i="${i}" tabindex="0" role="button" aria-label="${o.n}"><circle cx="${-o.x}" cy="${-o.z}" r="150" fill="transparent"/><circle cx="${-o.x}" cy="${-o.z}" r="58"/><text ${seite[o.n]?`text-anchor="${seite[o.n][0]}" x="${seite[o.n][1]}" y="${seite[o.n][2]}"`:`class="eng" x="${-o.x+90}" y="${-o.z+60}"`}>${o.n}</text></g>`).join('')+karts.map(k=>`<path transform="translate(${-k.x} ${-k.z}) rotate(${-k.a*180/Math.PI}) scale(6)" d="M0-30L20 22L0 10L-20 22Z" fill="${k.f.farbe}" stroke="#17150f" stroke-width="5"/>`).join('');
   for(const g of V.querySelectorAll('.ort')){const f=()=>waehleOrt(WELT.orte[+g.dataset.i]);g.onclick=f;g.onkeydown=e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();f()}}}waehleOrt(WELT.ziel||null);$('kartezu').focus()}
 function waehleOrt(o){karteWahl=o;for(const g of $('weltbild').querySelectorAll('.ort'))g.classList.toggle('wahl',!!o&&WELT.orte[+g.dataset.i].n===o.n);$('kartetext').textContent=o?`${o.voll||o.n}${WELT.ziel?.n===o.n&&WELT.weg?`, noch ${(WELT.weg.m/1000).toFixed(1)} km`:''}`:`${WELT.orte.filter(o=>entdeckt.has(o.n)).length} von ${WELT.orte.length} Orten entdeckt. Wähle einen Ort.`;$('hinfahren').disabled=$('hinspringen').disabled=!o}
-function springe(o){const h=karts.find(k=>k.haft>0);if(h)return melde(h,'Zuerst die Strafe absitzen!',2);startAn(o.n);weltTakt(1500,[S[WELT.start.i]]);karts.forEach(k=>start(k));for(const v of verkehr)v.weit=true}
+function springe(o){const h=karts.find(k=>k.haft>0);if(h)return melde(h,'Zuerst die Strafe absitzen!',2);startAn(o.n);weltTakt(1500,[S[WELT.start.i]]);karts.forEach(k=>start(k));for(const v of verkehr)v.weit=true;for(const g of FELDER){g.weit=true;for(const q of g.l){q.g.visible=false;if(q.wagen)q.wagen.visible=false}}for(let v=0;v<40;v++)for(const g of FELDER)if(g.weit)setzeFeld(g,true)}
 function hudWelt(k){const n=WELT.orte.filter(o=>entdeckt.has(o.n)).length;return WELT.ziel&&WELT.weg&&k===karts[0]?`→ ${WELT.ziel.n} ${(WELT.weg.m/1000).toFixed(1)} km`:`${n}/${WELT.orte.length} Orte`}
 async function stelleWelt(){ // Gegenstück zu stelleStrecke
   const L=REGION[region];let d;$('start').disabled=true;$('streckentext').textContent='Die Landschaft wird geladen …';try{d=await ladeLand(L)}catch(e){$('start').disabled=false;art='rennen';zeigeWahl();$('streckentext').textContent='Die Landschaft konnte nicht geladen werden. Dafür braucht es beim ersten Mal Internet.';return}
@@ -2633,7 +2729,7 @@ function schritt(dt){
   const ps=pads();
   for(const c of kuehe){c.eile=Math.max(0,(c.eile||0)-dt);c.ph+=dt*(c.eile?1.5:.42);c.hops=Math.max(0,c.hops-dt);c.lat=Math.sin(c.ph)*(HALB-.5);const p=punkt(c.i,c.lat),r=richtung(c.i)+(Math.cos(c.ph)>0?1:-1)*Math.PI/2;
     c.x=p.x;c.z=p.z;c.g.position.set(p.x,p.y+.05+Math.abs(Math.sin(c.ph*14))*.08+Math.sin(c.hops/.6*Math.PI)*1.6,p.z);c.g.rotation.y+=wrapA(r-c.g.rotation.y)*Math.min(1,dt*3)}
-  if(BAHN)bewegeBahn(dt);bewegeLeben(dt);bewegeStreifen(dt);zeigeZellen(dt);bewegeVerkehr(dt);
+  if(BAHN)bewegeBahn(dt);bewegeLeben(dt);bewegeStreifen(dt);zeigeZellen(dt);bewegeVerkehr(dt);bewegeFelder(dt);
   for(const r of RADAR)if(r.t>0&&(r.t-=dt)<=0)r.li.color.set('#6d7178');
   for(const b of kisten){b.weg=Math.max(0,b.weg-dt);b.o.visible=!b.weg;b.o.rotation.y+=dt*1.6}
   for(let i=oel.length;i--;){const o=oel[i],g=o.t-=dt,z=Math.min(1,.35+(30-g)*1.6,.05+g*2);if(g<0)oelWeg(i);else o.o.lache.scale.set(z,1,z)}
@@ -2648,7 +2744,7 @@ function schritt(dt){
     for(let i=oel.length;i--;){const o=oel[i];if((o.x-k.x)**2+(o.z-k.z)**2<4.4&&!k.immun){oelWeg(i);netzEv({e:'oelweg',id:o.id});treffer(k,'Ausgerutscht!')}}
     for(const c of kuehe)if((c.x-k.x)**2+(c.z-k.z)**2<4.6&&!k.immun){c.hops=.6;klang('kuh',k);treffer(k,'Muuuh!')}
     for(const o of verkehr)if(o.k)o.k.forEach((p,n)=>{if((p.x-k.x)**2+(p.z-k.z)**2<(o.teile?5.52:2.4))ramme(k,o,p,n)});
-    if(modus==='rennen')trifftLeben(k);pruefeStreifen(k);
+    if(modus==='rennen')trifftLeben(k);trifftFelder(k);pruefeStreifen(k);
     if(modus==='demo'&&WELT&&(ix(k.i+22)===ix(k.i+23)||k.v<.5&&zeit%3<dt)){start(k);k.v=12}else if(modus==='demo'&&OFFEN&&k.hi>ZIEL-20){start(k);k.v=15}
   }
   if(los)karts.forEach((a,i)=>{for(const b of karts.slice(i+1)){const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
@@ -2930,6 +3026,7 @@ function zeitErgebnis(k){
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.15','30.12.2026',['Freie Fahrt: Auf den Feldern und Bergen sind Wanderer, Kühe, Schafe, Rehe, Steinböcke und Traktoren unterwegs']],
   ['1.14','30.12.2026',['Das Wetter wechselt während der Fahrt, neu mit Schneefall bei Tag und Nacht','Auf Schnee wird die Strasse glatt, Schneeverwehungen bremsen dich','Räumfahrzeuge mit orangem Blinklicht räumen und streuen Salz: Dahinter hast du wieder Halt']],
   ['1.13','30.12.2026',['Freie Fahrt: Auf Knopfdruck (C) wird dein Auto zum Helikopter und fliegt über die ganze Karte','Auf Seen und Meer surfst du, mit Q tauchst du als U-Boot ab, mit Fischen und Wasserpflanzen']],
   ['1.12','30.12.2026',['Häuser, Kirchen und Felsen sind fest: Wer hineinfährt, prallt ab','Bäume knicken um, wenn du schnell genug bist. Dicke Stämme brauchen mehr Tempo','Neue Geräusche für brechendes Holz']],
@@ -3186,7 +3283,7 @@ let vor=0,manuell=false;
 function takt(t){if(manuell)return;if(vor&&!document.hidden)messe(t-vor);requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);vor=t;padMenue();
   if(!angehalten)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}netzUhr();zeichne()}
 requestAnimationFrame(takt);
-window.spiel={KOLL,GEFAELLT,prallt,knicke,baeumeNeu,kollBei,fallL,get ST(){return ST},setzeRegion(n){region=n;return stelleWelt()},boden,basisHoehe,STREIFEN,GRUPPEN,streifenTakt,stoppDauer,verhafte,get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,verwandle,wasserBei,grund,setzeWetter,wechsleWetter,geraeumt,glaette,griff,inWehe,raeume,pflugStart,get WEHEN(){return WEHEN},get SCHNEED(){return SCHNEED},set SCHNEED(v){SCHNEED=v},get wid(){return wid},get WECHSEL(){return WECHSEL},setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
+window.spiel={FELDER,trifftFelder,setzeFeld,feldAn,begehbar,WESEN,KOLL,GEFAELLT,prallt,knicke,baeumeNeu,kollBei,fallL,get ST(){return ST},setzeRegion(n){region=n;return stelleWelt()},boden,basisHoehe,STREIFEN,GRUPPEN,streifenTakt,stoppDauer,verhafte,get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,verwandle,wasserBei,grund,setzeWetter,wechsleWetter,geraeumt,glaette,griff,inWehe,raeume,pflugStart,get WEHEN(){return WEHEN},get SCHNEED(){return SCHNEED},set SCHNEED(v){SCHNEED=v},get wid(){return wid},get WECHSEL(){return WECHSEL},setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
 </script>
 </body>
 </html>

@@ -87,6 +87,18 @@ Lage und Höhen stammen aus echten Kartendaten, in der Länge etwa 1:6 und in de
 | **Lastwagen auf der Autobahn** ![Kart hinter einem Lastwagen auf der Autobahn](bilder/schweiz-autobahn.jpg) | **Traktor mit Heuballen** ![Kart hinter einem Traktor mit Anhänger](bilder/schweiz-traktor.jpg) |
 | **Furkapass** ![Kart auf der Passstrasse zur Furka](bilder/schweiz-furka.jpg) | **Karte mit Route** ![Übersichtskarte mit Strassennetz und Orten](bilder/schweiz-karte.jpg) |
 
+## Leben abseits der Strasse
+
+<img src="bilder/felder.jpg" alt="Schafe auf der Wiese, dahinter Kühe und ein Traktor mit Heuwagen" width="480">
+
+In der freien Fahrt ist auch neben der Strasse etwas los:
+
+- **Wanderer** sind allein oder in kleinen Gruppen unterwegs. Sie winken dir zu und springen zur Seite, wenn du auf sie zufährst. Überfahren kann man sie nicht.
+- **Kühe und Schafe** grasen auf den Wiesen, **Rehe** stehen am Waldrand, **Steinböcke** oben an den Pässen (nur in der Schweiz). Kommst du zu nah, flüchten sie.
+- **Traktoren** ziehen auf flachen Feldern mit dem Heuwagen ihre Bahnen. Wer hineinfährt, wird gebremst.
+
+Liegt Schnee, bleiben Kühe, Schafe und Traktoren im Stall.
+
 ## Italien im Fiat 500
 
 <img src="bilder/baum-faellen.jpg" alt="Fiat 500 knickt bei Tropea eine Pinie um, der Strunk bleibt stehen" width="640">
@@ -258,6 +270,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `planeWetter`, `wechsleWetter`, `wetterTakt`: Wetterwechsel während der Fahrt. `ohneSchnee` bei einer Strecke hält den Schnee aus «Wechselhaft» heraus
 - `SCHNEED`, `glaette`, `raeume`, `WEHEN`, `bauPflug`: Schneedecke, Glätte, geräumte Spuren, Verwehungen und Räumfahrzeuge
 - `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
+- `FELDER`, `WESEN`, `bewegeFelder`: Wanderer, Tiere und Traktoren abseits der Strasse
 - `STREIFEN`, `HAFT`, `SCHONFRIST`: Fussgängerstreifen, Dauer der Strafe und wie lange es noch reicht
 - `szene`, `filmWahl`, `filmBlick`: Auswahl und Kameras der Wiederholung
 - `leib`, `karosse`: Formen für Tiere, Fahrer und Fahrzeuge
