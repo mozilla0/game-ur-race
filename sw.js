@@ -1,5 +1,5 @@
 // Macht das Spiel offline spielbar. Neue Dateien in sounds, texturen, musik oder welt hier eintragen, sonst fehlen sie offline, bis sie einmal geladen wurden.
-const LAGER='kehrenkoenig-12',je=(ordner,endung,namen)=>namen.split(' ').map(n=>`${ordner}/${n}.${endung}`);
+const LAGER='kehrenkoenig-13',je=(ordner,endung,namen)=>namen.split(' ').map(n=>`${ordner}/${n}.${endung}`);
 const KERN=['./',
   'controller.html',
   'manifest.webmanifest',
@@ -13,6 +13,7 @@ const KERN=['./',
   'bibliothek/three-0.160.0.min.js',
   'welt/strassen.json',
   'welt/gelaende.bin',
+  'welt/venedig.json','welt/venedig.bin',
   'welt/italien.json',
   'welt/italien.bin',
   ...je('texturen','webp','asphalt fels gras gras-richtung himmel-grau himmel-schoen kies pflaster tannen tannen-richtung wiese'),

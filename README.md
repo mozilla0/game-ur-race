@@ -2,7 +2,7 @@
 
 <h1 align="center">Kehrenkönig</h1>
 
-<p align="center">3D-Kartrennen über sechs Alpenpässe und durch die Linthebene, dazu freie Fahrt durch die offene Schweiz von Rapperswil bis Airolo und im alten Fiat 500 durch Süditalien. Für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
+<p align="center">3D-Kartrennen über sechs Alpenpässe und durch die Linthebene, dazu freie Fahrt durch die offene Schweiz von Rapperswil bis Airolo und im alten Fiat 500 durch Süditalien und mit dem Boot durch die Kanäle von Venedig. Für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
 <p align="center"><img src="bilder/klausen.gif" alt="Karts fahren auf der Passstrasse bei Urigen am Klausen" width="640"></p>
 
@@ -44,7 +44,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 - **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen. Das Spiel merkt sich, wie viele zuletzt gefahren sind.
 - **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung. Die Linthebene ist kein Pass und zählt nicht zum Cup.
 - **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
-- **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz oder durch Süditalien, allein oder zu viert im Splitscreen. Online gibt es diesen Modus nicht.
+- **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz, durch Süditalien oder durch Venedig, allein oder zu viert im Splitscreen. Online gibt es diesen Modus nicht.
 - **Feste Häuser, fällbare Bäume:** An Häusern, Kirchen und Felsen prallt man ab. Bäume brechen, wenn der Schwung reicht: ein dünner ab etwa 18 km/h, ein dicker ab etwa 52 km/h. Im Boost und mit Schild geht es leichter. Beim nächsten Start steht der Wald wieder. In den Rennen stehen Bäume und Häuser hinter der Leitplanke.
 
 | Fahrer | Stärke | Schwäche |
@@ -58,7 +58,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 
 <img src="bilder/fliegen.jpg" alt="Fiat 500 mit ausgeklapptem Rotor über der Küste bei Tropea" width="640">
 
-In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Italien:
+In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Süditalien (in Venedig wechselt die gleiche Taste das Boot):
 
 - **Helikopter:** `C` klappt den Rotor aus, nochmals `C` landet. Vor Hängen und Häusern steigt er von selbst, in Tunneln startet er nicht und auf Dächern landet er nicht.
 - **Surfbrett:** Wer in einen See oder ins Meer fährt, surft von selbst weiter. Am Ufer geht es auf Rädern an Land.
@@ -105,7 +105,7 @@ Liegt Schnee, bleiben Kühe, Schafe und Traktoren im Stall.
 
 <img src="bilder/italien-amalfi.jpg" alt="Gelber Fiat 500 auf der Amalfitana, vorne Positano am Hang" width="640">
 
-In der freien Fahrt lässt sich oben zwischen **Schweiz im Kart** und **Italien im Fiat 500** wählen. In Italien fahren alle Spieler den alten Fiat 500 (1957 bis 1975), mit offenem Faltdach, Zweizylinder und eigener Hupe. Er ist etwas gemütlicher als das Kart.
+In der freien Fahrt lässt sich oben zwischen **Schweiz im Kart**, **Italien im Fiat 500** und **Venedig im Boot** wählen. In Italien fahren alle Spieler den alten Fiat 500 (1957 bis 1975), mit offenem Faltdach, Zweizylinder und eigener Hupe. Er ist etwas gemütlicher als das Kart.
 
 - **Amalfiküste:** Sorrent, Positano, Amalfi, Ravello, der Valico di Chiunzi und Salerno.
 - **Kalabrien:** die Küstenstrasse über Pizzo nach Tropea und Capo Vaticano, dazu die Autobahn A2 bis Cosenza.
@@ -119,6 +119,24 @@ Ausserhalb von Grimaldi gilt der gleiche Massstab wie in der Schweiz. Die Amalfi
 |---|---|
 | **Bergstrasse nach Grimaldi** ![Fiat 500 in den Kehren bei Aiello Calabro](bilder/italien-bergstrasse.jpg) | **Im Dorf Grimaldi** ![Fiat 500 in einer Gasse mit Fensterläden und Balkonen](bilder/italien-grimaldi.jpg) |
 | **Bei Tropea** ![Küstenstrasse mit Pinien, Zypressen und Zitronen](bilder/italien-tropea.jpg) | **Karte** ![Übersichtskarte von Tropea bis zur Amalfiküste](bilder/italien-karte.jpg) |
+
+## Venedig im Boot
+
+<img src="bilder/venedig-rialto.jpg" alt="Gondel auf dem Canal Grande vor der Rialtobrücke" width="640">
+
+In Venedig gibt es keine Strassen, gefahren wird auf dem Wasser. Das Boot wählst du im Menü und wechselst es unterwegs mit **C** (zweiter Spieler **N**), mit dem Bootsknopf oder auf dem Handy.
+
+- **Speedboot:** am schnellsten, dafür breit und träge in den Kurven.
+- **Gondel:** gemütlich und lautlos. Der Fahrer steht hinten am Ruder, die Drift-Taste gibt einen kräftigen Ruderschlag.
+- **Wassertöff:** schmal und wendig, passt durch jeden Seitenkanal.
+- **Stadt:** 398 Kanäle, 6061 Häuser und 423 Brücken nach Overture und OpenStreetMap, dazu Rialto, Accademia, Markusplatz mit Campanile, Dogenpalast, Salute, San Giorgio und Redentore. Viele Kanäle und Gassen sind sehr eng, der schmalste Kanal misst im Spiel rund 2,5 Meter.
+- **Verkehr:** Gondeln, Wassertaxis, Lastkähne, Vaporetti, Ambulanz und Wassertöffs. Die Polizei kommt im Boot und auf dem Wassertöff. Wer in engen Kanälen rast oder ein Polizeiboot rammt, wird verfolgt: abhängen oder 50 Euro Busse.
+- **Tiere und Hindernisse:** Wale in der Lagune, Delfine, Enten mit Küken, die ausweichen, und Treibholz, das bremst.
+
+| | |
+|---|---|
+| **Enger Kanal** ![Wassertöff zwischen Hausmauern und Gasse](bilder/venedig-gasse.jpg) | **Polizei** ![Polizeiboot mit Blaulicht kommt entgegen](bilder/venedig-polizei.jpg) |
+| **Wal vor San Marco** ![Wal neben einem Polizei-Wassertöff in der Lagune](bilder/venedig-wal.jpg) | **Karte** ![Karte von Venedig mit allen Kanälen](bilder/venedig-karte.jpg) |
 
 ## Wiederholung
 
@@ -168,7 +186,7 @@ In den Dörfern gibt es gelbe Fussgängerstreifen mit Schülerlotsen. Tritt der 
 
 ## Musik
 
-Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. In der Linthebene läuft das Stück vom Oberalp, in Italien ein eigenes Schunkelstück im 6/8-Takt mit Akkordeon und Mandoline, das immer voll besetzt spielt. Es besteht aus fünf Spuren, die gleichzeitig laufen:
+Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. In der Linthebene läuft das Stück vom Oberalp, in Italien und Venedig ein eigenes Schunkelstück im 6/8-Takt mit Akkordeon und Mandoline, das immer voll besetzt spielt. Es besteht aus fünf Spuren, die gleichzeitig laufen:
 
 - Bass und leichte Perkussion sind immer da. Schlagzeug, Gitarren und Melodie kommen dazu, je schneller du fährst.
 - Bei Turbo und im Zweikampf setzen Streicher, Bläser und Pauken ein.
@@ -263,6 +281,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
 - `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
+- `VENEDIG`, `BOOT`, `bootFahrt`, `baueStadt`, `baueBruecken`, `baueWahrzeichen`, `venedigVerkehr`, `jage`, `HOLZ`, `TIERE`: Venedig, die drei Boote, Bootsverkehr, Verfolgungsjagd, Treibholz und Tiere. Die Daten macht `werkzeug/venedig.py`. Ufer und Kanalbreite stehen als Abstandsraster in `welt/venedig.bin`, `sdV(x,z)` liest den Abstand zum Ufer in Metern
 - `koerperVon`, `KOLL`, `kollBei`, `prallt`: feste Körper. Häuser werden aus ihren Bauteilen in `fest` abgelesen, neue Gebäude sind darum von selbst fest
 - `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
@@ -356,7 +375,7 @@ Alle stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.d
 
 Die Dateien im Ordner `welt` sind aus offenen Daten berechnet und stehen nicht unter MIT:
 
-- **Strassen, Seen, Wald und Siedlungen:** © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende, bezogen über [Overture Maps](https://overturemaps.org). `welt/strassen.json`, `welt/gelaende.bin`, `welt/italien.json` und `welt/italien.bin` stehen deshalb unter der [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Strassen, Seen, Wald und Siedlungen:** © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende, bezogen über [Overture Maps](https://overturemaps.org). `welt/strassen.json`, `welt/gelaende.bin`, `welt/italien.json`, `welt/italien.bin`, `welt/venedig.json` und `welt/venedig.bin` stehen deshalb unter der [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Höhen:** [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) von Mapzen auf AWS, darin EU-DEM: hergestellt mit Copernicus-Daten und -Informationen, finanziert durch die Europäische Union.
 
 ## Lizenz

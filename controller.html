@@ -174,12 +174,12 @@ const KANN=typeof navigator.vibrate==='function';let vibriert=lies('kk-vib')!=='
 function ruettle(v,boden){
   if(!vibriert||$('pult').hidden)return;const m=(Array.isArray(v)?v:[v]).filter(Number.isFinite).slice(0,24).map(x=>clamp(x,0,300)),t=performance.now(),l=m.reduce((a,b)=>a+b,0);if(!m.length||boden&&t<stossBis)return;if(!boden)stossBis=t+l+60;
   if(KANN)return navigator.vibrate(m);if(boden||document.hidden)return;const s=clamp(l/25,3,9);$('pult').querySelectorAll('.t,#lenk').forEach(e=>e.animate?.([{translate:'0 0'},{translate:`${s}px ${-s/2}px`,background:'#8e1a1f'},{translate:`${-s}px ${s/2}px`},{translate:'0 0'}],{duration:180,iterations:l>200?2:1}))}
-const FORM={heli:['Hoch','Runter'],surf:['Sprung','Tauchen'],tauch:['Auf','Ab']}; // gleich wie TASTENTEXT in index.html
+const FORM={heli:['Hoch','Runter'],surf:['Sprung','Tauchen'],tauch:['Auf','Ab'],boot:['Drift','Hupe']}; // gleich wie TASTENTEXT in index.html
 const tipp=()=>{if(KANN&&vibriert&&performance.now()>stossBis)navigator.vibrate(12)};
 function zeige(){
   $('weg').hidden=true;const s=stand,faehrt=s?.m==='rennen';if($('pult').hidden===faehrt){$('pult').hidden=!faehrt;$('blatt').hidden=faehrt;zeiger.clear();lies_()}
   if(!s)return;
-  if(faehrt){$('platz').textContent=s.p?s.p+'.':'';$('tempo').textContent=s.v+' km/h';$('tempo').classList.toggle('schnell',!!s.z);$('drift').dataset.l=s.l;const fo=s.fo||'';if($('form').dataset.f!==fo){$('form').dataset.f=fo;$('form').hidden=!fo;$('form').textContent=fo==='heli'?'Landen':'Helikopter';const t=FORM[fo]||['Drift','Hupe'];$('drift').textContent=t[0];$('hupe').textContent=t[1]}
+  if(faehrt){$('platz').textContent=s.p?s.p+'.':'';$('tempo').textContent=s.v+' km/h';$('tempo').classList.toggle('schnell',!!s.z);$('drift').dataset.l=s.l;const fo=s.fo||'';if($('form').dataset.f!==fo){$('form').dataset.f=fo;$('form').hidden=!fo;$('form').textContent=fo==='heli'?'Landen':fo==='boot'?'Boot wechseln':'Helikopter';const t=FORM[fo]||['Drift','Hupe'];$('drift').textContent=t[0];$('hupe').textContent=t[1]}
     const il=(Array.isArray(s.il)?s.il:[s.i]).filter(i=>Object.hasOwn(ICON,i)).slice(0,3),ij=il.join(); // jedes Item ist eine eigene Taste
     if($('item').dataset.i!==ij){$('item').dataset.i=ij;$('item').classList.toggle('viele',il.length>1);$('item').innerHTML=il.map((i,n)=>`<i data-n="${n}" data-i="${i}">${ICON[i]}<span>${ITEM[i]}</span></i>`).join('')||'<i>Item</i>'}}
   else{$('menu').hidden=false;$('titel').textContent=s.ti||'Bereit';$('text').textContent=s.ti==='Wiederholung'?'Auf dem grossen Bildschirm laufen die besten Szenen.':s.m==='pause'?'Das Rennen wartet.':s.m==='zu'?'Dieses Rennen läuft ohne dich. Beim nächsten bist du wieder dabei.':'Strecke wählen und losfahren.';$('weiter').hidden=!s.w;$('weiter').textContent=s.w;$('mehrere').hidden=$('staerken').hidden=s.ar==='zeit';$('allein').textContent=s.ar==='zeit'?'Zeitfahren starten':'Allein gegen den Computer';
