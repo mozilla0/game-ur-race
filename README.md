@@ -110,6 +110,24 @@ In der freien Fahrt verdienst du mit fünf Jobs Münzen. Eine Schicht beginnt be
 
 Im Splitscreen und online hat jeder seinen eigenen Job. Fahrgäste und Pannenautos sieht online nur, wer gerade arbeitet.
 
+## Eigenes Haus
+
+<img src="bilder/haus.jpg" alt="Die Alphütte am Oberalppass mit Unterstand für die Fahrzeuge und der rote Palazzo am Canal Grande bei Tag und bei Nacht" width="100%">
+
+In der freien Fahrt kannst du dir mit Münzen ein Haus kaufen, einmal bezahlt gehört es dir für immer:
+
+| Haus | Wo | Preis | Platz für |
+|---|---|---|---|
+| Alphütte | beim Oberalppass | 800 Münzen | alle Fahrzeuge aus deiner Garage |
+| Palazzo | Venedig, beim Rialto | 1500 Münzen | Speedboot, Gondel und Wassertöff am eigenen Steg |
+
+- **Kaufen:** [Aussteigen](#aussteigen-und-umsteigen), zur Haustür gehen und zweimal `U` drücken (Spieler 2 `J`, am Bildschirm der Knopf mit dem Männchen). Auf der Karte (`M`) ist das Haus weiss, sobald es dir gehört grün.
+- **Fahrzeuge:** Was du gerade nicht fährst, steht daheim. Steig ein, und dein bisheriges kommt auf seinen Platz zurück.
+- **Schlafen:** An der Haustür wird es mit einem Nickerchen Nacht oder wieder Morgen. Nicht während der Fahndung und nicht online.
+- **Zuhause** ist auch ein Startort im Menü und ein Sprungziel auf der Karte.
+
+Dein Haus hält alles aus, auch Bomben. Online sehen alle die Häuser, gekauft wird auf jedem Gerät für sich. Bei Capture the Flag und bei Räuber und Polizist bleibt die Tür zu.
+
 ## Aussteigen und umsteigen
 
 <img src="bilder/umsteigen.jpg" alt="Zu Fuss in Altdorf und auf einer Brücke in Venedig, im ausgeliehenen Postauto und in der Gondel auf die Eggberge" width="100%">
@@ -577,6 +595,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `kindEingabe`, `kindWas`, `kindLenken`, `kindHalt`: Kindermodus. `kindWas` entscheidet, was die eine Taste tut, `kindLenken` ist die Lenkhilfe
 - `NATEL`, `KONTAKT`, `NATELTEXT`: Handy im Spiel. `NATEL.anbieter` meldet neue Aufträge an, `NATEL.app` eine neue App, `KONTAKT` sind die Figuren, die sich melden
 - `JOBS`, `JTEXT`, `jobStart`, `jobSchluss`, `jobTakt`: Nebenjobs. Ein neuer Job ist ein Eintrag in `JOBS` mit Aufgabe, Rängen und Startort, `k.job` ist gesetzt, solange jemand arbeitet
+- `HEIM`, `heim`, `heimPlaetze`, `heimTakt`, `heimDruck`: eigenes Haus. Ein neues Haus ist ein Eintrag in `HEIM` mit Preis, Ort und Modell, `beimHeim` und `vorHeim` halten den Platz davor frei
 - `LEIH`, `steigAus`, `steigEin`, `laufeFuss`, `bodenFuss`, `PARKT`, `liefere`: Aussteigen und Umsteigen. `LEIH` hat pro Fahrzeugart Mass, Fahrverhalten und Sitzplatz, `PARKT` sind die abgestellten Fahrzeuge
 - `SCHRITTE`, `einstiegStart`: Erste Fahrt. Ein neuer Schritt ist ein Eintrag in `SCHRITTE`
 - `ladeBahnen`, `baueBahnen`, `stelleZuege`, `mitfahren`, `zugFahrt`, `seilFahrt`, `schlittenFahrt`: Zug, Seilbahnen und Schlitten. Züge und Kabinen stehen nach der gemeinsamen Uhr, darum sehen online alle dasselbe. `trassenBoden` ebnet den Boden unter Gleis und Schlittelweg ein. Gleis und Wege in `welt/bahn.json` plant `werkzeug/bahn/plan.py`
