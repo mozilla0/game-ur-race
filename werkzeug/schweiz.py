@@ -67,17 +67,24 @@ def hoehenbild(z=11): # Kacheln zusammensetzen, liefert Höhe an Längen- und Br
 ORTE=dict(schaenis=('Schänis',9.045,47.160),rufi=('Rufi',9.0390,47.1710),maseltrangen=('Maseltrangen',9.0330,47.1830),benken=('Benken',9.0050,47.2000),tuggen=('Tuggen',8.9560,47.2050),siebnen=('Siebnen',8.9069,47.1911),
  lachen=('Lachen',8.8540,47.1870),pfaeffikon=('Pfäffikon',8.7780,47.1990),rapperswil=('Rapperswil',8.8190,47.2270),schmerikon=('Schmerikon',8.9440,47.2280),eschenbach=('Eschenbach',8.9200,47.2360),
  reichenburg=('Reichenburg',8.9720,47.1790),niederurnen=('Niederurnen',9.0355,47.1490),naefels=('Näfels',9.0640,47.0990),glarus=('Glarus',9.0670,47.0400),schwanden=('Schwanden',9.0720,46.9940),linthal=('Linthal',8.9980,46.9200),
- urnerboden=('Urnerboden',8.9000,46.8900),klausen=('Klausenpass 1948 m',8.8550,46.8680),unterschaechen=('Unterschächen',8.7700,46.8640),altdorf=('Altdorf',8.6440,46.8800),flueelen=('Flüelen',8.6240,46.9020),
+ urnerboden=('Urnerboden',8.9000,46.8900),klausen=('Klausenpass 1948 m',8.8550,46.8680),unterschaechen=('Unterschächen',8.7700,46.8640),buerglen=('Bürglen',8.6633,46.8751),spiringen=('Spiringen',8.7276,46.8727),altdorf=('Altdorf',8.6420,46.8815),flueelen=('Flüelen',8.6245,46.9020),
  sisikon=('Sisikon',8.6220,46.9490),brunnen=('Brunnen',8.6060,46.9950),schwyz=('Schwyz',8.6530,47.0210),seewen=('Seewen',8.6280,47.0270),goldau=('Goldau',8.5460,47.0480),steinen=('Steinen',8.6120,47.0490),sattel=('Sattel',8.6360,47.0810),
  rothenthurm=('Rothenthurm',8.6760,47.1050),biberbrugg=('Biberbrugg',8.7230,47.1540),schindellegi=('Schindellegi',8.7130,47.1740),einsiedeln=('Einsiedeln',8.7490,47.1290),willerzell=('Willerzell',8.7930,47.1290),
  sattelegg=('Sattelegg 1190 m',8.8470,47.1250),unteriberg=('Unteriberg',8.8060,47.0620),oberiberg=('Oberiberg',8.7810,47.0390),ibergeregg=('Ibergeregg 1406 m',8.7330,47.0180),muotathal=('Muotathal',8.7640,46.9760),
- pragel=('Pragelpass 1550 m',8.8690,47.0000),kloental=('Klöntal',8.9800,47.0270),erstfeld=('Erstfeld',8.6500,46.8200),amsteg=('Amsteg',8.6700,46.7720),wassen=('Wassen',8.5990,46.7070),goeschenen=('Göschenen',8.5890,46.6680),
+ pragel=('Pragelpass 1550 m',8.8690,47.0000),kloental=('Klöntal',8.9800,47.0270),seedorf=('Seedorf',8.6120,46.8820),attinghausen=('Attinghausen',8.6290,46.8625),schattdorf=('Schattdorf',8.6540,46.8640),
+ erstfeld=('Erstfeld',8.6503,46.8205),silenen=('Silenen',8.6695,46.7921),amsteg=('Amsteg',8.6703,46.7711),bristen=('Bristen',8.6918,46.7694),intschi=('Intschi',8.6487,46.7602),gurtnellen=('Gurtnellen',8.6225,46.7285),wassen=('Wassen',8.5990,46.7070),goeschenen=('Göschenen',8.5890,46.6680),
  schoellenen=('Schöllenen',8.5880,46.6500),andermatt=('Andermatt',8.5930,46.6360),hospental=('Hospental',8.5690,46.6190),gotthard=('Gotthardpass 2106 m',8.5650,46.5560),tremola=('Tremola',8.5780,46.5400),airolo=('Airolo',8.6110,46.5290),
  oberalp=('Oberalppass 2044 m',8.6710,46.6590),tschamut=('Tschamut',8.7000,46.6570),sedrun=('Sedrun',8.7720,46.6800),realp=('Realp',8.5030,46.5980),furka=('Furkapass 2429 m',8.4150,46.5725),gletsch=('Gletsch',8.3610,46.5620))
+ORTE.update(flueelen_a=('Flüelen',8.6262,46.8948),erstfeld_a=('Erstfeld A2',8.6365,46.8347),erstfeld_n=('Erstfeld',8.6452,46.8355)) # Knoten ohne eigene Ortstafel
+ORTE.update(delta=('',8.6178,46.8876),reuss=('',8.6222,46.8752),postmatt=('',8.6283,46.8655),ripshausen=('',8.6310,46.8540),bocki=('',8.6340,46.8440));OFFEN={('amsteg','goeschenen','a')} # hier liegen Autobahn und Landstrasse zu nah übereinander für Tunnel, im Spiel führt die Autobahn offen daneben
+TERRASSE=dict(goeschenen=(110,62),wassen=(115,62),gurtnellen=(95,58),intschi=(70,55),amsteg=(120,62),bristen=(105,62),spiringen=(90,58)) # Radius um den Ort und Tiefe neben der Strasse
+OHNE={'delta','reuss','postmatt','ripshausen','bocki','flueelen_a','erstfeld_a','erstfeld_n'}
+# was auf den Wegweisern steht, wenn es nicht der Name des Knotens am anderen Ende ist: (Richtung Anfang, Richtung Ende)
+SCHILD={('flueelen_a','erstfeld_a','a'):('Flüelen','Gotthard'),('erstfeld_a','amsteg','a'):('Flüelen A2','Gotthard'),('amsteg','goeschenen','a'):('Flüelen A2','Gotthard'),('flueelen_a','erstfeld_a','p'):('Seedorf','Seedorf'),('amsteg','goeschenen','h'):('Amsteg','Wassen'),('erstfeld_a','erstfeld_n','h'):('Autobahn A2','Erstfeld')}
 # Art: a Autobahn, h Hauptstrasse, p Passstrasse. Erster und letzter Name sind Knoten, dazwischen liegen Wegpunkte.
 KANTEN=[s.split() for s in '''h niederurnen schaenis rufi maseltrangen benken tuggen
 h niederurnen naefels glarus
-p glarus schwanden linthal urnerboden klausen unterschaechen altdorf
+p glarus schwanden linthal urnerboden klausen unterschaechen spiringen buerglen altdorf
 p glarus kloental pragel muotathal schwyz
 h tuggen siebnen
 p siebnen sattelegg willerzell einsiedeln
@@ -89,7 +96,14 @@ h sattel schwyz
 h goldau steinen sattel
 p einsiedeln unteriberg oberiberg ibergeregg schwyz
 h schwyz brunnen
-h brunnen sisikon flueelen altdorf
+h brunnen sisikon flueelen flueelen_a
+h flueelen_a altdorf
+h altdorf schattdorf erstfeld_n
+h erstfeld_n erstfeld silenen amsteg
+h amsteg intschi gurtnellen wassen goeschenen
+p amsteg bristen
+p flueelen_a delta seedorf reuss postmatt attinghausen ripshausen bocki erstfeld_a
+h erstfeld_a erstfeld_n
 p goeschenen schoellenen andermatt
 h andermatt hospental
 p hospental gotthard tremola airolo
@@ -102,11 +116,15 @@ a reichenburg tuggen
 a tuggen schmerikon eschenbach rapperswil
 a goldau seewen
 h seewen schwyz
-a altdorf erstfeld amsteg wassen goeschenen
+a flueelen_a erstfeld_a
+a erstfeld_a amsteg
+a amsteg goeschenen
 a goeschenen airolo'''.split('\n')]
-KL=['motorway','trunk','primary','secondary','tertiary','unclassified','residential','service'] # die letzten zwei nur für Dorfstrassen (Art d)
-PREIS={'a':[1,1.6,4,6,8,20,99,99],'h':[6,1.3,1,1.05,1.3,2.2,99,99],'p':[6,1.3,1,1.05,1.2,1.5,99,99],'d':[9,3,1,1,1,1,1,1.3]}
+KL=['motorway','trunk','primary','secondary','tertiary','unclassified','residential','service','living_street','pedestrian','track'] # ab residential nur für Dorfstrassen (Art d) und Nebenwege (Art w)
+PREIS={'a':[1,1.6,4,6,8,20,99,99,99,99,99],'h':[6,1.3,1,1.05,1.3,2.2,99,99,2.2,2.2,99],'p':[6,1.3,1,1.05,1.2,1.5,99,99,2.2,2.2,99],'d':[9,3,1,1,1,1,1,1.3,99,99,99],'w':[99,9,6,3,1,1,1.2,1.5,1.2,2,1.8]}
 
+NEBENWEG={('flueelen_a','erstfeld_a','p')} # links der Reuss, setzt sich in echt aus Nebenwegen zusammen
+LUECKE={('flueelen_a','delta'),('ripshausen','bocki')} # hier gibt es in echt keine durchgehende Strasse
 FEST={'siebnen':XY(8.9069,47.1911)} # hier kreuzt die Autobahn eine Strasse, ohne dass das Netz dort einen Punkt hätte
 def strassennetz(): # kürzeste Wege im echten Netz
     nach=collections.defaultdict(list);ort={};n=0
@@ -120,7 +138,7 @@ def strassennetz(): # kürzeste Wege im echten Netz
             if i==j:continue
             A,B=a*d[-1],b*d[-1];m=(d>A)&(d<B);w=np.vstack([an(A),p[m],an(B)]);t=any(u<=(a+b)/2<=v for u,v in tu);ort[i],ort[j]=w[0],w[-1]
             nach[i].append((j,B-A,k,w,t));nach[j].append((i,B-A,k,w[::-1],t))
-    ids=list(ort);P=np.array([ort[i] for i in ids]);hat={a:np.array([any((e[2]==0)==(a=='a') and(e[2]<5 or a=='d') for e in nach[i]) for i in ids]) for a in 'ahpd'}
+    ids=list(ort);P=np.array([ort[i] for i in ids]);hat={a:np.array([any((e[2]==0)==(a=='a') and(e[2]<5 or a=='d' and e[2]<8 or a=='w') for e in nach[i]) for i in ids]) for a in 'ahpdw'}
     def such(name,art):return ids[int(np.where(hat[art],np.hypot(*(P-XY(*ORTE[name][1:])).T),1e9).argmin())]
     def weg(a,b,art):
         D={a:0};V={};h=[(0,0,a)];z=0
@@ -136,11 +154,12 @@ def strassennetz(): # kürzeste Wege im echten Netz
         return r[::-1]
     out=[]
     for art,*namen in KANTEN:
-        pu,tu=[],[];fa,fe=art=='a' and namen[0] in FEST,art=='a' and namen[-1] in FEST
+        pu,tu=[],[];wa='w' if(namen[0],namen[-1],art) in NEBENWEG else art;fa,fe=art=='a' and namen[0] in FEST,art=='a' and namen[-1] in FEST
         if fa:namen=['reichenburg']+namen[1:]
         if fe:namen[-1]='lachen'
         for a,b in zip(namen,namen[1:]):
-            for e in weg(such(a,art),such(b,art),art):pu+=list(e[3]);tu+=[e[4]]*len(e[3])
+            if(a,b) in LUECKE:pu+=[ort[such(a,wa)],ort[such(b,wa)]];tu+=[0,0];continue
+            for e in weg(such(a,wa),such(b,wa),wa):pu+=list(e[3]);tu+=[e[4]]*len(e[3])
         pu,tu=np.array(pu),np.array(tu,float)
         if fa or fe:i=int(np.hypot(*(pu-FEST['siebnen']).T).argmin());pu,tu=(pu[i:],tu[i:]) if fa else (pu[:i+1],tu[:i+1])
         out.append((pu,tu))
@@ -188,20 +207,21 @@ def kehren(p,t):
         ln.append(p[b]-u*2);aus+=list(p[wo:a]);ga+=[0]*(a-wo);T_+=list(t[wo:a]);aus+=ln;ga+=[0]*2+[1]*(len(ln)-4)+[0]*2;T_+=[0]*len(ln);wo=b+1
     aus+=list(p[wo:]);ga+=[0]*(n-wo);T_+=list(t[wo:]);return np.array(aus),np.array(T_,float),np.array(ga,float)
 ABSTAND={'schwyz':215,'sattel':130,'einsiedeln':170,'glarus':170} # so weit um den Knoten beginnen die Strassen neu, weil sie in echt gemeinsam in den Ort führen
+WEIT={'amsteg':180} # Autobahn und Kantonsstrasse kreuzen sich bis Göschenen mehrmals, im Spiel gibt es keine Unterführungen
 def entwirre(L,knoten,weit=70):
     """Laufen zwei Strassen vom gleichen Knoten aus nebeneinander und kreuzen sich, tauschen sie bis zur Kreuzung den Weg."""
     for k in knoten:
         e=[(i,s) for i,q in enumerate(L) for s in(0,1) if q[1+s]==k]
         for x in range(len(e)):
             for y in range(x):
-                (i,s),(j,u)=e[x],e[y];A,B=(L[i][3][::1-2*s],L[j][3][::1-2*u]);m=min(130,len(A),len(B));d,w=cKDTree(B[:m]).query(A[:m]);eng=np.nonzero(d<10)[0];a=int(eng[-1]) if len(eng) else 0;b=int(w[a])
+                (i,s),(j,u)=e[x],e[y];A,B=(L[i][3][::1-2*s],L[j][3][::1-2*u]);fern=WEIT.get(k,weit);m=min(130,len(A),len(B));d,w=cKDTree(B[:m]).query(A[:m]);eng=np.nonzero(d<10)[0];a=int(eng[-1]) if len(eng) else 0;b=int(w[a])
                 if a>20 and (d[:a]<14).mean()>.9 and a+12<len(A) and b+12<len(B): # gemeinsames Stück: nebeneinander legen, jede auf der Seite, auf der sie nachher weitergeht
                     r=np.gradient(A[:a+1],axis=0);r=gaussian_filter1d(r,3,axis=0,mode='nearest');r/=np.hypot(*r.T)[:,None]+1e-9;q=np.c_[-r[:,1],r[:,0]];v=A[a+12]-B[b+12];g=1 if v@q[-1]>0 else -1;M=A[:a+1].copy();print('nebeneinander',L[i][1:3],L[j][1:3],a,b)
                     A[1:a+1]=(M+q*g*13)[1:];n=np.linspace(0,a,b+1);B[1:b+1]=np.c_[[np.interp(n,np.arange(a+1),(M-q*g*13)[:,c]) for c in(0,1)]].T[1:];continue
                 for _ in range(8):
                     (i,s),(j,u)=e[x],e[y];A,B=(L[i][3][::1-2*s],L[j][3][::1-2*u]);best=None
-                    for a in range(2,min(weit,len(A)-8)):
-                        r=A[a+1]-A[a];o=B[2:weit+1]-A[a];w=B[3:weit+2]-B[2:weit+1][:len(B[3:weit+2])];o=o[:len(w)];det=r[0]*w[:,1]-r[1]*w[:,0]
+                    for a in range(2,min(fern,len(A)-8)):
+                        r=A[a+1]-A[a];o=B[2:fern+1]-A[a];w=B[3:fern+2]-B[2:fern+1][:len(B[3:fern+2])];o=o[:len(w)];det=r[0]*w[:,1]-r[1]*w[:,0]
                         with np.errstate(all='ignore'):f=(o[:,0]*w[:,1]-o[:,1]*w[:,0])/det;g=(o[:,0]*r[1]-o[:,1]*r[0])/det
                         m=np.nonzero((f>=0)&(f<1)&(g>=0)&(g<1))[0]
                         if len(m):best=(a,2+int(m[-1]))
@@ -214,7 +234,8 @@ def loese(K,knoten,runden=700):
     """Glättet alle Strassen und schiebt sie auseinander, wo sie sich näher als nötig kommen."""
     L=[]
     for art,a,b,p,t in K:
-        p,t,g=kehren(p,t) if art=='p' else (*ohne_schlaufen(*gleichmaessig(p,SCHRITT,t)),None);g=np.zeros(len(p)) if g is None else g;A,B=knoten[a],knoten[b]
+        if(a,b,art) in OFFEN:t=t*0
+        p,t,g=kehren(p,t) if art=='p' and(a,b,art) not in NEBENWEG else (*ohne_schlaufen(*gleichmaessig(p,SCHRITT,t)),None);g=np.zeros(len(p)) if g is None else g;A,B=knoten[a],knoten[b]
         for ende,z,r in((0,A,ABSTAND.get(a,100)),(1,B,ABSTAND.get(b,100))): # Anfang und Ende beim Knoten abschneiden, dort beginnt ein gerades Stück
             d=np.hypot(*(p-z).T);n=len(p)
             if ende==0:i=max(np.nonzero(d[:n//3]<r)[0],default=0);p,t,g=p[i:],t[i:],g[i:]
@@ -315,7 +336,19 @@ def welt(L,knoten):
             h[:3]=kh[a];h[-3:]=kh[b];d=np.diff(h);z=np.clip(np.abs(d)-.13*SCHRITT,0,None)*np.sign(d)*.5;h[:-1]+=z;h[1:]-=z;h=np.maximum(h,lo)
         h=gaussian_filter1d(h,1.5,mode='nearest');h[:3]=kh[a];h[-3:]=kh[b];print(a_,a,b,'Höhe',round(h.min()),round(h.max()),'steilste',round(100*np.abs(np.diff(h)).max()/SCHRITT),'% Tunnel',iv)
         kanten.append(dict(a=list(knoten).index(a),b=list(knoten).index(b),art=a_,t=iv,p=np.round(np.c_[p,h]*10).astype(int).ravel().tolist()))
-    J=dict(raster=[float(x0),float(y0),nx,ny,RASTER],knoten=[[ORTE[k][0],round(float(z[0]),1),round(float(z[1]),1),round(kh[k],1)] for k,z in knoten.items()],orte=[[n,*map(float,np.round(XY(a,b),0))] for n,a,b in ORTE.values()],kanten=kanten,seen=seen)
+    J=dict(raster=[float(x0),float(y0),nx,ny,RASTER],knoten=[[ORTE[k][0],round(float(z[0]),1),round(float(z[1]),1),round(kh[k],1)] for k,z in knoten.items()],orte=[[n,*map(float,np.round(XY(a,b),0))] for k,(n,a,b) in ORTE.items() if k not in OHNE],kanten=kanten,seen=seen)
+    # Dörfer am Hang: das Gelände rund um die Strasse etwas flacher legen, damit Häuser Platz haben
+    Q=np.concatenate([q[3] for q in L]);QH=np.concatenate([np.array(k['p']).reshape(-1,3)[:,2]/10 for k in kanten]);baum=cKDTree(Q)
+    for k,(r,b) in TERRASSE.items():
+        z=XY(*ORTE[k][1:]);z=Q[baum.query(z)[1]];ab=np.hypot(X-z[0],Y-z[1]);d,i=baum.query(G);w=np.clip((r+45-ab)/45,0,1)*np.clip((b+45-d)/45,0,1);w=w*w*(3-2*w)
+        A=A+w*(QH[i]+np.clip(A-QH[i],-.16*d,.16*d)-A);art[(ab<r)&(d<b)]=2
+    neben=np.concatenate([q[3] for q in L if q[0]!='a']);bahn=np.concatenate([q[3] for q in L if q[0]=='a'])
+    for o in J['orte']: # liegt ein Ort zwischen Autobahn und Landstrasse, gehört er an die Landstrasse
+        z=np.array(o[1:]);d=np.hypot(*(neben-z).T);
+        if np.hypot(*(bahn-z).T).min()<d.min()<130:o[1:]=map(float,np.round(neben[d.argmin()],0))
+    for e in kanten:
+        n=SCHILD.get((list(knoten)[e['a']],list(knoten)[e['b']],e['art']))
+        if n:e['n']=n
     json.dump(J,open(os.path.join(ZIEL,'strassen.json'),'w'),ensure_ascii=False,separators=(',',':'))
     with open(os.path.join(ZIEL,'gelaende.bin'),'wb') as f:f.write(np.round(np.clip(A,-600,650)*50).astype('<i2').tobytes());f.write(art.tobytes())
     print('Raster',nx,ny,'Höhen',round(float(A.min())),round(float(A.max())),'Wald',round(float(wald.mean()),2),'Orte',round(float(ort.mean()),3),'Seen',len(seen))

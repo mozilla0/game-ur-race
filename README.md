@@ -153,19 +153,21 @@ Rot startet beim gewählten Ort, die blaue Basis steht jedes Mal woanders.
 
 <img src="bilder/schweiz-axenstrasse.jpg" alt="Kart auf der Axenstrasse bei Sisikon mit Blick auf den Urnersee" width="640">
 
-Ein zusammenhängendes Netz von rund 66 km Strasse im Spiel, ohne Ladepause: Linthebene, Autobahn nach Rapperswil und Pfäffikon, Einsiedeln, Schwyz, Axenstrasse, Gotthard mit Strassentunnel und Passstrasse bis Airolo. Dazu kommen Klausen, Pragel, Sattelegg, Ibergeregg, Oberalp und Furka.
+Ein zusammenhängendes Netz von rund 72 km Strasse im Spiel, ohne Ladepause: Linthebene, Autobahn nach Rapperswil und Pfäffikon, Einsiedeln, Schwyz, Axenstrasse, Gotthard mit Strassentunnel und Passstrasse bis Airolo. Dazu kommen Klausen, Pragel, Sattelegg, Ibergeregg, Oberalp und Furka.
 
 - **Start:** acht Orte zur Auswahl, von Maseltrangen bis zum Gotthardpass.
-- **Karte:** `M` öffnet die Übersicht. Einen Ort anklicken, dann die Route anzeigen lassen oder direkt hinspringen. 57 Orte lassen sich entdecken, das Spiel merkt sie sich.
+- **Karte:** `M` öffnet die Übersicht. Einen Ort anklicken, dann die Route anzeigen lassen oder direkt hinspringen. 66 Orte lassen sich entdecken, das Spiel merkt sie sich.
+- **Reusstal:** Von Flüelen bis Göschenen führt neben der A2 auch die Kantonsstrasse durch alle Dörfer: Altdorf, Schattdorf, Erstfeld, Silenen, Amsteg, Intschi, Gurtnellen und Wassen. Links der Reuss liegen Seedorf und Attinghausen, am Klausen Bürglen und Spiringen, und ab Amsteg geht es über Kehren hinauf nach Bristen.
 - **Kreisel und Wegweiser:** An jeder Verzweigung steht eine Tafel mit den Zielen, grün für die Autobahn, blau für alles andere.
 - **Abseits der Strasse:** Die Wiese ist befahrbar, sehr steile Hänge nicht. `R` stellt das Kart von Spieler 1 zurück auf die Strasse. Am Kartenrand oder wenn ein Kart feststeckt, geschieht das von selbst.
 - **Verkehr:** Auf Landstrassen und Pässen fahren Traktoren, zum Teil mit Heuballen. Auf der Autobahn halten sich Lastwagen rechts und werden von den schnelleren Autos überholt.
 
-Lage und Höhen stammen aus echten Kartendaten, in der Länge etwa 1:6 und in der Höhe 1:5 verkleinert. Kehren sind grösser gezeichnet, damit sie fahrbar bleiben, und Häuser stehen nur ungefähr dort, wo es Siedlungen gibt.
+Lage und Höhen stammen aus echten Kartendaten, in der Länge etwa 1:6 und in der Höhe 1:5 verkleinert. Kehren sind grösser gezeichnet, damit sie fahrbar bleiben, und Häuser stehen nur ungefähr dort, wo es Siedlungen gibt. Unterführungen gibt es im Spiel nicht: Wo sich Autobahn und Landstrasse in echt kreuzen, laufen sie hier nebeneinander.
 
 | | |
 |---|---|
 | **Lastwagen auf der Autobahn** ![Kart hinter einem Lastwagen auf der Autobahn](bilder/schweiz-autobahn.jpg) | **Traktor mit Heuballen** ![Kart hinter einem Traktor mit Anhänger](bilder/schweiz-traktor.jpg) |
+| **Silenen im Reusstal** ![Kart auf der Kantonsstrasse in Silenen, rechts daneben die Autobahn](bilder/schweiz-reusstal.jpg) | **Wassen** ![Kart auf der Kantonsstrasse in Wassen, links die Autobahn](bilder/schweiz-wassen.jpg) |
 | **Furkapass** ![Kart auf der Passstrasse zur Furka](bilder/schweiz-furka.jpg) | **Karte mit Route** ![Übersichtskarte mit Strassennetz und Orten](bilder/schweiz-karte.jpg) |
 
 ## Leben abseits der Strasse
