@@ -110,6 +110,12 @@ Im Menü lässt sich unter **Gegner und Wetter** das Wetter wählen: Schön, Reg
 
 In jedem Rennen zieht irgendwo eine geschmückte Herde mit Treicheln über den Pass. Wer hupt, bekommt etwas mehr Platz. An steilen Stellen warnt eine Tafel mit Blinklicht vor Steinen, die über die Strasse rollen. Der Ort ist jedes Mal ein anderer, online sehen alle dasselbe. Im Zeitfahren ist die Strecke frei.
 
+## Fussgängerstreifen
+
+<img src="bilder/schuelerlotse.jpg" alt="Schülerlotse stoppt den Verkehr, Kinder gehen über den Fussgängerstreifen" width="480">
+
+In den Dörfern gibt es gelbe Fussgängerstreifen mit Schülerlotsen. Tritt der Lotse mit der Kelle auf die Strasse, müssen alle anhalten, bis die Kinder drüben sind. Wer trotzdem durchfährt, sitzt 10 Sekunden im Gefängnis am Strassenrand. Wer beim Heraustreten schon zu nah ist, darf noch durch. Verkehr und Computergegner halten ebenfalls an. Das gilt in allen Rennen und in der freien Fahrt, nur im Zeitfahren bleibt die Strecke frei.
+
 ## Musik
 
 Jeder Pass hat ein eigenes Stück, das mit dem Rennen mitgeht. In der Linthebene läuft das Stück vom Oberalp. Es besteht aus fünf Spuren, die gleichzeitig laufen:
@@ -205,6 +211,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `SCHWEIZ`, `WELT`, `baueNetz`, `baueKachel`, `weltTakt`, `weltVerkehr`: offene Schweiz. Das Gelände entsteht in Kacheln rund um die Karts, die Daten in `welt` macht `werkzeug/schweiz.py`
 - `WETTER`: Licht, Nebel, Nässe und Regen pro Wetter
 - `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
+- `STREIFEN`, `HAFT`, `SCHONFRIST`: Fussgängerstreifen, Dauer der Strafe und wie lange es noch reicht
 - `szene`, `filmWahl`, `filmBlick`: Auswahl und Kameras der Wiederholung
 - `leib`, `karosse`: Formen für Tiere, Fahrer und Fahrzeuge
 - `FAHRER`: Namen, Farben, Kontrollschilder und Stärken der vier Karts

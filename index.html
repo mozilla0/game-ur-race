@@ -695,7 +695,7 @@ function baueWelt(){
   }
   ST.kuehe.forEach((k,j)=>kuh(naheBei(...k),j));
   const ki=[];for(let i=130;i<ZIEL-60;i+=150){let j=i;while(VK[j]<30&&j<i+60)j++;if(!TUNNEL.some(([a,b])=>j>a-5&&j<b+5)&&(!DORF||j<DORF.a-5||j>DORF.b+5)&&(!KREIS||Math.abs(j-KREIS.i)*DS>32))ki.push(j)}if(DORF)ki.push(Q0+Math.round(DORF.m*.62));
-  bogen(20,ST.start);bogen(ZIEL,ST.ziel);passBauten();if(ST.gotthard)baueWindpark();baueVerkehr();baueLeben();fernBauen();backe(fest,welt);
+  bogen(20,ST.start);bogen(ZIEL,ST.ziel);passBauten();if(ST.gotthard)baueWindpark();baueVerkehr();baueLeben();baueStreifen();fernBauen();backe(fest,welt);
   for(const i of ki)for(const l of HALB<4.2?[-.45,.45]:[-.57,0,.57]){const p=punkt(i,l*HALB),o=mesh(kasten(1.3,1.3,1.3,.16),new T.MeshStandardMaterial({color:'#ffc81a',emissive:'#7a4b00',emissiveIntensity:.55,roughness:.25,metalness:.2}),p.x,p.y+1.3,p.z);
     for(const r of[0,1,2]){const b=mesh(new T.BoxGeometry(1.34,.2,1.34),mat('#17150f',{stoff:'lack'}),0,0,0,o);if(r==1)b.rotation.x=Math.PI/2;if(r==2)b.rotation.z=Math.PI/2}backe(o,o);
     kisten.push({o,x:p.x,z:p.z,weg:0})}
@@ -1118,7 +1118,8 @@ function rolleAus(o,dt){ // nach dem Schubs ausrollen und zurück auf die Spur
 }
 const veloEnde=o=>AB&&o.art==='velo'?AB[0]-Math.round(8/DS):ZIEL-10; // Velos bleiben vor der Autobahn
 const aufWiese=(p,i,lat)=>{if(Math.abs(lat)>HALB+.4)p.y=hoehe(p.x,p.z,lageK(p.x,p.z,ix(Math.round(i))));return p};
-function ramme(k,o,p,n){ // Kart k trifft Fahrzeug o am Teil n
+function ramme(k,o,p,n){if(Math.abs(k.v)<3)k.schubT=zeit; // wer steht und geschoben wird, muss nicht ins Gefängnis
+  // Kart k trifft Fahrzeug o am Teil n
   const r=richtung(k.i),cx=Math.cos(r),cz=-Math.sin(r),dx=p.x-k.x,dz=p.z-k.z,quer=dx*cx+dz*cz,laengs=-dx*cz+dz*cx,nah=o.teile?2.35:1.55,d=Math.hypot(dx,dz)||.01;
   const M=MASSE[o.art],weich=1/(1+M),ueber=nah-d;if(ueber<=0)return;
   const seite=Math.abs(quer)>.25?Math.sign(quer):Math.sign(o.lat+(o.sx||0)-k.lat)||1,eng=ueber*.55;
@@ -1149,6 +1150,7 @@ function baueLeben(){ // einmal pro Strecke: Tiere, Steine, Tafeln, mögliche St
   hang.sort((a,b)=>b.st-a.st);hang.length=Math.min(hang.length,16); // die steilsten Stellen
 }
 function lebenNeu(){ // vor jedem Rennen
+  streifenNeu();
   if(WELT){zug=null;stellen.length=0;return}
   for(const c of herde){c.g.visible=c.da=false;c.hops=0}leute.forEach(l=>l.g.visible=false);tafeln.forEach(t=>t.g.visible=false);if(steinO)steinO.count=0;steine.forEach(o=>o.da=false);zug=null;stellen.length=0;if(art==='zeit')return;
   const r=wuerfel(1),alm=baueLeben.alm;if(alm.length){const i=alm[r()*alm.length|0],s=S[ix(i+20)].y<S[ix(i-20)].y?1:-1;zug={i0:i,s,seite:r()<.5?1:-1,eng:0,rand:0,i,ruf:new Set(),t:0};herde.forEach(c=>c.g.visible=c.da=true);leute.forEach(l=>l.g.visible=true)}
@@ -1186,6 +1188,7 @@ function bewegeVerkehr(dt){
     if(o.s<0&&HALB<4.7&&o.teile&&!o.platz&&karts.some(k=>{const d=(o.i-k.hi)*DS;return d>-6&&d<50}))o.platz=.3;
     let frei=true;
     if(BAHN&&BAHN.warnt&&BAHN.zu>.05){const h=BAHN.i-o.s*9/DS,d=(h-o.i)*o.s;if(d>-1.5&&d<45){let davor=0;for(const q of verkehr)if(q!==o&&q.s===o.s&&q.lat===o.lat&&(h-q.i)*o.s>-1.5&&(h-q.i)*o.s<d)davor+=(q.len||2)+1.5;if(d*DS<davor+1)frei=false}}
+    {const h=haltVor(o.i,o.s);if(h!==null)v=Math.min(v,h<.6?0:Math.sqrt(12*h))}
     if(!frei)v=0;if(o.schreck)v*=1-.55/(1+MASSE[o.art]*.25);v=Math.max(-9,v+(o.dv||0));if(!frei&&o.dv)v=Math.min(v,0);o.vi=v;o.i+=o.s*v*dt/DS;{const e=veloEnde(o);if(o.i>e)o.i=40;if(o.i<40)o.i=e}o.hops=Math.max(0,o.hops-dt);o.platz=Math.max(0,(o.platz||0)-dt);o.weg=lerp(o.weg||0,o.platz?HALB*(o.teile?.2:.06):0,1-Math.exp(-3*dt));
     const setz3=(g,i,n=0)=>{const la=j=>drueben(o,j)+o.lat+(n?o.sz||0:o.sx||0)+(o.um||0)-o.s*(o.weg||0)-o.s*kreisel(j)*(o.teile?9.4:8.6),p=aufWiese(punkt(i,la(i)),i,la(i)),q=aufWiese(punkt(i+o.s*1.2,la(i+o.s*1.2)),i+o.s*1.2,la(i+o.s*1.2));g.position.set(p.x,p.y+.05,p.z);g.scale.setScalar(clamp(Math.min(o.i-40,veloEnde(o)-o.i)*DS/9,.01,1));g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z)+(o.sw||0)*(n?-.45:1),0);return p};
     if(o.teile){o.k=o.teile.map((g,n)=>{const p=setz3(g,o.i-o.s*n*(o.abst||5.9)/DS,n);if(o.hops)g.position.y+=Math.abs(Math.sin(o.hops*9))*.7/(1+MASSE[o.art]);return p})}
@@ -1193,6 +1196,70 @@ function bewegeVerkehr(dt){
       {const kr=wrapA(richtung(o.i+6)-richtung(o.i-2));o.velo.g.rotation.z=o.hops?Math.sin(o.hops*16)*.35:o.art==='toeff'?clamp(-kr*1.6,-.6,.6)*o.s:Math.sin(o.ph*1.1)*.04}}
   }
 }
+
+/* ===== Fussgängerstreifen mit Schülerlotsen =====
+   Der Ablauf hängt nur an der Rennzeit, darum sehen online alle dasselbe. Wer durchfährt, während der Lotse stoppt, sitzt HAFT Sekunden im Gefängnis. */
+const HAFT=10,STREIFEN=[],GRUPPEN=[],ZELLEN=[],SCHONFRIST=1.9,TEMPO_KIND=2.9; // Schonfrist: so lange reicht es noch, wenn der Lotse gerade erst auf die Strasse tritt
+const stoppDauer=s=>SCHONFRIST+1.6+(2*s.h+4)/TEMPO_KIND;
+const streifenTakt=s=>{const t=zeit+s.ph,c=Math.floor(t/s.T);return[t-c*s.T,c]};
+const stoppt=s=>modus==='rennen'&&art!=='zeit'&&cd<=0&&streifenTakt(s)[0]<stoppDauer(s);
+function bauPerson(jacke,hose,haar,o={}){ // Kind mit Schulthek und Leuchtband oder Lotse mit Weste und Kelle
+  const g=new T.Group(),f=new T.Group();welt.add(g);g.add(f);const h=mat(o.haut||'#d9aa86'),j=mat(jacke,{stoff:'stoff'}),ho=mat(hose,{stoff:'stoff'}),ha=mat(haar,{stoff:'fell'}),L=(R,m,n=14,q=3,z=f)=>mesh(leib(R,n,q),m,0,0,0,z),licht=mat('#f4ff4a',{stoff:'lack'});
+  L([[0,.84,0,.165,.12,.12],[0,1.0,0,.18,.125,.13],[0,1.2,.01,.185,.13,.13],[0,1.36,0,.195,.11,.12],[0,1.46,-.01,.12,.08,.09],[0,1.50,-.01,.06,.055,.06]],j,20);
+  L([[0,1.49,0,.05,.05],[0,1.57,.02,.075,.07,.085],[0,1.66,.02,.104,.105,.11],[0,1.76,.0,.106,.11,.108],[0,1.84,-.01,.07,.075,.07],[0,1.87,-.01,.01,.01]],h,20);mesh(new T.SphereGeometry(.02,10,8),h,0,1.675,.132,f);
+  for(const s of[-1,1])mesh(new T.SphereGeometry(.013,8,6),mat('#1d1a18',{stoff:'glas'}),s*.04,1.71,.113,f);
+  L([[0,1.62,-.085,.08,.035],[0,1.72,-.08,.114,.055,.09],[0,1.80,-.03,.117,.09,.11],[0,1.88,.0,.07,.07,.07],[0,1.90,0,.01,.01]],ha,16);
+  if(o.zopf)for(const s of[-1,1])L([[s*.10,1.72,-.06,.03,.03],[s*.16,1.62,-.07,.032,.032],[s*.17,1.46,-.05,.02,.02],[s*.17,1.44,-.05,.004,.004]],ha,8);
+  const arm=(s,wo,m=j)=>{L([[0,0,0,.062,.062],[0,-.16,0,.058,.058],[0,-.34,.02,.046,.046],[0,-.48,.04,.036,.036]],m,12,3,wo);mesh(new T.SphereGeometry(.045,10,8),h,0,-.53,.045,wo)};
+  const arme=[-1,1].map(s=>{const a=new T.Group();a.position.set(s*.225,1.38,0);g.add(a);arm(s,a);return a});
+  if(o.lotse){for(const y of[1.02,1.22])L([[0,y-.03,0,.192,.138,.142],[0,y+.03,0,.194,.139,.142]],licht,20,1);mesh(new T.CylinderGeometry(.118,.124,.09,22),mat('#ff7a1a',{stoff:'stoff'}),0,1.87,0,f);mesh(kasten(.2,.02,.12,.008),mat('#ff7a1a',{stoff:'stoff'}),0,1.835,.14,f);
+    const k=arme[1];mesh(new T.CylinderGeometry(.018,.018,.5,8),mat('#f0eee6',{stoff:'plastik'}),0,-.70,.05,k);const t=bildMat(256,256,q=>{q.fillStyle='#d8232a';q.beginPath();q.arc(128,128,126,0,7);q.fill();q.fillStyle='#fff';q.beginPath();q.arc(128,128,96,0,7);q.fill();q.fillStyle='#17150f';q.font='900 70px Arial,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText('STOP',128,132)});
+    const d=mesh(new T.CylinderGeometry(.27,.27,.03,28).rotateX(Math.PI/2),mat('#d8232a',{stoff:'plastik'}),0,-1.15,.05,k);for(const s of[-1,1]){const b=mesh(new T.CircleGeometry(.265,28),t,0,-1.15,.05+s*.018,k);b.rotation.set(0,s<0?Math.PI:0,Math.PI)}}
+  else{mesh(kasten(.30,.36,.17,.05),mat(o.thek||'#c4264f',{stoff:'stoff'}),0,1.2,-.2,f);mesh(kasten(.26,.05,.02,.01),licht,0,1.2,-.292,f);const b=mesh(new T.ConeGeometry(.13,.2,3).scale(1,1,.12),licht,0,1.17,.142,f);b.rotation.x=Math.PI}
+  backe(f,f);const b=[-1,1].map(s=>{const x=new T.Group();x.position.set(s*.088,.88,0);g.add(x);L([[0,.02,0,.088,.098],[0,-.2,.01,.078,.088],[0,-.42,.015,.06,.066],[0,-.76,.0,.05,.054]],ho,12,3,x);mesh(leib([[0,-.72,-.02,.05,.055],[0,-.80,.0,.052,.06],[0,-.83,.09,.048,.04],[0,-.845,.18,.036,.02]],12,3),mat('#e9e7e0',{stoff:'stoff'}),0,0,0,x);return backe(x,x)});
+  g.scale.setScalar(o.gr||1);return{g,b,arme}}
+function bauZelle(){ // Gitterzelle am Strassenrand
+  const g=new T.Group(),e=mat('#8d9298',{stoff:'metall'}),b=mat('#b3b1a8',{stoff:'stein'}),d=mat('#3a3f46',{stoff:'metall'});welt.add(g);mesh(new T.BoxGeometry(4.4,3,5.6),b,0,-1.3,0,g);mesh(new T.BoxGeometry(4.5,.2,5.7),d,0,3.25,0,g);
+  const st=new T.CylinderGeometry(.045,.045,3,8);for(let x=-2.1;x<=2.11;x+=.42)for(const z of[-2.7,2.7])mesh(st,e,x,1.7,z,g);for(let z=-2.28;z<2.5;z+=.42)for(const x of[-2.1,2.1])mesh(st,e,x,1.7,z,g);for(const z of[-2.7,2.7])mesh(new T.BoxGeometry(4.3,.08,.08),e,0,1.9,z,g);for(const x of[-2.1,2.1])mesh(new T.BoxGeometry(.08,.08,5.4),e,x,1.9,0,g);
+  const t=tafelBild('GEFÄNGNIS','#1d3f8f','#ffffff',512,110);for(const s of[-1,1]){const p=mesh(new T.PlaneGeometry(3.6,.78),t,0,3.75,s*2.8,g);if(s<0)p.rotation.y=Math.PI}mesh(new T.BoxGeometry(3.7,.86,.1),d,0,3.75,2.72,g);mesh(new T.BoxGeometry(3.7,.86,.1),d,0,3.75,-2.72,g);backe(g,g);g.visible=false;return g}
+function streifenOrte(){ // gerade, übersichtliche Stellen in den Dörfern
+  const l=[],gut=(i,m)=>{for(let d=-m;d<=m;d+=4){const j=ix(Math.round(i+d/DS));if(VK[j]<19||GB[j]>.01||EIG[j][4]||imTunnel(j)||Math.abs(j-i)*DS>m+3)return false}return true};
+  if(WELT){for(const o of WELT.orte){const e=WELT.kanten[WELT.kante[o.i]];if(o.voll!==o.n||e.art==='a')continue;for(let q=0;q<70;q+=3){let da=false;for(const s of[1,-1]){const i=o.i+s*(q+4);if(i>e.von&&i<e.bis&&bisKnoten(i)>74&&gut(i,18)&&!WELT.tu[i]&&!l.some(b=>Math.hypot(S[b].x-S[i].x,S[b].z-S[i].z)<120)){l.push(i);da=true;break}}if(da)break}}return l}
+  const D=[...ST.doerfer].sort((a,b)=>b[3]-a[3]);for(const[o,n,r]of D){const[x,z]=XZ(o,n);let best=-1,bd=(r+25)**2;for(let i=Math.ceil(170/DS);i<ZIEL-120/DS;i+=3){const d=(S[i].x-x)**2+(S[i].z-z)**2;if(d<bd&&gut(i,14)&&!(DORF&&i>DORF.a-22&&i<DORF.b+22)&&!(KREIS&&Math.abs(i-KREIS.i)*DS<45)&&!(AB&&i>AB[0]-30&&i<AB[2]+30)&&!BRUECKE.some(b=>Math.abs(i-b)*DS<34)&&!RADAR.some(b=>Math.abs(i-b.i)*DS<14)&&!kuehe.some(k=>Math.abs(k.i-i)*DS<25)&&!l.some(b=>Math.abs(b-i)*DS<170)){bd=d;best=i}}if(best>=0)l.push(best);if(l.length>2)break}return l.sort((a,b)=>a-b)}
+function baueStreifen(){
+  STREIFEN.length=GRUPPEN.length=ZELLEN.length=0;const gelb=new T.MeshStandardMaterial({color:'#e8b51c',roughness:.8,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+  const tafel=bildMat(256,256,q=>{q.fillStyle='#1f5fae';q.fillRect(0,0,256,256);q.strokeStyle='#fff';q.lineWidth=8;q.strokeRect(8,8,240,240);q.fillStyle='#fff';q.beginPath();q.moveTo(128,24);q.lineTo(236,222);q.lineTo(20,222);q.fill();q.fillStyle=q.strokeStyle='#17150f';q.beginPath();q.arc(132,92,13,0,7);q.fill();q.lineCap='round';q.lineWidth=15;q.beginPath();q.moveTo(130,116);q.lineTo(126,156);q.lineTo(104,196);q.moveTo(126,156);q.lineTo(150,196);q.stroke();q.lineWidth=9;q.beginPath();q.moveTo(130,122);q.lineTo(102,146);q.moveTo(130,122);q.lineTo(156,144);q.stroke();q.lineWidth=7;for(const x of[62,92,122,152,182]){q.beginPath();q.moveTo(x,210);q.lineTo(x+14,210);q.stroke()}});
+  streifenOrte().forEach((i,n)=>{const g=new T.Group(),h=Math.min(HB[i],WELT?5:99),pos=[],nor=[];welt.add(g);
+    for(let l=-h+.35;l<h-.6;l+=1.05)for(const z of[-1.6,-.533,.533]){const P=[[z,l],[z,l+.55],[z+1.067,l],[z+1.067,l+.55]].map(([z,l])=>{const p=punkt(i+z/DS,l);p.y+=.09;return p});for(const q of[0,1,2,1,3,2])pos.push(P[q].x,P[q].y,P[q].z),nor.push(0,1,0)}
+    const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(pos,3));b.setAttribute('normal',new T.Float32BufferAttribute(nor,3));gelb.side=T.DoubleSide;const o=mesh(b,gelb,0,0,0,g);o.castShadow=false;o.renderOrder=6;
+    for(const s of[1,-1]){const p=punkt(i-s*2.6/DS,-s*(h+1.5)),t=new T.Group();t.position.set(p.x,hoehe(p.x,p.z,lageK(p.x,p.z,i)),p.z);t.rotation.y=richtung(i)+(s>0?Math.PI:0);g.add(t);mesh(new T.CylinderGeometry(.05,.05,3.3,8),mat('#8b9096',{stoff:'metall'}),0,1.5,-.05,t);mesh(new T.PlaneGeometry(1.15,1.15),tafel,0,2.75,0,t);mesh(new T.BoxGeometry(1.17,1.17,.04),mat('#8b9096',{stoff:'metall'}),0,2.75,-.03,t)}
+    const r=streuung(n*7919+i);STREIFEN.push({i,h,g,T0:r,T:24+r()*8,ph:0,n,x:S[i].x,z:S[i].z,ruf:new Map()})});
+  const far=['#2f7fc4','#c4264f','#2f8a4a','#d79c10','#7a4ab8','#e0631a'];for(let n=0;n<Math.min(4,STREIFEN.length);n++){const l=bauPerson('#ff7a1a','#2b3340','#4a3524',{lotse:true}),k=[0,1,2].map(q=>bauPerson(far[(n*3+q)%6],['#31435c','#4a4a52','#5a3f2c'][(n+q)%3],['#5a3a22','#c89a50','#2a211c'][(q+n*2)%3],{gr:.66+q*.05,zopf:(q+n)%2===0,thek:far[(n*3+q+2)%6],haut:['#d9aa86','#e3bd9c','#8a5a3c'][(q+n)%3]}));GRUPPEN.push({l,k,s:null})}
+  if(STREIFEN.length)for(let n=0;n<4;n++)ZELLEN.push(bauZelle());streifenNeu()}
+const streuung=s=>()=>{s=Math.imul((s|0)^(s>>>15),2246822519)+1|0;s^=s>>>13;return(s>>>0)/4294967296};
+function streifenNeu(){const r=wuerfel(77);for(const s of STREIFEN){s.ph=6+r()*(s.T-6);if(s.ph<stoppDauer(s)+1)s.ph=stoppDauer(s)+1;s.ruf.clear();s.g.visible=art!=='zeit'}for(const g of GRUPPEN){g.s=null;for(const p of[g.l,...g.k])p.g.visible=false}for(const z of ZELLEN)z.visible=false}
+function gehe(p,s,lat,dz,blick,tempo){ // stellt eine Figur quer zur Strasse hin, dz Meter in Fahrtrichtung
+  const i=s.i+dz/DS,q=punkt(i,lat);if(Math.abs(lat)>s.h)q.y=hoehe(q.x,q.z,lageK(q.x,q.z,s.i));p.g.visible=true;p.g.position.set(q.x,q.y+.06+(tempo?Math.abs(Math.sin(zeit*9))*.03:0),q.z);p.g.rotation.y=blick;const w=tempo?Math.sin(zeit*9+dz*2)*.62:0;p.b[0].rotation.x=w;p.b[1].rotation.x=-w;p.arme[0].rotation.x=-w*.7;p.arme[1].rotation.x=w*.7}
+function bewegeStreifen(dt){
+  if(!STREIFEN.length)return;const an=modus==='rennen'&&art!=='zeit';if(!an){for(const g of GRUPPEN)for(const p of[g.l,...g.k])p.g.visible=false;return}
+  const nah=STREIFEN.map(s=>{let d=1e9;for(const k of karts)d=Math.min(d,Math.hypot(k.x-s.x,k.z-s.z));s.g.visible=d<700;return[d,s]}).filter(a=>a[0]<260).sort((a,b)=>a[0]-b[0]).slice(0,GRUPPEN.length).map(a=>a[1]);
+  for(const g of GRUPPEN)if(!nah.includes(g.s)){g.s=null;for(const p of[g.l,...g.k])p.g.visible=false}
+  for(const s of nah){const g=GRUPPEN.find(g=>g.s===s)||GRUPPEN.find(g=>!g.s);if(!g)continue;g.s=s;const[u,c]=streifenTakt(s),D=stoppDauer(s),st=u<D&&cd<=0,se=c%2?1:-1,r=richtung(s.i),quer=se>0?r-Math.PI/2:r+Math.PI/2; // se: Seite, auf der die Kinder warten
+    const v=st?sm(0,1.1,u)*(1-sm(D-1,D,u)):0,la=se*lerp(s.h+1.3,.6,v);gehe(g.l,s,la,-2.3,st?r+(Math.sin(u*2.2)>0?Math.PI:0):quer,st&&(u<1.1||u>D-1));g.l.g.rotation.y=st&&u>=1.1&&u<=D-1?r+Math.PI*(.5+.5*Math.sin(u*1.7)):quer+(u>D-1&&st?Math.PI:0);
+    if(st){g.l.arme[1].rotation.x=0;g.l.arme[1].rotation.z=2.75*sm(0,.7,u)*(1-sm(D-.8,D,u));g.l.arme[0].rotation.z=-1.35*v}else for(const a of g.l.arme)a.rotation.z=0;
+    g.k.forEach((p,n)=>{const w=clamp((u-SCHONFRIST+.35-n*.5)*TEMPO_KIND,0,2*s.h+4),geht=st&&w>0&&w<2*s.h+4,lat=st?se*(s.h+2-w):-se*(s.h+2)*(-1);const drueben=!st&&u<D+3.5;gehe(p,s,drueben?-se*(s.h+2+(u-D)*1.4):st?lat:(c%2?-1:1)*(s.h+2),-.6+n*.75,drueben||st?quer:quer+Math.PI,geht||drueben)});
+    for(const k of karts)if(!k.ki&&!k.fern&&!k.fertig&&!(k.haft>0)&&st&&s.ruf.get(k)!==c&&Math.hypot(k.x-s.x,k.z-s.z)<75){const d=(s.i-k.i)*DS*Math.sign(Math.cos(k.va-r)||1);if(d>4&&gleicheStrasse(k.i,s.i)){s.ruf.set(k,c);melde(k,'STOPP! Schülerlotse',2.2);klang('start',k)}}}}
+const gleicheStrasse=(a,b)=>!WELT||WELT.kante[a]===WELT.kante[b];
+function pruefeStreifen(k){ // nach jeder Bewegung: über die Linie gefahren, obwohl der Lotse stoppt? Wer hineingeschoben wird, kann nichts dafür
+  if(modus!=='rennen'||art==='zeit'||k.fertig)return;for(const s of STREIFEN){if(Math.abs(s.i-k.i)*DS>14||!gleicheStrasse(k.i,s.i)||k.i>=9000&&!WELT)continue;const p=S[s.i],t=TA[s.i],d=(k.x-p.x)*t.x+(k.z-p.z)*t.z,q=(k.x-p.x)*t.z-(k.z-p.z)*t.x,vor=k.strD?.[0]===s?k.strD[1]:null;k.strD=[s,d];
+    if(vor!==null&&Math.abs(vor)>2.6&&Math.abs(vor)<9&&Math.abs(d)<=2.6&&Math.abs(q)<s.h+4&&stoppt(s)&&zeit-(k.schubT??-9)>.6){const u=streifenTakt(s)[0];if(u>SCHONFRIST&&u<stoppDauer(s)-.7)verhafte(k,s,d>vor?1:-1)}return}k.strD=null}
+function verhafte(k,s,r){const i=s.i-r*Math.round(9/DS),lat=-r*(s.h+4.2),p=punkt(i,lat);k.zelle={x:p.x,z:p.z,y:Math.max(hoehe(p.x,p.z,lageK(p.x,p.z,ix(i))),S[ix(i)].y-.4),a:richtung(ix(i))+(r<0?Math.PI:0),i:s.i,r};k.haft=HAFT;beben(k,.5);stoss(k,[200,80,200]);klangBei('sirene',k);szene(k,.8,k.f.name+' muss ins Gefängnis');netzEv({e:'haft',nr:k.nr,n:s.n,r})}
+function haft(k,dt){ // sitzt die Strafe ab, danach geht es hinter dem Streifen weiter
+  for(const n of['boost','dreh','schild','immun','msgT','limit','blitz','kmsg','nebel','stossT'])k[n]=Math.max(0,(k[n]||0)-dt);const z=k.zelle;k.haft-=dt;
+  if(k.haft>0){Object.assign(k,{x:z.x,z:z.z,y:z.y+.25,v:0,vA:0,a:z.a,va:z.a,nick:0,roll:0,lenk:0,drift:0,lad:0,gas:0,boost:0});if(k.haft<HAFT-.1&&!k.ki)melde(k,`Gefängnis! Noch ${Math.ceil(k.haft)} s`,.2);return}
+  const j=ix(z.i+z.r*Math.round(6/DS)),p=punkt(j,-z.r*HB[z.i]*.45);k.haft=0;Object.assign(k,{x:p.x,z:p.z,y:p.y+.05,i:j,hi:WELT?j:Math.max(k.hi,j),lat:lageK(p.x,p.z,j).lat,immun:1.5,fest:0,cy:undefined,strD:null});if(!k.ki){melde(k,'Wieder frei!',1.5);klang('los',k)}}
+function zeigeZellen(dt){ZELLEN.forEach((g,n)=>{const k=karts[n];if(k?.fern&&k.haft>0)k.haft-=dt;const da=modus==='rennen'&&k?.haft>0&&k.zelle;g.visible=!!da;if(da){g.position.set(da.x,da.y+.05,da.z);g.rotation.y=da.a}})}
+const haltVor=(i,s,weit=30,ab=6.5)=>{for(const o of STREIFEN){const d=(o.i-i)*s*DS-ab;if(d>-1.5&&d<weit&&gleicheStrasse(ix(Math.round(i)),o.i)&&stoppt(o))return Math.max(0,d)}return null}; // Meter bis zum Halt für Verkehr und Computergegner
 
 /* ===== Offene Schweiz: freie Fahrt durch ein zusammenhängendes Strassennetz =====
    Die Daten macht werkzeug/schweiz.py. Alle Strassen liegen hintereinander in S, TA, HB und so weiter, dazwischen ist eine Lücke:
@@ -1337,7 +1404,7 @@ function ferneNetz(){ // das ganze Land grob, ohne die Kacheln, die es schon gen
 function baueSchweiz(){ // Gegenstück zu baueWelt
   strasseM=stoffMat('strasse',{vertexColors:true,side:T.DoubleSide,envMapIntensity:.55+WT.nass*.75});herde.length=0;leute=[];zug=null;hang=[];tafeln=[];steinO=null;baueLeben.alm=[];halme=[];
   for(const s of WELT.seen){const f=new T.Shape();for(let i=0;i<s.p.length;i+=2)i?f.lineTo(-s.p[i],-s.p[i+1]):f.moveTo(-s.p[i],-s.p[i+1]);const o=mesh(new T.ShapeGeometry(f).rotateX(-Math.PI/2),mat('#12475c',{stoff:'see'}),0,s.h,0);o.castShadow=false}
-  baueTunnel();backe(fest,welt);baueWeltVerkehr();fernBauen()}
+  baueTunnel();backe(fest,welt);baueWeltVerkehr();baueStreifen();fernBauen()}
 /* --- Verkehr --- */
 const profilTeil=(g,w,h,d,x,y,z,m,r=.06)=>mesh(kasten(w,h,d,r),m,x,y,z,g);
 function bauLkw(farbe,n){ // Sattelzug: Zugmaschine und Auflieger
@@ -1386,6 +1453,7 @@ function weltVerkehr(dt){
       let vorn=1e9,vv=0;const frei={0:1e9,1:1e9},nimm=(d,q,sp,lat)=>{if(g>.9&&rest>190){if(d>-9)frei[sp]=Math.min(frei[sp],d);if(sp===(o.spur>.5?1:0)&&d>0&&d<vorn){vorn=d;vv=q}}else if(d>0&&d<vorn&&Math.abs(lat)<2){vorn=d;vv=q}};
       for(const q of verkehr)if(q!==o&&!q.weit&&!q.kn&&q.s===o.s&&WELT.kante[ix(Math.round(q.i))]===e.nr)nimm((q.i-o.i)*o.s*DS-(q.i-o.i)*o.s/Math.abs(q.i-o.i||1)*((q.i-o.i)*o.s>0?q.len*.8+2.5:o.len*.8+2),q.vi??8,q.spur>.5?1:0,0);
       const la=spurLat(o,i);for(const k of karts)if(WELT.kante[k.i]===e.nr){const d=(k.i-o.i)*o.s*DS,mein=Math.abs(k.lat-la)<2.1;if(mein&&!(o.um>0&&Math.abs(k.v)<2))nimm(d-4,Math.max(0,k.v*Math.cos(k.va-richtung(k.i))*o.s),o.spur>.5?1:0,0)}
+      {const h=haltVor(o.i,o.s);if(h!==null)v=Math.min(v,h<.6?0:Math.sqrt(10*h))}
       let steht=null;for(const k of karts){const d=(k.i-o.i)*o.s*DS;if(Math.abs(k.v)<1.5&&WELT.kante[k.i]===e.nr&&d>-(o.len+7)&&d<14&&(k.lat-la)*o.s>-4&&Math.abs(k.lat-la)<4.6)steht=k}
       if(g<.05&&steht){o.wart=(o.wart||0)+dt;if(o.wart>1.5&&!(o.um>0)&&!verkehr.some(q=>q!==o&&!q.weit&&WELT.kante[ix(Math.round(q.i))]===e.nr&&q.s!==o.s&&(q.i-o.i)*o.s*DS>-8&&(q.i-o.i)*o.s*DS<45))o.um=.01}else if(o.um>0||o.wart)o.wart=0;
       const uz=o.wart>1.5&&o.um>0?1:0;o.um=clamp((o.um||0)+(uz?.7:-.7)*dt,0,1);if(o.um>0)v=Math.min(v,5);
@@ -1401,6 +1469,7 @@ function rolleAusWelt(o,dt){const l=o.lat;o.i=clamp(o.i,0,N-1);rolleAus(o,dt);o.
 /* --- Freie Fahrt --- */
 const entdeckt=new Set((()=>{try{return JSON.parse(localStorage.getItem('entdeckt')||'[]')}catch(e){return[]}})());
 function aufStrasse(k,i=null){ // zurück auf die nächste Strasse, in Fahrtrichtung
+  if(k.haft>0)return;
   const j=i??(WELT.tu[k.i]?k.i:naheStrasse(k.x,k.z)),s=Math.cos(wrapA(k.a-richtung(j)))>=0?1:-1,p=punkt(j,GB[j]>.9&&s<0?HB[j]+SPALT+GEGEN/2:bisKnoten(j)<KREISEL?-10:-s*HB[j]*.45);Object.assign(k,{x:p.x,z:p.z,y:p.y+.1,i:j,hi:j,v:0,vA:0,drift:0,lad:0,fest:0,stossT:0,cy:undefined});k.a=k.va=k.camA=richtung(j)+(s<0?Math.PI:0);k.lat=lageK(k.x,k.z,j).lat}
 function freiTakt(k,e,dt){ // einmal pro Schritt und Kart, nach der Bewegung
   const n=WELT.knoten.find(n=>(n.x-k.x)**2+(n.z-k.z)**2<(INSEL+1.1)**2);if(n&&Math.abs(k.y-n.h)<4){const dx=k.x-n.x,dz=k.z-n.z,d=Math.hypot(dx,dz)||.01,m=INSEL+1.1,aus=-(Math.sin(k.va)*dx+Math.cos(k.va)*dz)/d*k.v;k.x=n.x+dx/d*m;k.z=n.z+dz/d*m;if(aus>3){if(!(k.schramm>0)){klangBei('rempler',k);beben(k,aus/30)}k.schramm=.3;k.v*=Math.exp(-3*dt)}const t1=Math.atan2(dz,-dx),t=Math.cos(wrapA(k.va-t1))>0?t1:t1+Math.PI;k.va+=wrapA(t-k.va)*Math.min(1,9*dt);k.a+=wrapA(t-k.a)*Math.min(1,5*dt)}
@@ -1434,7 +1503,7 @@ function weltkarte(auf=$('weltkarte').hidden){
     WELT.orte.map((o,i)=>`<g class="ort${entdeckt.has(o.n)?' da':''}" data-i="${i}" tabindex="0" role="button" aria-label="${o.n}"><circle cx="${-o.x}" cy="${-o.z}" r="150" fill="transparent"/><circle cx="${-o.x}" cy="${-o.z}" r="58"/><text ${seite[o.n]?`text-anchor="${seite[o.n][0]}" x="${seite[o.n][1]}" y="${seite[o.n][2]}"`:`class="eng" x="${-o.x+90}" y="${-o.z+60}"`}>${o.n}</text></g>`).join('')+karts.map(k=>`<path transform="translate(${-k.x} ${-k.z}) rotate(${-k.a*180/Math.PI}) scale(6)" d="M0-30L20 22L0 10L-20 22Z" fill="${k.f.farbe}" stroke="#17150f" stroke-width="5"/>`).join('');
   for(const g of V.querySelectorAll('.ort')){const f=()=>waehleOrt(WELT.orte[+g.dataset.i]);g.onclick=f;g.onkeydown=e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();f()}}}waehleOrt(WELT.ziel||null);$('kartezu').focus()}
 function waehleOrt(o){karteWahl=o;for(const g of $('weltbild').querySelectorAll('.ort'))g.classList.toggle('wahl',!!o&&WELT.orte[+g.dataset.i].n===o.n);$('kartetext').textContent=o?`${o.voll||o.n}${WELT.ziel?.n===o.n&&WELT.weg?`, noch ${(WELT.weg.m/1000).toFixed(1)} km`:''}`:`${WELT.orte.filter(o=>entdeckt.has(o.n)).length} von ${WELT.orte.length} Orten entdeckt. Wähle einen Ort.`;$('hinfahren').disabled=$('hinspringen').disabled=!o}
-function springe(o){startAn(o.n);weltTakt(1500,[S[WELT.start.i]]);karts.forEach(k=>start(k));for(const v of verkehr)v.weit=true}
+function springe(o){const h=karts.find(k=>k.haft>0);if(h)return melde(h,'Zuerst die Strafe absitzen!',2);startAn(o.n);weltTakt(1500,[S[WELT.start.i]]);karts.forEach(k=>start(k));for(const v of verkehr)v.weit=true}
 function hudWelt(k){const n=WELT.orte.filter(o=>entdeckt.has(o.n)).length;return WELT.ziel&&WELT.weg&&k===karts[0]?`→ ${WELT.ziel.n} ${(WELT.weg.m/1000).toFixed(1)} km`:`${n}/${WELT.orte.length} Orte`}
 async function stelleWelt(){ // Gegenstück zu stelleStrecke
   let d;$('start').disabled=true;$('streckentext').textContent='Die Landschaft wird geladen …';try{d=await ladeSchweiz()}catch(e){$('start').disabled=false;art='rennen';zeigeWahl();$('streckentext').textContent='Die Landschaft konnte nicht geladen werden. Dafür braucht es beim ersten Mal Internet.';return}
@@ -1532,9 +1601,9 @@ let wahl=[0,1,2,3],fuer=0,anzahl=clamp(+lies('spieler','1')|0,1,4),art=lies('art
 function besetze(n,liste){karts=(liste||wahl.slice(0,n)).map(i=>ALLE[i]);ALLE.forEach(k=>{k.pl=karts.indexOf(k);k.m.g.visible=k.pl>=0})}besetze(2);
 const platz=k=>k.fertig?1+karts.filter(o=>o!==k&&o.fertig&&(o.fertig<k.fertig||o.fertig===k.fertig&&o.nr<k.nr)).length:1+karts.filter(o=>o!==k&&(o.fertig||o.prog>k.prog||o.prog===k.prog&&o.pl<k.pl)).length;
 function start(k){
-  if(WELT){const{i,s}=WELT.start,pl=Math.max(0,k.pl),j=ix(i-s*(pl>>1)*4),l=GB[j]>.5&&s<0?HB[j]+SPALT+GEGEN/2+(pl%2?2:-2):-s*(pl%2?.08:.62)*HB[j],p=punkt(j,l),a=richtung(j)+(s<0?Math.PI:0);Object.assign(k,{x:p.x,z:p.z,y:p.y,a,va:a,v:0,i:j,prog:j,ort:0,cy:undefined,hi:j,dorf:0,busse:0,anzeige:0,limit:0,blitz:0,kmsg:0,lat:l,drift:0,lad:0,boost:0,dreh:0,schild:0,item:null,fertig:0,falsch:0,rT:0,runde:[],lenk:0,itemAlt:false,spur:0,nick:0,nebel:0,stossT:0,beb:0,schramm:-1,fest:0,camA:a});return}
+  if(WELT){const{i,s}=WELT.start,pl=Math.max(0,k.pl),j=ix(i-s*(pl>>1)*4),l=GB[j]>.5&&s<0?HB[j]+SPALT+GEGEN/2+(pl%2?2:-2):-s*(pl%2?.08:.62)*HB[j],p=punkt(j,l),a=richtung(j)+(s<0?Math.PI:0);Object.assign(k,{x:p.x,z:p.z,y:p.y,a,va:a,v:0,i:j,prog:j,ort:0,cy:undefined,hi:j,dorf:0,busse:0,anzeige:0,limit:0,blitz:0,kmsg:0,lat:l,drift:0,lad:0,boost:0,dreh:0,schild:0,item:null,fertig:0,falsch:0,rT:0,haft:0,schubT:-9,strD:null,runde:[],lenk:0,itemAlt:false,spur:0,nick:0,nebel:0,stossT:0,beb:0,schramm:-1,fest:0,camA:a});return}
   const sp=k.sp??(solo?(k.pl+karts.length-1)%karts.length:k.pl),re=(sp>>1)*Math.ceil(4.6/DS),i0=(OFFEN?14:N-8)-re,p=punkt(i0,(sp%2?-.43:.43)*HALB);
-  Object.assign(k,{x:p.x,z:p.z,y:p.y,a:richtung(i0),va:richtung(i0),v:0,i:i0,prog:OFFEN?i0:-8-re,ort:0,cy:undefined,hi:i0,dorf:0,busse:0,anzeige:0,limit:0,blitz:0,kmsg:0,lat:0,drift:0,lad:0,boost:0,dreh:0,schild:0,item:null,fertig:0,falsch:0,rT:0,runde:[],lenk:0,itemAlt:false,ki:k.ki,spur:k.pl%2?-2:2,nick:0,nebel:0,stossT:0,beb:0,schramm:-1});
+  Object.assign(k,{x:p.x,z:p.z,y:p.y,a:richtung(i0),va:richtung(i0),v:0,i:i0,prog:OFFEN?i0:-8-re,ort:0,cy:undefined,hi:i0,dorf:0,busse:0,anzeige:0,limit:0,blitz:0,kmsg:0,lat:0,drift:0,lad:0,boost:0,dreh:0,schild:0,item:null,fertig:0,falsch:0,rT:0,haft:0,schubT:-9,strD:null,runde:[],lenk:0,itemAlt:false,ki:k.ki,spur:k.pl%2?-2:2,nick:0,nebel:0,stossT:0,beb:0,schramm:-1});
   k.camA=k.a;
 }
 
@@ -1794,8 +1863,9 @@ function computer(k,dt){
   const kf=k.ki&&modus!=='demo'?KI[staerke].k:1;let ziel=99;for(let m=0;m<45;m+=3){const i=ix(Math.round(voraus(k,m/DS)));ziel=Math.min(ziel,Math.sqrt((VK[i]*kf)**2+2*17*m))}
   if(WT.nass&&griff(k)<1)ziel*=1-WT.nass*.12;
   if(BAHN&&BAHN.zu>.2&&k.i<Q0){const m=(BAHN.i-k.i)*DS-9;if(m>-1&&m<45)ziel=Math.min(ziel,Math.sqrt(Math.max(0,2*17*(m-1))))}
+  let halt=null;{const h=haltVor(k.i,1,55,5);if(h===null)k.durch=0;else{if(!k.durch)k.durch=h<k.v*k.v/22&&h/Math.max(k.v,1)<SCHONFRIST-.5?1:2;if(k.durch===2){halt=h;k.boost=0;ziel=Math.min(ziel,h<1.5?0:Math.sqrt(2*9*(h-1)))}}} // knapp davor noch durch, sonst anhalten
   RADAR.forEach((r,n)=>{if(r.an&&k.brav?.[n]&&(r.i>=Q0)===(k.i>=Q0)){const m=(r.i-k.i)*DS;if(m>-2&&m<45)ziel=Math.min(ziel,Math.sqrt(11.5**2+2*12*Math.max(0,m-3)))}});
-  return {gas:k.v>ziel||(Math.abs(w)>.55&&k.v>19)?0:1,br:k.v>ziel+2.5||(Math.abs(w)>1&&k.v>15)?.6:0,l:clamp(w*2.6,-1,1),d:false,i:setztEin(k)};
+  return {gas:k.v>ziel||(Math.abs(w)>.55&&k.v>19)?0:1,br:halt!==null&&k.v>ziel?1:k.v>ziel+2.5||(Math.abs(w)>1&&k.v>15)?.6:0,l:clamp(w*2.6,-1,1),d:false,i:setztEin(k)};
 }
 
 /* ===== Ton: Aufnahmen aus dem Ordner sounds, dazu berechnete Klänge. Fehlen die Dateien, klingt alles berechnet ===== */
@@ -2117,7 +2187,7 @@ function schritt(dt){
   const ps=pads();
   for(const c of kuehe){c.eile=Math.max(0,(c.eile||0)-dt);c.ph+=dt*(c.eile?1.5:.42);c.hops=Math.max(0,c.hops-dt);c.lat=Math.sin(c.ph)*(HALB-.5);const p=punkt(c.i,c.lat),r=richtung(c.i)+(Math.cos(c.ph)>0?1:-1)*Math.PI/2;
     c.x=p.x;c.z=p.z;c.g.position.set(p.x,p.y+.05+Math.abs(Math.sin(c.ph*14))*.08+Math.sin(c.hops/.6*Math.PI)*1.6,p.z);c.g.rotation.y+=wrapA(r-c.g.rotation.y)*Math.min(1,dt*3)}
-  if(BAHN)bewegeBahn(dt);bewegeLeben(dt);bewegeVerkehr(dt);
+  if(BAHN)bewegeBahn(dt);bewegeLeben(dt);bewegeStreifen(dt);zeigeZellen(dt);bewegeVerkehr(dt);
   for(const r of RADAR)if(r.t>0&&(r.t-=dt)<=0)r.li.color.set('#6d7178');
   for(const b of kisten){b.weg=Math.max(0,b.weg-dt);b.o.visible=!b.weg;b.o.rotation.y+=dt*1.6}
   for(let i=oel.length;i--;){const o=oel[i],g=o.t-=dt,z=Math.min(1,.35+(30-g)*1.6,.05+g*2);if(g<0)oelWeg(i);else o.o.lache.scale.set(z,1,z)}
@@ -2126,16 +2196,17 @@ function schritt(dt){
   if(los)for(const k of karts){
     if(k.fern){netzFahre(k,dt);continue}
     if(modus==='rennen'&&!WELT&&!solo&&k.pl>1)k.ki=!handy[k.pl]&&!padFuer(k,ps); // Kart 3 und 4 ohne Gerät fährt der Computer
+    if(k.haft>0){haft(k,dt);continue}
     fahre(k,k.ki||k.fertig||modus==='demo'?computer(k,dt):eingabe(k,ps),dt);
     for(const b of kisten)if(!b.weg&&(b.x-k.x)**2+(b.z-k.z)**2<4.6){b.weg=4;netzEv({e:'kiste',n:kisten.indexOf(b)});if(k.items.length<VORRAT){k.items.push(zieh(k));klang('kiste',k)}}
     for(let i=oel.length;i--;){const o=oel[i];if((o.x-k.x)**2+(o.z-k.z)**2<4.4&&!k.immun){oelWeg(i);netzEv({e:'oelweg',id:o.id});treffer(k,'Ausgerutscht!')}}
     for(const c of kuehe)if((c.x-k.x)**2+(c.z-k.z)**2<4.6&&!k.immun){c.hops=.6;klang('kuh',k);treffer(k,'Muuuh!')}
     for(const o of verkehr)if(o.k)o.k.forEach((p,n)=>{if((p.x-k.x)**2+(p.z-k.z)**2<(o.teile?5.52:2.4))ramme(k,o,p,n)});
-    if(modus==='rennen')trifftLeben(k);
+    if(modus==='rennen')trifftLeben(k);pruefeStreifen(k);
     if(modus==='demo'&&WELT&&(ix(k.i+22)===ix(k.i+23)||k.v<.5&&zeit%3<dt)){start(k);k.v=12}else if(modus==='demo'&&OFFEN&&k.hi>ZIEL-20){start(k);k.v=15}
   }
   if(los)karts.forEach((a,i)=>{for(const b of karts.slice(i+1)){const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
-    if(d<2.2&&d>.01){const u=(2.2-d)/2/d,m=(a.v+b.v)/2;if(!(a.rT_>zeit)&&!(b.rT_>zeit))rempeln(a,b,dx,dz);if(!a.fern){a.x-=dx*u;a.z-=dz*u;a.v=lerp(a.v,m,.3)}if(!b.fern){b.x+=dx*u;b.z+=dz*u;b.v=lerp(b.v,m,.3)}if(d<1.9&&zeit-remp>.4){remp=zeit;klangBei('rempler',!a.pl||!solo?a:b)}}}});
+    if(d<2.2&&d>.01){for(const k of[a,b])if(Math.abs(k.v)<3)k.schubT=zeit;const u=(2.2-d)/2/d,m=(a.v+b.v)/2;if(!(a.rT_>zeit)&&!(b.rT_>zeit))rempeln(a,b,dx,dz);if(!a.fern){a.x-=dx*u;a.z-=dz*u;a.v=lerp(a.v,m,.3)}if(!b.fern){b.x+=dx*u;b.z+=dz*u;b.v=lerp(b.v,m,.3)}if(d<1.9&&zeit-remp>.4){remp=zeit;klangBei('rempler',!a.pl||!solo?a:b)}}}});
   bewegeRauch(dt);bewegeFunken(dt);for(const k of karts)zeige(k,dt);bewegeWetter(dt);if(modus==='rennen'&&los&&!WELT)filmNimm(dt);
   if(modus==='rennen'&&netz){if(netz.chef)netzEnde()}
   else if(modus==='rennen'){if(karts.every(k=>k.fertig)&&endeT>zeit+3)endeT=zeit+3;if(endeT&&zeit>endeT)ergebnis()}
@@ -2316,7 +2387,7 @@ function zeigeErgebnis(ti,tx,w,li,st){filmDann(()=>{if(st)feiere(st);menue(ti,tx
 /* ===== Wiederholung: das ganze Rennen wird 20-mal pro Sekunde mitgeschrieben, am Schluss laufen die besten Szenen aus Fernsehkameras ===== */
 const FELD=['x','y','z','v','nick','roll','fed','lenk','lat','camA','a','va','drift','dreh','boost','schild','lad','i','hi','gas'],RUND=9,STUFIG=12; // ab RUND Winkel, ab STUFIG ohne Übergang
 const FILM={b:[],s:[],fx:[],dinge:[],wer:[],t:0,vor:null},filmLaibe=[];let film=null;
-function filmNeu(){for(const n of['b','s','fx'])FILM[n].length=0;FILM.t=0;FILM.vor=null;FILM.wer=[...karts];FILM.dinge=[...verkehr.flatMap(o=>o.teile||[o.velo.g]),...kuehe.map(c=>c.g),...herde.map(c=>c.g),...leute.map(l=>l.g)]}
+function filmNeu(){for(const n of['b','s','fx'])FILM[n].length=0;FILM.t=0;FILM.vor=null;FILM.wer=[...karts];FILM.dinge=[...verkehr.flatMap(o=>o.teile||[o.velo.g]),...kuehe.map(c=>c.g),...herde.map(c=>c.g),...leute.map(l=>l.g),...GRUPPEN.flatMap(g=>[g.l.g,...g.k.map(p=>p.g)]),...ZELLEN]}
 function filmBild(){
   const K=new Float32Array(FILM.wer.length*FELD.length),D=new Float32Array(FILM.dinge.length*7);let n=0;for(const k of FILM.wer)for(const f of FELD)K[n++]=k[f]||0;n=0;
   for(const o of FILM.dinge){const p=o.position,w=o.rotation;D.set([p.x,p.y,p.z,w.x,w.y,w.z,o.visible?o.scale.x:0],n);n+=7}
@@ -2374,7 +2445,7 @@ function feiere(st){ // Podest auf der Strasse, der Verkehr hat Pause
     const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');q.fillStyle='#17150f';q.font='100px "Lilita One",Impact,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(n,64,70);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;mesh(new T.PlaneGeometry(.95*Math.min(1,h),.95*Math.min(1,h)),new T.MeshBasicMaterial({map:t,transparent:true}),x,h/2-.04,2.02,g);
     feier.k.push([st[j],x,h+.05])});
   if(st[3])feier.k.push([st[3],-6.6,null]);
-  for(const o of verkehr)(o.teile||[o.velo.g]).forEach(q=>q.visible=false);for(const c of [...kuehe,...herde])c.g.visible=false;herde.forEach(c=>c.da=false);leute.forEach(l=>l.g.visible=false);zug=null;stellen.length=0;if(steinO)steinO.count=0;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)});while(laibe.length)laibWeg(0);
+  for(const o of verkehr)(o.teile||[o.velo.g]).forEach(q=>q.visible=false);for(const c of [...kuehe,...herde])c.g.visible=false;herde.forEach(c=>c.da=false);leute.forEach(l=>l.g.visible=false);for(const g of GRUPPEN)for(const p of[g.l,...g.k])p.g.visible=false;for(const z of ZELLEN)z.visible=false;zug=null;stellen.length=0;if(steinO)steinO.count=0;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)});while(laibe.length)laibWeg(0);
   for(const[k,x,h]of feier.k){k.x=m.x+Math.cos(a)*x;k.z=m.z-Math.sin(a)*x;k.i=k.hi=i;k.y=h===null?hoehe(k.x,k.z,lageK(k.x,k.z,i)):m.y+h;Object.assign(k,{a,va:a,camA:a,v:0,vA:0,nick:0,roll:0,fed:0,lenk:0,drift:0,lad:0,boost:0,dreh:0,schild:0,gas:0,slip:0,nebel:0,spA:null})}
   konf.visible=!ruhig;if(ac&&tonAn){if(musikAn)finale();else klang('ziel',null,A,ac.currentTime+.1)}
 }
@@ -2411,6 +2482,7 @@ function zeitErgebnis(k){
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.10','30.12.2026',['Fussgängerstreifen mit Schülerlotsen in den Dörfern','Wer nicht anhält, sitzt 10 Sekunden im Gefängnis']],
   ['1.9','30.12.2026',['Bis zu drei Items sammeln, auswählen und frei einsetzen','Versionsnummer und Änderungen im Startdialog']],
   ['1.8','30.12.2026',['Freie Fahrt: offene Schweiz von Rapperswil bis Airolo mit Karte, Wegweisern und 57 Orten zum Entdecken','Traktoren und Lastwagen im Verkehr']],
   ['1.7','30.12.2026',['Neue Strecke Linthebene mit Autobahn','Realistische Ölflecken mit Regenbogenschimmer und Öldose']],
@@ -2630,6 +2702,7 @@ function nimmEv(m){
   else if(m.e==='oelweg'){const n=oel.findIndex(o=>o.id===id);if(n>=0)oelWeg(n)}
   else if(m.e==='laibweg'){const n=laibe.findIndex(o=>o.id===id);if(n>=0)laibWeg(n,true)}
   else if(m.e==='hupe'&&k?.fern)k.hupN=.3;
+  else if(m.e==='haft'&&k?.fern&&STREIFEN[m.n]&&(m.r===1||m.r===-1)){const s=STREIFEN[m.n],i=s.i-m.r*Math.round(9/DS),p=punkt(i,-m.r*(s.h+4.2));k.zelle={x:p.x,z:p.z,y:Math.max(hoehe(p.x,p.z,lageK(p.x,p.z,ix(i))),S[ix(i)].y-.4),a:richtung(ix(i))+(m.r<0?Math.PI:0),i:s.i,r:m.r};k.haft=HAFT}
   else if(m.e==='rempel'){const z=ALLE[m.ziel];if(karts.includes(z)&&!z.fern&&!(z.rT_>zeit)&&Number.isFinite(m.l)){z.rT_=zeit+.5;schubse(z,clamp(m.l,-20,20));klang('rempler')}}
   else if(m.e==='schub'&&verkehr[m.n]&&[m.q,m.l,m.w].every(Number.isFinite)){const o=verkehr[m.n],p=o.k?.[0];schub(o,clamp(m.q,-11,11),clamp(m.l,-24,16),clamp(m.w,-9,9));if(p&&o.art!=='velo')rumms(p.x,p.y+.7,p.z,clamp(Math.abs(m.q)/9,.2,.9),farbeVon(o))}
   else if(m.e==='item'&&k?.fern&&ITEMS.includes(m.it)&&m.d&&typeof m.d==='object'){const d={id:String(m.d.id)};
@@ -2659,7 +2732,7 @@ let vor=0,manuell=false;
 function takt(t){if(manuell)return;if(vor&&!document.hidden)messe(t-vor);requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);vor=t;padMenue();
   if(!angehalten)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}netzUhr();zeichne()}
 requestAnimationFrame(takt);
-window.spiel={get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,setzeWetter,setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
+window.spiel={STREIFEN,GRUPPEN,streifenTakt,stoppDauer,verhafte,get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,setzeWetter,setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
 </script>
 </body>
 </html>
