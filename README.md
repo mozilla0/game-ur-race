@@ -632,7 +632,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `VENEDIG`, `BOOT`, `bootFahrt`, `baueStadt`, `baueBruecken`, `baueWahrzeichen`, `venedigVerkehr`, `jage`, `HOLZ`, `TIERE`: Venedig, die drei Boote, Bootsverkehr, Verfolgungsjagd, Treibholz und Tiere. Die Daten macht `werkzeug/venedig.py`. Ufer und Kanalbreite stehen als Abstandsraster in `welt/venedig.bin`, `sdV(x,z)` liest den Abstand zum Ufer in Metern
 - `koerperVon`, `KOLL`, `kollBei`, `prallt`: feste Körper. Häuser werden aus ihren Bauteilen in `fest` abgelesen, neue Gebäude sind darum von selbst fest
 - `HANG`, `neigeQuer`, `rutsche`: Neigung quer zum Hang und wie stark es das Fahrzeug talwärts zieht
-- `UMKIPP`, `umkippen`, `kippBild`: Umkippen am Steilhang, Grenzwinkel und Höhe pro Fahrzeug. `liegt(k)` sagt, ob ein Fahrzeug gerade rollt oder liegt
+- `UMKIPP`, `umkippen`, `kippBild`: Umkippen am Steilhang, Grenzwinkel und Höhe pro Fahrzeug. `kippHuelle` sammelt die äussersten Punkte des Fahrzeugs, `steckt` setzt sie auf `sichtBoden`, also genau auf die gezeichneten Dreiecke. `liegt(k)` sagt, ob ein Fahrzeug gerade rollt oder liegt
 - `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
 - `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
 - `explodiere`, `einsturz`, `raeumeAb`, `SPRENG`: Bomben, Kanonenkugeln und alles, was davon kaputtgeht

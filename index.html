@@ -525,7 +525,8 @@ function lageK(x,z,i0){ // wie lage, wechselt an den Gabelungen auf den näheren
   const n=lage(x,z,j),ende=l.i===Q0&&l.along<0||l.i===Q0+m-1&&l.along>0,nEnde=n.i===Q0&&n.along<0||n.i===Q0+m-1&&n.along>0;
   return ende||(!nEnde&&Math.abs(n.lat)<Math.abs(l.lat)-.4)?n:l;
 }
-function hoehe(x,z,l){const a=abstand(l.i,l.lat);if(WELT&&WELT.tu[l.i]&&a<HALB+3)return l.h+.05;return a<HALB+.8?l.h+.05:lerp(l.h+.05,boden(x,z).h,sm(HALB+.8,HALB<5?HALB+2.2:HALB+4,a))}
+function hoehe(x,z,l,B=boden){const a=abstand(l.i,l.lat);if(WELT&&WELT.tu[l.i]&&a<HALB+3)return l.h+.05;return a<HALB+.8?l.h+.05:lerp(l.h+.05,B(x,z).h,sm(HALB+.8,HALB<5?HALB+2.2:HALB+4,a))}
+const sichtBoden=(x,z)=>{const f=WELT&&!ST.venedig?feldAn(x,z):null;return f?.n?{h:f.n(x,z)}:boden(x,z)}; // Boden für Fahrzeuge: genau die Dreiecke, die man sieht. Dazwischen weicht die gerechnete Landschaft bis zu einem Meter ab
 
 /* ===== Licht, Himmel, Materialien ===== */
 const renderer=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -2139,7 +2140,7 @@ function* baueKachel(k,nah){ // Generator: nach jedem Schritt darf ein Bild geze
     const ku=[[],[],[]];if(rs()<.55)for(let v=0;v<12;v++){const x=x0+30+rs()*196,z=z0+30+rs()*196,d=hoeheHier(x,z,D);if(bodenArt(x,z)||d<20||d>55||hoeheHier(x,z)>ST.alpin+20||Math.abs(hoeheHier(x+6,z)-hoeheHier(x-6,z))>3)continue;for(let q=0;q<5;q++){const a=x+rs()*22-11,b=z+rs()*22-11;if(hoeheHier(a,b,D)>14&&!beimStier(a,b)&&!bes.some(e=>Math.hypot(e[0]-a,e[1]-b)<11))ku[q%3].push({x:a,y:hoeheHier(a,b)+.02,z:b,r:rs()*6})}break}ku.forEach((l,n)=>setze(muster('kuh'+n,()=>{const g=bauKuh(n,false,n===1?1:2);fest.add(g)}),l,260))});yield}
   const hm=[],st=l.filter(i=>!WELT.tu[i]);for(let v=0;v<st.length*7;v++){const i=st[rs()*st.length|0],s=rs()<.5?1:-1,p=punkt(i,s*(HB[i]+(s>0?GB[i]*(SPALT+GEGEN):0)+1.6+rs()*rs()*13)),d=hoeheHier(p.x,p.z,D);if(d<HALB+1.4||beimHeim(p.x,p.z,-2)||imSpritz(p.x,p.z,.6)||rampenPlatz(p.x,p.z))continue;const y=hoeheHier(p.x,p.z);if(y>ST.schnee-14)continue;const q=.7+rs()*.5,al=y>ST.alpin;hm.push({x:p.x,y:y-.06,z:p.z,r:rs()*3,s:.55+rs()*.6,f:ST.italien?[q*1.3,q*1.08,q*.6]:al?[q*1.15,q,q*.72]:[q*.95,q,q*.78]});if(v%900===899)yield}
   k.halme=imFeld(q,()=>hm.length?viele(halmG,pflMat(HALME,false),hm,false,210,86):[]);for(const o of k.halme)o.count=o.userData.voll*STUFE[grafik].gras|0;
-  k.feld={h:(x,z)=>hoeheHier(x,z),d:(x,z)=>hoeheHier(x,z,D)};
+  k.feld={n:(x,z)=>{const u=clamp((x-x0)/c+1,0,m-1.01),v=clamp((z-z0)/c+1,0,m-1.01),a=u|0,b=v|0,s=u-a,t=v-b,i=b*m+a;return s+t<=1?H[i]+s*(H[i+1]-H[i])+t*(H[i+m]-H[i]):H[i+m+1]+(1-s)*(H[i+m]-H[i+m+1])+(1-t)*(H[i+1]-H[i+m+1])},h:(x,z)=>hoeheHier(x,z),d:(x,z)=>hoeheHier(x,z,D)};
   k.kisten=[];for(const i of l)if((i-WELT.kanten[WELT.kante[i]].von)%170===90&&!WELT.tu[i]&&VK[i]>24&&bisKnoten(i)>60)for(const u of GB[i]>.9?[-.57,0,.57,'g']:[-.5,0,.5]){const p=punkt(i,u==='g'?HB[i]+SPALT+GEGEN/2:u*HB[i]),o=new T.Group();for(const[g,ma]of kisteBild())mesh(g,ma,0,0,0,o);o.position.set(p.x,p.y+1.3,p.z);q.add(o);k.kisten.push({o,x:p.x,z:p.z,weg:0})}
   return q}
 const halmG=karten(1.9,.72,2),pfostenG=new T.BoxGeometry(.12,1.1,.1),plankeG=(()=>{const W=new T.Shape();[[0,-.16],[.05,-.12],[.05,-.04],[0,0],[.05,.04],[.05,.12],[0,.16],[-.03,.16],[.01,.11],[.01,.05],[-.04,0],[.01,-.05],[.01,-.11],[-.03,-.16]].forEach((p,i)=>i?W.lineTo(...p):W.moveTo(...p));return new T.ExtrudeGeometry(W,{depth:1,bevelEnabled:false}).translate(0,0,-.5)})();
@@ -3803,18 +3804,20 @@ function rutsche(k,dt){
 const UMKIPP={grenze:{kart:.65,auto:.63,fiat:.6,toeff:.62,vespa:.62,velo:.62,piste:.7,traktor:.56,ape:.54,postauto:.54,bus:.54,lkw:.54,pflug:.56},hoehe:{fiat:1.45,auto:1.45,toeff:1.6,vespa:1.6,velo:1.6,traktor:2.3,ape:1.6,postauto:2.5,bus:3,lkw:3,pflug:2.9,piste:2.3},zug:3.6,weg:.95,hoechst:5.2};
 const VIERTEL=Math.PI/2,liegt=k=>!!k.kipp&&k.kipp.l>0,kippArt=k=>k.m.leih&&k.umst?.art||k.m.art||'kart',kippMass=k=>({b:k.m.leih?.b||k.m.mass?.b||.98,h:UMKIPP.hoehe[kippArt(k)]||1.5});
 function kippWeg(k,ruhe=1.6){k.kipp=null;k.kippT=zeit+ruhe}
+function kippWeit(k,P,alt){ // bis 90° dreht es um die untere Radkante: die Mitte wandert talwärts, damit Bäume und Wände dort zählen, wo man das Fahrzeug sieht
+  const{b,h}=kippMass(k),D=w=>{w=clamp(w,0,VIERTEL);return b*(1-Math.cos(w))+h/2*Math.sin(w)},d=(D(P.w)-D(alt))*P.s;k.x-=Math.cos(k.a)*d;k.z+=Math.sin(k.a)*d}
 function umkippen(k,e,dt){ // gibt die Eingabe zurück, wer liegt, kann nur hupen
   if(k.kippT>zeit+9)k.kippT=0;const alt=k.aAlt??k.a;k.aAlt=k.a;let P=k.kipp;
   if(!WELT||modus!=='rennen'||k.ki||EIN||k.fertig||k.brett||k.mo?.luft||k.m.anh){k.kipp=null;return e}
   if(!P||!P.l){
     const flieh=dt?clamp(k.v*wrapA(k.a-alt)/dt*.004,-.1,.1):0,roh=k.hang||0,s=P?P.s:Math.sign(roh),n=(roh+flieh)*s,g=UMKIPP.grenze[kippArt(k)]||.6; // enge Kurven drücken nach aussen
     if(!P){if(!abseits(k)||k.kippT>zeit||n<g||roh*s<g*.85)return e;P=k.kipp={s,w:0,v:0,l:0,t:0,h:0,n:0};if(!k.msgT)melde(k,'Achtung, es kippt!',1)}
-    P.v+=UMKIPP.zug*Math.sin(n+P.w-g)*dt;P.w+=P.v*dt;if(P.w<=0){kippWeg(k,0);return e}if(P.w<UMKIPP.weg)return e; // talwärts lenken rettet
+    {const w=P.w;P.v+=UMKIPP.zug*Math.sin(n+P.w-g)*dt;P.w+=P.v*dt;kippWeit(k,P,w)}if(P.w<=0){kippWeg(k,0);return e}if(P.w<UMKIPP.weg)return e; // talwärts lenken rettet
     P.l=1;P.v=Math.max(P.v,1.8);k.drift=k.lad=k.boost=0;k.stossT=0;melde(k,'Umgekippt!',1.8);szene(k,.8,`${k.f.name} kippt am Steilhang um`)}
   P.t+=dt;k.v*=Math.exp(-2.6*dt);k.vA=k.v;k.va=k.a;
   const M=kippMass(k),st=clamp((k.hang||0)*P.s,-.2,1.1);
   if(P.l===1){
-    P.v+=((Math.sin(st)-.3)*11-3.2*Math.sin(4*P.w)-P.v*.35)*dt;P.v=clamp(P.v,-1,UMKIPP.hoechst);if(P.w<VIERTEL)P.v=Math.max(P.v,1.6);P.w+=P.v*dt;
+    P.v+=((Math.sin(st)-.3)*11-3.2*Math.sin(4*P.w)-P.v*.35)*dt;P.v=clamp(P.v,-1,UMKIPP.hoechst);if(P.w<VIERTEL)P.v=Math.max(P.v,1.6);{const w=P.w;P.w+=P.v*dt;kippWeit(k,P,w)}
     if(P.w>VIERTEL&&P.v>0){ // rollt ohne zu rutschen, an Baum oder Wand ist Schluss
       const c=Math.cos(k.a)*P.s,n=-Math.sin(k.a)*P.s;if(P.x0!==undefined&&(P.x0-k.x)*P.c0+(P.z0-k.z)*P.n0<P.ds*.35)P.zu=(P.zu||0)+dt;else P.zu=0;
       P.ds=P.v*(2*M.b+M.h)/Math.PI*dt;P.x0=k.x;P.z0=k.z;P.c0=c;P.n0=n;k.x-=c*P.ds;k.z-=n*P.ds;k.a-=P.s*clamp(k.nick,-.6,.6)*1.8*dt;k.va=k.a}
@@ -3822,15 +3825,26 @@ function umkippen(k,e,dt){ // gibt die Eingabe zurück, wer liegt, kann nur hupe
     if(P.w>=VIERTEL-.02&&(Math.abs(P.v)<1.1||P.t>3.4||P.zu>.12)){P.l=2;P.t=0;P.ziel=Math.max(1,Math.round(P.w/VIERTEL))}
   }else if(P.l===2){
     P.w=lerp(P.w,P.ziel*VIERTEL,1-Math.exp(-11*dt));if(P.t>(P.ziel%4?istKind(k)?.5:.9:.25)){ // danach steht das Fahrzeug mit der Nase talwärts, sonst kippt es gleich wieder
-      P.l=3;P.t=0;P.w0=P.w;P.w1=Math.round((P.ziel+(P.ziel%4===2?.1:0))/4)*4*VIERTEL;const h=(x,z)=>hoehe(x,z,lageK(x,z,k.i)),gx=h(k.x+1.2,k.z)-h(k.x-1.2,k.z),gz=h(k.x,k.z+1.2)-h(k.x,k.z-1.2);P.dreh=Math.hypot(gx,gz)/2.4>.45?wrapA(Math.atan2(-gx,-gz)-k.a):0}
+      P.l=3;P.t=0;P.w0=P.w;P.w1=Math.round((P.ziel+(P.ziel%4===2?.1:0))/4)*4*VIERTEL;const h=(x,z)=>bodenKart(x,z,lageK(x,z,k.i),k.y),gx=h(k.x+1.2,k.z)-h(k.x-1.2,k.z),gz=h(k.x,k.z+1.2)-h(k.x,k.z-1.2);P.dreh=Math.hypot(gx,gz)/2.4>.45?wrapA(Math.atan2(-gx,-gz)-k.a):0}
   }else{
     const d=.75,u=Math.min(1,P.t/d),a=sm(0,1,u)-sm(0,1,Math.max(0,u-dt/d));P.w=lerp(P.w0,P.w1,sm(0,1,u));P.h=Math.sin(u*Math.PI)*.5;k.a+=P.dreh*a;k.va=k.a;
     if(u>=1){kippWeg(k);k.v=k.vA=0;k.immun=Math.max(k.immun||0,1);klangBei('rempler',k,.6);melde(k,P.w1>4?'Überschlag! Alle Räder unten!':'Weiter geht’s!',1.3);k.aAlt=k.a}
   }
   return{gas:0,br:0,l:0,d:false,i:false,w:0,n:-1,h:e.h}}
-function kippBild(k,m,quer){ // dreht um die untere Radkante und hebt so weit an, dass nichts im Boden steckt. Von anderen Computern kommt der Winkel in k.roll
-  const P=k.kipp,w=P?P.s*P.w:k.fern&&!k.form&&Math.abs(k.roll||0)>.35?k.roll:0;m.schatten.position.x=0;if(!w)return;const{b,h}=kippMass(k),s=Math.sin(w),c=Math.cos(w),x=-Math.sign(w)*b*(1-c),y=Math.max(b*s,-b*s,b*s-h*c,-b*s-h*c)+(P?.h||0),cq=Math.cos(quer),sq=Math.sin(quer);
-  if(P)m.k.rotation.z+=w;m.k.position.x=m.schatten.position.x=x*cq-y*sq;const yy=x*sq+y*cq;m.k.position.y+=yy*Math.cos(k.nick);m.k.position.z-=yy*Math.sin(k.nick)}
+function kippHuelle(m){ // die äussersten Punkte von Fahrzeug und Fahrer, in fünf Scheiben der Länge nach. Hörner und Ohren zählen nur bis 40 cm um den Kopf, sonst balanciert alles auf einer Hornspitze
+  const v=new T.Vector3(),M=new T.Matrix4(),L=[],K=m.kopf.position;m.g.updateMatrixWorld(true);const zu=m.k.matrixWorld.clone().invert(),nie=new Set([m.schild,...m.flammen||[],...m.funken||[]]);
+  const geh=(o,kopf)=>{if(!o.visible||nie.has(o))return;kopf||=o===m.kopf;const a=o.isMesh&&!o.isInstancedMesh&&o.geometry.attributes.position;if(a){M.multiplyMatrices(zu,o.matrixWorld);const s=Math.max(1,a.count/400|0);for(let i=0;i<a.count;i+=s){o.isSkinnedMesh?o.getVertexPosition(i,v):v.fromBufferAttribute(a,i);v.applyMatrix4(M);if(kopf)v.set(clamp(v.x,K.x-.4,K.x+.4),clamp(v.y,K.y-.4,K.y+.4),clamp(v.z,K.z-.4,K.z+.4));if(Math.abs(v.x)<4&&Math.abs(v.y)<6&&Math.abs(v.z)<9)L.push([v.x,v.y,v.z])}}for(const c of o.children)geh(c,kopf)};geh(m.k);
+  let z0=1e9,z1=-1e9;for(const p of L){z0=Math.min(z0,p[2]);z1=Math.max(z1,p[2])}const d=(z1-z0)/5||1,n=16,B=Array(n*5).fill(null),W=Array(n*5).fill(-1e9);
+  for(const p of L){const s=Math.min(4,(p[2]-z0)/d|0);for(let q=0;q<n;q++){const a=q/n*Math.PI*2,w=p[0]*Math.cos(a)+p[1]*Math.sin(a);if(w>W[s*n+q]){W[s*n+q]=w;B[s*n+q]=p}}}return[...new Set(B.filter(Boolean))]}
+const huV=new T.Vector3();
+function steckt(k,m,P){ // wie tief der tiefste dieser Punkte im sichtbaren Boden steckt, negativ: so hoch schwebt er
+  const g=k.cs||1,c=Math.cos(k.a),s=Math.sin(k.a),o=m.k.position;let t=-1e9;for(const p of P){huV.set(p[0],p[1],p[2]).applyEuler(m.k.rotation);const x=(huV.x+o.x)*g,z=(huV.z+o.z)*g,X=k.x+c*x+s*z,Z=k.z-s*x+c*z;t=Math.max(t,(bodenKart(X,Z,lageK(X,Z,k.i),k.y)-k.y)/g-huV.y-o.y)}return t}
+function kippBild(k,m,quer,ab){ // dreht das Fahrzeug um seine Mitte und setzt das Fahrzeug auf den Boden, den man sieht. Von anderen Computern kommt der Winkel in k.roll
+  const P=k.kipp,w=P?P.s*P.w:k.fern&&!k.form&&Math.abs(k.roll||0)>.35?k.roll:0;m.schatten.position.x=0;
+  if(!w){m.huelle=null;if(!ab||!WELT||ST.venedig||k.mo?.luft)return;const M=kippMass(k),l=(k.m.leih?.l||k.m.mass?.l||1.45)*.7,b=M.b*.92;m.k.position.y+=Math.max(0,steckt(k,m,[[b,0,l],[-b,0,l],[b,0,-l],[-b,0,-l]]));return}
+  const s=Math.sin(w),c=Math.cos(w),x=s*kippMass(k).h/2,y=0,cq=Math.cos(quer),sq=Math.sin(quer);
+  m.huelle??=kippHuelle(m);if(P)m.k.rotation.z+=w;m.k.position.x=x*cq-y*sq;{const X=m.k.position.x-Math.sin(w+quer)*kippMass(k).h/2;m.schatten.position.x=X;m.schatten.position.y+=X*Math.tan(quer)}const yy=x*sq+y*cq;m.k.position.y+=yy*Math.cos(k.nick);m.k.position.z-=yy*Math.sin(k.nick);
+  const t=steckt(k,m,m.huelle);m.k.position.y+=(t>0||P&&P.l&&P.l<3?t:t*sm(0,.35,1-c))+(P?.h||0)}
 function fahre(k,e,dt){
   if(k.kipp&&(k.form||k.flug))k.kipp=null;
   if(WELT&&modus==='rennen'){e=ausHalt(k,e,dt);if(k.form==='fuss')e.ka=false}
@@ -3946,12 +3960,12 @@ function zeige(k,dt){
   if(k.form==='fuss')return zeigeFuss(k,dt);
   const m=k.m,t=performance.now()/1000,v=Math.abs(k.v),ab=abseits(k)&&!k.form&&!k.flug,ruettel=(ab?.035:k.i>=Q0||k.i>TREMOLA?.013:.005)*clamp(v/18,0,1);
   m.g.position.set(k.x,k.y,k.z);k.slip=lerp(k.slip||0,k.drift*.38,1-Math.exp(-9*dt));
-  const quer=k.quer||0;m.g.rotation.set(0,k.a,0);m.k.rotation.set(-k.nick+(k.fed||0),k.slip+(k.dreh>0?(1.1-k.dreh)/1.1*Math.PI*4:0),(k.roll||0)+quer,'XZY');m.k.position.x=0;m.k.position.y=Math.sin(t*47)*ruettel+Math.sin(t*31+1)*ruettel;{const w=k.fern?(Math.abs(k.nick)>.8?k.nick:0):k.salto||0;if(!k.fern)m.k.rotation.x-=w;m.k.position.y+=.75*(1-Math.cos(w));m.k.position.z=.75*Math.sin(w)}kippBild(k,m,quer);
+  const quer=k.quer||0;m.g.rotation.set(0,k.a,0);m.k.rotation.set(-k.nick+(k.fed||0),k.slip+(k.dreh>0?(1.1-k.dreh)/1.1*Math.PI*4:0),(k.roll||0)+quer,'XZY');m.k.position.x=0;m.k.position.y=Math.sin(t*47)*ruettel+Math.sin(t*31+1)*ruettel;{const w=k.fern?(Math.abs(k.nick)>.8?k.nick:0):k.salto||0;if(!k.fern)m.k.rotation.x-=w;m.k.position.y+=.75*(1-Math.cos(w));m.k.position.z=.75*Math.sin(w)}
   m.schatten.rotation.set(-k.nick,0,quer);m.raeder.forEach((r,i)=>{r.rotation.order='YXZ';{const m=(r.userData.kap||.5)*Math.max(1,dt*60);r.rotation.x=(r.rotation.x+clamp(k.v*dt/(r.userData.r||.37),-m,m))%(Math.PI*2)}if(i<2&&!r.userData.starr)r.rotation.y=k.lenk*.42});m.takt?.(k,dt);
   m.kopf.rotation.set(-(k.fed||0)*1.5+Math.sin(t*39)*ruettel,k.lenk*.38,-clamp(k.roll||0,-.3,.3)*1.3-quer*.55);m.schild.visible=k.schild>0&&(k.schild>2||t*8%2<1);m.schild.rotation.y=t;
   m.flammen.forEach(f=>{f.visible=k.boost>0;f.scale.y=.7+Math.random()*.8});
   m.funken.forEach(f=>{f.visible=k.lad>F.stufe1;f.material.color.set(k.lad>F.stufe2?'#ff8a2a':'#5cc0ff');f.scale.setScalar(.4+Math.random()*.9);f.rotation.set(t*9,t*7,0)});
-  if(WELT||m.form)zeigeForm(k,dt);
+  if(WELT||m.form)zeigeForm(k,dt);kippBild(k,m,quer,ab);
   // Rauch, Staub, Reifenspuren
   const rutscht=!k.flug&&((k.drift&&v>11)||Math.abs(k.rutsch||0)>1.1||k.dreh>0||(k.gas<.1&&(k.fed||0)>.07&&v>7)),ri=k.a+k.slip,c=Math.cos(ri),s=Math.sin(ri),hr=[-1,1].map(q=>({x:k.x+c*q*.95-s*.95,y:k.y-Math.sin(k.nick)*.95+Math.sin(quer)*q*.95,z:k.z-s*q*.95-c*.95}));
   const sg=k.form||k.flug?0:glaette(k),weich=ab&&(SCHNEED>.2||k.y>ST.schnee+6);if(dt)tiefeSpur(k,ab);if(rutscht&&!ab&&k.spA&&sg<=.3)hr.forEach((p,i)=>spur(k.spA[i],p,.17));k.spA=hr;
@@ -5734,7 +5748,7 @@ function deckBei(x,z,rand=0,von=1e9){ // {y Oberkante, u Unterkante} oder null, 
     else if(al<1.4&&la<4.6+rand&&la>-5.5&&h+.04>y&&von>h+.04-DSTUFE){y=h+.04;u=y-.54}}
   if(gy!==null&&gy>y-.1){y=gy;u=gy-1.22}if(sy!==null&&sy>y&&von>sy-DSTUFE){y=sy;u=sy-1}return y>-1e8?{y,u}:null}
 const DSTUFE=.66,deckHoch=(x,z,y,rand=0)=>{const d=deckBei(x,z,rand,y);return d?d.y:-1e9}; // so hohe Stufen nimmt man, was höher ist, ist eine Wand
-const bodenKart=(x,z,l,y,rand=0)=>{const h=hoehe(x,z,l);return WELT?.trasse&&!WELT.tu[l.i]?Math.max(h,deckHoch(x,z,y,rand)):h}; // worauf ein Kart in der Höhe y steht
+const bodenKart=(x,z,l,y,rand=0)=>{const h=hoehe(x,z,l,sichtBoden);return WELT?.trasse&&!WELT.tu[l.i]?Math.max(h,deckHoch(x,z,y,rand)):h}; // worauf ein Kart in der Höhe y steht
 function bahnWand(g){ // feste Mauer unter dem Gleis, in kurzen Stücken der Kurve nach. Darunter kommt durch, wer 2 m Platz hat
   const n=Math.ceil(g.L/3.6),d=g.L/n,l=[];for(let i=0;i<n;i++){const p=bahnPunkt(g,(i+.5)*d),r=Math.atan2(p.tx,p.tz);l.push({art:'damm',x:p.x,z:p.z,b:2.35,l:d/2+.1,r,c:Math.cos(r),s:Math.sin(r),u:p.y-1.9,o:p.y-.32})}for(const K of WELT.bahn.seile)for(const[s,y,v]of[[0,K.yu,1],[K.W,K.yo,-1]]){l.push({art:'damm',...K.P(s,0),q:11.5,u:y-6,o:y-.32});for(const x of[-6.3,6.3])for(const z of[-6.4,5.4])l.push({art:'damm',...K.P(s+z*v,x),q:.24,u:y,o:y+8})} // Sockel und Pfosten der Seilbahnstationen
   return l}
@@ -7194,6 +7208,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.60','31.12.2026',['Fehler behoben: Beim Umkippen und neben der Strasse steckt dein Fahrzeug nicht mehr im Boden, sondern liegt und steht genau auf der Wiese']],
   ['1.59','31.12.2026',['Freie Fahrt: Bahnmauern, Brückenpfeiler, Tunnel und Seilbahnstationen sind jetzt fest, du steckst nicht mehr mitten in der Wand','Auf Gleisen, Bahnsteigen, Talstationen und Schlittelwegen rollen die Räder obenauf statt halb im Boden. Von einer hohen Bahnmauer fällst du hinunter','Andermatt–Gemsstock: Der Schlittelweg führt nicht mehr durch die beiden Stationen und ist dadurch etwas kürzer']],
   ['1.58','31.12.2026',['Dein Fahrzeug hinterlässt jetzt richtige Spuren: im Schnee auf der Strasse und daneben, bei Regen braune Spuren in der Wiese','Postauto, Traktor, Pistenfahrzeug, Velo und Töff haben je eigene Spuren. Schneit es weiter, werden sie langsam wieder zugedeckt']],
   ['1.57','31.12.2026',['Freie Fahrt: An sehr steilen Hängen kippt dein Fahrzeug um und rollt den Berg hinunter. Zuerst steht es auf zwei Rädern: Wer dann talwärts lenkt, fängt es ab','Hohe Fahrzeuge wie Postauto und Traktor kippen früher als das Kart, das Pistenfahrzeug zuletzt. Danach stellt sich das Fahrzeug von selbst wieder auf']],
