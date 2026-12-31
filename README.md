@@ -36,7 +36,7 @@ Der Startdialog fragt Schritt für Schritt. Zuerst wählst du, was du spielen m�
 
 Der rote Knopf auf der ersten Seite startet gleich, was du zuletzt gewählt hast. Unter **Anpassen** liegen Startort, Fahrer, Gegner und Wetter. Am unteren Rand führen drei Knöpfe weiter: [Garage](#garage), [Album](#sammelalbum) und **Einstellungen** mit [Kindermodus und Erster Fahrt](#erste-fahrt-und-kindermodus), Ton, Grafik, Tasten und [Geheimcodes](#geheimcodes). Zurück geht es mit dem Pfeil, mit `Esc` oder am Controller mit `B`.
 
-**Laden:** Der Startdialog zeigt nur ein Bild der gewählten Gegend und ist darum schnell bereit. Die Landschaft entsteht erst, wenn du losfährst, ein Balken zeigt, wie weit sie ist. Das Spiel merkt sich pro Gerät, wie lange die Schritte dauern, damit der Balken gleichmässig läuft.
+**Laden:** Der Startdialog zeigt nur ein Bild der gewählten Gegend und ist darum schnell bereit. Die Landschaft entsteht erst, wenn du losfährst, ein Balken zeigt, wie weit sie ist. Was überall gleich ist, zum Beispiel die Formen der Tiere und Menschen, bereitet das Spiel schon vor, während du wählst. Das Spiel merkt sich pro Gerät, wie lange die Schritte dauern, damit der Balken gleichmässig läuft.
 
 In der Pause und nach dem Rennen führt **Zum Startbildschirm** zurück an den Anfang, die letzten Einstellungen bleiben dort vorgewählt.
 

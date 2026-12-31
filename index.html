@@ -311,14 +311,18 @@ addEventListener('error',e=>{if(!document.body.classList.contains('boot')||e.tar
 // Die Bibliotheken liegen im Ordner bibliothek, damit das Spiel ohne Internet läuft. Direkt als Datei geöffnet sperrt der Browser Module, dann kommen sie aus dem Netz.
 window.LOKAL=location.protocol!=='file:'&&!/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
 {const m=document.createElement('script'),netz='https://cdn.jsdelivr.net/npm/three@0.160.0/',hier=new URL('bibliothek/',location.href).href;m.type='importmap';
-m.textContent=JSON.stringify({imports:LOKAL?{three:hier+'three-0.160.0.min.js',rbox:hier+'RoundedBoxGeometry-0.160.0.js'}:{three:netz+'build/three.module.js',rbox:netz+'examples/jsm/geometries/RoundedBoxGeometry.js'}});document.currentScript.after(m)}
+m.textContent=JSON.stringify({imports:LOKAL?{three:hier+'three-0.160.0.min.js'}:{three:netz+'build/three.module.js'}});document.currentScript.after(m)}
 </script>
 <script type="module">
 import * as T from 'three';
-import {RoundedBoxGeometry} from 'rbox';
 await window.bildDa;
 const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
 const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
+// Abgerundete Quader entstehen aus einer Vorlage: Ecke und Richtung jedes Punktes sind immer gleich, nur Masse und Radius ändern. Bildkoordinaten haben sie keine
+const RVOR=new Map();function RoundedBoxGeometry(w,h,d,s=2,r=.1){
+  let v=RVOR.get(s);if(!v){const m=s*2+1,b=new T.BoxGeometry(1,1,1,m,m,m).toNonIndexed().attributes.position.array,n=new Float64Array(b.length),e=new Int8Array(b.length),H=.5/m,q=new T.Vector3();for(let i=0;i<b.length;i+=3){q.set(b[i]-Math.sign(b[i])*H,b[i+1]-Math.sign(b[i+1])*H,b[i+2]-Math.sign(b[i+2])*H).normalize();for(let j=0;j<3;j++){e[i+j]=Math.sign(b[i+j]);n[i+j]=q.getComponent(j)}}RVOR.set(s,v={n,e,f:Float32Array.from(n)})}
+  r=Math.min(w/2,h/2,d/2,r);const{n,e}=v,p=new Float32Array(n.length),x=w/2-r,y=h/2-r,z=d/2-r;for(let i=0;i<p.length;i+=3){p[i]=x*e[i]+n[i]*r;p[i+1]=y*e[i+1]+n[i+1]*r;p[i+2]=z*e[i+2]+n[i+2]*r}
+  const g=new T.BufferGeometry();g.type='BoxGeometry';g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(v.f.slice(),3));return g}
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 
 /* ===== Einstellungen fürs Fahrgefühl: hier drehen ===== */
@@ -438,7 +442,7 @@ const abseits=k=>!k.brett&&!k.anlauf&&abstand(k.i,k.lat)>HALB+.9; // neben der S
 const drueben=(o,i)=>o.s<0?gb(i)*(HALB*.55+SPALT+GEGEN/2):0; // Gegenverkehr wechselt auf seine eigene Fahrbahn
 const imKanal=(x,z)=>{let m=1e9;if(KANAL)for(let j=1;j<KANAL.length;j++){const[a,b]=KANAL[j-1],[c,d]=KANAL[j],u=clamp(((x-a)*(c-a)+(z-b)*(d-b))/((c-a)**2+(d-b)**2),0,1);m=Math.min(m,Math.hypot(a+(c-a)*u-x,b+(d-b)*u-z))}return m};
 const imTunnel=i=>TUNNEL.some(([a,b])=>i>=a-2&&i<=b+2);
-function baueKurve(){
+function baueKurve(){REIHE=null;
   if(ST.frei)return baueNetz();WELT=null;Q0=10000;
   HALB=ST.halb;RAND=ST.rand;OFFEN=true;TREMOLA=1e9;DORF=KREIS=BAHN=null;ORT=[];RADAR=[];
   const k=new T.CatmullRomCurve3(ST.p.map(([o,n,h])=>{const[x,z]=XZ(o,n);return new T.Vector3(x,h,z)}),false,'centripetal');k.arcLengthDivisions=9000;
@@ -479,10 +483,11 @@ const kreisel=i=>KREIS&&i<Q0?Math.cos(clamp((i-KREIS.i)*DS/22,-1,1)*Math.PI/2)**
 const voraus=(k,n)=>{const t=k.i+n;if(k.i>=Q0&&!k.dorf&&k.i<Q0+45)return DORF.a+t-Q0;if(k.i>=Q0)return t>=Q0+DORF.m-1?DORF.b+t-Q0-DORF.m+1:t;return DORF&&k.dorf&&t>=DORF.a&&k.i<DORF.a+45?Q0+t-DORF.a:t};
 const rand=i=>KREIS&&i<Q0&&Math.abs(i-KREIS.i)*DS<24?RAND+11.5*(1-sm(7,24,Math.abs(i-KREIS.i)*DS)):BAHN&&i<Q0&&Math.abs(i-BAHN.i)*DS<9?HALB+1.5:i<Q0&&(EIG[i][2]>.03||EIG[i][4]||imTunnel(i))?HALB-.5:lerp(RAND,HALB+.6,gb(i));
 const grat=(x,z)=>{let s=0,a=.55,f=.013;for(let i=0;i<4;i++){s+=a*(1-Math.abs(Math.sin(x*f+1.7*i+1.3*Math.sin(z*f*.8+i))+Math.sin(z*f*1.1-i*2.1+1.1*Math.sin(x*f*.7)))*.8);f*=2.05;a*=.5;[x,z]=[x*.8-z*.6,x*.6+z*.8]}return Math.max(0,s)};
+let REIHE=null;const reiheNeu=()=>{const M=N+(DORF?DORF.m:0),R=REIHE=new Float64Array(Math.ceil(M/2)*7);for(let j=0,k=0;j<M;j+=2,k+=7){const i=j<N?j:Q0+j-N,p=S[i],e=EIG[i];R[k]=p.x;R[k+1]=p.z;R[k+2]=p.y;R[k+3]=e[0];R[k+4]=e[1];R[k+5]=e[2];R[k+6]=e[3]}return R}; // jeder zweite Punkt der Strasse samt Eigenschaften
 function boden(x,z){ // Höhe und Abstand zur Strasse
   if(WELT)return kircheFlach?{d:99,h:0,i:-1}:bodenWelt(x,z);
-  let sw=0,sh=0,best=1e9,bi=0,g=0,st=0,br=0,ag=0;const M=N+(DORF?DORF.m:0);
-  for(let j=0;j<M;j+=2){const i=j<N?j:Q0+j-N,p=S[i],e=EIG[i],a=p.x-x,b=p.z-z,d=a*a+b*b;if(d<best){best=d;bi=i}const w=1/((d+2)*(d+2));sw+=w;sh+=w*p.y;g+=w*e[0];st+=w*e[1];br+=w*e[2];ag+=w*e[3]}
+  let sw=0,sh=0,best=1e9,bi=0,g=0,st=0,br=0,ag=0;const R=REIHE||reiheNeu();
+  for(let k=0;k<R.length;k+=7){const a=R[k]-x,b=R[k+1]-z,d=a*a+b*b;if(d<best){best=d;bi=k}const w=1/((d+2)*(d+2));sw+=w;sh+=w*R[k+2];g+=w*R[k+3];st+=w*R[k+4];br+=w*R[k+5];ag+=w*R[k+6]}bi=bi/7*2;if(bi>=N)bi+=Q0-N;
   const lk=gb(bi)?(x-S[bi].x)*TA[bi].z-(z-S[bi].z)*TA[bi].x>0:0,d=Math.max(0,Math.sqrt(best)-HB[bi]+HALB-(lk?gb(bi)*(SPALT+GEGEN):0)),q=Math.max(0,d-st/sw);br/=sw;ag/=sw;
   const v=HALB<5?HALB+2.2:HALB+4,wl=1+.3*wellen(x*1.3,z*1.3);
   let auf=Math.min(80,Math.pow(q/16,1.7)*4*g/sw)*wl;
@@ -519,7 +524,7 @@ function hoehe(x,z,l){const a=abstand(l.i,l.lat);if(WELT&&WELT.tu[l.i])return l.
 
 /* ===== Licht, Himmel, Materialien ===== */
 const renderer=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
-renderer.setScissorTest(true);renderer.localClippingEnabled=true;
+renderer.setScissorTest(true);renderer.localClippingEnabled=true;renderer.debug.checkShaderErrors=location.search.includes('shader'); // die Prüfung wartet bei jedem Shader, bis er fertig ist. Mit ?shader in der Adresse meldet sie Fehler
 // Filmische Tonwertkurve (nach ACES): weiche Lichter, satte Schatten, gedämpfte Farben, kühle Schatten und warme Lichter. Gilt mit und ohne Nachbearbeitung
 const TONWERT=`vec3 tonwert(vec3 c){float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,.97),0.);c*=.74*pow(max(l,1e-4)/.18,.13);c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);
  l=dot(c,vec3(.2126,.7152,.0722));return clamp(c*mix(vec3(.93,.99,1.08),vec3(1.035,1.,.945),smoothstep(.02,.55,l)),0.,1.);}`;
@@ -695,13 +700,18 @@ function koerperVon(quelle,ziel){
     const n={x:v.x,z:v.z,u:v.y-h,o:v.y+h,art:'haus'};l.push(rund?{...n,q:b}:{...n,b,l:t,r:e.y,c:Math.cos(e.y),s:Math.sin(e.y)})});
   return l.filter((n,i)=>!l.some((m,j)=>i!==j&&!!m.b===!!n.b&&(m.b?m.b+.2>=n.b&&m.l+.2>=n.l&&Math.abs(m.r-n.r)<.01:m.q+.2>=n.q)&&Math.hypot(m.x-n.x,m.z-n.z)<.2&&m.u<=n.u+.2&&m.o>=n.o-.2&&(j<i||m.o-m.u>n.o-n.u+.5)))} // was in einem grösseren Teil steckt, zählt nicht
 const kollDazu=(g,l)=>(g.userData.koll??=[]).push(...l);
+function dreheEin(g,M,N,p,q,o){ // Punkte und Richtungen eines Netzes gedreht und verschoben nach p und q schreiben, ab Stelle o
+  const P=g.attributes.position.array,Q=g.attributes.normal.array,m=M.elements,n=N.elements;for(let i=0;i<P.length;i+=3,o+=3){let x=P[i],y=P[i+1],z=P[i+2];const w=1/(m[3]*x+m[7]*y+m[11]*z+m[15]);p[o]=(m[0]*x+m[4]*y+m[8]*z+m[12])*w;p[o+1]=(m[1]*x+m[5]*y+m[9]*z+m[13])*w;p[o+2]=(m[2]*x+m[6]*y+m[10]*z+m[14])*w;
+    x=Q[i];y=Q[i+1];z=Q[i+2];const a=n[0]*x+n[3]*y+n[6]*z,b=n[1]*x+n[4]*y+n[7]*z,c=n[2]*x+n[5]*y+n[8]*z,l=1/(Math.sqrt(a*a+b*b+c*c)||1);q[o]=a*l;q[o+1]=b*l;q[o+2]=c*l}}
+function huelle(p,o,n){ // Kugel um n Punkte ab Stelle o
+  let a=1/0,b=1/0,c=1/0,d=-1/0,e=-1/0,f=-1/0,r=0;for(let i=o;i<o+n*3;i+=3){const x=p[i],y=p[i+1],z=p[i+2];if(x<a)a=x;if(x>d)d=x;if(y<b)b=y;if(y>e)e=y;if(z<c)c=z;if(z>f)f=z}const x=(a+d)*.5,y=(b+e)*.5,z=(c+f)*.5;for(let i=o;i<o+n*3;i+=3){const u=x-p[i],v=y-p[i+1],w=z-p[i+2],s=u*u+v*v+w*w;if(s>r)r=s}return{x,y,z,r:Math.sqrt(r)}}
 function backe(quelle,ziel){
   quelle.updateMatrixWorld(true);ziel.updateMatrixWorld(true);if(quelle===fest)kollDazu(ziel,koerperVon(quelle,ziel));const inv=ziel.matrixWorld.clone().invert(),toepfe=new Map(),weg=[];
   const raeder=[];quelle.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!o.material.userData.art||o.material.transparent)return;if(quelle!==fest)for(let q=o.parent;q&&q!==quelle;q=q.parent)if(q.userData.rad){let i=raeder.indexOf(q);if(i<0)i=raeder.push(q)-1;o.userData.radNr=i+1;break}const cl=o.material.clippingPlanes,e=o.matrixWorld.elements,k=o.material.userData.art+(cl?'c':'')+(ziel===welt?Math.floor(e[12]/260)+'/'+Math.floor(e[14]/260):'');if(!toepfe.has(k))toepfe.set(k,{art:o.material.userData.art,cl,l:[]});toepfe.get(k).l.push(o);weg.push(o)});
   let gerippe=null;if(raeder.length){const k=[new T.Bone()];for(const q of raeder){const b=new T.Bone(),m=new T.Matrix4().multiplyMatrices(inv,q.matrixWorld).elements,r=q.userData.rad*Math.hypot(m[4],m[5],m[6]);b.position.set(m[12],m[13],m[14]);b.rotation.order='YXZ';b.userData={r,kap:.42*2*Math.PI/q.userData.sp,lenkt:m[14]>.6?m[14]*2:0};k.push(b)}for(const b of k){ziel.add(b);b.updateMatrixWorld(true)}gerippe=new T.Skeleton(k)}
   const S=quelle===fest||weg.length>500?null:sitzer(weg);
-  for(const{art,cl,l}of toepfe.values()){let ohne=0;if(S){l.sort((a,b)=>S.has(a)-S.has(b));for(const o of l)if(!S.has(o))ohne+=o.geometry.index?.count??o.geometry.attributes.position.count}const gs=l.map(o=>{const g=o.geometry.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));return g});let n=0,ni=0;for(const g of gs){n+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
-    const p=new Float32Array(n*3),q=new Float32Array(n*3),f=new Float32Array(n*3),x=new Uint32Array(ni),kn=gerippe&&new Uint8Array(n*4);let a=0,b=0;const stk=[];gs.forEach((g,i)=>{const c=l[i].material.color,z=g.attributes.position.count,y=g.index?.array,C=l[i].material.vertexColors&&g.attributes.color;if(quelle===fest){g.computeBoundingSphere();const q=g.boundingSphere;stk.push({ab:a,n:z,x:q.center.x,y:q.center.y,z:q.center.z,r:q.radius})}if(y)for(let j=0;j<y.length;j++)x[b++]=a+y[j];else for(let j=0;j<z;j++)x[b++]=a+j;p.set(g.attributes.position.array,a*3);q.set(g.attributes.normal.array,a*3);for(let j=0;j<z;j++){f[(a+j)*3]=C?C.getX(j):c.r;f[(a+j)*3+1]=C?C.getY(j):c.g;f[(a+j)*3+2]=C?C.getZ(j):c.b}if(gerippe)for(let j=0;j<z;j++)kn[(a+j)*4]=l[i].userData.radNr||0;a+=z;g.dispose()});
+  for(const{art,cl,l}of toepfe.values()){let ohne=0;if(S){l.sort((a,b)=>S.has(a)-S.has(b));for(const o of l)if(!S.has(o))ohne+=o.geometry.index?.count??o.geometry.attributes.position.count}const gs=l.map(o=>o.geometry);let n=0,ni=0;for(const g of gs){n+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
+    const p=new Float32Array(n*3),q=new Float32Array(n*3),f=new Float32Array(n*3),x=new Uint32Array(ni),kn=gerippe&&new Uint8Array(n*4);let a=0,b=0;const stk=[],M4=new T.Matrix4(),M3=new T.Matrix3();gs.forEach((g,i)=>{const c=l[i].material.color,z=g.attributes.position.count,y=g.index?.array,C=l[i].material.vertexColors&&g.attributes.color;if(y)for(let j=0;j<y.length;j++)x[b++]=a+y[j];else for(let j=0;j<z;j++)x[b++]=a+j;M4.multiplyMatrices(inv,l[i].matrixWorld);dreheEin(g,M4,M3.getNormalMatrix(M4),p,q,a*3);if(quelle===fest)stk.push({ab:a,n:z,...huelle(p,a*3,z)});if(C)for(let j=0;j<z;j++){f[(a+j)*3]=C.getX(j);f[(a+j)*3+1]=C.getY(j);f[(a+j)*3+2]=C.getZ(j)}else for(let j=a*3;j<(a+z)*3;j+=3){f[j]=c.r;f[j+1]=c.g;f[j+2]=c.b}if(gerippe)for(let j=0;j<z;j++)kn[(a+j)*4]=l[i].userData.radNr||0;a+=z});
     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));g.setAttribute('color',new T.BufferAttribute(f,3));g.setIndex(new T.BufferAttribute(n<65536?new Uint16Array(x):x,1));let o;if(gerippe&&!cl&&kn.some(v=>v)){const w=new Float32Array(n*4);for(let j=0;j<n;j++)w[j*4]=1;g.setAttribute('skinIndex',new T.BufferAttribute(kn,4));g.setAttribute('skinWeight',new T.BufferAttribute(w,4));o=new T.SkinnedMesh(g,hautMat(art));ziel.add(o);o.updateMatrixWorld(true);o.bind(gerippe,o.matrixWorld.clone());g.computeBoundingSphere();o.boundingSphere=g.boundingSphere.clone()}else o=new T.Mesh(g,vmat(art,cl));if(stk.length)o.userData.teile=stk;if(S)o.userData.ohne=ohne;o.castShadow=o.receiveShadow=true;ziel.add(o)}
   weg.forEach(o=>o.removeFromParent());return ziel}
 
@@ -1097,20 +1107,23 @@ function strang(R,fein=3){ // Strang in kurze Stücke zerlegt, jedes mit eigenem
   const S=[];for(let i=0;i<k;i++){const a=P[i],b=P[i+1],d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...d)||1e-6,t=d.map(v=>v/l);let X=[1,0,0];if(Math.abs(t[0])>.9)X=[0,0,-Math.sign(t[0])];const u=X[0]*t[0]+X[1]*t[1]+X[2]*t[2];X=X.map((v,j)=>v-u*t[j]);const m=Math.hypot(...X);X=X.map(v=>v/m);
     const O=[t[1]*X[2]-t[2]*X[1],t[2]*X[0]-t[0]*X[2],t[0]*X[1]-t[1]*X[0]],r=Math.max(a[3],a[4],a[5],b[3],b[4],b[5]);S.push([a,b,t,X,O,l,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,l/2+r])}
   return S}
-function strangWeit(S,x,y,z,bis){ // ungefährer Abstand zur Oberfläche, bis: was weiter weg ist, zählt nicht
-  let best=bis;for(const s of S){const mx=x-s[6],my=y-s[7],mz=z-s[8],g=best+s[9];if(g>0&&mx*mx+my*my+mz*mz>g*g)continue;const a=s[0],b=s[1],t=s[2],X=s[3],O=s[4];let dx=x-a[0],dy=y-a[1],dz=z-a[2];const v=clamp((dx*t[0]+dy*t[1]+dz*t[2])/s[5],0,1);dx-=t[0]*v*s[5];dy-=t[1]*v*s[5];dz-=t[2]*v*s[5];
-    const p=dx*X[0]+dy*X[1]+dz*X[2],q=dx*O[0]+dy*O[1]+dz*O[2],w=dx*t[0]+dy*t[1]+dz*t[2],ra=a[3]+(b[3]-a[3])*v,rb=q>0?a[4]+(b[4]-a[4])*v:a[5]+(b[5]-a[5])*v,rc=Math.min(ra,rb),A=p/ra,B=q/rb,C=w/rc,k0=Math.sqrt(A*A+B*B+C*C);
-    const d=k0<1e-4?-rc:k0*(k0-1)/Math.sqrt((A/ra)**2+(B/rb)**2+(C/rc)**2);if(d<best)best=d}return best}
+const flach=S=>{const F=new Float64Array(S.length*26);S.forEach((s,i)=>F.set([...s[0],...s[1],...s[2],...s[3],...s[4],...s.slice(5,10)],i*26));return F}; // 0 Anfang, 6 Ende, 12 Richtung, 15 und 18 Querachsen, 21 Länge, 22 Mitte, 25 Umkreis
+function strangWeit(F,x,y,z,bis){ // ungefährer Abstand zur Oberfläche, bis: was weiter weg ist, zählt nicht
+  let best=bis;for(let i=0;i<F.length;i+=26){const mx=x-F[i+22],my=y-F[i+23],mz=z-F[i+24],g=best+F[i+25];if(g>0&&mx*mx+my*my+mz*mz>g*g)continue;const t0=F[i+12],t1=F[i+13],t2=F[i+14],L=F[i+21];let dx=x-F[i],dy=y-F[i+1],dz=z-F[i+2],v=(dx*t0+dy*t1+dz*t2)/L;v=v<0?0:v>1?1:v;dx-=t0*v*L;dy-=t1*v*L;dz-=t2*v*L;
+    const p=dx*F[i+15]+dy*F[i+16]+dz*F[i+17],q=dx*F[i+18]+dy*F[i+19]+dz*F[i+20],w=dx*t0+dy*t1+dz*t2,ra=F[i+3]+(F[i+9]-F[i+3])*v,rb=q>0?F[i+4]+(F[i+10]-F[i+4])*v:F[i+5]+(F[i+11]-F[i+5])*v,rc=ra<rb?ra:rb,A=p/ra,B=q/rb,C=w/rc,k0=Math.sqrt(A*A+B*B+C*C),a=A/ra,b=B/rb,c=C/rc;
+    const d=k0<1e-4?-rc:k0*(k0-1)/Math.sqrt(a*a+b*b+c*c);if(d<best)best=d}return best}
 // Haut über alle Stränge. raum: Kästen [x0,y0,z0,x1,y1,z1,Zellgrösse], feiner bei Kopf und Beinen
-function hautNetz(teile,raum,rau){
-  const T_=teile.map(q=>({...q,S:strang(q.R),k:q.k||.06})),feld=(x,y,z)=>{x=Math.abs(x);let d=1;for(const q of T_){const e=strangWeit(q.S,x,y,z,Math.min(1,d+q.k));if(e<d+q.k)d=smin(d,e,q.k)}return rau?d-rau(x,y,z):d};
-  const pos=[],nor=[],id=[],n3=[0,0,0],e_=.004,grad=(x,y,z)=>{const a=feld(x+e_,y-e_,z-e_),b=feld(x-e_,y-e_,z+e_),c=feld(x-e_,y+e_,z-e_),d=feld(x+e_,y+e_,z+e_);n3[0]=a-b-c+d;n3[1]=-a-b+c+d;n3[2]=-a+b-c+d;const s=(a+b+c+d)/4,l=Math.hypot(...n3)||1;n3[0]/=l;n3[1]/=l;n3[2]/=l;return s*4*e_/l};
-  for(const[a0,b0,c0,a1,b1,c1,h,loch]of raum){const ab=id.length,u=h*1.6,x0=a0-u,y0=b0-u,z0=c0-u,x1=a1+u,y1=b1+u,z1=c1+u,m0=Math.round(x0/h),X=Math.round((x1-x0)/h)+1,Y=Math.round((y1-y0)/h)+1,Z=Math.round((z1-z0)/h)+1,F=new Float32Array(X*Y*Z),V=new Int32Array(X*Y*Z).fill(-1),ort=(i,j,k)=>(i*Y+j)*Z+k;
-    for(let i=0;i<X;i++){const g=-(i+m0)-m0;if(i+m0<0&&g>=0&&g<X)continue;for(let j=0;j<Y;j++)for(let k=0;k<Z;k++)F[ort(i,j,k)]=feld((i+m0)*h,y0+j*h,z0+k*h)}
+const WEIT=[];function hautNetz(teile,raum,rau){
+  const T_=teile.map((q,j)=>({...q,j,S:flach(strang(q.R)),k:q.k||.06})),feld=(x,y,z,N=T_)=>{x=Math.abs(x);let d=1;for(let i=0;i<N.length;i++){const q=N[i],e=strangWeit(q.S,x,y,z,Math.min(1,d+q.k));if(e<d+q.k)d=smin(d,e,q.k)}return rau?d-rau(x,y,z):d};
+  const pos=[],nor=[],id=[],n3=[0,0,0],vN=[],e_=.004,kM=Math.max(...T_.map(q=>q.k)),nurNah=(x,y,z,R)=>{const l=[];T_.forEach((q,j)=>{const F=q.S,n=[];for(let i=0;i<F.length;i+=26){const g=R+F[i+25];if((x-F[i+22])**2+(y-F[i+23])**2+(z-F[i+24])**2<g*g)for(let u=0;u<26;u++)n.push(F[i+u])}if(n.length)l.push({k:q.k,j,S:Float64Array.from(n)})});return l}, // nur die Stücke im Umkreis R
+    grad=(x,y,z,N)=>{const a=feld(x+e_,y-e_,z-e_,N),b=feld(x-e_,y-e_,z+e_,N),c=feld(x-e_,y+e_,z-e_,N),d=feld(x+e_,y+e_,z+e_,N);n3[0]=a-b-c+d;n3[1]=-a-b+c+d;n3[2]=-a+b-c+d;const s=(a+b+c+d)/4,l=Math.hypot(...n3)||1;n3[0]/=l;n3[1]/=l;n3[2]/=l;return s*4*e_/l};
+  for(const[a0,b0,c0,a1,b1,c1,h,loch]of raum){const ab=id.length,u=h*1.6,x0=a0-u,y0=b0-u,z0=c0-u,x1=a1+u,y1=b1+u,z1=c1+u,m0=Math.round(x0/h),X=Math.round((x1-x0)/h)+1,Y=Math.round((y1-y0)/h)+1,Z=Math.round((z1-z0)/h)+1,F=new Float32Array(X*Y*Z),V=new Int32Array(X*Y*Z).fill(-1),ort=(i,j,k)=>(i*Y+j)*Z+k,BY=(Y+3)>>2,BZ=(Z+3)>>2,leer=new Array(((X+3)>>2)*BY*BZ),block=(i,j,k)=>{const b=((i>>2)*BY+(j>>2))*BZ+(k>>2);if(leer[b])return leer[b];const x=((i&~3)+1.5+m0)*h,y=y0+((j&~3)+1.5)*h,z=z0+((k&~3)+1.5)*h;return leer[b]=feld(x,y,z)>h*4.2?WEIT:nurNah(Math.abs(x),y,z,h*5+kM*2)},w=[0,0,0,0,0,0,0,0];
+    for(let i=0;i<X;i++){const g=-(i+m0)-m0;if(i+m0<0&&g>=0&&g<X)continue;for(let j=0;j<Y;j+=4)for(let k=0;k<Z;k+=4){ // weit weg vom Körper genügt eine Messung für den ganzen Block
+      const B=block(i,j,k),J=Math.min(Y,j+4),K=Math.min(Z,k+4);for(let v=j;v<J;v++)for(let w=k;w<K;w++)F[ort(i,v,w)]=B===WEIT?1:feld((i+m0)*h,y0+v*h,z0+w*h,B)}}
     for(let i=0;i<X;i++){const g=-(i+m0)-m0;if(i+m0<0&&g>=0&&g<X)F.copyWithin(ort(i,0,0),ort(g,0,0),ort(g,0,0)+Y*Z)}
-    for(let i=0;i<X-1;i++)for(let j=0;j<Y-1;j++)for(let k=0;k<Z-1;k++){let n=0,a=0,b=0,c=0;const w=[];for(let q=0;q<8;q++)w.push(F[ort(i+(q&1),j+(q>>1&1),k+(q>>2))]);const in_=w.filter(v=>v<0).length;if(!in_||in_===8)continue;
+    for(let i=0;i<X-1;i++)for(let j=0;j<Y-1;j++)for(let k=0;k<Z-1;k++){let n=0,a=0,b=0,c=0,in_=0;const o0=ort(i,j,k);for(let q=0;q<8;q++)if((w[q]=F[o0+(q&1?Y*Z:0)+(q&2?Z:0)+(q>>2)])<0)in_++;if(!in_||in_===8)continue;
       for(let q=0;q<8;q++)for(const u of[1,2,4])if(!(q&u)&&w[q]<0!==w[q|u]<0){const t=w[q]/(w[q]-w[q|u]);a+=(q&1)+(u===1?t:0);b+=(q>>1&1)+(u===2?t:0);c+=(q>>2)+(u===4?t:0);n++}
-      let x=(i+m0+a/n)*h,y=y0+(j+b/n)*h,z=z0+(k+c/n)*h;for(let q=0;q<2;q++){const s=clamp(grad(x,y,z),-h*.6,h*.6);x-=n3[0]*s;y-=n3[1]*s;z-=n3[2]*s}grad(x,y,z);V[ort(i,j,k)]=pos.length/3;pos.push(x,y,z);nor.push(...n3)}
+      let B=block(i,j,k);if(B===WEIT)B=T_;let x=(i+m0+a/n)*h,y=y0+(j+b/n)*h,z=z0+(k+c/n)*h;for(let q=0;q<2;q++){const s=clamp(grad(x,y,z,B),-h*.6,h*.6);x-=n3[0]*s;y-=n3[1]*s;z-=n3[2]*s}grad(x,y,z,B);V[ort(i,j,k)]=pos.length/3;vN.push(B);pos.push(x,y,z);nor.push(...n3)}
     const viereck_=(a,b,c,d,um)=>{if(a<0||b<0||c<0||d<0)return;um?id.push(a,c,b,b,c,d):id.push(a,b,c,b,d,c)};
     for(let i=1;i<X-1;i++)for(let j=1;j<Y-1;j++)for(let k=1;k<Z-1;k++){const f=F[ort(i,j,k)]<0;
       if(f!==F[ort(i+1,j,k)]<0)viereck_(V[ort(i,j-1,k-1)],V[ort(i,j,k-1)],V[ort(i,j-1,k)],V[ort(i,j,k)],!f);
@@ -1118,7 +1131,7 @@ function hautNetz(teile,raum,rau){
       if(f!==F[ort(i,j,k+1)]<0)viereck_(V[ort(i-1,j-1,k)],V[ort(i,j-1,k)],V[ort(i-1,j,k)],V[ort(i,j,k)],!f)}
     if(loch){const l=id.splice(ab),d=i=>[0,1,2].every(q=>pos[i*3+q]>loch[q]&&pos[i*3+q]<loch[q+3]);for(let i=0;i<l.length;i+=3)if(!(d(l[i])&&d(l[i+1])&&d(l[i+2])))id.push(l[i],l[i+1],l[i+2])}}
   // zu jedem Punkt die Stränge, die dort mitreden: für Farbe und Knochen
-  const nah=[];for(let i=0;i<pos.length;i+=3){const l=T_.map(q=>strangWeit(q.S,Math.abs(pos[i]),pos[i+1],pos[i+2],.5)),m=Math.min(...l);nah.push(l.map((d,j)=>[j,Math.max(0,1-(d-m)/(T_[j].k*.9))**2]).filter(q=>q[1]>0))}
+  const nah=[];for(let i=0;i<pos.length;i+=3){const l=[],r=[];let m=1/0;const N=vN[i/3];for(const q of N){const d=strangWeit(q.S,Math.abs(pos[i]),pos[i+1],pos[i+2],.5);l.push(d);if(d<m)m=d}for(let j=0;j<l.length;j++){const g=Math.max(0,1-(l[j]-m)/(N[j].k*.9))**2;if(g>0)r.push([N[j].j,g])}nah.push(r)}
   return{pos,nor,id,nah}}
 function tierGewicht(J,t,x,y,z){ // welche Knochen ziehen an einem Punkt, der zum Teil t gehört
   const s=x>=0,w=[];if(t==='r')return[[0,1]];if(t==='k')return[[TK.kopf,1]];
@@ -1130,9 +1143,11 @@ function tierGewicht(J,t,x,y,z){ // welche Knochen ziehen an einem Punkt, der zu
 const TIERFORM=new Map(),HAUT=new Map();
 function tierForm(name,bau){ // einmal pro Art und Fell gerechnet, alle Tiere der Art teilen sich die Netze
   if(TIERFORM.has(name))return TIERFORM.get(name);const s=bau(),J=s.J,M=s.m||1,zieht=s.gewicht||tierGewicht,toepfe=new Map(),topf=a=>{if(!toepfe.has(a))toepfe.set(a,{p:[],n:[],c:[],i:[],si:[],sw:[]});return toepfe.get(a)},C=new T.Color(),D=new T.Color(),v=new T.Vector3(),N3=new T.Matrix3();
-  const haengt=(o,l)=>{const F=new Map();for(const[k,g]of l)if(g>.004)F.set(k,(F.get(k)||0)+g);const q=[...F].sort((a,b)=>b[1]-a[1]).slice(0,4),m=q.reduce((a,b)=>a+b[1],0)||1;for(let j=0;j<4;j++){o.si.push(q[j]?.[0]||0);o.sw.push(q[j]?q[j][1]/m:0)}};
-  for(const h of s.huete||[s]){const hn=h.haut||name;if(!HAUT.has(hn))HAUT.set(hn,hautNetz(h.teile,h.raum,h.rau));const H=HAUT.get(hn),o=topf(h.fell||'fell'),b0=o.p.length/3;for(let i=0;i<H.nah.length;i++){const x=H.pos[i*3],y=H.pos[i*3+1],z=H.pos[i*3+2],l=H.nah[i],m=l.reduce((a,b)=>a+b[1],0);C.setRGB(0,0,0);const g=[];for(const[j,w]of l){const q=h.teile[j];D.set(q.c);C.r+=D.r*w/m;C.g+=D.g*w/m;C.b+=D.b*w/m;for(const[k,e]of zieht(J,q.t,x,y,z))g.push([k,e*w/m])}
-      h.farbe?.(C,x,y,z,D);v.set(x,y,z);h.zieh?.(v);s.zieh?.(v);o.p.push(v.x*M,v.y*M,v.z*M);o.n.push(H.nor[i*3],H.nor[i*3+1],H.nor[i*3+2]);o.c.push(C.r,C.g,C.b);haengt(o,g)}for(const i of H.id)o.i.push(b0+i)}
+  const hk=[],hw=[],haengt=(o,l)=>{ // die vier stärksten Knochen, bei Gleichstand der zuerst genannte
+    let n=0,m=0;for(const[k,g]of l)if(g>.004){let i=0;while(i<n&&hk[i]!==k)i++;if(i<n)hw[i]+=g;else{hk[n]=k;hw[n++]=g}}for(let i=1;i<n;i++){const k=hk[i],g=hw[i];let j=i-1;while(j>=0&&hw[j]<g){hk[j+1]=hk[j];hw[j+1]=hw[j];j--}hk[j+1]=k;hw[j+1]=g}
+    if(n>4)n=4;for(let i=0;i<n;i++)m+=hw[i];m=m||1;for(let j=0;j<4;j++){o.si.push(j<n?hk[j]:0);o.sw.push(j<n?hw[j]/m:0)}};
+  for(const h of s.huete||[s]){const hn=h.haut||name;if(!HAUT.has(hn))HAUT.set(hn,hautNetz(h.teile,h.raum,h.rau));const TF=h.teile.map(q=>new T.Color(q.c)),H=HAUT.get(hn),o=topf(h.fell||'fell'),b0=o.p.length/3,s0=o.si.length,K=zieht===menschGewicht&&H.kn;if(K){for(const v of K.si)o.si.push(v);for(const v of K.sw)o.sw.push(v)}for(let i=0;i<H.nah.length;i++){const x=H.pos[i*3],y=H.pos[i*3+1],z=H.pos[i*3+2],l=H.nah[i],m=l.reduce((a,b)=>a+b[1],0);C.setRGB(0,0,0);const g=[];for(const[j,w]of l){const q=h.teile[j],D=TF[j];C.r+=D.r*w/m;C.g+=D.g*w/m;C.b+=D.b*w/m;if(!K)for(const[k,e]of zieht(J,q.t,x,y,z))g.push([k,e*w/m])}
+      h.farbe?.(C,x,y,z,D);v.set(x,y,z);h.zieh?.(v);s.zieh?.(v);o.p.push(v.x*M,v.y*M,v.z*M);o.n.push(H.nor[i*3],H.nor[i*3+1],H.nor[i*3+2]);o.c.push(C.r,C.g,C.b);if(!K)haengt(o,g)}if(!K&&zieht===menschGewicht)H.kn={si:o.si.slice(s0),sw:o.sw.slice(s0)};for(const i of H.id)o.i.push(b0+i)}
   const f=new T.Group(),alt=welt;welt=f;try{s.fest?.(f,(R,m,t,n=12,q=3)=>{const o=mesh(leib(R,n,q),m,0,0,0,f);o.userData.t=t;return o},(g,m,t,x,y,z)=>{const o=mesh(g,m,x,y,z,f);o.userData.t=t;return o})}finally{welt=alt}
   f.updateMatrixWorld(true);f.traverse(q=>{if(!q.isMesh)return;const o=topf(q.material.userData.art),G=q.geometry,P=G.attributes.position,Q=G.attributes.normal,b=o.p.length/3,c=q.material.color;N3.getNormalMatrix(q.matrixWorld);for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(q.matrixWorld);haengt(o,zieht(J,q.userData.t,v.x,v.y,v.z));s.zieh?.(v);o.p.push(v.x*M,v.y*M,v.z*M);v.fromBufferAttribute(Q,i).applyMatrix3(N3).normalize();o.n.push(v.x,v.y,v.z);o.c.push(c.r,c.g,c.b)}if(G.index)for(const i of G.index.array)o.i.push(b+i);else for(let i=0;i<P.count;i++)o.i.push(b+i);G.dispose()});
   const netze=[...toepfe].map(([art,o])=>{const g=new T.BufferGeometry();for(const[a,l]of[['position',o.p],['normal',o.n],['color',o.c],['skinWeight',o.sw]])g.setAttribute(a,new T.Float32BufferAttribute(l,a==='skinWeight'?4:3));g.setAttribute('skinIndex',new T.Uint8BufferAttribute(o.si,4));g.setIndex(o.i);g.computeBoundingSphere();return{art,g}});
@@ -2481,6 +2496,20 @@ const gewaehlt=()=>art==='frei'?REGION[region]:STRECKEN[strecke],ruht=()=>!ST||B
 function hintergrund(){ // Bild der gewählten Gegend, bis sie gebaut ist
   const b=$('standbild'),da=modus==='demo'&&!feier&&(BAUT||gewaehlt()!==ST);if(!b)return;const u=`start/${art==='frei'?region:strecke}.webp`;if(da&&b.getAttribute('src')!==u)b.src=u;b.hidden=!da}
 function vorladen(){if(art==='frei')ladeLand(REGION[region]).catch(()=>{})} // die Daten schon holen, während man noch wählt
+// Während man wählt, entsteht schon, was überall gleich ist: Die Grafikkarte übersetzt die Stoffe, dazu die Formen von Tieren und Menschen. Immer nur ein kleines Stück aufs Mal, damit das Menü sofort reagiert
+function stoffeVor(q,tief){ // Stoffe von q übersetzen lassen, ohne darauf zu warten. tief: für die Schatten
+  const V=STOFFVOR,nebel=scene.fog,ziel=tief||NACH&&STUFE[grafik].nach;if(ziel)renderer.setRenderTarget(V.ziel??=new T.WebGLRenderTarget(1,1));if(tief)scene.fog=null;renderer.compile(q,karts[0].cam,scene);scene.fog=nebel;if(ziel)renderer.setRenderTarget(null)}
+const STOFFVOR={l:null,n:0,ziel:null};
+function vorrat(){
+  const V=STOFFVOR;if(!V.l){const g=new T.BufferGeometry(),g3=n=>new T.BufferAttribute(new Float32Array(n*3),n);for(const[n,z]of[['position',3],['normal',3],['color',3],['uv',2],['skinWeight',4],['aD',1],['aT',3],['aU',3],['aI',2]])g.setAttribute(n,g3(z));g.setAttribute('skinIndex',new T.BufferAttribute(new Uint8Array(12),4));
+    const o=m=>new T.Mesh(g,m),v=(m,f)=>{const q=new T.InstancedMesh(g,m,1);if(f)q.setColorAt(0,new T.Color());return q},h=m=>{const q=new T.SkinnedMesh(g,m);q.bind(new T.Skeleton([new T.Bone()]),new T.Matrix4());return q},
+      eigen=Object.keys(STOFF).filter(a=>STOFF[a].farbe||STOFF[a].laub).concat('matt'),haus=['matt','putz','holz','ziegel','stein','lack'],weiss=a=>mat('#ffffff',{stoff:a}),tief=(f,m)=>()=>{const q=f(m||new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.BackSide}));q.userData.tief=true;return q};
+    V.l=[()=>o(weiss('gelaende')),()=>o(stoffMat('strasse',{vertexColors:true,side:T.DoubleSide})),()=>v(pflMat(TANNE,true),true),()=>v(pflMat(HALME,false),true),()=>v(weiss('fels')),()=>v(weiss('matt')),...haus.map(a=>()=>o(vmat(a))),...haus.map(a=>()=>v(vmat(a))),...['fell','matt','lack'].map(a=>()=>h(hautMat(a))),tief(o),tief(v),tief(h),()=>tief(v,pflMat(TANNE,true).userData.tiefe)(),
+      ...eigen.filter(a=>!haus.includes(a)&&a!=='gelaende'&&a!=='strasse').map(a=>()=>o(vmat(a))),...eigen.filter(a=>a!=='gelaende'&&a!=='strasse').map(a=>()=>o(weiss(a)))];
+    const f=b=>()=>{const n=TIERL.length;imTeil(new T.Group(),b);TIERL.length=n;return null};V.l.splice(24,0,...[0,1,2].map(n=>f(()=>bauKuh(n))),f(()=>bauPerson('#c4264f','#4a4a52','#5a3a22')),f(()=>bauPerson('#2f8a4a','#4a4a52','#c89a50',{frau:true})),...['schaf','schaf','schaf','reh','reh','bock'].map((a,n)=>f(()=>bauTier(a,n%3))))}
+  if(V.n>=V.l.length)return true;const q=V.l[V.n++]();if(!q)return false;stoffeVor(q,q.userData.tief);return false}
+let tippT=0;for(const n of['pointerdown','pointermove','keydown'])addEventListener(n,()=>tippT=performance.now(),{capture:true,passive:true});
+function vorratTakt(){const zu=$('menu').hidden||LADE.auf||BAUT||GARAGE.auf;if(zu||performance.now()-tippT<350||!vorrat())setTimeout(vorratTakt,zu?1500:50)}
 const STUFEN={strecke:['Berge auftürmen','Strasse teeren','Wald pflanzen','Dörfer bauen','Autos aufstellen','Kühe wecken','Licht einschalten'],land:['Karte holen','Berge auftürmen','Autos aufstellen','Leute wecken','Häuser und Bäume aufstellen','Licht einschalten'],stadt:['Karte holen','Stadt bauen','Boote ins Wasser lassen','Tiere wecken','Laternen aufstellen','Licht einschalten'],bereit:['Karte holen','Häuser und Bäume aufstellen','Licht einschalten'],bereits:['Licht einschalten']};
 async function ladeOrt(){ // true, wenn alles steht. false, wenn es sich nicht laden lässt. undefined, wenn inzwischen etwas anderes gewählt ist
   const nr=++weltNr,L=gewaehlt(),frei=art==='frei',alt=()=>nr!==weltNr||gewaehlt()!==L,neu=()=>ST!==L,vor=bauKette;let weiter,gut=false;bauKette=new Promise(f=>weiter=f);$('ladehinweis').hidden=true;
@@ -2488,7 +2517,7 @@ async function ladeOrt(){ // true, wenn alles steht. false, wenn es sich nicht l
     if(frei){await LADE.schritt();try{d=await ladeLand(L)}catch(e){$('ladehinweis').textContent='Die Landschaft konnte nicht geladen werden. Dafür braucht es beim ersten Mal Internet.';$('ladehinweis').hidden=false;return false}if(alt())return}
     demoAn();BAUT=true;hintergrund();
     if(neu()){if(frei)L.daten=d;ST=L;while(oel.length)oelWeg(0);laibe.length=0;await LADE.schritt();baueKurve();for(const _ of baueWelt())await LADE.schritt();setzeWagen()}
-    if(frei){await LADE.schritt();startAn(startWahl());for(let t=0;t<10&&!weltTakt(250,[S[WELT.start.i]]);t++)await naechstesBild()}
+    stoffeVor(welt);if(frei){await LADE.schritt();startAn(startWahl());for(let t=0;t<10&&!weltTakt(250,[S[WELT.start.i]]);t++)await naechstesBild()}
     baueKarte();stelleGrafik();if(!frei&&BAHN)bahnNeu();aufstellen();await LADE.schritt();BAUT=false;const w=wetter==='zufall'||art==='zeit'?'schoen':wetter;if(w!==wid)setzeWetter(w);zeichne();await naechstesBild();if(alt())return;gut=true;return true
   }catch(e){ST=null;throw e}finally{BAUT=false;weiter();if(nr===weltNr&&LADE.auf)LADE.zu(gut);hintergrund()}}
 function aufstellen(){if(!ST)return ansicht();karts.forEach(k=>{start(k);k.v=WELT?12:15;k.ki=false;k.msgT=0});if(WELT)for(const o of verkehr)o.weit=true;ansicht()}
@@ -7075,6 +7104,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.55','31.12.2026',['Nach «Losfahren» geht es schneller los: Tiere, Menschen, Fahrzeuge und Berge entstehen rascher, und einen Teil bereitet das Spiel schon vor, während du im Startdialog wählst']],
   ['1.54','31.12.2026',['Neuer Startdialog: zuerst wählst du, was du spielen möchtest, dann wo. Alles Weitere liegt unter «Anpassen» und «Einstellungen»','Der Startdialog ist viel schneller bereit, denn die Landschaft entsteht erst, wenn du losfährst','Ein Ladebalken zeigt, wie weit das Spiel ist']],
   ['1.53','30.12.2026',['Fehler behoben: Die Fahndungssterne sind wieder zu sehen, und der Pfeil zum Spritzwerk steht wieder darunter']],
   ['1.52','30.12.2026',['Neue Sehenswürdigkeiten in der Schweiz: das Telldenkmal in Altdorf, das Suworow-Denkmal und der Teufelsstein in der Schöllenen, das Kloster Einsiedeln, die Tellskapelle, der Schillerstein, das Schloss Rapperswil, das Hotel Belvédère und mehr','In Venedig stehen der Markusdom mit seinen goldenen Mosaiken, der Uhrturm, die zwei Säulen, die Seufzerbrücke und das Tor zum Arsenal. In Süditalien findest du das Castello Murat, die Villa Rufolo und den Turm von Cetara','Die Karte (M) zeigt alle Sehenswürdigkeiten. Wer zum ersten Mal hinkommt, erfährt etwas darüber']],
@@ -7586,7 +7616,7 @@ let vor=0,manuell=false;
 function takt(t){if(manuell)return;if(vor&&!document.hidden)messe(t-vor);requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);const db=dt;vor=t;padMenue();dt*=zeitlupe();
   if(ruht()){netzUhr();if(GARAGE.auf)zeichne();return}
   if(!angehalten&&!GARAGE.auf)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}netzUhr();if(!GARAGE.auf)belebe(db*zeitlupe());zeichne()}
-requestAnimationFrame(takt);document.body.classList.remove('boot');$('ladebild').hidden=true;$('start').focus({preventScroll:true});merke('bootzeit',Math.round(performance.now()));
+requestAnimationFrame(takt);document.body.classList.remove('boot');$('ladebild').hidden=true;$('start').focus({preventScroll:true});merke('bootzeit',Math.round(performance.now()));setTimeout(vorratTakt,900);
 window.spiel={LADE,ladeOrt,seite,get SEITE(){return SEITE},get COUP(){return COUP},KAPITEL,coupStart,coupStand,coupMerk,redeWeiter,kLokal,HEIM,heim,JOBS,jobStart,jobSchluss,jobAngebote,jobOrte,jobStand,rampen,STUNTS,zeitlupe,luftFahrt,SPRITZ,spritzOrte,steigAus,steigEin,fahrzeugeBei,liefere,umTaste,PARKT,LEIH,RAUB,get RP(){return RP},ladeBahnen,zugStand,kabine,bahnPunkt,halteListe,aufZug,aufSchlitten,miTu,teilVon,beladen,auftragVon,tu,mitmachen,missionSchluss,freiNetz,nebenKart,freiEnde,tat,fd,JAGD,STERNE,imDienst,MUENZEN,MISSIONEN,auftraege,missionStart,get MISSION(){return MISSION},HPS,nimmBaum,get CTF(){return CTF},fahnenPlan,fahnenFahrer,waehleBasen,sucheWeg,knotenWeg,explodiere,bisKoll,wasserBei,feuere,KUGELN,WRACK,KIPP,ZERST,ZURUECK,LOCH,SCHIRM,trummL,kollUm,get welt(){return welt},TIERE,HOLZ,BOOT,sdV,setzeBoot,FELDER,trifftFelder,setzeFeld,feldAn,begehbar,WESEN,KOLL,GEFAELLT,prallt,knicke,baeumeNeu,kollBei,fallL,get ST(){return ST},setzeRegion(n){region=n;return stelleWelt()},boden,basisHoehe,STREIFEN,GRUPPEN,streifenTakt,stoppDauer,verhafte,get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,verwandle,wasserBei,grund,setzeWetter,wechsleWetter,geraeumt,glaette,griff,inWehe,raeume,pflugStart,get WEHEN(){return WEHEN},get SCHNEED(){return SCHNEED},set SCHNEED(v){SCHNEED=v},get wid(){return wid},get WECHSEL(){return WECHSEL},setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
 </script>
 </body>
