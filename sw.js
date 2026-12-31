@@ -1,7 +1,8 @@
 // Macht das Spiel offline spielbar. Neue Dateien in sounds, start, texturen, musik, radio oder welt hier eintragen, sonst fehlen sie offline, bis sie einmal geladen wurden.
-const LAGER='kehrenkoenig-56',je=(ordner,endung,namen)=>namen.split(' ').map(n=>`${ordner}/${n}.${endung}`);
+const LAGER='kehrenkoenig-57',je=(ordner,endung,namen)=>namen.split(' ').map(n=>`${ordner}/${n}.${endung}`);
 const KERN=['./',
-  'controller.html',
+  'controller.html','sprache.js',
+  ...je('sprachen','js','en fr it'),
   'manifest.webmanifest',
   'icons/icon-192.png',
   'bibliothek/lilita-one-latin-400-normal.woff2',

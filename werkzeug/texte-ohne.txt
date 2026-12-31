@@ -1,0 +1,441 @@
+0.&&(art
+1 RIALTO
+1-KRT-427
+2 LIDO
+4.1 MURANO
+ABCDEFGHJKMNPQRSTUVWXYZ23456789
+AG
+AIROLO
+ALPKÄSE EXPRESS
+ALTDORF
+AMALFI
+AMBULANZA
+ANDERMATT
+Accademia
+Airolo
+Altdorf
+Amalfi
+Amantea
+Amsteg
+Andermatt
+Annemarie
+Ape
+ArrowDown
+ArrowLeft
+ArrowRight
+ArrowUp
+Arsenale
+Attenzione!
+Axenstrasse
+BARRIERE OFFEN
+BARRIERE ZU
+BE
+Basta!
+Beat
+Belvédère
+Benken
+Bergsee-Surfer
+BoxGeometry
+Bravissimo!
+Bristen
+Brunnen
+Buonissima!
+CARABINIERI
+CC 112 KR
+CC·112 500
+CH
+CODE
+CS
+CS·500 01
+CS·500 0{}
+CS·733 05
+CZ
+CZ·7{}
+Campanile
+Campora San Giovanni
+Canal Grande
+Cannaregio
+Capo Vaticano
+Carmela
+Castello
+Castello Murat
+Ciao ciao!
+Comma
+Conca dei Marini
+Controller
+Cosenza
+DEM
+DIE URKANTONE
+Digit1
+Digit2
+Digit3
+Disco-Kugel Vanille
+Dorsoduro
+Drift
+Duomo
+EINSIEDELN
+EXT_color_buffer_float
+EXT_color_buffer_half_float
+Ehi!
+Einsiedeln
+Erstfeld
+Erzæhlen wird man von dem Schützen Tell
+Esc
+Eschenbach
+Eschenbach ↗
+F. SCHILLER
+FP 284 KT
+Fahrmusik
+Fiat 500
+Flüelen
+Fr.
+Fruttberg
+Furka
+Furkapass
+Furkapass 2429 m
+GERADEAUS ↑
+GL
+GLARNER GRANIT
+GLETSCH
+GOTTHARD CARGO
+GP-713-KR
+GR
+GRIMALDI
+GUTTANNEN
+Gadmen
+Gennaro
+Giudecca
+Glarus
+Gletsch
+Gotthard
+Gotthard-Hammer
+Gotthardpass
+Gotthardpass 2106 m
+Grazie mille!
+Grimaldi
+Grimsel
+Grimsel-Kracher
+Grimselpass 2164 m
+Grimselsee
+Guttannen
+GÖSCHENEN
+Göschenen
+HOTEL BELVÉDÈRE
+Haarnadelrock
+Handegg
+Heidi
+Hospental
+II
+III
+IIII
+INNERTKIRCHEN
+IV
+IX
+Il Redentore
+Innertkirchen
+Isola
+Item
+Jona
+K RT 3184
+KX-482-B
+Kehrenkönig
+Kein Empfang
+KeyA
+KeyC
+KeyD
+KeyE
+KeyF
+KeyJ
+KeyK
+KeyL
+KeyN
+KeyO
+KeyQ
+KeyS
+KeyT
+KeyU
+KeyV
+KeyW
+KeyX
+Klausen
+Klausen-Ländler
+Klausenpass
+Klausenpass 1948 m
+Köbi
+LB
+LB/L1
+LINTHAL
+LOCHOMAT 3000
+LT/L2, B/○
+LU
+Lamezia Terme
+Linthal
+Linthkanal
+Lucia
+LÖCHLI AG KÄSE & LÖCHER
+MQTT
+Ma dai!
+Ma dai, piano!
+Mamma mia!
+Mamma mia, piano piano!
+Maseltrangen
+Meiental
+MeshPhysicalMaterial
+MeshStandardMaterial
+Minori
+M{}Z
+NA
+NA·482 13
+NL
+Nebel-Ska
+Nonna Pina
+Nätschen
+Oberalp
+Oberalppass
+Oberalppass 2044 m
+OpenStreetMap
+PANNE
+PIZZA
+POLIZEI
+POLIZIA
+Palazzo
+Passrock FM
+Pause
+Peppe
+Period
+Pfäffikon
+Piano, piano!
+Pizzo
+Positano
+Pragelpass
+Prego, prego!
+RADAR
+RAPPERSWIL
+RB
+RB/R1
+RB/R1, Y/△
+RC
+REALP
+RG32F
+RT
+RT/R2, A/✕
+Radio
+Radio Gelato
+Radio Kuhglocke
+Radio aus
+Radio nicht geladen, es läuft die Fahrmusik.
+Rapperswil
+Rapperswil ↑
+Rapperswil-Jona ↗
+Ravello
+Realp
+Reto
+Rialto
+Rosa
+Rufi
+Räterichsboden
+SA
+SA·904 17
+SCHNEEKATZE
+SCHWYZ
+SCHÄNIS
+SEDRUN
+SERVIZIO NEVE
+SG
+SPRITZWERK
+START
+STOP
+SZ
+Salerno
+San Giorgio
+San Giorgio Maggiore
+San Marco
+San Polo
+Sant'Elena
+Santa Lucia
+Santa Maria della Salute
+Schattdorf
+Schmerikon
+Schmerikon ↗
+Schwyz
+Schänis
+Schöllenen
+Sedrun
+Sepp
+ShiftLeft
+ShiftRight
+Silenen
+Sisikon
+Slash
+So lang die Berge steh’n auf ihrem Grunde
+Sorrento
+Space
+Spieler {}1
+Steingletscher
+Stubete im Stall
+Susten
+Sustenpass 2224 m
+SÆNGER TELLS
+TAXI
+TI
+TI·990 417
+TROPEA
+Taxi
+Teufelsbrücke
+Tiefenbach
+Totò
+Tremola
+Tropea
+Trudi
+Tschamut
+Tuggen
+UNTERSCHÄCHEN
+UR
+URI
+UR·900 001
+UR·900 003
+UR·900 005
+UR·900 007
+UR·990 041
+UR·990 117
+Uffa!
+Unterschächen
+Urigen
+Urnerboden
+Urs
+VI
+VII
+VIII
+VV
+Vaporetto
+Verkehrszentrale
+View
+Villa Rufolo
+Vreni
+W oder ↑
+WASSEN
+WINTERDIENST
+Wassen
+Welle Nebelhorn
+XI
+XII
+XYZ
+XZY
+YXZ
+ZH
+ZIEL
+ZNÜNI
+ZUGSPRUNG
+ZYX
+Zio Franco
+Zitronen-Schunkler
+auf den Gems
+auf den Hoch
+auf die Eggberge
+aus
+boot{}
+ctf gross
+ctf mis gross
+ctf rp gross
+da
+de-CH
+der Karte
+der Karte (M)
+donner{}
+dran
+eng
+fach{}
+geht mit deinem Tempo mit
+geist-{}
+gemeinsam
+haus{}
+horn{}
+hsl({} 70% {}%)
+hsl({} {}% {}%)
+if(uLin
+italkirche{}
+ital{}
+kap{}
+kehrenkoenig-online-{}
+kehrenkoenig-{}
+kehrenkoenig/{}/
+kk{}
+knall{}
+kuh{}
+lied.{}
+mensch{}
+mk{}
+mosaik{}
+musik/radio-{}.mp3
+musik/{}.mp3
+nur der Motor singt
+orte-{}
+paar
+pflanze-{}
+pflanzentiefe-{}
+radio/{}.mp3
+raster
+redet
+rgb({},{},{})
+rgba(0,0,0,{})
+rolle{}
+rotate({})
+rotate({}) scale({})
+rotate({}deg)
+scaleX(0)
+scaleX({})
+seite-{}
+sounds/{}.mp3
+span span
+spritzwerk{}
+start/{}.webp
+sterne s{}
+stoff-{}
+stunt gross
+teil
+texturen/{}.webp
+top:calc(50% + 6px)
+transform {}ms linear
+translate(-50%,-100%) translate({}px,{}px)
+translate({} {})
+translate({} {}) rotate({}) scale({})
+translate({} {}) scale({})
+translate({}) rotate({}) scale({})
+translate({}px,{}px)
+uPflanze>.5?texture2D(uRi,vMapUv).y*2.-1.:.3
+uhr{}
+use strict
+vbarke{}
+vleute{}
+voll
+vpfahl{}
+weg
+welt/{}
+zum Eggberge
+zum Gems
+zum Hoch
+zu{}
+{} 100% 100%/50% 50% no-repeat
+{} Fr.
+{} km
+{} km/h
+{}3px
+{}build/three.module.js
+{}deg
+{}fuss
+{}mit
+{}ms
+{}pc
+{}px
+{}stunt
+{}three-0.160.0.min.js
+«Buonissima! Grazie!»
+«Grazie, bellissimo!»
+← DURCHS DORF
+→ {} {} km
+DE
+Deutsch
+Français
+Italiano
+English
+NFD

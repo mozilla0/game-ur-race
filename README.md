@@ -42,6 +42,16 @@ In der Pause und nach dem Rennen führt **Zum Startbildschirm** zurück an den A
 
 Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu ist.
 
+## Sprachen
+
+<img src="bilder/sprachen.jpg" alt="Der Startdialog auf Deutsch, Französisch, Italienisch und Englisch" width="100%">
+
+Das Spiel gibt es auf Deutsch, Französisch, Italienisch und Englisch. Beim ersten Mal nimmt es die Sprache des Browsers, bei allen anderen Sprachen Englisch. Umschalten geht jederzeit mit dem Knopf mit der Weltkugel oben rechts im Startdialog oder unter **Einstellungen**, auch in der Pause. Online sieht jeder die Texte in seiner Sprache, und das [Handy als Controller](#handy-als-controller) nimmt die Sprache des Handys. [Geheimwörter](#geheimcodes) gelten auf Deutsch und in der gewählten Sprache.
+
+Das Autoradio, Ortsnamen, Schilder in der Landschaft und ältere Einträge unter «Was ist neu?» bleiben, wie sie sind.
+
+**Neue Texte:** Im Code stehen alle Texte auf Deutsch. `sprache.js` übersetzt sie erst beim Anzeigen, die Wörterbücher liegen in `sprachen`. Zu einem neuen Text gehört je eine Zeile in `en.js`, `fr.js` und `it.js`, `{}` steht für eine Lücke wie eine Zahl oder einen Namen. `node werkzeug/texte.cjs` meldet, was noch fehlt, ein fehlender Text erscheint deutsch. Was gleich bleiben soll, kommt in `werkzeug/texte-ohne.txt`.
+
 ## Erste Fahrt und Kindermodus
 
 <img src="bilder/kindermodus.jpg" alt="Erste Fahrt im Kindermodus: losfahren, zum See fliegen, abtauchen und die Riesen-Ente fotografieren" width="100%">
@@ -613,7 +623,7 @@ Wer driftet, bekommt beim Loslassen einen Boost. Wer hupt, bekommt Platz.
 
 ## Aufbau
 
-Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`. Aufnahmen für Motor, Reifen, Verkehr, Umgebung, Hupen, Glocken, Items und Signale liegen in `sounds`, die Fotos für Asphalt, Pflaster, Wiese, Fels, Kies, Himmel, Tannen und Gras in `texturen`. Himmel und Pflanzen bereiten `werkzeug/pflanzen.mjs` und `werkzeug/fotos.py` auf. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Hupen, Glocken, Items und Signale schneidet `werkzeug/klaenge.py` aus den Aufnahmen. Auch Rollgeräusch, Kies, Kopfsteinpflaster, Fahrtwind und die Motoren des Verkehrs sind Aufnahmen. Der Browser berechnet nur noch Richtung, Entfernung, Vorbeifahr-Effekt, Tunnelhall und Bergecho sowie Ersatzklänge, falls Dateien fehlen. In `start` liegt pro Strecke und Region ein Standbild, das beim Öffnen zu sehen ist, bis der bewegte Hintergrund läuft. `werkzeug/standbilder.cjs` nimmt die Bilder neu auf. Der Ordner `bilder` ist nur für dieses README. Three.js, PeerJS, der QR-Code und die Schriften liegen in `bibliothek`, `sw.js` hält alles fürs Offline-Spielen bereit und `android` enthält die Android-App. Neue Dateien in `sounds`, `texturen` oder `musik` gehören auch in die Listen in `sw.js`.
+Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`, die Übersetzungen in `sprachen`. Aufnahmen für Motor, Reifen, Verkehr, Umgebung, Hupen, Glocken, Items und Signale liegen in `sounds`, die Fotos für Asphalt, Pflaster, Wiese, Fels, Kies, Himmel, Tannen und Gras in `texturen`. Himmel und Pflanzen bereiten `werkzeug/pflanzen.mjs` und `werkzeug/fotos.py` auf. Die Musik liegt in `musik`, gerechnet wird sie mit den Skripten in `werkzeug`. Hupen, Glocken, Items und Signale schneidet `werkzeug/klaenge.py` aus den Aufnahmen. Auch Rollgeräusch, Kies, Kopfsteinpflaster, Fahrtwind und die Motoren des Verkehrs sind Aufnahmen. Der Browser berechnet nur noch Richtung, Entfernung, Vorbeifahr-Effekt, Tunnelhall und Bergecho sowie Ersatzklänge, falls Dateien fehlen. In `start` liegt pro Strecke und Region ein Standbild, das beim Öffnen zu sehen ist, bis der bewegte Hintergrund läuft. `werkzeug/standbilder.cjs` nimmt die Bilder neu auf. Der Ordner `bilder` ist nur für dieses README. Three.js, PeerJS, der QR-Code und die Schriften liegen in `bibliothek`, `sw.js` hält alles fürs Offline-Spielen bereit und `android` enthält die Android-App. Neue Dateien in `sounds`, `texturen` oder `musik` gehören auch in die Listen in `sw.js`.
 
 - `F`: Werte fürs Fahrgefühl (Tempo, Lenkung, Drift, Boost)
 - `STRECKEN`: Verlauf, Dörfer, Tunnel, Brücken, Autobahn und Verkehr pro Strecke
@@ -665,6 +675,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `STOFF`: Materialien
 - `STUFE`, `LEITER` und `messe`: Grafikstufen und Automatik
 - `NACH`: Nachbearbeitung des Bildes, `TONWERT`: Farblook
+- `urtext`, `setz`: der deutsche Text eines Elements, auch wenn es gerade übersetzt ist. Nie `textContent` lesen, um etwas zu vergleichen
 - `NEUES`: Versionen und Änderungen, die oberste Nummer steht unten im Startdialog. Bei jeder Veröffentlichung oben ergänzen
 - `AUFNAHME` und `MOTORTON`: Tondateien, Schlaufenlänge und Drehzahl der Motoraufnahmen
 - `FREMD`: Motorklang und Lautstärke des Verkehrs, `ECHO`: wie stark die Bergwände antworten
