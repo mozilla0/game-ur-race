@@ -75,7 +75,7 @@ Das Autoradio, Ortsnamen, Schilder in der Landschaft und ältere Einträge unter
 - **Räuber und Polizist:** nur online, zu zweit bis zu viert. Einer flieht mit der Beute, die anderen jagen im Polizeiauto oder im eigenen Fahrzeug mit Blaulicht. Mehr dazu [weiter unten](#räuber-und-polizist).
 - **Feste Häuser, fällbare Bäume:** An Häusern, Kirchen und Felsen prallt man ab. Bäume brechen, wenn der Schwung reicht: ein dünner ab etwa 18 km/h, ein dicker ab etwa 52 km/h. Im Boost und mit Schild geht es leichter. Beim nächsten Start steht der Wald wieder. In den Rennen stehen Bäume und Häuser hinter der Leitplanke.
 - **Neigung am Hang:** Wer quer zum Berg fährt, liegt schräg am Hang. Ab etwa 8° zieht es das Fahrzeug talwärts, bei Schnee und Nässe früher. Im Stand hält es bis etwa 30°.
-- **Umkippen (Freie Fahrt):** Ist der Hang neben der Strasse zu steil, hebt das Fahrzeug zuerst zwei Räder. Wer talwärts lenkt, fängt es ab, sonst kippt es um, rollt den Hang hinunter und stellt sich danach von selbst wieder auf. Das Kart kippt ab etwa 37°, Postauto, Bus, Lastwagen und Traktor ab etwa 31°, das Pistenfahrzeug erst ab 40°. Bäume und Häuser halten es auf. Mit Anhänger, auf der ersten Fahrt und bei Computergegnern kippt nichts.
+- **Umkippen (Freie Fahrt):** Ist der Hang neben der Strasse zu steil, hebt das Fahrzeug zuerst zwei Räder. Wer talwärts lenkt, fängt es ab, sonst kippt es um, rollt den Hang hinunter und stellt sich danach von selbst wieder auf. Das Kart kippt ab etwa 37°, Passbus, Bus, Lastwagen und Traktor ab etwa 31°, das Pistenfahrzeug erst ab 40°. Bäume und Häuser halten es auf. Mit Anhänger, auf der ersten Fahrt und bei Computergegnern kippt nichts.
 
 | Fahrer | Stärke | Schwäche |
 |---|---|---|
@@ -86,7 +86,7 @@ Das Autoradio, Ortsnamen, Schilder in der Landschaft und ältere Einträge unter
 
 ## Handy im Spiel
 
-<img src="bilder/natel.jpg" alt="Das Handy mit seinen Apps, die Liste der Aufträge, die Fahrzeuge zum Liefern und das gelieferte Postauto" width="100%">
+<img src="bilder/natel.jpg" alt="Das Handy mit seinen Apps, die Liste der Aufträge, die Fahrzeuge zum Liefern und der gelieferte Passbus" width="100%">
 
 In der freien Fahrt holst du mit `P` dein Handy hervor (Spieler 2 mit `I`, Controller Steuerkreuz runter halten, zu Fuss View/Create, am Bildschirm der Knopf mit dem Handy). Solange du es in der Hand hast, hält dein Fahrzeug an:
 
@@ -100,21 +100,21 @@ Wer mit dem eigenen Handy spielt, bedient das Handy im Spiel dort zum Antippen.
 
 ## Nebenjobs
 
-<img src="bilder/nebenjobs.jpg" alt="Abschleppdienst mit einem Auto am Haken, Pizzakurier in Amalfi, Postauto mit wartenden Leuten und der Rettungsheli am Berg" width="100%">
+<img src="bilder/nebenjobs.jpg" alt="Abschleppdienst mit einem Auto am Haken, Pizzakurier in Amalfi, Passbus mit wartenden Leuten und der Rettungsheli am Berg" width="100%">
 
 In der freien Fahrt verdienst du mit fünf Jobs Münzen. Eine Schicht beginnt bei einem blauen Ring, über die Karte (`M`, dort sind es die blauen Nadeln und Knöpfe) oder am [Handy](#handy-im-spiel), ganz egal, wo du gerade bist:
 
 | Job | Aufgabe | Mehr Lohn gibt es |
 |---|---|---|
 | Taxi | Fahrgäste abholen und ans Ziel bringen | wenn du schnell und ohne Rempler fährst |
-| Postauto | vier Halte nach Fahrplan, warten, bis alle eingestiegen sind | wenn du pünktlich bist |
+| Passbus | vier Halte nach Fahrplan, warten, bis alle eingestiegen sind | wenn du pünktlich bist |
 | Pizzakurier | drei Pizzas in der Pizzeria holen und verteilen | solange sie heiss sind |
 | Abschleppdienst | Autos mit Panne in die Werkstatt ziehen | wenn keine Beule dazukommt |
 | Rettungsheli | Leute am Seil hochziehen und beim H landen | wenn du schnell zurück bist |
 
 - **Ränge:** Jeder Job hat fünf Ränge. Mit jedem steigt der Lohn, zuoberst um 75 %, und zur Beförderung gibt es 40 bis 300 Münzen. Die Sterne stehen auf dem Dachschild.
 - **Verlieren kann man nicht:** Wer zu spät kommt oder rempelt, bekommt nur weniger.
-- **Fahrzeug:** Das Postauto wird gestellt, dein eigenes Fahrzeug wartet so lange am Strassenrand. Alles andere fährst du mit dem, was du gerade hast.
+- **Fahrzeug:** Der Passbus wird gestellt, dein eigenes Fahrzeug wartet so lange am Strassenrand. Alles andere fährst du mit dem, was du gerade hast.
 - **Feierabend** ist, wenn du auf der Karte oder am Handy auf **Feierabend machen** tippst, aussteigst oder an einen anderen Ort springst.
 - **Venedig:** Dort geht alles mit dem Boot, und statt des Helikopters fährt das Ambulanzboot.
 
@@ -140,12 +140,12 @@ Dein Haus hält alles aus, auch Bomben. Online sehen alle die Häuser, gekauft w
 
 ## Aussteigen und umsteigen
 
-<img src="bilder/umsteigen.jpg" alt="Zu Fuss in Altdorf und auf einer Brücke in Venedig, im ausgeliehenen Postauto und in der Gondel auf die Eggberge" width="100%">
+<img src="bilder/umsteigen.jpg" alt="Zu Fuss in Altdorf und auf einer Brücke in Venedig, im ausgeliehenen Passbus und in der Gondel auf die Eggberge" width="100%">
 
 In der freien Fahrt steigst du mit `U` aus (Spieler 2 mit `J`, Controller Y/△ halten, am Bildschirm der Knopf mit dem Männchen) und gehst als dein Tier zu Fuss weiter:
 
 - **Zu Fuss:** gehen, rennen, springen und schwimmen, mit Schwimmring. Am Kai in Venedig zieht sich die Figur von selbst hoch. Kommt ein Auto, springt sie zur Seite, verletzt wird niemand.
-- **Ausleihen:** Neben einem Fahrzeug nochmals `U`: Autos, Wohnwagen, Lastwagen, Postautos, Traktoren, Schneepflüge, Velos und Töffs, in Italien Nocciolina, Vespa und Ape, in Venedig Gondel, Wassertaxi, Lastkahn, Vaporetto, Ambulanz, Wassertöff und Polizeiboot. Jedes fährt sich anders. Der Fahrer steigt aus, macht einen Spruch und spaziert weiter. Wer ein Polizeiboot nimmt, hat einen Fahndungsstern.
+- **Ausleihen:** Neben einem Fahrzeug nochmals `U`: Autos, Wohnwagen, Lastwagen, Passbusse, Traktoren, Schneepflüge, Velos und Töffs, in Italien Nocciolina, Libellula und Bombo, in Venedig Gondel, Wassertaxi, Lastkahn, Vaporetto, Ambulanz, Wassertöff und Polizeiboot. Jedes fährt sich anders. Der Fahrer steigt aus, macht einen Spruch und spaziert weiter. Wer ein Polizeiboot nimmt, hat einen Fahndungsstern.
 - **Eigenes Fahrzeug:** bleibt stehen, bis du zurückkommst. Zu Fuss setzt dich `R` sofort wieder hinein.
 - **Zug, Seilbahn, Schlitten:** gehen auch zu Fuss.
 - **Nicht möglich** beim Aussteigen: Capture the Flag, Räuber und Polizist, während einer Mission und in der ersten Fahrt.
@@ -211,7 +211,7 @@ In der freien Fahrt (auch online, aber nicht bei Capture the Flag, Räuber und P
 - **Zeitlupe:** Allein läuft beim Sprung die ganze Welt langsamer, im Splitscreen nur das springende Fahrzeug, online niemand.
 - **Punkte:** für Weite, Drehungen, Salti, saubere Landungen, überflogene Fahrzeuge und knappes Überholen, am Gegenverkehr mehr. Velos und Gondeln zählen nicht, die brauchen Abstand. Stunts kurz nacheinander erhöhen den Faktor bis auf fünf.
 - **Münzen:** eine pro 100 Punkte, 20 für jede neue Rampe und 300 für alle Rampen einer Region.
-- **Fahrzeuge:** Auch geliehene springen, vom Velo bis zum Postauto. Mit Anhänger und mit dem Vaporetto geht es nicht. Zu Fuss kommt man von vorne auf die Rampe.
+- **Fahrzeuge:** Auch geliehene springen, vom Velo bis zum Passbus. Mit Anhänger und mit dem Vaporetto geht es nicht. Zu Fuss kommt man von vorne auf die Rampe.
 - **Kindermodus:** Wer zur Rampe hin lenkt, wird auf ihre Mitte geführt. In der Luft macht die grosse Taste einen Salto.
 
 ## Sammelalbum
@@ -261,7 +261,7 @@ In der freien Fahrt öffnet `G` oder **Geheimcodes** in den Einstellungen eine L
 
 ## Verfolgungsjagd
 
-<img src="bilder/verfolgungsjagd.jpg" alt="Strassensperre am Urnersee, Polizeihelikopter mit Scheinwerfer in der Nacht, Kanalsperre in Venedig und ein Postauto im Gefängnis" width="100%">
+<img src="bilder/verfolgungsjagd.jpg" alt="Strassensperre am Urnersee, Polizeihelikopter mit Scheinwerfer in der Nacht, Kanalsperre in Venedig und ein Passbus im Gefängnis" width="100%">
 
 Wer in der freien Fahrt zu viel in die Luft sprengt, wird von der Polizei gesucht. Oben stehen die Fahndungssterne, auf der kleinen Karte blinken die Verfolger blau und rot.
 
@@ -271,20 +271,20 @@ Wer in der freien Fahrt zu viel in die Luft sprengt, wird von der Polizei gesuch
 - **Entkommen:** 11 bis 19 Sekunden ausser Sicht bleiben, je nach Sternen. Dann blinken die Sterne. Oder ab ins [Spritzwerk](#spritzwerk). Unter Wasser sieht einen niemand.
 - **Erwischt:** wer stehen bleibt und Polizei neben sich hat, sitzt 10 Sekunden im Gefängnis und bekommt 100 Franken Busse pro Stern. In Venedig sind es 50 Euro pro Stern ohne Gefängnis. Münzen kostet es keine.
 
-In Italien fährt die Polizia Limoncello: im schnellen Gelato Turbo und in der kleinen Nocciolina, beide schwarz und gelb. Polizei und Autos sind frei erfunden. In Venedig kommen Polizeiboote und Kanalsperren. Solange man gesucht wird, geht kein Sprung auf der Karte. Bei Capture the Flag gibt es keine Fahndung.
+In Italien fährt die Polizia Limoncello: im schnellen Gelato Turbo und in der kleinen Nocciolina, beide schwarz und gelb. Polizei und Autos sind frei erfunden. In Venedig kommen ihre Boote und Kanalsperren. Solange man gesucht wird, geht kein Sprung auf der Karte. Bei Capture the Flag gibt es keine Fahndung.
 
 <img src="bilder/polizia-limoncello.jpg" alt="Gelato Turbo und Nocciolina der Polizia Limoncello in Tropea, oben am Tag, unten nachts mit Blaulicht und Scheinwerfern" width="100%">
 
 ## Spritzwerk
 
-<img src="bilder/spritzwerk.jpg" alt="Spritzwerk bei Schattdorf, ein Postauto kommt pink heraus, Halle in Sorrento und schwimmendes Spritzwerk mit Wassertaxi in Venedig" width="100%">
+<img src="bilder/spritzwerk.jpg" alt="Spritzwerk bei Schattdorf, ein Passbus kommt pink heraus, Halle in Sorrento und schwimmendes Spritzwerk mit Wassertaxi in Venedig" width="100%">
 
 Wer Fahndungssterne hat, fährt ins Spritzwerk: Tor zu, Farbe drauf, Tor auf, und die Polizei erkennt einen nicht mehr. Das klappt auch, wenn sie gerade zuschaut.
 
 - **Finden:** 25 Hallen in der Schweiz, 18 in Süditalien, 15 schwimmende in Venedig. Ein rosa Pfeil unter den Sternen zeigt zur nächsten, auf beiden Karten sind sie rosa.
 - **Preis:** 10 Münzen pro Stern. Wer weniger hat, zahlt, was da ist. Ohne Sterne ist die neue Farbe gratis.
 - **Farbe:** gilt bis zum Ende der Fahrt oder bis zur nächsten Wahl in der Garage.
-- **Ausgeliehenes:** lässt sich auch umspritzen, vom Velo bis zum Postauto. Mit Anhänger und mit dem Vaporetto passt man nicht hinein.
+- **Ausgeliehenes:** lässt sich auch umspritzen, vom Velo bis zum Passbus. Mit Anhänger und mit dem Vaporetto passt man nicht hinein.
 - **Kindermodus:** Spritzwerk auf der Karte wählen, die letzten Meter lenkt das Auto selbst hinein.
 - **Online:** Tor, Nebel und Farbe sehen alle.
 
@@ -292,7 +292,7 @@ Bei Capture the Flag, Räuber und Polizist und in der ersten Fahrt ist es geschl
 
 ## Garage
 
-<img src="bilder/garage.jpg" alt="Die Garage mit Postauto, Traktor, Pistenfahrzeug und goldenem Kart auf der Drehscheibe" width="100%">
+<img src="bilder/garage.jpg" alt="Die Garage mit Passbus, Traktor, Pistenfahrzeug und goldenem Kart auf der Drehscheibe" width="100%">
 
 Im Menü und in der Pause führt **Garage** in den Laden. Antippen zeigt die Ware auf der Drehscheibe und spielt die Hupe vor, bezahlt wird mit den Münzen aus den Missionen.
 
@@ -301,7 +301,7 @@ Im Menü und in der Pause führt **Garage** in den Laden. Antippen zeigt die War
 | Kart | gratis | schnell und wendig |
 | Nocciolina | gratis | sehr wendig, etwas langsamer |
 | Traktor | 450 | gemütlich auf der Strasse, stark auf der Wiese |
-| Postauto | 700 | gross und schwer, mit Dreiklanghorn |
+| Passbus | 700 | gross und schwer, mit Vierklanghorn |
 | Pistenfahrzeug | 900 | rutscht auf Schnee nicht und pflügt durch jede Verwehung |
 | Rutschauto | 150 | federleicht und sehr wendig, die Beine schieben an |
 | Badewanne | 400 | ruhig auf der Strasse, mit Schaum, Dusche und Quietschente |
@@ -410,7 +410,7 @@ In der freien Fahrt lässt sich oben zwischen **Schweiz**, **Italien** und **Ven
 - **Kalabrien:** die Küstenstrasse über Pizzo nach Tropea und Capo Vaticano, dazu die Autobahn A2 bis Cosenza.
 - **Bergstrasse:** von Campora San Giovanni die Kehren hinauf über Aiello Calabro nach Grimaldi (Provinz Cosenza).
 - **Grimaldi:** Das Strassennetz des Dorfs stammt aus OpenStreetMap und ist fast in Originalgrösse. Dort sind nur 29 Gebäude erfasst, darum hat `werkzeug/italien.py` rund 1100 weitere Häuser entlang der echten Gassen aufgestellt. Wie überall sind die Hauswände fest.
-- **Unterwegs:** alte Nocciolinas, Vespas, dreirädrige Kleinlaster mit Zitronen und blaue Busse. Zikaden zirpen, am Ufer rauscht das Meer.
+- **Unterwegs:** alte Nocciolinas, Libellulas (Roller mit Flügeln), Bombos (gestreifte Dreiräder mit Zitronen) und blaue Busse. Zikaden zirpen, am Ufer rauscht das Meer.
 
 Ausserhalb von Grimaldi gilt der gleiche Massstab wie in der Schweiz. Die Amalfiküste ist näher an Kalabrien gerückt, damit die Fahrt dazwischen nicht zu lang wird.
 
@@ -435,7 +435,7 @@ In Venedig gibt es keine Strassen, gefahren wird auf dem Wasser. Das Boot wähls
 
 | | |
 |---|---|
-| **Enger Kanal** ![Wassertöff zwischen Hausmauern und Gasse](bilder/venedig-gasse.jpg) | **Polizei** ![Polizeiboot mit Blaulicht kommt entgegen](bilder/venedig-polizei.jpg) |
+| **Enger Kanal** ![Wassertöff zwischen Hausmauern und Gasse](bilder/venedig-gasse.jpg) | **Polizei** ![Boot der Polizia Limoncello neben dem Speedboot](bilder/venedig-polizei.jpg) |
 | **Wal vor San Marco** ![Wal neben einem Polizei-Wassertöff in der Lagune](bilder/venedig-wal.jpg) | **Karte** ![Karte von Venedig mit allen Kanälen](bilder/venedig-karte.jpg) |
 | **Nacht am Rialto** ![Gondel bei Nacht, die Fenster spiegeln sich im Canal Grande](bilder/venedig-nacht.jpg) | |
 
@@ -443,7 +443,7 @@ In Venedig gibt es keine Strassen, gefahren wird auf dem Wasser. Das Boot wähls
 
 <img src="bilder/schimpfen.jpg" alt="Gerammtes Auto mit Sprechblase und frechem Spruch in der Bildmitte" width="640">
 
-Wer gerammt wird, ruft aus: Autofahrer, Lastwagen, Postauto, Traktor, Velos, Bootsführer in Venedig, Wanderer und die Gegner. Über dem Fahrzeug erscheint eine Sprechblase, dazu gibt es Gemecker ohne Worte und den passenden Spruch als Meldung. Gegner necken dich ausserdem beim Überholen, und auch Mauern, Bäume und Kühe werden kommentiert. Die Sprüche stehen in `index.html` in den Listen `FRECH`, `SCHIMPF` und `SCHREI`, neue lassen sich dort einfach dazuschreiben.
+Wer gerammt wird, ruft aus: Autofahrer, Lastwagen, Passbus, Traktor, Velos, Bootsführer in Venedig, Wanderer und die Gegner. Über dem Fahrzeug erscheint eine Sprechblase, dazu gibt es Gemecker ohne Worte und den passenden Spruch als Meldung. Gegner necken dich ausserdem beim Überholen, und auch Mauern, Bäume und Kühe werden kommentiert. Die Sprüche stehen in `index.html` in den Listen `FRECH`, `SCHIMPF` und `SCHREI`, neue lassen sich dort einfach dazuschreiben.
 
 ## Wiederholung
 
@@ -467,7 +467,7 @@ Jeder Computer rechnet sein eigenes Kart, die Lenkung reagiert deshalb ohne Verz
 
 ### Freie Fahrt online
 
-<img src="bilder/freie-fahrt-online.jpg" width="100%" alt="Freie Fahrt online: Namen über den Freunden in Schwyz und Tropea, die Polizei verfolgt ein Postauto, ein Freund auf der Karte">
+<img src="bilder/freie-fahrt-online.jpg" width="100%" alt="Freie Fahrt online: Namen über den Freunden in Schwyz und Tropea, die Polizei verfolgt einen Passbus, ein Freund auf der Karte">
 
 Raum eröffnen, **Freie Fahrt**, **Frei herumfahren** und den Ort wählen, dann losfahren. Es fahren nur Menschen, ohne Uhr und ohne Computergegner.
 
@@ -490,9 +490,9 @@ Raum eröffnen, **Freie Fahrt**, **Räuber und Polizist** und den Ort wählen. Z
 
 ## Verkehr
 
-In beide Richtungen sind Autos, Wohnwagengespanne, Postautos, Velos und Töffs unterwegs. Wer hupt, bekommt Platz. Dazu kommt ab und zu ein Polizeiauto mit Blaulicht entgegen oder überholt von hinten, dann heisst es Platz machen.
+In beide Richtungen sind Autos, Wohnwagengespanne, Passbusse, Velos und Töffs unterwegs. Wer hupt, bekommt Platz. Dazu kommt ab und zu ein Polizeiauto mit Blaulicht entgegen oder überholt von hinten, dann heisst es Platz machen.
 
-Wer im Weg steht, lässt sich wegschubsen. Dabei zählt das Gewicht: Velos und Töffs fliegen weit, Autos rutschen zur Seite, Gespanne geben wenig nach und ein Postauto bewegt sich kaum, bremst dafür das eigene Kart stark. Je mehr Tempo, desto stärker der Schubs, mit Turbo oder Schild noch mehr. Danach kehren die Fahrzeuge auf ihre Spur zurück. Nur wer frontal und schnell in ein entgegenkommendes Postauto oder Gespann fährt, dreht sich selbst. Auch die anderen Karts kann man von der Linie drängen.
+Wer im Weg steht, lässt sich wegschubsen. Dabei zählt das Gewicht: Velos und Töffs fliegen weit, Autos rutschen zur Seite, Gespanne geben wenig nach und ein Passbus bewegt sich kaum, bremst dafür das eigene Kart stark. Je mehr Tempo, desto stärker der Schubs, mit Turbo oder Schild noch mehr. Danach kehren die Fahrzeuge auf ihre Spur zurück. Nur wer frontal und schnell in einen entgegenkommenden Passbus oder Gespann fährt, dreht sich selbst. Auch die anderen Karts kann man von der Linie drängen.
 
 ## Wetter
 
@@ -567,7 +567,7 @@ Den Verbindungsaufbau vermittelt der öffentliche Server von [PeerJS](https://pe
 | Strecke | Von – nach | Besonderes |
 |---|---|---|
 | Gotthard | Göschenen – Airolo | Teufelsbrücke, Uristier bei Andermatt, Bahnübergang mit Dorfumfahrung, Kreisel, gepflasterte Tremola |
-| Klausen | Unterschächen – Linthal | sehr schmale Strasse, Abgrund rechts, Postautos, Kühe auf dem Urnerboden |
+| Klausen | Unterschächen – Linthal | sehr schmale Strasse, Abgrund rechts, Passbusse, Kühe auf dem Urnerboden |
 | Susten | Wassen – Innertkirchen | vier Tunnel, Steingletscher, viele Töffs |
 | Furka | Realp – Gletsch | Hotel in der Kehre, Rhonegletscher |
 | Oberalp | Andermatt – Sedrun | Uristier auf dem Nätschen, Oberalpsee mit Leuchtturm |
@@ -730,7 +730,7 @@ Alle ausser der Moderation im Autoradio stehen unter [CC0](https://creativecommo
 | `treichel1` bis `treichel3` | Kuhglocke aus [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), tiefer gespielt |
 | `glocke1`, `glocke2`, `bahn` | [Bell dings/chimes](https://opengameart.org/content/bell-dingschimes) von PWL |
 | `alphorn` | Waldhorn aus [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) |
-| `postauto`, `start`, `los`, `runde`, `ziel` | Trompete und Pauke aus [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), bei `los` auch die Kuhglocke aus [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) |
+| `passbus`, `start`, `los`, `runde`, `ziel` | Trompete und Pauke aus [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), bei `los` auch die Kuhglocke aus [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) |
 | `sirene` | [car horn 2](https://freesound.org/people/toiletrolltube/sounds/179865/) von toiletrolltube, auf den Schweizer Zweiklang gestimmt |
 | `horn0` | [horn](https://freesound.org/people/guitarguy1985/sounds/54086/) von guitarguy1985 |
 | `horn1` | [Bicycle Sounds](https://opengameart.org/content/bicycle-sounds) von AntumDeluge |

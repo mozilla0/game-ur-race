@@ -77,7 +77,7 @@ K={
  # Hupen und Signale
  'horn0':lambda:rand(hoch(esc('2-54086-A-43',1.06,1.9),200),.004,.12),'horn1':lambda:rand(oga('bicycle-sounds__bicycle_sounds__bicycle_horn-1.wav'),.002,.05),
  'horn2':lambda:rand(hoch(esc('4-175855-A-43',.15,.75),330),.006,.15),'horn3':lambda:rand(rate(hoch(esc('5-179868-A-43',.02,.76),270),1.26),.006,.1),
- 'postauto':lambda:hall(mische(*[(t,1,mische((0,.7,trompete(f,d)),(.006,.5,trompete(f*1.004,d,False,.09)),(.003,.35,trompete(f*2,d))))for t,f,d in[(0,277.2,.19),(.23,329.6,.19),(.46,440,.62)]]),.6,.2),
+ 'passbus':lambda:hall(mische(*[(t,1,mische((0,.7,trompete(f,d)),(.006,.5,trompete(f*1.004,d,False,.09)),(.003,.35,trompete(f*2,d))))for t,f,d in[(0,392,.13),(.18,329.6,.13),(.36,392,.13),(.54,523.3,.62)]]),.6,.2),
  'sirene':lambda:hall(mische((0,1,martinshorn(554.4,.6)),(.6,1,martinshorn(415.3,.6))),.5,.2),
  'zughorn':lambda:hall(np.concatenate([rand(rate(filt(esc('3-243726-A-43',.15,1.5),'bandpass',[380,3800],4),r)[:int(d*SR)],.03,.08)for r,d in[(.86,.5),(.72,.95)]]),1.2,.3),
  'bahn':lambda:rand(norm(rate(an(oga('bell-dingschimes__bell_ding1.wav')),1.62))[:int(.75*SR)],.001,.3),
