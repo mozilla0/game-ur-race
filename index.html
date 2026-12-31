@@ -1759,7 +1759,7 @@ function verhafte(k,s,r){if(istKind(k)&&!RP){k.v*=.2;return melde(k,'Zuerst anha
   const i=s.i-r*Math.round(9/DS),lat=-r*(s.h+4.2),p=punkt(i,lat);k.zelle={x:p.x,z:p.z,y:Math.max(hoehe(p.x,p.z,lageK(p.x,p.z,ix(i))),S[ix(i)].y-.4),a:richtung(ix(i))+(r<0?Math.PI:0),i:s.i,r};k.haft=HAFT;untat(k,'streifen');beben(k,.5);stoss(k,[200,80,200]);klangBei('sirene',k);szene(k,.8,k.f.name+' muss ins Gefängnis');netzEv({e:'haft',nr:k.nr,n:s.n,r})}
 function haft(k,dt){ // sitzt die Strafe ab, danach geht es hinter dem Streifen weiter
   for(const n of['boost','dreh','schild','immun','msgT','limit','blitz','kmsg','nebel','stossT'])k[n]=Math.max(0,(k[n]||0)-dt);const z=k.zelle;k.haft-=dt;
-  if(k.haft>0){Object.assign(k,{x:z.x,z:z.z,y:z.y+.25,v:0,vA:0,a:z.a,va:z.a,nick:0,roll:0,quer:0,rutsch:0,lenk:0,drift:0,lad:0,gas:0,boost:0});if(k.haft<HAFT-.1&&!k.ki)melde(k,`Gefängnis! Noch ${Math.ceil(k.haft)} s`,.2);return}
+  if(k.haft>0){Object.assign(k,{x:z.x,z:z.z,y:z.y+.25,v:0,vA:0,a:z.a,va:z.a,nick:0,roll:0,quer:0,rutsch:0,kipp:null,lenk:0,drift:0,lad:0,gas:0,boost:0});if(k.haft<HAFT-.1&&!k.ki)melde(k,`Gefängnis! Noch ${Math.ceil(k.haft)} s`,.2);return}
   const j=ix(z.i+z.r*Math.round(6/DS)),p=punkt(j,-z.r*HB[z.i]*.45);k.haft=0;Object.assign(k,{x:p.x,z:p.z,y:p.y+.05,i:j,hi:WELT?j:Math.max(k.hi,j),lat:lageK(p.x,p.z,j).lat,immun:1.5,fest:0,cy:undefined,strD:null});if(!k.ki){melde(k,'Wieder frei!',1.5);klang('los',k)}}
 function zeigeZellen(dt){ZELLEN.forEach((g,n)=>{const k=karts[n];if(k?.fern&&k.haft>0)k.haft-=dt;const da=modus==='rennen'&&k?.haft>0&&k.zelle;g.visible=!!da;if(da){g.position.set(da.x,da.y+.05,da.z);g.rotation.y=da.a}})}
 const haltVor=(i,s,weit=30,ab=6.5)=>{for(const o of STREIFEN){const d=(o.i-i)*s*DS-ab;if(d>-1.5&&d<weit&&gleicheStrasse(ix(Math.round(i)),o.i)&&stoppt(o))return Math.max(0,d)}return null}; // Meter bis zum Halt für Verkehr und Computergegner
@@ -2556,7 +2556,7 @@ function verwandle(k,f){
   untat(k,f);if(!k.ki){const T=TIPP[f][+(!!handyFuer(k)||k.pl>0)],n=gelernt[k.nr+f]=(gelernt[k.nr+f]||0)+1;melde(k,n<3&&!touchAn&&!istKind(k)&&!EIN?T:FORMNAME[f],n<3&&!EIN?2.4:1.1)}}
 function heliTaste(k){
   if(reitet(k)||zuFuss(k))return;if(k.form!=='heli'&&coupFlug(k))return melde(k,coupFlug(k),1.6);if(k.m.anh)return melde(k,'Mit Anhänger fliegt es nicht!',1.4);
-  if(k.dreh>0||k.haft>0)return;if(k.job?.D.flug&&k.form!=='heli')return melde(k,k.job.D.flug,1.6);if(beladen(k)&&MISSION.D.flug)return melde(k,MISSION.D.flug,1.6);if(zugTaste(k))return;if(k.form==='heli'){k.land=!k.land;melde(k,k.land?'Landen …':'Weiterfliegen',1.1);return}
+  if(k.dreh>0||k.haft>0||liegt(k))return;if(k.job?.D.flug&&k.form!=='heli')return melde(k,k.job.D.flug,1.6);if(beladen(k)&&MISSION.D.flug)return melde(k,MISSION.D.flug,1.6);if(zugTaste(k))return;if(k.form==='heli'){k.land=!k.land;melde(k,k.land?'Landen …':'Weiterfliegen',1.1);return}
   if(!k.form&&(WELT.tu[k.i]||wandUeber(k)))return melde(k,'Im Tunnel geht das nicht',1.4);
   const y=k.y;verwandle(k,'heli');k.hochBis=Math.max(y,wasserBei(k.x,k.z)??-1e9)+8}
 const wandUeber=k=>k.i>=0&&WELT.tu[k.i]>0;
@@ -3433,6 +3433,7 @@ function klang(n,k,a=A,t0,laut=1,wo){ // wo=[x,z]: Ort des Klangs in der Welt
 /* ===== Freche Sprüche: Meldungen mit Abwechslung, Sprechblasen und Gemecker =====
    Neue Sprüche einfach in die Listen schreiben. Nichts gegen Herkunft, Aussehen oder Können von Menschen, es spielen Kinder mit. */
 const FRECH={ // Meldung im Spiel -> mögliche Fassungen, die ursprüngliche bleibt dabei
+  'Umgekippt!':['Umgekippt!','Unten ist jetzt seitlich!','Purzelbaum!','Der Hang war steiler!','Wer hat den Berg gekippt?'],
   'Hoppla!':['Hoppla!','Parkieren kannst du später!','Bitte nicht anlehnen!','Die Mauer war zuerst da!','Kuschelkurs?'],
   'Autsch, eine Wand!':['Autsch, eine Wand!','Türe wäre nebenan!','Die Wand hat gewonnen!','Klopf, klopf! Keiner da.','Das gibt eine Beule!','Abkürzung geschlossen!'],
   'Autsch, die Kaimauer!':['Autsch, die Kaimauer!','Anlegen geht sanfter!','Boot kürzer, Mauer ganz!','Kapitän, Augen auf!','Rumms! Land in Sicht!'],
@@ -3696,7 +3697,7 @@ const wagenText=o=>o.art==='sperre'?'Sperre gesprengt!':o.art==='polheli'?'Poliz
 function sprenge(o,x,z,i,von,sa=Math.random()*1e9|0){if(weltNetz()&&netz.chef)netzEv({e:'wagen',n:verkehr.indexOf(o),x,z,sa,von:von?von.nr:-1});mitSaat(sa,()=>o.art==='sperre'?sperreFort(o,(o.k[0].x-x)*3,(o.k[0].z-z)*3,1.4):ST.venedig?sprengeBoot(o,x,z,i):sprengeWagen(o,x,z,i))} // online knallt es überall dort, wo der Schütze getroffen hat
 function feuerTasten(k,e,dt){ // freie Fahrt: Kanone und Bomben sind immer geladen
   if(istPolizist(k)){if((e.ka||e.bo)&&!(k.msgT>0))melde(k,'Die Polizei schiesst nicht!',1.2);return}
-  k.kanT=Math.max(0,(k.kanT||0)-dt);k.bomT=Math.max(0,(k.bomT||0)-dt);if(!e.ka&&!e.bo||k.dreh>0)return;if(k.form==='tauch')return void(k.msgT>0||melde(k,'Unter Wasser geht das nicht',1.2));
+  k.kanT=Math.max(0,(k.kanT||0)-dt);k.bomT=Math.max(0,(k.bomT||0)-dt);if(!e.ka&&!e.bo||k.dreh>0||liegt(k))return;if(k.form==='tauch')return void(k.msgT>0||melde(k,'Unter Wasser geht das nicht',1.2));
   if(e.ka&&!k.kanT){k.kanT=SPRENG.kanone.takt;feuere(k,'kanone')}if(e.bo&&!k.bomT){k.bomT=SPRENG.bombe.takt;feuere(k,'bombe')}}
 function kugelAn(o,t){ // Was berührt die Kugel? 2 ist ein lohnendes Ziel, 1 etwas anderes. t: so viele Sekunden voraus
   for(const c of ST.venedig?[...kollBei(o.x,o.z),...vkBei(o.x,o.z)]:kollBei(o.x,o.z))if(!c.weg&&o.y>c.u&&o.y<c.o&&bisKoll(c,o.x,o.z)<(c.art==='haus'?.3:.45))return c.art==='baum'||c.art==='fels'?1:2;
@@ -3761,17 +3762,53 @@ function hupen(k,an,dt){ // wer hupt, bekommt Platz: Verkehr rückt nach rechts,
 /* Hangneigung: k.quer ist der Winkel quer zum Fahrzeug, positiv heisst links höher. k.rutsch ist das Tempo talwärts in m/s, positiv nach rechts */
 const HANG={halt:.14,parkiert:.5,zug:9,dreh:.045}; // so steil (Sinus) hält der Reifen beim Fahren und im Stand, wie stark der Hang zieht und die Nase talwärts drückt
 function neigeQuer(k,dt){
-  const c=Math.cos(k.a),s=Math.sin(k.a),h=q=>{const x=k.x+c*q,z=k.z-s*q;return hoehe(x,z,lageK(x,z,k.i))};k.quer=lerp(k.quer||0,clamp(Math.atan2(h(.95)-h(-.95),1.9),-.8,.8),1-Math.exp(-8*dt))}
+  const c=Math.cos(k.a),s=Math.sin(k.a),h=q=>{const x=k.x+c*q,z=k.z-s*q;return hoehe(x,z,lageK(x,z,k.i))};const w=Math.atan2(h(.95)-h(-.95),1.9);k.hang=lerp(k.hang??w,w,1-Math.exp(-8*dt));k.quer=lerp(k.quer||0,clamp(w,-.8,.8),1-Math.exp(-8*dt))}
 function rutsche(k,dt){
+  if(liegt(k)){k.rutsch=0;return}
   const q=Math.sin(k.quer||0),v=Math.abs(k.v),halt=lerp(HANG.parkiert,HANG.halt,sm(.5,7,v))*griff(k),z=Math.sign(q)*Math.max(0,Math.abs(q)-halt)*HANG.zug;k.rutsch=lerp(k.rutsch||0,z,1-Math.exp(-(z?2.5:6)*dt));if(Math.abs(k.rutsch)<.01)return;
   const c=Math.cos(k.a),n=Math.sin(k.a);k.x-=c*k.rutsch*dt;k.z+=n*k.rutsch*dt;const w=k.rutsch*HANG.dreh*sm(2,9,v)*Math.sign(k.v)*dt;k.a-=w;k.va-=w}
+/* Umkippen an sehr steilen Hängen (freie Fahrt). k.kipp: s Seite (wie k.quer), w Winkel über die Hangneigung hinaus, v Drehtempo,
+   l 0 = auf zwei Rädern, noch lenkbar, 1 = rollt talwärts, 2 = liegt, 3 = stellt sich wieder auf */
+const UMKIPP={grenze:{kart:.65,auto:.63,fiat:.6,toeff:.62,vespa:.62,velo:.62,piste:.7,traktor:.56,ape:.54,postauto:.54,bus:.54,lkw:.54,pflug:.56},hoehe:{fiat:1.45,auto:1.45,toeff:1.6,vespa:1.6,velo:1.6,traktor:2.3,ape:1.6,postauto:2.5,bus:3,lkw:3,pflug:2.9,piste:2.3},zug:3.6,weg:.95,hoechst:5.2};
+const VIERTEL=Math.PI/2,liegt=k=>!!k.kipp&&k.kipp.l>0,kippArt=k=>k.m.leih&&k.umst?.art||k.m.art||'kart',kippMass=k=>({b:k.m.leih?.b||k.m.mass?.b||.98,h:UMKIPP.hoehe[kippArt(k)]||1.5});
+function kippWeg(k,ruhe=1.6){k.kipp=null;k.kippT=zeit+ruhe}
+function umkippen(k,e,dt){ // gibt die Eingabe zurück, wer liegt, kann nur hupen
+  if(k.kippT>zeit+9)k.kippT=0;const alt=k.aAlt??k.a;k.aAlt=k.a;let P=k.kipp;
+  if(!WELT||modus!=='rennen'||k.ki||EIN||k.fertig||k.brett||k.mo?.luft||k.m.anh){k.kipp=null;return e}
+  if(!P||!P.l){
+    const flieh=dt?clamp(k.v*wrapA(k.a-alt)/dt*.004,-.1,.1):0,roh=k.hang||0,s=P?P.s:Math.sign(roh),n=(roh+flieh)*s,g=UMKIPP.grenze[kippArt(k)]||.6; // enge Kurven drücken nach aussen
+    if(!P){if(!abseits(k)||k.kippT>zeit||n<g||roh*s<g*.85)return e;P=k.kipp={s,w:0,v:0,l:0,t:0,h:0,n:0};if(!k.msgT)melde(k,'Achtung, es kippt!',1)}
+    P.v+=UMKIPP.zug*Math.sin(n+P.w-g)*dt;P.w+=P.v*dt;if(P.w<=0){kippWeg(k,0);return e}if(P.w<UMKIPP.weg)return e; // talwärts lenken rettet
+    P.l=1;P.v=Math.max(P.v,1.8);k.drift=k.lad=k.boost=0;k.stossT=0;melde(k,'Umgekippt!',1.8);szene(k,.8,`${k.f.name} kippt am Steilhang um`)}
+  P.t+=dt;k.v*=Math.exp(-2.6*dt);k.vA=k.v;k.va=k.a;
+  const M=kippMass(k),st=clamp((k.hang||0)*P.s,-.2,1.1);
+  if(P.l===1){
+    P.v+=((Math.sin(st)-.3)*11-3.2*Math.sin(4*P.w)-P.v*.35)*dt;P.v=clamp(P.v,-1,UMKIPP.hoechst);if(P.w<VIERTEL)P.v=Math.max(P.v,1.6);P.w+=P.v*dt;
+    if(P.w>VIERTEL&&P.v>0){ // rollt ohne zu rutschen, an Baum oder Wand ist Schluss
+      const c=Math.cos(k.a)*P.s,n=-Math.sin(k.a)*P.s;if(P.x0!==undefined&&(P.x0-k.x)*P.c0+(P.z0-k.z)*P.n0<P.ds*.35)P.zu=(P.zu||0)+dt;else P.zu=0;
+      P.ds=P.v*(2*M.b+M.h)/Math.PI*dt;P.x0=k.x;P.z0=k.z;P.c0=c;P.n0=n;k.x-=c*P.ds;k.z-=n*P.ds;k.a-=P.s*clamp(k.nick,-.6,.6)*1.8*dt;k.va=k.a}
+    const n=Math.floor(P.w/VIERTEL);if(n>P.n){P.n=n;const w=clamp(P.v/UMKIPP.hoechst,.3,1);klangBei(n===1||n%2===0?'aufprall':'rempler',k,.5+w*.5);beben(k,.25+w*.4);stoss(k,Math.round(60+w*90));if(grafik>0)for(let q=0;q<8;q++)rauch(k.x+zf_(-1,1),k.y+.4,k.z+zf_(-1,1),zf_(-1.5,1.5),zf_(.5,1.8),zf_(-1.5,1.5),1,1.6,.85);if(n===1)blechteile(k.x,k.y+.5,k.z,5,k.f.farbe)}
+    if(P.w>=VIERTEL-.02&&(Math.abs(P.v)<1.1||P.t>3.4||P.zu>.12)){P.l=2;P.t=0;P.ziel=Math.max(1,Math.round(P.w/VIERTEL))}
+  }else if(P.l===2){
+    P.w=lerp(P.w,P.ziel*VIERTEL,1-Math.exp(-11*dt));if(P.t>(P.ziel%4?istKind(k)?.5:.9:.25)){ // danach steht das Fahrzeug mit der Nase talwärts, sonst kippt es gleich wieder
+      P.l=3;P.t=0;P.w0=P.w;P.w1=Math.round((P.ziel+(P.ziel%4===2?.1:0))/4)*4*VIERTEL;const h=(x,z)=>hoehe(x,z,lageK(x,z,k.i)),gx=h(k.x+1.2,k.z)-h(k.x-1.2,k.z),gz=h(k.x,k.z+1.2)-h(k.x,k.z-1.2);P.dreh=Math.hypot(gx,gz)/2.4>.45?wrapA(Math.atan2(-gx,-gz)-k.a):0}
+  }else{
+    const d=.75,u=Math.min(1,P.t/d),a=sm(0,1,u)-sm(0,1,Math.max(0,u-dt/d));P.w=lerp(P.w0,P.w1,sm(0,1,u));P.h=Math.sin(u*Math.PI)*.5;k.a+=P.dreh*a;k.va=k.a;
+    if(u>=1){kippWeg(k);k.v=k.vA=0;k.immun=Math.max(k.immun||0,1);klangBei('rempler',k,.6);melde(k,P.w1>4?'Überschlag! Alle Räder unten!':'Weiter geht’s!',1.3);k.aAlt=k.a}
+  }
+  return{gas:0,br:0,l:0,d:false,i:false,w:0,n:-1,h:e.h}}
+function kippBild(k,m,quer){ // dreht um die untere Radkante und hebt so weit an, dass nichts im Boden steckt. Von anderen Computern kommt der Winkel in k.roll
+  const P=k.kipp,w=P?P.s*P.w:k.fern&&!k.form&&Math.abs(k.roll||0)>.35?k.roll:0;m.schatten.position.x=0;if(!w)return;const{b,h}=kippMass(k),s=Math.sin(w),c=Math.cos(w),x=-Math.sign(w)*b*(1-c),y=Math.max(b*s,-b*s,b*s-h*c,-b*s-h*c)+(P?.h||0),cq=Math.cos(quer),sq=Math.sin(quer);
+  if(P)m.k.rotation.z+=w;m.k.position.x=m.schatten.position.x=x*cq-y*sq;const yy=x*sq+y*cq;m.k.position.y+=yy*Math.cos(k.nick);m.k.position.z-=yy*Math.sin(k.nick)}
 function fahre(k,e,dt){
+  if(k.kipp&&(k.form||k.flug))k.kipp=null;
   if(WELT&&modus==='rennen'){e=ausHalt(k,e,dt);if(k.form==='fuss')e.ka=false}
   if(WELT&&modus==='rennen'){feuerTasten(k,e,dt);if(e.fo&&!k.foAlt)knipse(k);k.foAlt=!!e.fo}
   if(k.form==='fuss'){if(e.f&&!k.fAlt)melde(k,'Zuerst einsteigen!',1.2);k.fAlt=e.f;return laufeFuss(k,e,dt)}
   if(k.flug)return luftFahrt(k,e,dt);
   if(ST.venedig)return bootFahrt(k,e,dt);
   if(WELT&&modus==='rennen'){if(e.f&&!k.fAlt)heliTaste(k);k.fAlt=e.f;if(MITFAHRT.has(k.form))return mitfahren(k,e,dt);if(k.form){for(const n of['boost','schild','immun','msgT','limit','blitz','kmsg','nebel'])k[n]=Math.max(0,(k[n]||0)-dt);return flieg(k,e,dt)}}
+  e=umkippen(k,e,dt);
   for(const n of['boost','dreh','schild','immun','msgT','limit','blitz','kmsg','nebel','stossT'])k[n]=Math.max(0,(k[n]||0)-dt);
   if(e.w&&!k.wAlt&&k.items.length)k.iw=(k.iw+e.w+k.items.length)%k.items.length;k.wAlt=e.w;if(k.dreh<=0){if(e.n>=0){if(e.n!==k.nAlt)benutze(k,e.n)}else if(e.i&&!k.itemAlt)benutze(k)}k.nAlt=e.n;k.itemAlt=e.i;hupen(k,!!e.h,dt);
   k.schramm=Math.max(-1,(k.schramm??-1)-dt);if(k.dreh>0)e={gas:0,br:0,l:0,d:false};k.gas=e.gas;
@@ -3878,9 +3915,9 @@ function zeige(k,dt){
   if(k.form==='fuss')return zeigeFuss(k,dt);
   const m=k.m,t=performance.now()/1000,v=Math.abs(k.v),ab=abseits(k)&&!k.form&&!k.flug,ruettel=(ab?.035:k.i>=Q0||k.i>TREMOLA?.013:.005)*clamp(v/18,0,1);
   m.g.position.set(k.x,k.y,k.z);k.slip=lerp(k.slip||0,k.drift*.38,1-Math.exp(-9*dt));
-  const quer=k.quer||0;m.g.rotation.set(0,k.a,0);m.k.rotation.set(-k.nick+(k.fed||0),k.slip+(k.dreh>0?(1.1-k.dreh)/1.1*Math.PI*4:0),(k.roll||0)+quer,'XZY');m.k.position.y=Math.sin(t*47)*ruettel+Math.sin(t*31+1)*ruettel;{const w=k.fern?(Math.abs(k.nick)>.8?k.nick:0):k.salto||0;if(!k.fern)m.k.rotation.x-=w;m.k.position.y+=.75*(1-Math.cos(w));m.k.position.z=.75*Math.sin(w)}
+  const quer=k.quer||0;m.g.rotation.set(0,k.a,0);m.k.rotation.set(-k.nick+(k.fed||0),k.slip+(k.dreh>0?(1.1-k.dreh)/1.1*Math.PI*4:0),(k.roll||0)+quer,'XZY');m.k.position.x=0;m.k.position.y=Math.sin(t*47)*ruettel+Math.sin(t*31+1)*ruettel;{const w=k.fern?(Math.abs(k.nick)>.8?k.nick:0):k.salto||0;if(!k.fern)m.k.rotation.x-=w;m.k.position.y+=.75*(1-Math.cos(w));m.k.position.z=.75*Math.sin(w)}kippBild(k,m,quer);
   m.schatten.rotation.set(-k.nick,0,quer);m.raeder.forEach((r,i)=>{r.rotation.order='YXZ';{const m=(r.userData.kap||.5)*Math.max(1,dt*60);r.rotation.x=(r.rotation.x+clamp(k.v*dt/(r.userData.r||.37),-m,m))%(Math.PI*2)}if(i<2&&!r.userData.starr)r.rotation.y=k.lenk*.42});m.takt?.(k,dt);
-  m.kopf.rotation.set(-(k.fed||0)*1.5+Math.sin(t*39)*ruettel,k.lenk*.38,-(k.roll||0)*1.3-quer*.55);m.schild.visible=k.schild>0&&(k.schild>2||t*8%2<1);m.schild.rotation.y=t;
+  m.kopf.rotation.set(-(k.fed||0)*1.5+Math.sin(t*39)*ruettel,k.lenk*.38,-clamp(k.roll||0,-.3,.3)*1.3-quer*.55);m.schild.visible=k.schild>0&&(k.schild>2||t*8%2<1);m.schild.rotation.y=t;
   m.flammen.forEach(f=>{f.visible=k.boost>0;f.scale.y=.7+Math.random()*.8});
   m.funken.forEach(f=>{f.visible=k.lad>F.stufe1;f.material.color.set(k.lad>F.stufe2?'#ff8a2a':'#5cc0ff');f.scale.setScalar(.4+Math.random()*.9);f.rotation.set(t*9,t*7,0)});
   if(WELT||m.form)zeigeForm(k,dt);
@@ -5550,7 +5587,7 @@ function spritzRein(k,b){ // hinein: ab jetzt fährt das Kart von selbst
   const v=imTor(b,k.x,k.z)[1],vor=Math.cos(wrapA(k.a-b.r))>=0;k.sw={b,t:0,a:b.r+(vor?0:Math.PI),v0:v,um:false};k.drift=k.lad=k.boost=0;b.an=0;netzEv({e:'spritz',nr:k.nr,n:b.nr,u:0});klang('spray',k);melde(k,ziehe(SPRITZREIN),1.4)}
 function spritzFahrt(k,dt){ // statt fahre(), solange k.sw gilt
   const W=k.sw,b=W.b;W.t+=dt;for(const n of['boost','dreh','schild','msgT','limit','blitz','kmsg','nebel','stossT'])k[n]=Math.max(0,(k[n]||0)-dt);k.immun=Math.max(k.immun||0,.5);
-  const f=1-Math.exp(-5*dt);k.x=lerp(k.x,b.x,f);k.z=lerp(k.z,b.z,f);k.a+=wrapA(W.a-k.a)*f;k.va=k.a;k.v=Math.max(0,k.v-22*dt);k.vA=k.v;k.lenk*=1-f;k.gas=0;k.drift=k.lad=k.rutsch=0;k.camA+=wrapA(W.a-k.camA)*f;
+  const f=1-Math.exp(-5*dt);k.x=lerp(k.x,b.x,f);k.z=lerp(k.z,b.z,f);k.a+=wrapA(W.a-k.a)*f;k.va=k.a;k.v=Math.max(0,k.v-22*dt);k.vA=k.v;k.lenk*=1-f;k.gas=0;k.drift=k.lad=k.rutsch=0;k.kipp=null;k.camA+=wrapA(W.a-k.camA)*f;
   if(ST.venedig)k.y=lerp(k.y,0,f);else{const l=lageK(k.x,k.z,k.i);k.i=k.hi=l.i;k.lat=l.lat;k.y=lerp(k.y,hoehe(k.x,k.z,l),1-Math.exp(-12*dt));for(const n of['nick','roll','quer','fed'])k[n]=(k[n]||0)*(1-f)}
   if(!W.um&&W.t>SPRITZ.um){W.um=true;umspritzen(k)}if(W.t>SPRITZ.ende){k.sw=null;k.swAus=b;k.v=k.vA=ST.venedig?5:8;k.fest=0;klang('kiste',k)}}
 function umspritzen(k){
@@ -5929,7 +5966,7 @@ function ausstiegsPlatz(k){ // freie Stelle neben dem Fahrzeug, zuerst links, in
   if(ST.venedig){let best=null;for(let r=.7;r<6;r+=.45)for(const v of[0,.5,-.5,1,-1])for(const u of[1,-1]){const p=an(u*(M.b+r),v*M.l);if(p.y<KAI-.1||p.y>k.y+2.2||!freiFuss(p.x,p.z,p.y))continue;return p}for(let r=.8;r<5&&!best;r+=.6)for(const u of[1,-1]){const p=an(0,u*(M.l+r));if(p.y>KAI-.1&&p.y<k.y+2.2&&freiFuss(p.x,p.z,p.y)){best=p;break}}return best||{...an(M.b+.7,0),nass:true}}
   const l=lageWelt(k.x,k.z,k.i),im=WELT.tu[l.i];for(const[u,v]of[[1,.1],[-1,.1],[0,-1],[0,1],[1,-.8],[-1,-.8]])for(const e of[.62,1.1]){const p=an(u*(M.b+e),v*(M.l+(u?0:e)));if(im&&Math.abs(lageWelt(p.x,p.z,k.i).lat)>HB[l.i]-.3)continue;if(Math.abs(p.y-k.y)<1.6&&freiFuss(p.x,p.z,p.y)&&!fahrzeugeUm(p.x,p.z,8,k).some(q=>bisKasten(q,p.x,p.z).d<.45))return p}return an(M.b+.6,0)}
 function darfAus(k){ // Grund, warum es gerade nicht geht, oder ''
-  if(!WELT||modus!=='rennen')return'-';if(CTF)return'Bei der Fahnenjagd bleibst du im Fahrzeug!';if(RP)return'Bei Räuber und Polizist bleibst du im Fahrzeug!';if(EIN)return'Zuerst die erste Fahrt beenden!';if(MISSION&&(!netz||MISSION.mit.includes(k.nr)||beladen(k)))return'Zuerst die Mission beenden!';if(k.haft>0||k.dreh>0||k.fertig||k.sw)return'-';if(k.flug||k.brett)return'Zuerst landen!';if(imSpritz(k.x,k.z,-.5,2))return'Zuerst aus dem Spritzwerk fahren!';if(k.form==='heli')return'Zuerst landen!';if(k.form==='tauch')return'Zuerst auftauchen!';if(k.form==='surf')return'Zuerst ans Ufer!';if(k.form&&k.form!=='boot')return'Das geht hier nicht!';return''}
+  if(!WELT||modus!=='rennen')return'-';if(CTF)return'Bei der Fahnenjagd bleibst du im Fahrzeug!';if(RP)return'Bei Räuber und Polizist bleibst du im Fahrzeug!';if(EIN)return'Zuerst die erste Fahrt beenden!';if(MISSION&&(!netz||MISSION.mit.includes(k.nr)||beladen(k)))return'Zuerst die Mission beenden!';if(k.haft>0||k.dreh>0||k.fertig||k.sw)return'-';if(liegt(k))return'Zuerst wieder auf die Räder!';if(k.flug||k.brett)return'Zuerst landen!';if(imSpritz(k.x,k.z,-.5,2))return'Zuerst aus dem Spritzwerk fahren!';if(k.form==='heli')return'Zuerst landen!';if(k.form==='tauch')return'Zuerst auftauchen!';if(k.form==='surf')return'Zuerst ans Ufer!';if(k.form&&k.form!=='boot')return'Das geht hier nicht!';return''}
 function steigAus(k,still){
   if(zuFuss(k))return true;const g=darfAus(k);if(g){if(g!=='-'&&!still)melde(k,g,1.6);return false}
   merkeEigen(k);const p=ausstiegsPlatz(k),von={x:k.x,y:k.y+(k.form==='boot'?.7:.5),z:k.z};stelleAb(k);k.umst.code=0;const a=k.a;Object.assign(k,{form:'fuss',ausWill:0,v:0,vA:0,vy:0,drift:0,lad:0,boost:0,stossT:0,rutsch:0,quer:0,roll:0,nick:0,lenk:0,fest:0,falsch:0,gas:0,zuO:null,uAlt:true,fAlt:true,upAlt:true,px:0,pz:0,schwimmt:false});tauscheModell(k,fussModell(k),k.umst.eigen.f);
@@ -6107,7 +6144,7 @@ function rampKind(k,e,dt){ // Kindermodus: wer zur Rampe hin lenkt, wird auf ihr
   if(!stuntAn()||k.form&&k.form!=='boot'||k.m.anh)return null;let r=k.kRampe;k.kRampe=null;if(!r){r=rampeBei(k.x,k.z)?.r||rampen().find(r=>Math.hypot(k.x-r.x,k.z-r.z)<r.anlauf+24);if(!r)return null;const[u,w]=rampenLage(r,k.x,k.z);if(u>-7||Math.abs(w)>7||!(Math.abs(w)<1.6||Math.abs(e.l)>.3&&Math.sign(e.l)!==Math.sign(w))||Math.abs(w)>(-u-2)*.5)return null}
   const[u,w]=rampenLage(r,k.x,k.z);if(u>r.l||u<-r.anlauf-26||Math.abs(wrapA(k.a-r.a))>.9||Math.abs(w)>1&&Math.abs(e.l)>.3&&Math.sign(e.l)===Math.sign(w))return null;k.kRampe=r;if(k.form==='boot'){const f=1-Math.exp(-1.6*dt),q=w*f;k.x-=r.co*q;k.z+=r.si*q;k.a+=wrapA(r.a-k.a)*f*2;k.va+=wrapA(r.a-k.va)*f*2} // ein Boot rutscht zu stark, darum zieht es sanft hinüber
   const m=u+Math.max(7,Math.abs(k.v)*.4);return{x:r.x+r.si*m,z:r.z+r.co*m}}
-function stuntFrei(k){k.flug=null;k.salto=0;k.vy=0;k.brett=null}
+function stuntFrei(k){k.kipp=null;k.flug=null;k.salto=0;k.vy=0;k.brett=null}
 /* --- Punkte: Was kurz aufeinander folgt, zählt zusammen, jeder Stunt erhöht den Faktor bis 5. Danach gibt es Münzen --- */
 function stuntDazu(k,text,p){const s=k.stunt??={p:0,n:0,t:0,l:[]};s.p+=p;s.n++;s.t=3.6;s.l.push(text);if(s.l.length>3)s.l.shift();s.neu=1}
 const stuntMal=s=>clamp(s.n,1,5);
@@ -7109,6 +7146,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.57','31.12.2026',['Freie Fahrt: An sehr steilen Hängen kippt dein Fahrzeug um und rollt den Berg hinunter. Zuerst steht es auf zwei Rädern: Wer dann talwärts lenkt, fängt es ab','Hohe Fahrzeuge wie Postauto und Traktor kippen früher als das Kart, das Pistenfahrzeug zuletzt. Danach stellt sich das Fahrzeug von selbst wieder auf']],
   ['1.56','31.12.2026',['Zusammen spielen ist wieder leicht zu finden: Unter «Mit Freunden» wählst du jetzt direkt Freie Fahrt, Rennen, Fahnenjagd oder Räuber und Polizist','Auch bei «Freie Fahrt» und «Rennen» holst du über «Mitspieler» Freunde dazu']],
   ['1.55','31.12.2026',['Nach «Losfahren» geht es schneller los: Tiere, Menschen, Fahrzeuge und Berge entstehen rascher, und einen Teil bereitet das Spiel schon vor, während du im Startdialog wählst']],
   ['1.54','31.12.2026',['Neuer Startdialog: zuerst wählst du, was du spielen möchtest, dann wo. Alles Weitere liegt unter «Anpassen» und «Einstellungen»','Der Startdialog ist viel schneller bereit, denn die Landschaft entsteht erst, wenn du losfährst','Ein Ladebalken zeigt, wie weit das Spiel ist']],
@@ -7482,7 +7520,7 @@ function netzEnde(){const h=karts.filter(k=>netz.m.includes(k.nr));if(!endeT&&ka
 /* --- Stand der Karts, 20-mal pro Sekunde --- */
 const r2=x=>Math.round(x*100)/100,r3=x=>Math.round(x*1000)/1000;
 const FORMEN=['','heli','surf','tauch','boot','fuss','zug','seil','schlitten','sprung']; // in der freien Fahrt kommen Form, Boot, Höhe und Neigung dazu
-const packe=k=>[r2(k.x),r2(k.z),r3(wrapA(k.a)),r3(wrapA(k.va)),r2(k.v),k.i,r2(k.prog),r2(k.lenk),k.drift,r2(k.lad),r2(k.boost),r2(k.dreh),r2(k.schild),k.fertig||0,r2(k.gas||0),k.busse,k.anzeige,r3(zeit),...WELT?[FORMEN.indexOf(k.form||''),Math.max(0,BOOTE.indexOf(k.boot)),r2(k.y),r2(k.form||k.flug?k.vy||0:Math.sin(k.nick)*k.v),r3(wrapA(k.nick+(k.salto||0))),r3(k.roll||0),r3(k.quer||0),reitet(k)?REITCODE:k.umst?.code||0]:[]];
+const packe=k=>[r2(k.x),r2(k.z),r3(wrapA(k.a)),r3(wrapA(k.va)),r2(k.v),k.i,r2(k.prog),r2(k.lenk),k.drift,r2(k.lad),r2(k.boost),r2(k.dreh),r2(k.schild),k.fertig||0,r2(k.gas||0),k.busse,k.anzeige,r3(zeit),...WELT?[FORMEN.indexOf(k.form||''),Math.max(0,BOOTE.indexOf(k.boot)),r2(k.y),r2(k.form||k.flug?k.vy||0:Math.sin(k.nick)*k.v),r3(wrapA(k.nick+(k.salto||0))),r3(wrapA((k.roll||0)+(k.kipp?k.kipp.s*k.kipp.w:0))),r3(k.quer||0),reitet(k)?REITCODE:k.umst?.code||0]:[]];
 function nimmStand(k,s){
   if(!Array.isArray(s)||s.length!==(WELT?26:18)||!s.every(Number.isFinite)||k.netz&&s[17]<k.netz.z)return;if(s[5]<0||s[5]>=N&&!(DORF&&s[5]>=Q0&&s[5]<Q0+DORF.m))return;
   if(WELT){const f=FORMEN[s[18]],b=BOOTE[s[19]];if(f===undefined||!b||(f==='boot'||f==='fuss'&&!!ST.venedig)!==!!ST.venedig)return;nimmUm(k,f,s[25]);if(f==='boot'&&!k.umst&&k.boot!==b){setzeBoot(k,b);klangBei('platsch',k)}if(k.form!==f&&f!=='fuss'){k.form=f;klangBei(f==='surf'||f==='tauch'?'platsch':'umbau',k)}}
@@ -7496,7 +7534,7 @@ function netzFahre(k,dt){
   if(Math.hypot(zx-k.x,zz-k.z)>14){k.x=zx;k.z=zz;k.spA=null}else{k.x=lerp(k.x,zx,u);k.z=lerp(k.z,zz,u)}
   if(WELT){ // Höhe und Neigung kommen vom anderen Computer, auf der Strasse sitzt das Kart auf dem eigenen Belag auf
     let y=s.y+s.vy*alt;k.i=k.hi=s.i;k.prog=s.prog;if(k.form){k.lat=99;k.grund=k.form==='boot'?0:k.form==='fuss'?bodenFuss(k.x,k.z,s.i,y):Math.max(grund(k.x,k.z),wasserBei(k.x,k.z)??-1e9)}else{const l=lageK(k.x,k.z,s.i);k.lat=l.lat;const h=hoehe(k.x,k.z,l);if(Math.abs(h-y)<1.2)y=h}
-    k.y=Math.abs(k.y-y)>9?y:lerp(k.y,y,1-Math.exp(-16*dt));k.nick+=wrapA(s.nick-k.nick)*u;for(const n of['roll','quer'])k[n]=lerp(k[n]||0,s[n],u);if(k.form==='boot'&&netz.chef&&!k.ki)krumen(k,dt);return}
+    k.y=Math.abs(k.y-y)>9?y:lerp(k.y,y,1-Math.exp(-16*dt));k.nick+=wrapA(s.nick-k.nick)*u;k.roll=wrapA((k.roll||0)+wrapA(s.roll-(k.roll||0))*u);k.quer=lerp(k.quer||0,s.quer,u);if(k.form==='boot'&&netz.chef&&!k.ki)krumen(k,dt);return}
   const l=lageK(k.x,k.z,k.i);k.i=l.i;k.lat=l.lat;k.hi=haupt(l.i);k.prog=s.prog+s.v*alt/DS;
   const y=hoehe(k.x,k.z,l),vx=k.x+Math.sin(k.a)*1.6,vz=k.z+Math.cos(k.a)*1.6;k.y=Math.max(y-.15,lerp(k.y,y,1-Math.exp(-22*dt)));k.nick=lerp(k.nick,Math.atan2(hoehe(vx,vz,lageK(vx,vz,k.i))-y,1.6),1-Math.exp(-9*dt));k.roll=lerp(k.roll||0,-k.lenk*clamp(k.v/24,0,1)*.075,1-Math.exp(-7*dt));neigeQuer(k,dt);
 }

@@ -65,6 +65,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 - **Räuber und Polizist:** nur online, zu zweit bis zu viert. Einer flieht mit der Beute, die anderen jagen im Polizeiauto. Mehr dazu [weiter unten](#räuber-und-polizist).
 - **Feste Häuser, fällbare Bäume:** An Häusern, Kirchen und Felsen prallt man ab. Bäume brechen, wenn der Schwung reicht: ein dünner ab etwa 18 km/h, ein dicker ab etwa 52 km/h. Im Boost und mit Schild geht es leichter. Beim nächsten Start steht der Wald wieder. In den Rennen stehen Bäume und Häuser hinter der Leitplanke.
 - **Neigung am Hang:** Wer quer zum Berg fährt, liegt schräg am Hang. Ab etwa 8° zieht es das Fahrzeug talwärts, bei Schnee und Nässe früher. Im Stand hält es bis etwa 30°.
+- **Umkippen (Freie Fahrt):** Ist der Hang neben der Strasse zu steil, hebt das Fahrzeug zuerst zwei Räder. Wer talwärts lenkt, fängt es ab, sonst kippt es um, rollt den Hang hinunter und stellt sich danach von selbst wieder auf. Das Kart kippt ab etwa 37°, Postauto, Bus, Lastwagen und Traktor ab etwa 31°, das Pistenfahrzeug erst ab 40°. Bäume und Häuser halten es auf. Mit Anhänger, auf der ersten Fahrt und bei Computergegnern kippt nichts.
 
 | Fahrer | Stärke | Schwäche |
 |---|---|---|
@@ -630,6 +631,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `VENEDIG`, `BOOT`, `bootFahrt`, `baueStadt`, `baueBruecken`, `baueWahrzeichen`, `venedigVerkehr`, `jage`, `HOLZ`, `TIERE`: Venedig, die drei Boote, Bootsverkehr, Verfolgungsjagd, Treibholz und Tiere. Die Daten macht `werkzeug/venedig.py`. Ufer und Kanalbreite stehen als Abstandsraster in `welt/venedig.bin`, `sdV(x,z)` liest den Abstand zum Ufer in Metern
 - `koerperVon`, `KOLL`, `kollBei`, `prallt`: feste Körper. Häuser werden aus ihren Bauteilen in `fest` abgelesen, neue Gebäude sind darum von selbst fest
 - `HANG`, `neigeQuer`, `rutsche`: Neigung quer zum Hang und wie stark es das Fahrzeug talwärts zieht
+- `UMKIPP`, `umkippen`, `kippBild`: Umkippen am Steilhang, Grenzwinkel und Höhe pro Fahrzeug. `liegt(k)` sagt, ob ein Fahrzeug gerade rollt oder liegt
 - `BAUM`, `baumHalt`, `baumMasse`, `knicke`: Baumarten, ab welchem Tempo ein Stamm bricht und wie stark er bremst
 - `FRECH`, `SCHIMPF`, `SCHREI`, `rufe`, `schimpfe`: freche Sprüche, Sprechblasen und Gemecker. Alle Texte sind kindertauglich und machen sich über keine Herkunft lustig
 - `explodiere`, `einsturz`, `raeumeAb`, `SPRENG`: Bomben, Kanonenkugeln und alles, was davon kaputtgeht
