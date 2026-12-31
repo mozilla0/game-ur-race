@@ -48,7 +48,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 
 Das Spiel gibt es auf Deutsch, Französisch, Italienisch und Englisch. Beim ersten Mal nimmt es die Sprache des Browsers, bei allen anderen Sprachen Englisch. Umschalten geht jederzeit mit dem Knopf mit der Weltkugel oben rechts im Startdialog oder unter **Einstellungen**, auch in der Pause. Online sieht jeder die Texte in seiner Sprache, und das [Handy als Controller](#handy-als-controller) nimmt die Sprache des Handys. [Geheimwörter](#geheimcodes) gelten auf Deutsch und in der gewählten Sprache.
 
-Das Autoradio, Ortsnamen, Schilder in der Landschaft und ältere Einträge unter «Was ist neu?» bleiben, wie sie sind.
+Das Autoradio spricht die Sprache des Spiels. Ortsnamen, Schilder in der Landschaft und ältere Einträge unter «Was ist neu?» bleiben, wie sie sind.
 
 **Neue Texte:** Im Code stehen alle Texte auf Deutsch. `sprache.js` übersetzt sie erst beim Anzeigen, die Wörterbücher liegen in `sprachen`. Zu einem neuen Text gehört je eine Zeile in `en.js`, `fr.js` und `it.js`, `{}` steht für eine Lücke wie eine Zahl oder einen Namen. `node werkzeug/texte.cjs` meldet, was noch fehlt, ein fehlender Text erscheint deutsch. Was gleich bleiben soll, kommt in `werkzeug/texte-ohne.txt`.
 
@@ -533,11 +533,11 @@ In der freien Fahrt läuft das Autoradio. Mit `H`, mit einem Tipp auf das Radio-
 | Radio Kuhglocke | Ländler und Schottisch | Vreni |
 | Passrock FM | Rock | Röbi |
 | Radio Gelato | Italo-Disco und Schunkelmusik | Gianna |
-| Welle Nebelhorn | Ska und Surf | Kapitän Knurr |
+| Welle Nebelhorn | Ska und Surf | Kapitän Burbero |
 | Fahrmusik | das Stück, das mit deinem Tempo mitgeht | niemand |
 | Radio aus | nichts, nur der Motor | niemand |
 
-Vreni, Röbi und die Verkehrszentrale reden Mundart. Zwischen den Stücken reden die Moderatoren, auch über Regen, Schnee, Nacht und die Polizei hinter dir. Wer etwas anstellt, hört davon kurz darauf in der Verkehrsmeldung, mit Ort: gesprengte Häuser, gerammte Busse, gefällte Bäume, durchbrochene Sperren, Verfolgungsjagden und Gefängnis. Alles Gesprochene steht auch als Text am Bildschirm. Online hat jedes Gerät sein eigenes Radio. In den Rennen läuft weiterhin die Musik der Strecke.
+Moderation und Verkehrsmeldungen gibt es auf Deutsch, Französisch, Italienisch und Englisch, je mit eigenen Stimmen. Das Radio nimmt die [Sprache des Spiels](#sprachen), auch wenn du sie unterwegs wechselst. Zwischen den Stücken reden die Moderatoren, auch über Regen, Schnee, Nacht und die Polizei hinter dir. Wer etwas anstellt, hört davon kurz darauf in der Verkehrsmeldung, mit Ort: gesprengte Häuser, gerammte Busse, gefällte Bäume, durchbrochene Sperren, Verfolgungsjagden und Gefängnis. Alles Gesprochene steht auch als Text am Bildschirm. Online hat jedes Gerät sein eigenes Radio. In den Rennen läuft weiterhin die Musik der Strecke.
 
 ## Klang
 
@@ -690,7 +690,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `NEUES`: Versionen und Änderungen, die oberste Nummer steht unten im Startdialog. Bei jeder Veröffentlichung oben ergänzen
 - `AUFNAHME` und `MOTORTON`: Tondateien, Schlaufenlänge und Drehzahl der Motoraufnahmen
 - `FREMD`: Motorklang und Lautstärke des Verkehrs, `ECHO`: wie stark die Bergwände antworten
-- `SENDER`, `STUECK`, `TATEN`, `untat`, `funkTakt`: Autoradio mit Sendern, Stücken und Verkehrsmeldungen. Die Texte stehen in `werkzeug/sprecher.py` und in Mundart in `werkzeug/mundart.py`. `sprecher.py` macht daraus die Aufnahmen und `radio/texte.json`
+- `SENDER`, `STUECK`, `TATEN`, `untat`, `funkTakt`: Autoradio mit Sendern, Stücken und Verkehrsmeldungen. Die Texte stehen in vier Sprachen in `werkzeug/radiotexte.py`. `werkzeug/sprecher.py` macht daraus je Sprache die Aufnahmen und `texte.json` in `radio/de`, `radio/en`, `radio/fr` und `radio/it`
 - `MUSIK` und `musikMischung`: Musikstücke und wann welche Spur zu hören ist
 - `TEILE` und `ABLAUF`: berechnete Ersatzmusik, falls die Dateien fehlen
 - `NAME`: Name des Spiels im Menü
@@ -748,7 +748,7 @@ Alle ausser der Moderation im Autoradio stehen unter [CC0](https://creativecommo
 | `blitz` | [Camera](https://opengameart.org/content/camera) von themightyglider |
 | `knall1` bis `knall3` | [Gunshots](https://opengameart.org/content/gunshots) von kurt, tiefer und dumpfer |
 | `stein`, `rumpeln` | [Breaking Rock](https://opengameart.org/content/breaking-rock) von themightyglider, [Stone Door](https://opengameart.org/content/stone-door) von bonebrah |
-| `radio/*.mp3`: Moderation | künstliche Stimmen aus [Coqui TTS](https://github.com/coqui-ai/TTS): Modell `thorsten` (Apache 2.0, Aufnahmen [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0) und Modell `css10` (BSD, Aufnahmen aus [LibriVox](https://librivox.org), gemeinfrei) |
+| `radio/*/*.mp3`: Moderation | künstliche Stimmen. Deutsch und Französisch (Männer) aus [Coqui TTS](https://github.com/coqui-ai/TTS): Modell `thorsten` (Apache 2.0, Aufnahmen [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0) und Modelle `css10` (BSD, Aufnahmen aus [LibriVox](https://librivox.org), gemeinfrei). Englisch, Italienisch und Französisch (Vreni, Gianna): [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) |
 | Musik: Bläser, Streicher, Klarinette, Pauken | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) von Versilian Studios |
 | Musik: Schlagzeug | [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) von Versilian Studios und Karoryfer Samples |
 | Musik: Gitarren, Bass | [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), [Black And Blue Basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses) von Karoryfer Samples |

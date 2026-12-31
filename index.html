@@ -7370,6 +7370,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.70','31.12.2026',['Das Autoradio spricht jetzt deine Sprache: Moderation und Verkehrsmeldungen gibt es auf Deutsch, Französisch, Italienisch und Englisch, mit neuen Stimmen und ohne Mundart','Am Mikrofon von Welle Nebelhorn sitzt neu Kapitän Burbero aus Venedig']],
   ['1.69','31.12.2026',['Polizei wie in Italien: In Venedig und in Italien läuft das Blaulicht meistens, die Sirene aber nur im Einsatz, zum Beispiel bei einer Verfolgung']],
   ['1.68','31.12.2026',['Das Polizeiboot in Venedig fährt jetzt immer mit Sirene, wenn das Blaulicht blinkt']],
   ['1.67','31.12.2026',['Das Polizeiboot in Venedig blinkt jetzt richtig: Auf Streife leuchtete das Blaulicht bisher dauernd','Bei allen Polizeifahrzeugen wechselt das Blaulicht nun deutlich zwischen links und rechts']],
@@ -7547,7 +7548,7 @@ document.addEventListener('visibilitychange',()=>{MESS.n=MESS.sum=0;MESS.ruhe=15
 /* ===== Als App: installieren, ohne Internet spielen, Bildschirm wach halten ===== */
 let wach=null;async function wachhalten(){try{if(modus==='rennen'&&(!wach||wach.released))wach=await navigator.wakeLock?.request('screen')}catch(e){}}
 const alsApp=()=>matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches&&!document.fullscreenElement;
-if(LOKAL&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker?.register('sw.js').then(async()=>{const r=await navigator.serviceWorker.ready,alles=()=>r.active.postMessage('alles');addEventListener('appinstalled',alles);if(alsApp())alles()}).catch(()=>{});
+if(LOKAL&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker?.register('sw.js').then(async()=>{const r=await navigator.serviceWorker.ready,alles=()=>r.active.postMessage('alles '+(window.SPRACHE?.l||'de'));addEventListener('appinstalled',alles);if(alsApp())alles()}).catch(()=>{});
 let einbau=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();einbau=e;$('einbau').hidden=false});addEventListener('appinstalled',()=>{$('einbau').hidden=true});
 $('einbau').onclick=()=>{einbau?.prompt();einbau=null;$('einbau').hidden=true};
 /* ===== Räuber und Polizist: online flieht einer mit der Beute, die anderen jagen im Polizeiauto =====
@@ -7851,7 +7852,7 @@ $('raumlink').onclick=async()=>{const u=(location.protocol==='https:'&&location.
 addEventListener('pagehide',()=>{if(netz&&!netz.chef)netz.k.close();else if(netz)netzAlle({t:'raus',x:'Der Gastgeber hat das Spiel geschlossen.'})});
 /* ===== Autoradio in der freien Fahrt =====
    Vier Sender mit eigenen Stücken und Moderation, dazu die Fahrmusik von früher und «aus». SENDER und STUECK legen fest, was läuft.
-   Die Texte stehen mit Anfang und Länge in radio/texte.json, gesprochen hat sie werkzeug/sprecher.py. untat(k,art) merkt sich eine Untat, die Verkehrszentrale macht daraus eine Meldung mit Ort.
+   Gesprochen wird in der Sprache des Spiels, je Sprache ein Ordner. Die Texte stehen mit Anfang und Länge in radio/<Sprache>/texte.json, geschrieben sind sie in werkzeug/radiotexte.py, gesprochen hat sie werkzeug/sprecher.py. untat(k,art) merkt sich eine Untat, die Verkehrszentrale macht daraus eine Meldung mit Ort.
    Jedes Gerät hat sein eigenes Radio, online geht nichts über das Netz. */
 const STUECK={stubete:['Stubete im Stall',58.18181405895692],klausen:['Klausen-Ländler',29.09090702947846],kehrenrock:['Haarnadelrock',55.6521768707483],gotthard:['Gotthard-Hammer',49.23077097505669],grimsel:['Grimsel-Kracher',46.82927437641723],gelato:['Disco-Kugel Vanille',62.950816326530614],italien:['Zitronen-Schunkler',59.178072562358274],nebelska:['Nebel-Ska',48],oberalp:['Bergsee-Surfer',45.17646258503402]}; // Titel, Länge der Schlaufe in Sekunden
 const SENDER=[{id:'kuh',n:'Radio Kuhglocke',f:'#8fd14f',l:['stubete','klausen']},{id:'rock',n:'Passrock FM',f:'#ff6a3d',l:['kehrenrock','gotthard','grimsel']},{id:'gelato',n:'Radio Gelato',f:'#ff9dc0',l:['gelato','italien']},{id:'nebel',n:'Welle Nebelhorn',f:'#6cc6ff',l:['nebelska','oberalp']},{id:'fahr',n:'Fahrmusik',f:'#ffd21f',t:'geht mit deinem Tempo mit'},{id:'aus',n:'Radio aus',f:'#b9b4a8',t:'nur der Motor singt'}];
@@ -7868,14 +7869,14 @@ function untat(k,art){ // Untat merken
 function funkText(k,t){if(WELT&&typeof t==='string')for(const[r,a]of TATTEXT)if(r.test(t))return untat(k,a)}
 function funkLade(n,lied){ // Sprache mit halber Abtastrate, das spart Speicher
   const M=lied?FUNK.lied:FUNK.spr;if(!M.has(n)){if(lied&&M.size>1)M.delete(M.keys().next().value);
-    const p=fetch(lied?`musik/radio-${n}.mp3`:`radio/${n}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(n))).then(b=>(lied?ac:new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,22050)).decodeAudioData(b));p.catch(()=>M.delete(n));M.set(n,p)}return M.get(n)}
-const funkLand=()=>'orte-'+(ST.venedig?'ve':ST.italien?'it':'ch');
+    const p=fetch(lied?`musik/radio-${n}.mp3`:`radio/${funkSprache()}/${n}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error(n))).then(b=>(lied?ac:new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,22050)).decodeAudioData(b));p.catch(()=>M.delete(n));M.set(n,p)}return M.get(n)}
+const funkSprache=()=>window.SPRACHE?.l||'de',funkLand=()=>'orte-'+(ST.venedig?'ve':ST.italien?'it':'ch');
 function funkStopp(){const F=FUNK,t=ac.currentTime;F.s=null;if(F.q){F.g.gain.setTargetAtTime(0,t,.06);F.q.stop(t+.5);F.q=null}for(const q of F.qu)try{q.stop()}catch(e){}F.qu=[];F.rede=[];F.bis=0;F.folgt=null}
 function funkLied(id,b,ab){const F=FUNK,t=ac.currentTime+.04,L=STUECK[id][1];if(F.q){F.g.gain.setTargetAtTime(0,t,.3);F.q.stop(t+2)}
   F.g=A.G(0,A.radioM);F.g.gain.setTargetAtTime(1,t,.12);const q=F.q=ac.createBufferSource();q.buffer=b;q.loop=true;q.loopStart=VORLAUF;q.loopEnd=VORLAUF+L;q.connect(F.g);q.start(t,VORLAUF+ab);F.id=id;F.ende=t+L*(L<35?2:1)-ab;F.folgt=null;F.schildT=t+5}
 async function funkStart(S){ // Sender einschalten: das Stück läuft schon
-  const F=FUNK;funkStopp();F.s=S.id;const ich=F.marke={};if(!A.radio){A.radio=A.G(0,A.duck);A.radioM=A.G(.5,A.radio);A.radioS=A.G(1.05,A.radio)}
-  try{const id=ziehe(S.l),[b,x]=await Promise.all([funkLade(id,true),F.texte||fetch('radio/texte.json').then(r=>r.ok?r.json():Promise.reject(Error('texte')))]);F.texte=x;if(F.marke!==ich)return;
+  const F=FUNK;funkStopp();F.s=S.id;const ich=F.marke={},sp=funkSprache();if(F.sprache!==sp){F.sprache=sp;F.spr=new Map();F.texte=null}zeigeSender();if(!A.radio){A.radio=A.G(0,A.duck);A.radioM=A.G(.5,A.radio);A.radioS=A.G(1.05,A.radio)}
+  try{const id=ziehe(S.l),[b,x]=await Promise.all([funkLade(id,true),F.texte||fetch(`radio/${sp}/texte.json`).then(r=>r.ok?r.json():Promise.reject(Error('texte')))]);if(F.marke!==ich)return;F.texte=x;
     funkLied(id,b,Math.random()*STUECK[id][1]*.4);F.gruss=ac.currentTime+2.4;await Promise.all([funkLade(S.id),funkLade('verkehr'),funkLade(funkLand())]);if(F.marke===ich)F.bereit=ich}
   catch(e){if(F.marke!==ich)return;funkStopp();F.fehlt=true;setTimeout(()=>F.fehlt=false,30000);console.info('Radio nicht geladen, es läuft die Fahrmusik.')}}
 async function funkSprich(l,gong){ // l: [Datei, [Anfang, Dauer, Text], Text dazu], lückenlos hintereinander
@@ -7890,7 +7891,7 @@ function funkMeldung(){ // höchstens zwei Untaten, die schlimmste zuerst
 function funkTakt(t){ // true: das Radio bestimmt, was zu hören ist
   const F=FUNK,S=senderJetzt(),dran=funkDran(),an=dran&&tonAn&&musikAn&&!angehalten&&!zuFussAlle();if(A.radio)A.radio.gain.setTargetAtTime(an?1:0,t,an?.08:.15);funkSchild(S,t);
   if(!dran){if(F.s!==null)funkStopp();return false}musikStopp();if(S.id==='aus'){if(F.s!==null)funkStopp();return true}
-  if(F.s!==S.id){if(an)funkStart(S);return true}if(!F.q)return true;
+  if(F.s!==S.id||F.sprache!==funkSprache()){if(an)funkStart(S);return true}if(!F.q)return true;
   const redet=t<F.bis;A.radioM.gain.setTargetAtTime(redet?.13:.5,t,redet?.12:.5);F.taten=F.taten.filter(q=>zeit-q.t<100&&q.t<=zeit);
   if(t>F.ende-14&&!F.folgt){const l=S.l.filter(n=>n!==F.id);F.folgt=l[Math.random()*l.length|0];funkLade(F.folgt,true).catch(()=>{})}
   if(redet||!an||F.bereit!==F.marke)return true;
@@ -7907,8 +7908,8 @@ let padRadio=0;function radioPad(k,an){ // Steuerkreuz hoch halten
 const zuFussAlle=()=>typeof zuFuss==='function'&&karts.every(k=>k.ki||k.fern||zuFuss(k)); // wer aussteigt, hört das Radio nicht mehr
 function funkSchild(S,t){ // Anzeige: Sender und Stück, beim Reden der Text dazu
   const e=$('radio'),zu=modus!=='rennen'||!WELT||!!film||angehalten||!tonAn||!musikAn||zuFussAlle();if(e.hidden!==zu)e.hidden=zu;if(zu)return;
-  const F=FUNK,r=F.s===S.id&&F.rede.find(q=>t>=q[0]-.05&&t<q[1]),auf=!!r||t<F.schildT,n=r?.[3]?'Verkehrszentrale':S.n,x=r?r[2]:S.t||(F.q&&F.s===S.id?STUECK[F.id][0]:F.fehlt?'Kein Empfang':'…'),w=n+x+auf+B.length;if(e.dataset.w===w)return;e.dataset.w=w;
-  e.className=(auf?'auf':'')+(r?' redet':'')+(B.length>1?' teil':'');e.style.setProperty('--f',r?.[3]?'#ffd21f':S.f);e.querySelector('b').textContent=n;e.querySelector('span span').textContent=x}
+  const F=FUNK,r=F.s===S.id&&F.rede.find(q=>t>=q[0]-.05&&t<q[1]),auf=!!r||t<F.schildT,n=r?.[3]?'Verkehrszentrale':S.n,x=r?r[2]:S.t||(F.q&&F.s===S.id?STUECK[F.id][0]:F.fehlt?'Kein Empfang':'…'),w=n+x+auf+B.length;if(e.dataset.w===w)return;e.dataset.w=w;const d=e.querySelector('span span');d.toggleAttribute('data-de',!!r); // Gesprochenes steht schon in der richtigen Sprache da
+  e.className=(auf?'auf':'')+(r?' redet':'')+(B.length>1?' teil':'');e.style.setProperty('--f',r?.[3]?'#ffd21f':S.f);e.querySelector('b').textContent=n;d.textContent=x}
 function zeigeSender(){$('sender').textContent='Radio: '+(senderJetzt().id==='aus'?'aus':senderJetzt().n)}
 $('radio').onclick=()=>{senderWeiter();document.activeElement?.blur()};$('sender').onclick=()=>senderWeiter();
 

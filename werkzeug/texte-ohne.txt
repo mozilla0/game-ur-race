@@ -34,7 +34,6 @@ Basta!
 Beat
 Belvédère
 Benken
-Bergsee-Surfer
 BoxGeometry
 Bravissimo!
 Bristen
@@ -69,7 +68,6 @@ DIE URKANTONE
 Digit1
 Digit2
 Digit3
-Disco-Kugel Vanille
 Dorsoduro
 Drift
 Duomo
@@ -85,7 +83,6 @@ Eschenbach
 Eschenbach ↗
 F. SCHILLER
 FP 284 KT
-Fahrmusik
 Nocciolina
 Flüelen
 Fr.
@@ -108,20 +105,17 @@ Giudecca
 Glarus
 Gletsch
 Gotthard
-Gotthard-Hammer
 Gotthardpass
 Gotthardpass 2106 m
 Grazie mille!
 Grimaldi
 Grimsel
-Grimsel-Kracher
 Grimselpass 2164 m
 Grimselsee
 Guttannen
 GÖSCHENEN
 Göschenen
 HOTEL BELVÉDÈRE
-Haarnadelrock
 Handegg
 Heidi
 Hospental
@@ -139,7 +133,6 @@ Jona
 K RT 3184
 KX-482-B
 Kehrenkönig
-Kein Empfang
 KeyA
 KeyC
 KeyD
@@ -158,7 +151,6 @@ KeyV
 KeyW
 KeyX
 Klausen
-Klausen-Ländler
 Klausenpass
 Klausenpass 1948 m
 Köbi
@@ -187,7 +179,6 @@ M{}Z
 NA
 NA·482 13
 NL
-Nebel-Ska
 Nonna Pina
 Nätschen
 Oberalp
@@ -221,8 +212,6 @@ RT
 RT/R2, A/✕
 Radio
 Radio Gelato
-Radio Kuhglocke
-Radio aus
 Radio nicht geladen, es läuft die Fahrmusik.
 Rapperswil
 Rapperswil ↑
@@ -272,7 +261,6 @@ Sorrento
 Space
 Spieler {}1
 Steingletscher
-Stubete im Stall
 Susten
 Sustenpass 2224 m
 SÆNGER TELLS
@@ -308,7 +296,6 @@ VII
 VIII
 VV
 Vaporetto
-Verkehrszentrale
 View
 Villa Rufolo
 Vreni
@@ -316,7 +303,6 @@ W oder ↑
 WASSEN
 WINTERDIENST
 Wassen
-Welle Nebelhorn
 XI
 XII
 XYZ
@@ -328,7 +314,6 @@ ZNÜNI
 ZUGSPRUNG
 ZYX
 Zio Franco
-Zitronen-Schunkler
 auf den Gems
 auf den Hoch
 auf die Eggberge
@@ -345,7 +330,6 @@ donner{}
 dran
 eng
 fach{}
-geht mit deinem Tempo mit
 geist-{}
 gemeinsam
 haus{}
@@ -368,7 +352,6 @@ mk{}
 mosaik{}
 musik/radio-{}.mp3
 musik/{}.mp3
-nur der Motor singt
 orte-{}
 paar
 pflanze-{}
@@ -444,3 +427,6 @@ PL 112 LI
 PL·112 007
 CS·007 01
 CS·007 0{}
+alles {}
+radio/{}/{}.mp3
+radio/{}/texte.json
