@@ -1898,6 +1898,7 @@ window.SPRACHE.da('en',{
 "Spieler {}":"Player {}",
 "Kreisel sind jetzt Sprungschanzen: Fahr mit Schwung mitten auf die Insel, und du fliegst darüber, statt abzuprallen. Das geht in der freien Fahrt in der Schweiz und in Italien und im Rennen am Gotthard":"Roundabouts are now ski jumps for cars: drive straight at the island with some speed and you fly over it instead of bouncing off. It works in free roam in Switzerland and Italy and in the Gotthard race",
 "Wo eine Strasse geradeaus weiterführt, landest du gleich in der Ausfahrt. Langsam rollst du einfach über die Insel":"Where a road continues straight ahead, you land right in the exit. At low speed you simply roll over the island",
+"Das Polizeiboot in Venedig fährt jetzt immer mit Sirene, wenn das Blaulicht blinkt":"The police boat in Venice now always sounds its siren when the blue light is flashing",
 "Das Polizeiboot in Venedig blinkt jetzt richtig: Auf Streife leuchtete das Blaulicht bisher dauernd":"The police boat in Venice now flashes properly: on patrol its blue light used to stay on all the time",
 "Bei allen Polizeifahrzeugen wechselt das Blaulicht nun deutlich zwischen links und rechts":"On all police vehicles the blue light now clearly alternates between left and right",
 "Noch mehr erfundene Fahrzeuge: Der Passbus ist türkis und hupt vier Töne, der Roller Libellula hat Flügel, und der Bombo ist gestreift wie eine Hummel":"Even more made-up vehicles: the Passbus is turquoise and honks four notes, the Libellula scooter has wings, and the Bombo is striped like a bumblebee",
