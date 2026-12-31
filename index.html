@@ -1551,7 +1551,7 @@ function bewegePolizei(o,dt){
   if(BAHN&&BAHN.zu>.05){const d=((BAHN.i-s*9/DS)-o.i)*s*DS;if(d>-1&&d<40)v=Math.min(v,Math.max(0,d)*.9)}
   if(o.schreck)v*=.6;v=Math.max(-9,v+(o.dv||0));o.vi=v;o.i+=s*v*dt/DS;o.hops=Math.max(0,o.hops-dt);
   const sx=o.sx||0,dr=drueben(o,o.i),d2=drueben(o,o.i+s*1.2),p=aufWiese(punkt(o.i,o.lat+dr+sx-s*kreisel(o.i)*7.6),o.i,o.lat+dr+sx),q=aufWiese(punkt(o.i+s*1.2,o.lat+d2+sx+(ziel-o.lat)*.06-s*kreisel(o.i+s*1.2)*7.6),o.i,o.lat+d2+sx),g=o.teile[0];g.visible=true;g.position.set(p.x,p.y+.05+(o.hops?Math.abs(Math.sin(o.hops*9))*.3:0),p.z);g.rotation.order='YXZ';g.rotation.set(-Math.atan2(q.y-p.y,1.2*DS),Math.atan2(q.x-p.x,q.z-p.z)+(o.sw||0),0);g.scale.setScalar(clamp(Math.min(o.i-40,ZIEL-10-o.i)*DS/9,.01,1));o.k=[p];
-  o.licht.forEach((l,n)=>{const an=(o.t*2.2+n*.5)%1<.5&&(ruhig||(o.t*11)%1<.62);l.m.color.set(an?'#9cc2ff':'#0d2a99');l.sp.visible=an});
+  o.licht.forEach((l,n)=>{const an=blitzt(true,n,o.t);l.m.color.set(an?'#9cc2ff':'#0d2a99');l.sp.visible=an});
   if(modus==='rennen'&&(o.klang-=dt)<=0){o.klang=1.3;const l=hoerbar(p.x,p.z,150);if(l>.012)klang('sirene',null,A,undefined,Math.min(1,l*1.15),[p.x,p.z])}
   if(modus==='rennen'&&!o.gesagt)for(const k of karts)if(!k.ki&&!k.fern&&!k.fertig){const d=(k.hi-o.i)*s*DS;if(d>0&&d<(s>0?55:110)){melde(k,s>0?'Polizei! Platz machen!':'Achtung, Polizei!',1.8);if(solo)o.gesagt=true;else o.gesagt=k.pl===karts.length-1||o.gesagt}}
   const h=karts.map(k=>k.hi);if(o.i>ZIEL-11||o.i<41||s>0&&(o.i-Math.max(...h))*DS>170||s<0&&(Math.min(...h)-o.i)*DS>70||o.t>45&&!karts.some(k=>(!solo||!k.pl)&&Math.abs(k.hi-o.i)*DS<130)){o.aus=true;o.wann=28+Math.random()*25}
@@ -4518,9 +4518,11 @@ Object.assign(MASSE,Object.fromEntries(Object.entries(VBOOT).map(([n,b])=>[n,b.m
 function moehre(o,weit){ // schiebt den Zielpunkt auf dem Kanalnetz voraus, an Kreuzungen wird abgebogen
   for(let n=0;n<70;n++){const i=ix(Math.round(o.i)),h=HB[i],l=-o.s*(o.rw?0:Math.max(0,Math.min(h*.42,h-o.b-.5,9)))*(o.mitte?.35:1)+(o.weg||0)*o.s,p=S[i],t=TA[i];o.zx=p.x+t.z*l;o.zz=p.z-t.x*l;if(Math.hypot(o.zx-o.x,o.zz-o.z)>weit)return;o.i+=o.s;const e=WELT.kanten[WELT.kante[i]];
     if(o.s>0?o.i>=e.bis:o.i<=e.von){const ende=o.s>0?1:0,l=WELT.knoten[ende?e.b:e.a].e.filter(x=>!(x.k===e.nr&&x.ende===ende)&&WELT.kanten[x.k].w>=(o.w||1.2)),x=l[Math.random()*l.length|0]||{k:e.nr,ende},f=WELT.kanten[x.k];o.i=x.ende?f.bis:f.von;o.s=x.ende?-1:1}}}
+// Blaulicht: links und rechts im Wechsel, dazwischen kurz dunkel, höchstens drei Blitze pro Sekunde. Immer true oder false: Bei undefined würde three.js den Schein dauernd zeichnen
+const blitzt=(an,n,t=zeit)=>!!an&&(t*1.5+n*.5)%1<.34;
 function blaulicht(o,x,y,z){
   const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),v=q.createRadialGradient(32,32,2,32,32,32);v.addColorStop(0,'#ffffff');v.addColorStop(.18,'#7fb0ff');v.addColorStop(.5,'#1f55ff66');v.addColorStop(1,'#1f55ff00');q.fillStyle=v;q.fillRect(0,0,64,64);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;
-  return[-1,1].map(s=>{const m=new T.MeshBasicMaterial({color:'#1546ff'});mesh(kasten(.3,.16,.26,.05),m,s*x,y,z,o);const sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));sp.position.set(s*x,y+.05,z);sp.scale.setScalar(2.8);sp.visible=false;o.add(sp);return{m,sp}})}
+  return[-1,1].map(s=>{const m=new T.MeshBasicMaterial({color:'#1546ff'});mesh(kasten(.3,.16,.26,.05),m,s*x,y,z,o);const sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));sp.position.set(s*x,y+.05,z);sp.scale.setScalar(2.1);sp.visible=false;o.add(sp);return{m,sp}})}
 function bauVBoot(art,n){
   const o=new T.Group(),g=new T.Group(),z={};welt.add(o);o.add(g);const we=mat('#f4f2ec',{stoff:'lack'}),ho=mat('#7a3f1c',{stoff:'holz'}),gl=mat('#1c2a33',{stoff:'glas'}),sw=mat('#1d1f22',{stoff:'plastik'}),ch=mat('#d2d6da',{stoff:'metall'}),K=(w,h,d,m,x,y,q,r=.05)=>mesh(kasten(w,h,d,r),m,x,y,q,g),rumpf=(m,b=1.08,hoch=0)=>{const k=karosse([[-3.75,b*.86,-.25,.70,.04],[-3,b,-.36,.74,.05],[0,b,-.38,.80+hoch,.06],[1.9,b*.82,-.3,.98+hoch,.12],[3.1,b*.45,-.05,1.14+hoch,.2],[3.8,.07,.5,1.12+hoch]],3.4,36,4);mesh(k.netz,m,0,0,0,g);return k},steuer=(x,y,zz,jacke,gast)=>{if(ohneLeute)return;const p=new T.Group();p.position.set(x,y,zz);g.add(p);imTeil(p,()=>starrerMensch(bauPerson(jacke,'#2b3340',['#5a3a22','#2a211c','#a8a39a'][(n+(gast||0))%3],{frau:gast%3===1}),gast===undefined?{...STAND,hand:[[-.17,1.10,.34],[.17,1.10,.34]]}:gast%2?STAND:null))};
   if(art==='vgondel'){gondelRumpf(g,'#16171a',['#8f1622','#23507f','#5a2f6b','#2f6a45'][n%4]);z.mann=gondoliere(o,['#c4152a','#1f4f9a'][n%2],['#cf9a76','#d9aa86','#a87650'][n%3]);if(n%3&&!ohneLeute){const f=['#e9c94a','#2f8a4a','#c4264f','#f0ece2'],h=['#c89a50','#2a211c','#5a3a22'];sitzPaar(g,f[n%4],f[(n+2)%4],h[(n+2)%3],h[(n+1)%3])}z.ruder=ruderBlatt(o,.5)}
@@ -4550,7 +4552,7 @@ function venedigVerkehr(dt){
     zeigeVBoot(o,dt,h,dw,d,J)}}
 function zeigeVBoot(o,dt,h,dw,d,J){const g=o.teile[0],an=modus==='rennen',s=Math.sin(o.a+(o.rw?Math.PI:0)),c=Math.cos(o.a+(o.rw?Math.PI:0));
     const u=clamp((h-3)/30,.12,1),gr=clamp(o.alter*1.5,.02,1);g.visible=true;g.scale.setScalar(gr);o.hops=Math.max(0,o.hops-dt);g.position.set(o.x,(o.art==='vvapo'?.3:1)*welle(o.x,o.z,zeit)*u+(o.hops?Math.abs(Math.sin(o.hops*9))*.25/(1+o.m*.3):0),o.z);g.rotation.order='YXZ';g.rotation.set(-Math.sin(zeit*1.7+o.ph)*.018*u-clamp(o.vi/60,0,.09)*(o.m<5?1:0),o.a,Math.sin(zeit*1.4+o.ph*2)*.025*u+(o.hops?Math.sin(o.hops*12)*.16/(1+o.m*.2):0)-clamp(dw,-.5,.5)*(o.m<1&&o.art!=='vgondel'?.5:.1));o.k=[{x:o.x,y:0,z:o.z}];
-    if(o.ruder){rudern(o.ruder,zeit*2.1+o.ph,.5+Math.min(1,o.vi/2));o.mann?.(zeit*2.1+o.ph)}if(o.licht)o.licht.forEach((l,n)=>{const an=(o.blau||J)&&((zeit*2.2+n*.5)%1<.5&&(ruhig||(zeit*11)%1<.62));l.m.color.set(an?'#9cc2ff':'#0d2a99');l.sp.visible=an});
+    if(o.ruder){rudern(o.ruder,zeit*2.1+o.ph,.5+Math.min(1,o.vi/2));o.mann?.(zeit*2.1+o.ph)}if(o.licht)o.licht.forEach((l,n)=>{const an=blitzt(o.blau||J||istPol(o),n);l.m.color.set(an?'#9cc2ff':'#0d2a99');l.sp.visible=an});
     if(an&&(o.blau||J)&&o.licht&&(o.klang-=dt)<=0){o.klang=1.3;const l=hoerbar(o.x,o.z,J?170:120);if(l>.012)klang('sirene',null,A,undefined,Math.min(1,l*(J?1.1:.7)),[o.x,o.z])}
     if(grafik>0&&o.vi>2.6&&d<130&&o.art!=='vgondel'){o.kz=(o.kz||0)+dt*o.vi*.8;while(o.kz>1){o.kz--;const q=Math.random()<.5?-1:1;rauch(o.x-s*o.hl*.95+c*q*o.b*.5,.1,o.z-c*o.hl*.95-s*q*o.b*.5,c*q*1.2-s*o.vi*.1,zf_(.3,1),-s*q*1.2-c*o.vi*.1,.7,.7+o.b*.25,0)}const w=[-1,1].map(q=>({x:o.x+c*q*o.b*.8-s*o.hl,y:.05,z:o.z-s*q*o.b*.8-c*o.hl}));if(o.kiel&&Math.hypot(o.kiel[0].x-w[0].x,o.kiel[0].z-w[0].z)>.5){w.forEach((p,i)=>kielwasser(o.kiel[i],p,.14));o.kiel=w}else o.kiel??=w}else o.kiel=null}
 const rudern=(g,t,w=1)=>{g.rotation.order='YXZ';g.rotation.set(g.userData.n+Math.cos(t)*.10*w,Math.PI+Math.PI-.42+Math.sin(t)*.36*w,0)};
@@ -4698,7 +4700,7 @@ function durchbrich(k,o){
   if(weltNetz()&&!k.fern)netzEv({e:'sperre',nr:k.nr,n:verkehr.indexOf(o),x:r2(Math.sin(k.va)*k.v),z:r2(Math.cos(k.va)*k.v)});if(gastW()){o.tot=zeit+.5;o.fv=null}else tat(k,5);sperreFort(o,Math.sin(k.va)*k.v*.8,Math.cos(k.va)*k.v*.8)}
 /* --- Fahren --- */
 const blauAn=(o,an)=>{let d=99;if(an&&o.licht)for(const k of karts)if(k.cam)d=Math.min(d,k.cam.position.distanceTo(o.teile[0].position)); // dicht vor der Kamera nicht blenden
-  o.licht?.forEach((l,n)=>{l.sp.material.opacity=clamp((d-4)/8,.1,1);const h=an&&((zeit*2.2+n*.5)%1<.5&&(ruhig||(zeit*11)%1<.62));l.m.color.set(h?'#9cc2ff':'#0d2a99');l.sp.visible=h})};
+  o.licht?.forEach((l,n)=>{l.sp.material.opacity=clamp((d-4)/8,.1,1);const h=blitzt(an,n);l.m.color.set(h?'#9cc2ff':'#0d2a99');l.sp.visible=h})};
 function fahnderWeg(o){Object.assign(o,{weit:true,jagd:null,k:null,fest:false,bahn:null});o.teile[0].visible=false;if(o.kg)o.kg.visible=false}
 function sperrTakt(o,k,d){ // stehende Wagen: wer vorbei ist, wird von ihnen weiter verfolgt
   if(d<32)o.nah=true;if(d>240||o.alter>45){fahnderWeg(o);return true}if(o.nah&&d>30||o.alter>16&&d>90){const f=fd(k);if(o.art!=='sperre'&&o.nah&&imDienst(k).filter(q=>!q.fest&&q.art!=='sperre'&&q.art!=='polheli').length<JAGD[f.s].n){o.fest=false;o.bahn=null;o.cn=Math.max(f.n0,f.n0+f.sp.length-Math.ceil(d/3.5)-1);o.nah=false}else if(d>150){fahnderWeg(o);return true}}return false}
@@ -5996,7 +5998,7 @@ function leihModell(k,c){
   if(a){const A=m.anh={g:new T.Group(),a:null,...D.anh};a.position.set(0,0,0);a.rotation.set(0,0,0);a.visible=true;a.scale.setScalar(1);A.g.add(a);scene.add(A.g)}
   const rad_=(g,dt)=>{const[ds,da]=wegVon(g);rolle_(g,ds,da,dt)};
   m.takt=(k,dt)=>{if(!D.boot){rad_(m.g,dt);if(rest.r)for(const r of rest.r)r.rotation.x+=k.v*dt/.4;if(rest.b&&art==='velo'){m.ph=(m.ph||0)+k.v*dt*1.6;rest.b.forEach((b,n)=>{b.rotation.x=Math.sin(m.ph+n*Math.PI)*.5;b.position.y=.88+Math.cos(m.ph+n*Math.PI)*.1})}if(D.sitz)m.k.rotation.z-=(k.lenk||0)*clamp(Math.abs(k.v)/16,0,1)*.38;m.k.position.y=0}
-    if(m.licht){const an=k.hupLicht>zeit;m.licht.forEach((l,n)=>{const h=an&&((zeit*2.2+n*.5)%1<.5&&(ruhig||(zeit*11)%1<.62));l.m.color.set(h?'#9cc2ff':'#0d2a99');l.sp.visible=h})}
+    if(m.licht){const an=k.hupLicht>zeit;m.licht.forEach((l,n)=>{const h=blitzt(an,n);l.m.color.set(h?'#9cc2ff':'#0d2a99');l.sp.visible=h})}
     if(m.anh)zieheAnhaenger(k,m.anh,dt,rad_)};
   return m}
 function zieheAnhaenger(k,A,dt,rad_){ // rollt der Kupplung nach
@@ -7366,6 +7368,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.67','31.12.2026',['Das Polizeiboot in Venedig blinkt jetzt richtig: Auf Streife leuchtete das Blaulicht bisher dauernd','Bei allen Polizeifahrzeugen wechselt das Blaulicht nun deutlich zwischen links und rechts']],
   ['1.66','31.12.2026',['Kreisel sind jetzt Sprungschanzen: Fahr mit Schwung mitten auf die Insel, und du fliegst darüber, statt abzuprallen. Das geht in der freien Fahrt in der Schweiz und in Italien und im Rennen am Gotthard','Wo eine Strasse geradeaus weiterführt, landest du gleich in der Ausfahrt. Langsam rollst du einfach über die Insel']],
   ['1.65','31.12.2026',['Noch mehr erfundene Fahrzeuge: Der Passbus ist türkis und hupt vier Töne, der Roller Libellula hat Flügel, und der Bombo ist gestreift wie eine Hummel','Auch in Venedig fährt jetzt die Polizia Limoncello']],
   ['1.64','31.12.2026',['Fünf neue Spassfahrzeuge in der Garage: Rutschauto, Badewanne, Fondue-Mobil, Einhorn-Auto und Dino-Auto. Du fährst damit überall, wo du dein Fahrzeug wählen kannst','Es lebt an Bord: Auf dem Rutschauto schieben die Beine an, aus der Badewanne steigen Seifenblasen, das Einhorn zieht bei Tempo einen Regenbogen hinter sich her, und der Dino brüllt beim Hupen','Drei neue Hupen: Quietschtier, Einhorn und Dino-Gebrüll']],
@@ -7618,7 +7621,7 @@ function baueRaub(){if(raubBild)return;const g=new T.Group(),s=new T.Group();sce
   const t=tafelBild('Fr.','#e9dcc0','#17150f',128,96);for(const v of[0,Math.PI]){const p=mesh(new T.PlaneGeometry(.38,.28),t,Math.sin(v)*.455,.33,Math.cos(v)*.455,s);p.rotation.y=v}
   const boote=ALLE.map(()=>{const o=new T.Group();g.add(o);o.visible=false;return{o,licht:blaulicht(o,.3,0,0)}});raubBild={g,s,boote,ring:null}}
 const SACKPLATZ={kart:[.92,-1.12],noccio:[1.62,-1.05]};
-function blauBlink(l,k,an){const d=karts[0].cam?karts[0].cam.position.distanceTo(k.m.g.position):99;l.forEach((q,n)=>{q.sp.material.opacity=clamp((d-4)/10,.12,1);const h=an&&(zeit*2.2+n*.5)%1<.5&&(ruhig||(zeit*11)%1<.62);q.m.color.set(h?'#9cc2ff':'#0d2a99');q.sp.visible=h})}
+function blauBlink(l,k,an){const d=karts[0].cam?karts[0].cam.position.distanceTo(k.m.g.position):99;l.forEach((q,n)=>{q.sp.material.opacity=clamp((d-4)/10,.12,1);const h=blitzt(an,n);q.m.color.set(h?'#9cc2ff':'#0d2a99');q.sp.visible=h})}
 function zeigeRaub(){
   baueRaub();const B_=raubBild,r=raeuber(),V=ST.venedig;B_.g.visible=true;B_.s.visible=karts.includes(r)&&!(RP.ph&&RP.gs===1);
   if(B_.s.visible){const[y,b]=V?[.72,-1.6]:SACKPLATZ[r.m.art||'kart']||KAESEPLATZ[r.m.art]||[1.4,-1],s=Math.sin(r.a),c=Math.cos(r.a);B_.s.position.set(r.x+s*b,r.m.g.position.y+y,r.z+c*b);B_.s.rotation.set(-r.nick,r.a,Math.sin(zeit*9)*.03*clamp(Math.abs(r.v)/20,0,1),'YXZ')}
