@@ -18,7 +18,7 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 
 ## Als App auf Android
 
-**Aus dem Browser:** Die Seite in Chrome öffnen und im Menü unter **Ton und Grafik** auf **Als App installieren** tippen, oder im Chrome-Menü auf «Zum Startbildschirm hinzufügen». Das Spiel startet dann im Vollbild. Nach dem ersten Start mit Internet läuft es auch offline, die Musik (16 MB) wird dabei im Hintergrund geladen. Neuerungen kommen von selbst.
+**Aus dem Browser:** Die Seite in Chrome öffnen und im Menü unter **Einstellungen** auf **Als App installieren** tippen, oder im Chrome-Menü auf «Zum Startbildschirm hinzufügen». Das Spiel startet dann im Vollbild. Nach dem ersten Start mit Internet läuft es auch offline, die Musik (16 MB) wird dabei im Hintergrund geladen. Neuerungen kommen von selbst.
 
 **Als APK:** `android/bauen.sh` packt das Spiel in eine Android-App (ab Android 8), die ohne Play Store installiert wird und von Anfang an offline läuft. Sie erscheint auch auf Android TV und Google TV, dort braucht es einen Controller oder ein Handy zum Lenken. Was das Skript braucht, steht zuoberst in der Datei. Für ein Update die Zahl bei `versionCode` in `android/AndroidManifest.xml` erhöhen und mit dem gleichen Schlüssel unterschreiben.
 
@@ -26,20 +26,19 @@ Internet brauchen nur das Handy als Controller und Online-Rennen. Die Zurück-Ta
 
 ## Menü
 
-<img src="bilder/menu.jpg" alt="Startmenü in der Bildschirmmitte mit Spielern, Modus, Strecke und eingeklappten Einstellungen" width="640">
+<img src="bilder/menu.jpg" alt="Startdialog mit den Karten Freie Fahrt, Rennen und Mit Freunden, darunter Startknopf, Garage, Album und Einstellungen" width="640">
 
-Auf einen Blick sichtbar sind **Wer fährt?** (Anzahl Spieler und [Kindermodus](#erste-fahrt-und-kindermodus)), **Was fahrt ihr?** (Rennen, Alpen-Cup, Zeitfahren oder Freie Fahrt), **Welche Strecke?** oder **Wo geht es los?** und der Startknopf. Alles andere ist eingeklappt und zeigt an, was gerade eingestellt ist:
+Der Startdialog fragt Schritt für Schritt. Zuerst wählst du, was du spielen möchtest, dann wo:
 
-- **Erste Fahrt:** erklärt das Spiel in acht kurzen Schritten, siehe [Erste Fahrt und Kindermodus](#erste-fahrt-und-kindermodus).
-- **Kart:** Jeder Spieler wählt sein Kart und sieht, womit er lenkt.
-- **Sammelalbum:** 36 versteckte Motive zum Fotografieren, siehe [Sammelalbum](#sammelalbum).
-- **Geheimcodes:** zwölf Rätsel, die das Spiel auf den Kopf stellen, siehe [Geheimcodes](#geheimcodes).
-- **Garage:** Fahrzeuge, Lackierungen und Hupen für Münzen, siehe [Garage](#garage).
-- **Gegner und Wetter:** Stärke der Computergegner und Wetter.
-- **Handy als Controller** und **Online spielen**
-- **Ton und Grafik** und **Tasten**
+- **Freie Fahrt:** Schweiz, Italien oder Venedig, dazu Herumfahren, Fahnenjagd oder Räuber und Polizist.
+- **Rennen:** Einzelrennen, Alpen-Cup oder Zeitfahren und die Strecke.
+- **Mit Freunden:** zwei bis vier Spieler am gleichen Bildschirm, ein Raum im Internet oder [Handys als Controller](#handy-als-controller).
 
-In der Pause und nach dem Rennen liegen auch Spieler und Strecke in einem Fach. Von dort führt **Zum Startbildschirm** immer zuerst zurück an den Anfang, die letzten Einstellungen bleiben dort vorgewählt.
+Der rote Knopf auf der ersten Seite startet gleich, was du zuletzt gewählt hast. Unter **Anpassen** liegen Startort, Fahrer, Gegner und Wetter. Am unteren Rand führen drei Knöpfe weiter: [Garage](#garage), [Album](#sammelalbum) und **Einstellungen** mit [Kindermodus und Erster Fahrt](#erste-fahrt-und-kindermodus), Ton, Grafik, Tasten und [Geheimcodes](#geheimcodes). Zurück geht es mit dem Pfeil, mit `Esc` oder am Controller mit `B`.
+
+**Laden:** Der Startdialog zeigt nur ein Bild der gewählten Gegend und ist darum schnell bereit. Die Landschaft entsteht erst, wenn du losfährst, ein Balken zeigt, wie weit sie ist. Das Spiel merkt sich pro Gerät, wie lange die Schritte dauern, damit der Balken gleichmässig läuft.
+
+In der Pause und nach dem Rennen führt **Zum Startbildschirm** zurück an den Anfang, die letzten Einstellungen bleiben dort vorgewählt.
 
 Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu ist.
 
@@ -49,7 +48,7 @@ Unten steht die Versionsnummer. Ein Klick darauf zeigt, was in jeder Version neu
 
 **Erste Fahrt:** Ab Rapperswil zeigt eine Karte am oberen Rand Schritt für Schritt, welche Taste was macht: fahren, fliegen, auf dem Wasser landen, tauchen, auftauchen, die Riesen-Ente fotografieren und mit der Kanone eine Zielscheibe treffen. Sie nennt die Tasten von Tastatur, Bildschirm, Handy oder Controller, je nachdem, womit man spielt. Jeder Schritt lässt sich überspringen. Wer zum ersten Mal frei fährt, bekommt sie von selbst, danach startet sie über die Kachel im Menü. Beim ersten vollständigen Abschluss gibt es 100 Münzen.
 
-**Kindermodus:** Unter **Wer fährt?** für jeden Spieler einzeln einschaltbar. So fahren Gross und Klein im Splitscreen zusammen.
+**Kindermodus:** In den **Einstellungen** für jeden Spieler einzeln einschaltbar. So fahren Gross und Klein im Splitscreen zusammen.
 
 - **Lenkhilfe:** Das Auto gibt selbst Gas, bremst vor Kurven und hält beim Schülerlotsen. Wer nicht lenkt, bleibt auf der Strasse und folgt der Route. Wer lenkt, bestimmt selbst.
 - **Eine Taste für alles:** Sie macht, was gerade passt: Kanone, Foto, Item, Tauchen, Sprung oder Hupe. Das Bild auf der Taste zeigt es an. Daneben gibt es nur noch Lenken, Bremsen und Fliegen.
@@ -212,7 +211,7 @@ In der freien Fahrt sind in der Schweiz, in Italien und in Venedig je zwölf Mot
 
 - **Suchen:** Das Album gibt zu jedem Motiv einen Tipp. Ist eines der versteckten Motive nahe, zeigt das Spiel die Entfernung. Rehe und das Murmeltier sind scheu, da hilft langsames Fahren.
 - **Fotografieren:** Sobald ein Motiv im Bild ist, erscheint ein Sucherrahmen. `T` drückt ab, beim zweiten Spieler `O`. Je näher, desto mehr Sterne, höchstens drei.
-- **Album:** `B` oder **Sammelalbum** im Menü. Es gilt für alle Spieler am Gerät und bleibt im Browser gespeichert.
+- **Album:** `B` oder **Album** im Menü. Es gilt für alle Spieler am Gerät und bleibt im Browser gespeichert.
 - **Münzen:** 15 pro neuem Stern und 300, wenn alle zwölf Motive einer Region im Album sind.
 
 Bei Capture the Flag gibt es keine Fotos.
@@ -221,7 +220,7 @@ Bei Capture the Flag gibt es keine Fotos.
 
 <img src="bilder/geheimcodes.jpg" alt="Riesige Kühe neben dem Kart, Disco mit Konfetti, ein Riese mit grossem Kopf zu Fuss und ein Kart beim Mondsprung" width="100%">
 
-In der freien Fahrt öffnet `G` oder **Geheimcodes** im Menü eine Liste mit zwölf Rätseln. Wer das richtige Wort eintippt, schaltet den Code ein. Gross und klein, Umlaute und Leerzeichen spielen keine Rolle.
+In der freien Fahrt öffnet `G` oder **Geheimcodes** in den Einstellungen eine Liste mit zwölf Rätseln. Wer das richtige Wort eintippt, schaltet den Code ein. Gross und klein, Umlaute und Leerzeichen spielen keine Rolle.
 
 - **Gefunden ist gefunden:** Ein gelöster Code bleibt im Browser gespeichert und lässt sich danach in der Liste an- und ausschalten, auch mehrere zusammen.
 - **Wo sie gelten:** in der freien Fahrt in der Schweiz, in Italien und in Venedig, im Fahrzeug, im Boot und die meisten auch zu Fuss. Nicht im Rennen, im Zeitfahren, bei Capture the Flag, bei Räuber und Polizist und auf der ersten Fahrt.
@@ -440,7 +439,7 @@ Turbo, Ölfleck, Schild, rollender Käselaib, Alphorn, Nebel, Kanonenkugel und B
 
 ## Online spielen
 
-1. Im Menü auf **Online spielen** und **Raum eröffnen** klicken, dann den Link oder den Code verschicken.
+1. Im Menü auf **Mit Freunden** und **Raum eröffnen** klicken, dann den Link oder den Code verschicken.
 2. Wer den Link öffnet, ist im Raum. Bis zu vier Spieler, freie Karts fährt der Computer.
 3. Der Gastgeber wählt Strecke, Modus und Stärke und startet. Das geht für einzelne Rennen, für den Alpen-Cup, für die [Freie Fahrt](#freie-fahrt-online), für [Capture the Flag](#capture-the-flag) und für [Räuber und Polizist](#räuber-und-polizist).
 
@@ -477,7 +476,7 @@ Wer im Weg steht, lässt sich wegschubsen. Dabei zählt das Gewicht: Velos und T
 
 ## Wetter
 
-Im Menü lässt sich unter **Gegner und Wetter** das Wetter wählen: Schön, Regen, Nebel, Nacht, Gewitter, Schnee, Schneenacht oder Wechselhaft. Bei **Wechselhaft** ändert sich das Wetter während der Fahrt, mit weichem Übergang. Online gilt die Wahl des Gastgebers, im Zeitfahren ist es immer schön.
+Im Menü lässt sich unter **Anpassen** das Wetter wählen: Schön, Regen, Nebel, Nacht, Gewitter, Schnee, Schneenacht oder Wechselhaft. Bei **Wechselhaft** ändert sich das Wetter während der Fahrt, mit weichem Übergang. Online gilt die Wahl des Gastgebers, im Zeitfahren ist es immer schön.
 
 - **Regen und Gewitter:** Die Strasse ist rutschig, der Bremsweg länger und die Karts ziehen Gischt hinter sich her. Auch die Computergegner fahren vorsichtiger.
 - **Schnee:** Landschaft und Strasse werden nach und nach weiss, die Strasse wird glatt. Schneeverwehungen ragen in die Fahrbahn und bremsen, rot-weisse Stangen markieren sie. Mit Turbo pflügst du hindurch. Nach dem Schneefall taut es wieder.
@@ -530,7 +529,7 @@ Vreni, Röbi und die Verkehrszentrale reden Mundart. Zwischen den Stücken reden
 
 <img src="bilder/handy.jpg" alt="Steuerung auf dem Handy mit Lenkrad, Hupe, Turbo, Bremse und Drift" width="480">
 
-1. Im Menü auf **Handy als Controller** klicken und den QR-Code mit dem Handy scannen. Bis zu vier Handys gehen gleichzeitig, die Anzahl Spieler wächst von selbst mit.
+1. Im Menü unter **Mit Freunden** oder **Einstellungen** auf **Handy als Controller** klicken und den QR-Code mit dem Handy scannen. Bis zu vier Handys gehen gleichzeitig, die Anzahl Spieler wächst von selbst mit.
 2. Kart wählen und losfahren, zu mehreren oder mit **Allein gegen den Computer**. Allein fährt das Handy, das startet. Strecke, Start und Pause lassen sich auch vom Handy aus bedienen.
 3. Gelenkt wird mit dem Daumen oder durch Neigen, Gas gibt das Handy automatisch oder per Taste.
 

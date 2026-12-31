@@ -7,6 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23ffd21f%22/%3E%3Cpath%20d=%22M8%2044L6%2020%2018%2032%2024%2014%2028%2020%2032%208%2036%2020%2040%2014%2046%2032%2058%2020%2056%2044Z%22%20fill=%22%232f5378%22%20stroke=%22%2317150f%22%20stroke-width=%223%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M29%2016L32%208%2035%2016%2032%2019Z%22%20fill=%22%23fff%22/%3E%3Crect%20x=%227%22%20y=%2243%22%20width=%2250%22%20height=%2211%22%20rx=%223%22%20fill=%22%23d8232a%22%20stroke=%22%2317150f%22%20stroke-width=%223%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="script" crossorigin href="bibliothek/three-0.160.0.min.js">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#17150f">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37,9 +38,6 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #text{text-align:center}
 #logo svg{display:block;width:100%;max-width:min(300px,34vh);margin:0 auto}
 .tafel p{margin:0}
-.knoepfe{display:grid;gap:14px}
-#haupt{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;align-items:start}#haupt .ort{grid-column:2;grid-row:1/3}
-#laden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lade{display:grid;gap:3px;align-content:center;text-align:left;font-size:15px;min-height:50px;padding:8px 34px 8px 14px;background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e;position:relative}
 .lade small{font:600 13px/1.2 Nunito,sans-serif;opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lade small:empty{display:none}
 .lade::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
@@ -57,7 +55,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 .tasten th{font-weight:800}
 .hinweis{background:#ffffff1f;border-radius:12px;padding:10px 14px;font-size:15px}
 #startorte button{flex:1 1 22%;font-size:15px;padding:10px 4px}@media(max-width:600px){#startorte button{flex-basis:30%;font-size:14px}}
-@media(max-height:720px) and (min-width:601px){#startorte button,#laender button,#boote button{min-height:38px;padding:6px 4px}}
+@media(max-height:720px) and (min-width:601px){#startorte button,#boote button{min-height:38px;padding:6px 4px}}
 @media(min-width:601px){.wahl.paar button{flex-basis:20%!important}#l-rennen .wahl button{flex-basis:14%}}
 @media(max-width:600px){.tafel{top:auto;bottom:0;transform:translateX(-50%);width:100%;max-height:88%;border-radius:22px 22px 0 0}#rolle{padding:14px 16px 4px;gap:12px}#fuss{padding:10px 16px max(8px,env(safe-area-inset-bottom))}#neues{padding:18px 16px 6px}#fuss button{padding:10px 12px}#haupt{grid-template-columns:minmax(0,1fr);gap:12px}#haupt .ort{grid-column:auto;grid-row:auto}#laden{grid-template-columns:1fr 1fr}.lade{padding-left:11px;font-size:14px}#logo svg{max-width:168px}#streckentext,#modustext{display:none}.tafel .wahl button{min-height:42px;padding:9px 6px}}
 @media(max-width:600px){.tafel{max-height:95%}#logo svg{max-width:130px}#rolle{padding-top:10px;gap:9px}#haupt{gap:9px}#fuss{padding-top:7px}.tafel .wahl button{min-height:39px}#fuss button{min-height:48px}}
@@ -128,7 +126,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #raumfrei{display:grid;gap:10px}#beitritt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.paarweise{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #raumcode{min-width:0;font:800 20px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding:10px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}#raumcode:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #online b.gross{font-size:26px;letter-spacing:.08em}
-.netz #anzahl,.netz #spieler,.netz [data-v=zeit],.gast .strecken,.gast .teil.nurchef,.gast #a-rennen,.gast #l-rennen,.gast #start,.gast #weiter.nurchef{display:none!important}
+.netz #anzahl,.netz #spieler,.netz [data-v=zeit],.gast .nurchef,.gast #start,.gast #a-einstieg{display:none!important}
 #handy b.gross{font-size:30px;letter-spacing:.08em}
 #handy ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
 #handy li::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px}
@@ -147,7 +145,7 @@ kbd{font:800 .86em/1 Nunito,sans-serif;padding:3px 8px 4px;border-radius:7px;bac
 @media(max-width:600px){#kindertext{display:none}#einstieg{left:8px;right:76px;top:236px;width:auto;transform:none;padding:10px 13px 6px}#eintitel{font-size:21px}#eintext{font-size:15px}#einfoto{width:110px}}@media(max-height:520px){#kindertext{display:none}#einstieg{top:8px;width:min(330px,38vw);padding:8px 13px 4px}#eintitel{font-size:20px}#eintext{font-size:14px;margin-top:2px}#einpunkte{margin-bottom:5px}#einfoto{width:84px}#einknopf{margin-top:0}#einknopf button{min-height:32px;padding:4px 8px;font-size:13px}}
 body.erst .hud .meldung{top:38%}
 @media(max-width:600px){body.kind #touch #kakt{position:absolute;right:14px;bottom:calc(100% - 42px)}body.kind #touch #khoch{margin-left:0}.hud:not(:only-child) .kindtasten span{font-size:14px;padding:6px 8px;gap:5px}.kindtasten svg{width:24px;height:24px}}
-@media(min-width:900px) and (max-height:899px){#kindertext{display:none}}@media(min-width:900px) and (min-height:431px){.knoepfe #laden,#rolle #laden{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:900px) and (max-height:899px){#kindertext{display:none}}
 #radio{position:fixed;z-index:4;right:16px;bottom:18px;min-height:0;max-width:min(400px,36vw);padding:7px 14px 7px 10px;display:flex;gap:10px;align-items:center;text-align:left;border-radius:14px;background:#17150fc4;color:var(--f);box-shadow:none;opacity:.7;transition:opacity .25s}#radio[hidden]{display:none}#radio svg{flex:none}#radio>span{min-width:0}#radio b{display:block;font:400 17px/1.15 "Lilita One",sans-serif}#radio span span{display:block;color:#fff;font:600 15px/1.3 Nunito,sans-serif}#radio.auf{opacity:1}body.tasten #radio{right:auto;bottom:auto;left:16px;top:168px;max-width:min(330px,calc(100vw - 32px))}#radio:not(.auf)>span{display:none}#radio:not(.auf){padding:7px 9px}body:not(.tasten) #radio.teil{max-width:min(400px,calc(25vw - 84px))}#radio.redet svg{animation:funk .5s infinite alternate ease-in-out}@keyframes funk{to{transform:scale(1.16) rotate(-5deg)}}@media(prefers-reduced-motion:reduce){#radio.redet svg{animation:none}}
 #natels{position:fixed;inset:0;z-index:5;pointer-events:none}.natel{position:absolute;width:17em;height:29em;padding:.62em;border-radius:2.5em;background:#0b0c0f;box-shadow:inset 0 0 0 .14em #5a5f68,0 .6em 1.8em #000a;color:#fff;font:600 1em/1.3 Nunito,sans-serif;pointer-events:auto;transform-origin:100% 100%}.natel[hidden]{display:none}.natel.neu{animation:natelauf .22s ease-out}@keyframes natelauf{from{transform:translateY(40%) rotate(5deg);opacity:0}}@media(prefers-reduced-motion:reduce){.natel.neu{animation:none}}
 .natel .schirm{position:relative;height:100%;border-radius:2em;overflow:hidden;background:#12151a;display:flex;flex-direction:column}.natel .grund{position:absolute;inset:0}.natel .grund svg,.natel .grund img{width:100%;height:100%;object-fit:cover;display:block}.natel:not(.daheim) .grund{display:none}
@@ -160,17 +158,51 @@ body.erst .hud .meldung{top:38%}
 .natel .fuss{position:relative;padding:.35em .8em .6em;min-height:2em;text-align:center;font-size:.86em;opacity:.9;text-shadow:0 1px 3px #000c}.natel .fuss.wichtig{color:var(--gelb);font-weight:800;opacity:1}
 .hud .natelruf{position:absolute;left:50%;top:84px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;width:max-content;max-width:min(420px,calc(100% - 24px));padding:7px 15px 7px 8px;border-radius:16px;background:#12151ae0;font:600 16px/1.3 Nunito,sans-serif;text-shadow:none;pointer-events:auto;cursor:pointer}.hud .natelruf[hidden]{display:none}.hud .natelruf svg{flex:none;width:44px;height:44px}.hud .natelruf b{display:block;font-weight:800;color:var(--gelb)}.vier .natelruf{top:62px;font-size:13px;padding:4px 10px 4px 5px;gap:7px}.vier .natelruf svg{width:32px;height:32px}
 #natelauf{top:360px}#natelauf.da{background:#b3222a;box-shadow:0 0 0 3px #fff}body.natelda #touch{visibility:hidden}@media(max-height:520px){#natelauf{right:262px;top:174px}body.tasten .hud .natelruf{left:80px;transform:none;max-width:calc(100% - 352px)}}@media(max-width:600px){#natelauf{right:auto;left:16px;top:228px}body.tasten .hud .natelruf{top:calc(30% + 46px)}}
+
+/* Startdialog: eine Frage pro Seite. Was auf welcher Seite steht, sagt data-s */
+#rolle>*{flex-shrink:0}#l-technik{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:600px){#l-technik{grid-template-columns:1fr 1fr}}
+.weg{display:none!important}
+#kopf{flex:none;display:flex;align-items:center;gap:12px;padding:16px 28px 4px}#kopf h2{font-size:28px}#zurueckm{flex:none;width:48px;min-height:48px;padding:0;display:grid;place-items:center;background:#ffffff2b;color:#fff;border-radius:50%}
+.tafel{width:min(860px,100% - 32px)}
+.teil h3{margin:0;font-size:16px;font-weight:800;line-height:1.2}
+.karten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.karten.drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+.karte{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:96px;padding:12px 14px;border-radius:16px;text-align:left;font-size:18px;color:#fff;background:linear-gradient(#0a0d1200 25%,#0a0d12d9),var(--b) center/cover,#2b3a44;box-shadow:inset 0 0 0 2px #ffffff40;text-shadow:0 1px 4px #000c}
+.karte b{font-weight:800}.karte small{font:600 14px/1.25 Nunito,sans-serif}.karten.drei .karte{min-height:150px;font-size:22px}
+.karte:hover{box-shadow:inset 0 0 0 3px #fff}.karte[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--gelb)}
+.karte[aria-pressed=true]::after{content:"";position:absolute;right:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--gelb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317150f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E") center/18px no-repeat}
+.lade.geht::after,#a-einstieg::after{transform:rotate(-45deg);margin-top:-5px}
+.netz:not(.seite-freunde) #onlineteil{order:-1}#menu:not(.netz):not(.seite-freunde) #onlineteil{display:none}
+.netz #splitwahl{display:none!important}
+.gast #ziele,.seite-frei #raumda,.seite-rennen #raumda{display:none}
+#online{background:#ffffff1f;color:#fff}#online button{background:#fff;color:var(--ink)}#online .rand{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}#raumcode{border-color:#fff}
+#fuss{display:grid;gap:10px;padding:12px 28px 14px}#fuss::after{display:none}#fuss p{margin:0;text-align:center;font-size:15px}
+#ladehinweis{padding:8px 14px;border-radius:12px;background:#fff;color:var(--ink)}
+#knopfreihe{display:flex;flex-wrap:wrap;gap:10px}#knopfreihe button{flex:1 1 0}#fertig{background:var(--rot);font-size:21px;min-height:58px}
+#leiste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#leiste button{min-height:48px;padding:7px 10px;font-size:15px;background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e}#leiste button:hover{background:#ffffff36}#leiste button:disabled{opacity:.5}#leiste small{display:block;font:600 13px/1.25 Nunito,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kindertext{display:block!important}
+@media(max-width:600px){.tafel{width:100%}#kopf{padding:12px 16px 2px}#kopf h2{font-size:24px}#fuss{padding:8px 16px max(8px,env(safe-area-inset-bottom));gap:8px}.karten{grid-template-columns:1fr 1fr}.karten.drei{grid-template-columns:minmax(0,1fr)}.karten.drei .karte{min-height:84px}.karten .karte{min-height:76px;padding:9px 12px}#leiste button{padding:6px 5px;font-size:14px}#leiste small{display:none}#modustext{display:block}#rolle{gap:12px}}
+@media(max-height:560px) and (min-width:601px){.tafel{width:min(860px,100% - 16px);max-height:calc(100% - 10px)}#kopf{padding:8px 20px 0}#kopf h2{font-size:22px}#zurueckm{width:40px;min-height:40px}#rolle{padding:8px 20px 4px}#logo svg{max-width:96px}.karten.drei .karte{min-height:84px;font-size:18px}.karten .karte{min-height:62px;padding:8px 12px}#fuss{padding:6px 20px 8px;gap:6px;grid-template-columns:1fr 1fr}#fuss p,#knopfreihe:last-of-type{grid-column:1/-1}#fuss #knopfreihe{grid-column:1/-1}#fuss #start,#fuss #fertig{min-height:44px}#leiste{grid-column:1/-1}#leiste button{min-height:38px;padding:4px 8px}#leiste small,#version{display:none}}
+/* Ladebild: steht schon da, bevor das Spiel geladen ist, und später beim Aufbau jeder Landschaft */
+#ladebild{position:fixed;inset:0;z-index:8;display:grid;align-content:end;justify-items:center;gap:12px;padding:24px 24px max(9vh,env(safe-area-inset-bottom));color:#fff;text-align:center;background:linear-gradient(#0a0d1200 35%,#0a0d12e6 82%)}
+#ladebild h2{font-size:clamp(34px,7vw,60px);color:var(--gelb);text-shadow:0 3px 14px #000a}#ladebild p{margin:0;font-size:17px;font-weight:800;min-height:1.45em;text-shadow:0 1px 5px #000}
+#balken{width:min(460px,84vw);height:18px;border-radius:9px;overflow:hidden;background:#0a0d12b0;box-shadow:0 0 0 3px #fff}#balken i{display:block;height:100%;background:var(--gelb);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+#ladebild button{background:#fff;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){body.boot #balken i{animation:boot var(--boot,2.500s) cubic-bezier(.2,.6,.4,1) forwards}}@keyframes boot{to{transform:scaleX(.94)}}
+body.boot #menu,body.laedt #menu{visibility:hidden}body.garage #standbild{display:none}
 </style>
 </head>
-<body>
+<body class="boot">
 <canvas id="c"></canvas>
+<div id="ladebild"><h2 id="ladename">Kehrenkönig</h2><p id="ladetext" role="status">Spiel wird geladen …</p><div id="balken" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
 <script>
-// Standbild der zuletzt gewählten Strecke oder Region, bis der bewegte Hintergrund läuft. Die Bilder im Ordner start macht werkzeug/standbilder.cjs
+// Standbild der zuletzt gewählten Strecke oder Region, bis sie gebaut ist, siehe hintergrund(). Die Bilder im Ordner start macht werkzeug/standbilder.cjs
 {const lies=k=>{try{return localStorage.getItem(k)}catch(e){}},aus=(k,l,std)=>l.includes(lies(k))?lies(k):std,b=new Image(),warte=ms=>new Promise(f=>setTimeout(f,ms));
 b.id='standbild';b.alt='';b.fetchPriority='high';b.src='start/'+(lies('art')==='frei'&&!location.hash.startsWith('#online=')?aus('region',['ch','it','ve'],'ch'):aus('strecke',['gotthard','klausen','susten','furka','oberalp','grimsel','linth'],'gotthard'))+'.webp';
 document.currentScript.after(b);
-// Der Aufbau der Landschaft blockiert den Browser, darum wartet das Spiel kurz, bis das Bild wirklich zu sehen ist
-window.bildDa=Promise.race([b.decode().then(()=>new Promise(f=>requestAnimationFrame(()=>requestAnimationFrame(f))),()=>b.remove()),warte(800)])}
+// Der Start des Spiels blockiert den Browser, darum wartet es kurz, bis Bild und Ladebalken wirklich zu sehen sind
+window.bildDa=Promise.race([b.decode().then(()=>new Promise(f=>requestAnimationFrame(()=>requestAnimationFrame(f))),()=>b.remove()),warte(400)]);
+const z=+lies('bootzeit');if(z>300)document.body.style.setProperty('--boot',Math.min(z,30000)+'ms');
+addEventListener('error',e=>{if(!document.body.classList.contains('boot')||e.target?.tagName==='IMG')return;const t=document.getElementById('ladetext');t.textContent='Das Spiel konnte nicht geladen werden. Prüfe das Internet.';if(!t.nextElementSibling.nextElementSibling){const k=document.createElement('button');k.textContent='Neu laden';k.onclick=()=>location.reload();t.parentNode.append(k)}},true)}
 </script>
 <div id="huds"></div><div id="film" hidden><p><small></small><b class="gross"></b></p><button>Überspringen</button></div><div id="trenn" hidden></div>
 <svg id="karte" hidden></svg>
@@ -191,62 +223,65 @@ window.bildDa=Promise.race([b.decode().then(()=>new Promise(f=>requestAnimationF
 </div>
 <section id="einstieg" aria-labelledby="eintitel" hidden><div id="einpunkte" role="img"></div><div id="einkopf"><h2 id="eintitel"></h2><span id="einweg" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 16.500 3 21z"/></svg><em></em></span></div><img id="einfoto" alt="Dein Foto von der Riesen-Ente" hidden><p id="eintext" role="status"></p><div id="einknopf"><button id="einweiter">Schritt überspringen</button><button id="einende">Beenden</button></div></section>
 <section class="tafel" id="menu">
+  <div id="kopf" hidden><button id="zurueckm" aria-label="Zurück"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="seitentitel"></h2></div>
   <div id="rolle">
   <div id="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-128 -52 1456 744" role="img" aria-label="Kehrenkönig"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset=".5" stop-color="#ffd21f"/><stop offset="1" stop-color="#f59a0e"/></linearGradient><linearGradient id="kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa3c4"/><stop offset="1" stop-color="#2f5378"/></linearGradient><path id="kw" d="M-31 613.8Q-30.6 617 -50.4 619.2L-62.3 619.9Q-72.9 620.3 -73.1 618.2L-89.3 476.9Q-89.7 473.3 -68.6 470.9Q-47.6 468.5 -47.2 472L-41 526L-21.5 469.1Q-20.3 466 -5 464.2Q23 461 25.1 465.7Q25.1 466.1 25 466.6L-4.1 536.9L45.1 590.8Q45.2 591.2 41.5 594.8Q32.8 604.4 20.3 610.7Q16.5 612.6 12.5 613.1L7.4 613.2Q0.4 612.3 -4.1 605.8L-33.4 562.6L-36.8 563ZM117.9 511.6Q121.9 511.2 123.2 526Q123.6 530.4 123.3 536.5Q122.9 542.6 120.3 542.9L93.5 545.4L95.5 566.5L134.3 562.9Q137.9 562.5 140 571.7Q141 575.7 141.5 580.2Q141.9 584.7 141.3 592Q140.7 599.3 137.7 599.6L65.5 606.3Q57.5 607 56.9 600.5L44.3 464.8Q43.8 459.3 48.7 458.8L124.2 451.8Q128.7 451.4 130.4 470.1Q132.1 488.8 127.7 489.2L88.6 492.8L90.6 514.1ZM275.8 585.8Q276 589.4 254.7 590.9Q233.3 592.4 233.1 588.8L229.6 540.2L200 542.3L203.4 590.9Q203.7 594.5 182.3 596Q161 597.5 160.7 593.9L150.8 453.7Q150.5 449.3 171.9 447.8Q193.2 446.3 193.6 450.7L197.1 500.4L226.7 498.3L223.2 449Q223 446.1 233.5 444Q238.9 443.2 244.2 442.9L255 442.5Q265.7 443 265.9 446ZM336.7 583.4Q336.9 586.8 316.8 587.7Q296.4 588.7 296.3 585.5L289.9 447.4Q289.5 440 297.4 439.7L337.8 437.8Q393.5 435.2 395.5 478.6Q396.1 491.7 391.5 502.7Q387 513.6 377.9 520.4L406.7 563.6Q405.2 568.8 396.2 575.8Q383.9 585.5 375.7 585.9Q367.4 586.2 363.1 580.5L341.1 535L334.5 535.4ZM331.7 475.6 333.2 507.4 334.3 507.3Q354.4 506.4 353.6 489.7Q353.2 482.1 349.1 478.5Q345.1 475 336.2 475.4ZM487.1 491.6Q491.1 491.5 491.5 506.4Q491.6 510.8 490.8 516.9Q490 522.9 487.4 523L460.5 523.7L461.1 544.9L500.1 543.9Q503.7 543.8 505.2 553.1Q505.9 557.1 506 561.7Q506.1 566.2 505.1 573.4Q504 580.7 501 580.8L428.5 582.6Q420.5 582.8 420.3 576.3L416.8 440Q416.7 434.5 421.5 434.3L497.4 432.4Q501.9 432.3 502.3 451Q502.8 469.8 498.4 469.9L459.2 470.9L459.7 492.3ZM640.1 575.2Q640.1 579.6 620.2 579.7Q600.3 579.8 598.6 576.6L563 510.6L563.2 576.5Q563.2 580.3 543.6 580.4Q524 580.4 524 576.6L523.5 434.8Q523.5 431.6 540.2 431.6Q546.8 431.5 555.6 432.7Q564.4 433.8 566.3 437L600.4 502.2L600.2 435.6Q600.2 431.6 619.9 431.5Q639.6 431.4 639.7 435.5ZM702.8 578Q702.7 581.2 682.8 580.8L671 579.9Q660.4 578.8 660.4 576.7L663.5 434.4Q663.5 430.8 684.7 431.3Q705.9 431.7 705.8 435.4L704.7 489.6L731.7 435.9Q733.2 433 748.7 433.3Q776.9 433.9 778.3 438.8Q778.3 439.2 778.1 439.6L739.8 505.4L781.3 565.5Q781.3 565.9 777.2 569Q767.3 577.2 754 581.8Q750 583.2 746 583.2L740.9 582.6Q734.1 580.8 730.5 573.7L707.3 527L703.9 526.9ZM853.8 588.1Q824 586.7 806.2 566.3Q788.3 546 790.1 508.6Q791.8 471.2 811.7 452.8Q831.6 434.4 861.5 435.8Q891.5 437.2 909 457.1Q926.6 476.9 924.8 515.3Q923 553.8 903.2 571.6Q883.5 589.5 853.8 588.1ZM859.1 476.5Q848.9 476 841.6 485Q834.3 494 833.5 510.8Q832.7 527.7 838.9 537Q845 546.3 855.7 546.8Q866.4 547.3 873.5 538.5Q880.6 529.7 881.4 512.8Q882.2 495.8 875.7 486.4Q869.3 477 859.1 476.5ZM1053.7 594Q1053.4 598.5 1033.5 597Q1013.6 595.6 1012.2 592.3L981.7 523.7L976.9 589.5Q976.6 593.3 957 591.9Q937.5 590.4 937.8 586.6L948.1 445.2Q948.3 442 965 443.2Q971.6 443.7 980.3 445.5Q988.9 447.3 990.6 450.6L1019.7 518.2L1024.5 451.8Q1024.8 447.8 1044.5 449.2Q1064.2 450.7 1063.9 454.7ZM1091.2 565.6 1098.3 490.5 1083.3 489.1Q1079.7 488.8 1079.1 479.5Q1078.8 475.1 1079.3 470.4Q1079.7 465.8 1080.8 461.4Q1083.1 452.5 1086.7 452.8L1157.6 459.5Q1161.2 459.8 1161.6 469Q1162 473.5 1161.6 478.1Q1161.2 482.8 1159.9 487.1Q1157.8 496.1 1154.2 495.8L1140.1 494.4L1133 569.6L1147.8 571Q1151.4 571.3 1152 580.5Q1152.4 585 1152 589.7Q1151.5 594.3 1150.3 598.7Q1147.9 607.6 1144.4 607.3L1073.2 600.6Q1069.6 600.2 1069.2 591.1Q1068.8 586.5 1069.2 581.9Q1069.7 577.3 1070.9 572.9Q1073.1 563.9 1076.6 564.3ZM1247 574 1250.7 545.4Q1251 542.5 1257.2 542.2Q1263.4 542 1267.4 542.4L1275.6 544Q1283.4 546.2 1283.1 549.3L1274.7 615.2Q1270.2 617.6 1257.1 619Q1244 620.4 1227.6 618.5Q1197.1 615 1180.6 593.1Q1164.1 571.2 1168.5 532.8Q1172.2 500.2 1192.9 481.8Q1213.5 463.5 1246 467.2Q1260.7 468.9 1272.3 473.1Q1283.9 477.3 1287.7 482.6Q1287.7 484.4 1287.2 489Q1286.7 493.6 1282.5 501.8Q1278.4 510 1273.9 513.7Q1269.4 517.5 1267.7 517.3Q1265.9 517.1 1264 515.3Q1262.2 513.4 1256.5 511Q1250.8 508.5 1245.4 507.9Q1232.3 506.4 1223.2 513.9Q1214.2 521.4 1212.1 539.1Q1210.1 556.8 1217.4 566.9Q1224.7 577 1235.5 578.2Q1246.4 579.5 1247 574Z"/><clipPath id="kc"><path d="M326 262L286 128L402 200L462 84L530 170L600 18L670 170L738 84L798 200L914 128L874 262Z"/></clipPath></defs><g fill="#fff" stroke="#fff" stroke-linejoin="round"><use href="#kw" y="15" stroke-width="56"/><use href="#kw" stroke-width="40"/><circle cx="835" cy="413" r="36" stroke="none"/><circle cx="888" cy="415" r="36" stroke="none"/><g transform="translate(-150 -20) scale(1.25)"><path d="M326 262L286 128L402 200L462 84L530 170L600 18L670 170L738 84L798 200L914 128L874 262Z" stroke-width="38"/><rect x="318" y="256" width="564" height="54" rx="14" stroke-width="36"/><g transform="translate(600 0) scale(1 1)"><path d="M272 288C372 300 432 236 412 118C402 176 366 214 268 226Z" fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"/><path d="M412 118C417 150 415 178 408 200C396 192 390 180 389 168C402 152 408 138 412 118Z" fill="#fff"/></g><g transform="translate(600 0) scale(-1 1)"><path d="M272 288C372 300 432 236 412 118C402 176 366 214 268 226Z" fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"/><path d="M412 118C417 150 415 178 408 200C396 192 390 180 389 168C402 152 408 138 412 118Z" fill="#fff"/></g></g></g><g transform="translate(-150 -20) scale(1.25)"><g transform="translate(600 0) scale(1 1)"><path d="M272 288C372 300 432 236 412 118C402 176 366 214 268 226Z" fill="#f3e8c9" stroke="#17150f" stroke-width="12" stroke-linejoin="round"/><path d="M412 118C417 150 415 178 408 200C396 192 390 180 389 168C402 152 408 138 412 118Z" fill="#3a3029"/></g><g transform="translate(600 0) scale(-1 1)"><path d="M272 288C372 300 432 236 412 118C402 176 366 214 268 226Z" fill="#f3e8c9" stroke="#17150f" stroke-width="12" stroke-linejoin="round"/><path d="M412 118C417 150 415 178 408 200C396 192 390 180 389 168C402 152 408 138 412 118Z" fill="#3a3029"/></g><path d="M326 262L286 128L402 200L462 84L530 170L600 18L670 170L738 84L798 200L914 128L874 262Z" fill="url(#kb)" stroke="#17150f" stroke-width="16" stroke-linejoin="round"/><path d="M286 128L402 200L298 262ZM462 84L530 170L474 262ZM600 18L670 170L612 262ZM738 84L798 200L750 262ZM914 128L874 262L894 262Z" fill="#17324f" opacity=".45" clip-path="url(#kc)"/><path d="M286 128L300 176L307 157L312 177L317 151L322 167L328 154ZM462 84L440 126L452 109L460 131L468 107L477 126L486 115ZM600 18L575 73L587 59L596 83L605 61L615 82L625 73ZM738 84L714 115L725 104L733 129L741 109L750 133L760 126ZM914 128L872 154L879 146L884 173L889 155L894 181L900 176Z" fill="#fff"/><path d="M452 252L728 244Q768 238 730 222L508 212Q476 204 508 190L676 180Q704 172 674 160L560 150Q538 142 562 132L604 122" fill="none" stroke="#17150f" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M452 252L728 244Q768 238 730 222L508 212Q476 204 508 190L676 180Q704 172 674 160L560 150Q538 142 562 132L604 122" fill="none" stroke="#565b63" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M452 252L728 244Q768 238 730 222L508 212Q476 204 508 190L676 180Q704 172 674 160L560 150Q538 142 562 132L604 122" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="11 9"/><rect x="318" y="256" width="564" height="54" rx="14" fill="#d8232a" stroke="#17150f" stroke-width="14"/><rect x="338" y="270" width="524" height="26" fill="#fff"/><rect x="338.0" y="270" width="26.2" height="13" fill="#17150f"/><rect x="364.2" y="283" width="26.2" height="13" fill="#17150f"/><rect x="390.4" y="270" width="26.2" height="13" fill="#17150f"/><rect x="416.6" y="283" width="26.2" height="13" fill="#17150f"/><rect x="442.8" y="270" width="26.2" height="13" fill="#17150f"/><rect x="469.0" y="283" width="26.2" height="13" fill="#17150f"/><rect x="495.2" y="270" width="26.2" height="13" fill="#17150f"/><rect x="521.4" y="283" width="26.2" height="13" fill="#17150f"/><rect x="547.6" y="270" width="26.2" height="13" fill="#17150f"/><rect x="573.8" y="283" width="26.2" height="13" fill="#17150f"/><rect x="600.0" y="270" width="26.2" height="13" fill="#17150f"/><rect x="626.2" y="283" width="26.2" height="13" fill="#17150f"/><rect x="652.4" y="270" width="26.2" height="13" fill="#17150f"/><rect x="678.6" y="283" width="26.2" height="13" fill="#17150f"/><rect x="704.8" y="270" width="26.2" height="13" fill="#17150f"/><rect x="731.0" y="283" width="26.2" height="13" fill="#17150f"/><rect x="757.2" y="270" width="26.2" height="13" fill="#17150f"/><rect x="783.4" y="283" width="26.2" height="13" fill="#17150f"/><rect x="809.6" y="270" width="26.2" height="13" fill="#17150f"/><rect x="835.8" y="283" width="26.2" height="13" fill="#17150f"/></g><use href="#kw" y="15" fill="#17150f" stroke="#17150f" stroke-width="34" stroke-linejoin="round"/><use href="#kw" y="13" fill="#d8232a" stroke="#d8232a" stroke-width="12" stroke-linejoin="round"/><use href="#kw" fill="#17150f" stroke="#17150f" stroke-width="13" stroke-linejoin="round"/><use href="#kw" fill="url(#kg)"/><g transform="translate(834.5 412.9)"><circle r="25" fill="#17150f"/><circle r="17" fill="none" stroke="#4a4d52" stroke-width="3" stroke-dasharray="4 4"/><circle r="11" fill="#e3e6e9"/><path d="M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5" stroke="#17150f" stroke-width="3"/></g><g transform="translate(888.5 415.4)"><circle r="25" fill="#17150f"/><circle r="17" fill="none" stroke="#4a4d52" stroke-width="3" stroke-dasharray="4 4"/><circle r="11" fill="#e3e6e9"/><path d="M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5" stroke="#17150f" stroke-width="3"/></g></svg></div>
   <h1 id="titel" hidden>Kehrenkönig</h1>
   <p id="text"></p>
   <ol id="rang" hidden></ol>
-  <div class="knoepfe">
-    <div id="haupt">
-      <section class="teil wer" aria-labelledby="t-wer"><h2 id="t-wer">Wer fährt?</h2>
-        <div class="wahl vierer" id="anzahl" role="group" aria-label="Anzahl Spieler"><button class="zwei" data-v="1">1 Spieler</button><button class="zwei" data-v="2">2 Spieler</button><button class="zwei" data-v="3">3 Spieler</button><button class="zwei" data-v="4">4 Spieler</button></div>
-        <div class="wahl vierer" id="kinder" role="group" aria-label="Kindermodus"><button class="zwei"></button><button class="zwei"></button><button class="zwei"></button><button class="zwei"></button></div>
-        <p id="kindertext" class="klein" hidden>Fährt von selbst und hilft beim Lenken. Eine Taste macht immer, was gerade passt.</p>
-      </section>
-      <section class="teil nurchef" aria-labelledby="t-modus"><h2 id="t-modus">Was fahrt ihr?</h2>
-        <div class="wahl vierer" id="modi" role="group" aria-label="Modus"><button class="zwei" data-v="rennen">Rennen</button><button class="zwei" data-v="cup">Alpen-Cup</button><button class="zwei" data-v="zeit">Zeitfahren</button><button class="zwei" data-v="frei">Freie Fahrt</button></div>
-        <p id="modustext" class="klein"></p>
-      </section>
-      <section class="teil ort" aria-labelledby="t-strecke"><h2 id="t-strecke">Welche Strecke?</h2>
-        <div class="wahl strecken" id="strecken" role="group" aria-label="Strecke"><button id="s-gotthard" class="zwei">Gotthard</button><button id="s-klausen" class="zwei">Klausen</button><button id="s-susten" class="zwei">Susten</button><button id="s-furka" class="zwei">Furka</button><button id="s-oberalp" class="zwei">Oberalp</button><button id="s-grimsel" class="zwei">Grimsel</button><button id="s-linth" class="zwei">Linthebene</button></div>
-        <div class="wahl paar" id="freiart" role="group" aria-label="Spielart" hidden><button class="zwei" data-v="nein">Frei herumfahren</button><button class="zwei" data-v="ja">Capture the Flag</button><button class="zwei" data-v="raub">Räuber und Polizist</button></div>
-        <div class="wahl paar" id="laender" role="group" aria-label="Land" hidden><button class="zwei" data-v="ch">Schweiz im Kart</button><button class="zwei" data-v="it">Italien im Fiat 500</button><button class="zwei" data-v="ve">Venedig im Boot</button></div>
-        <div class="wahl drei" id="boote" role="group" aria-label="Boot" hidden><button class="zwei" data-v="speed">Speedboot</button><button class="zwei" data-v="gondel">Gondel</button><button class="zwei" data-v="toeff">Wassertöff</button></div>
-        <div class="wahl strecken" id="startorte" role="group" aria-label="Startort" hidden></div>
-        <p id="streckentext" class="klein"></p>
-      </section>
-    </div>
-    <div id="laden" role="group" aria-label="Einstellungen">
-      <button class="lade" hidden id="a-haupt" aria-expanded="false" aria-controls="haupt"><b>Spieler und Strecke</b><small></small></button>
-      <button class="lade" id="a-einstieg"><b>Erste Fahrt</b><small>Fliegen, tauchen, Fotos, Kanone</small></button>
-      <button class="lade" id="a-kart" aria-expanded="false" aria-controls="l-kart"><b>Kart</b><small></small></button>
-      <button class="lade" id="a-garage" aria-haspopup="dialog"><b>Garage</b><small></small></button>
-      <button class="lade" id="a-rennen" aria-expanded="false" aria-controls="l-rennen"><b>Gegner und Wetter</b><small></small></button>
-      <button class="lade" id="handyan" aria-expanded="false" aria-controls="handy"><b>Handy als Controller</b><small></small></button>
-      <button class="lade" id="onlinean" aria-expanded="false" aria-controls="online"><b>Online spielen</b><small></small></button>
-      <button class="lade" id="a-technik" aria-expanded="false" aria-controls="l-technik"><b>Ton und Grafik</b><small></small></button>
-      <button class="lade" id="a-album" aria-haspopup="dialog"><b>Sammelalbum</b><small></small></button>
-      <button class="lade" id="a-codes" aria-haspopup="dialog"><b>Geheimcodes</b><small></small></button>
-      <button class="lade" id="a-tasten" aria-expanded="false" aria-controls="l-tasten"><b>Tasten</b><small></small></button>
-    </div>
-    <div id="l-kart" class="fach" hidden>
-      <div class="wahl vierer" id="spieler" role="group" aria-label="Einstellungen für"></div>
-      <div class="wahl paar" id="fahrer" role="group" aria-label="Kart"></div>
-      <dl id="werte"></dl>
-      <p class="hinweis" id="pads">Grafik wird geladen …</p>
-    </div>
-    <div id="l-rennen" class="fach" hidden>
-      <div class="wahl drei" id="staerken" role="group" aria-label="Stärke des Computers"><button class="zwei" data-v="leicht">Leicht</button><button class="zwei" data-v="mittel">Mittel</button><button class="zwei" data-v="schwer">Schwer</button></div>
-      <div class="wahl drei" id="wetter" role="group" aria-label="Wetter"><button class="zwei" data-v="schoen">Schön</button><button class="zwei" data-v="regen">Regen</button><button class="zwei" data-v="nebel">Nebel</button><button class="zwei" data-v="nacht">Nacht</button><button class="zwei" data-v="gewitter">Gewitter</button><button class="zwei" data-v="schnee">Schnee</button><button class="zwei" data-v="schneenacht">Schneenacht</button><button class="zwei" data-v="zufall">Wechselhaft</button></div>
-    </div>
-    <div id="handy" hidden><div id="qr"></div><div><span id="handytext" role="status"></span><ul id="handys"></ul></div></div>
-    <div id="online" hidden>
+  <button class="lade neu" id="a-einstieg" data-s="start einst"><b>Erste Fahrt</b><small>Lerne in ein paar Minuten fahren, fliegen und tauchen.</small></button>
+  <div id="ziele" class="karten drei" data-s="start" role="group" aria-label="Was möchtest du spielen?">
+    <button class="karte nurchef" id="z-frei" style="--b:url(start/klein/ch.webp)"><b>Freie Fahrt</b><small>Herumfahren, Missionen, Fahnenjagd</small></button>
+    <button class="karte nurchef" id="z-rennen" style="--b:url(start/klein/furka.webp)"><b>Rennen</b><small>Sieben Strecken, Cup und Zeitfahren</small></button>
+    <button class="karte" id="onlinean" style="--b:url(start/klein/freunde.webp)"><b>Mit Freunden</b><small></small></button>
+  </div>
+  <section class="teil nurchef" data-s="frei">
+    <div class="karten drei" id="laender" role="group" aria-label="Land"><button class="karte" data-v="ch" style="--b:url(start/klein/ch.webp)"><b>Schweiz</b><small>Mit dem Kart</small></button><button class="karte" data-v="it" style="--b:url(start/klein/it.webp)"><b>Italien</b><small>Im Fiat 500</small></button><button class="karte" data-v="ve" style="--b:url(start/klein/ve.webp)"><b>Venedig</b><small>Mit dem Boot</small></button></div>
+    <div class="wahl drei" id="freiart" role="group" aria-label="Spielart"><button class="zwei" data-v="nein">Herumfahren</button><button class="zwei" data-v="ja">Fahnenjagd</button><button class="zwei" data-v="raub">Räuber und Polizist</button></div>
+  </section>
+  <section class="teil nurchef" data-s="rennen">
+    <div class="wahl drei" id="modi" role="group" aria-label="Modus"><button class="zwei" data-v="rennen">Einzelrennen</button><button class="zwei" data-v="cup">Alpen-Cup</button><button class="zwei" data-v="zeit">Zeitfahren</button></div>
+    <div class="karten" id="strecken" role="group" aria-label="Strecke"><button class="karte" id="s-gotthard" style="--b:url(start/klein/gotthard.webp)">Gotthard</button><button class="karte" id="s-klausen" style="--b:url(start/klein/klausen.webp)">Klausen</button><button class="karte" id="s-susten" style="--b:url(start/klein/susten.webp)">Susten</button><button class="karte" id="s-furka" style="--b:url(start/klein/furka.webp)">Furka</button><button class="karte" id="s-oberalp" style="--b:url(start/klein/oberalp.webp)">Oberalp</button><button class="karte" id="s-grimsel" style="--b:url(start/klein/grimsel.webp)">Grimsel</button><button class="karte" id="s-linth" style="--b:url(start/klein/linth.webp)">Linthebene</button></div>
+  </section>
+  <p id="modustext" class="klein nurchef" data-s="frei rennen"></p>
+  <section class="teil" data-s="freunde" id="splitwahl"><h2>Am gleichen Bildschirm</h2>
+    <div class="wahl vierer" id="anzahl" role="group" aria-label="Anzahl Spieler"><button class="zwei" data-v="1">Allein</button><button class="zwei" data-v="2">2 Spieler</button><button class="zwei" data-v="3">3 Spieler</button><button class="zwei" data-v="4">4 Spieler</button></div>
+  </section>
+  <section class="teil" id="onlineteil"><h2 data-s="freunde">Jeder am eigenen Gerät</h2>
+    <div id="online">
         <p id="onlinetext" role="status">Bis zu vier Spieler, jeder am eigenen Bildschirm. Einer eröffnet den Raum und schickt den anderen den Link.</p>
         <ul id="onlinewer"></ul>
         <div id="raumfrei"><button id="raumauf">Raum eröffnen</button><form id="beitritt"><input id="raumcode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code des Raums"><button>Beitreten</button></form></div>
         <div id="raumda" class="paarweise" hidden><button id="raumlink">Link kopieren</button><button id="raumweg" class="rand">Raum verlassen</button></div>
-      </div>
-    <div id="l-technik" class="fach" hidden><div class="reihe"><button id="ton" class="zwei">Ton: ein</button><button id="musik" class="zwei">Musik: ein</button><button id="sender" class="zwei">Radio</button><button id="grafik" class="zwei">Grafik: hoch</button></div><button id="einbau" class="zwei" hidden>Als App installieren</button></div>
+    </div>
+  </section>
+  <section class="teil" id="mehrteil" data-s="start frei rennen freunde">
+    <button class="lade" id="a-mehr" aria-expanded="false" aria-controls="mehr"><b>Anpassen</b><small></small></button>
+    <div id="mehr" class="fach" hidden>
+      <section class="teil nurchef" id="ortteil"><h3>Startort</h3><div class="wahl strecken" id="startorte" role="group" aria-label="Startort"></div></section>
+      <section class="teil" id="bootteil"><h3>Boot</h3><div class="wahl drei" id="boote" role="group" aria-label="Boot"><button class="zwei" data-v="speed">Speedboot</button><button class="zwei" data-v="gondel">Gondel</button><button class="zwei" data-v="toeff">Wassertöff</button></div></section>
+      <section class="teil"><h3>Fahrer</h3>
+        <div class="wahl vierer" id="spieler" role="group" aria-label="Einstellungen für"></div>
+        <div class="wahl paar" id="fahrer" role="group" aria-label="Kart"></div>
+        <dl id="werte"></dl>
+        <p class="klein" id="pads"></p></section>
+      <section class="teil nurchef" id="staerketeil"><h3>Computergegner</h3><div class="wahl drei" id="staerken" role="group" aria-label="Stärke des Computers"><button class="zwei" data-v="leicht">Leicht</button><button class="zwei" data-v="mittel">Mittel</button><button class="zwei" data-v="schwer">Schwer</button></div></section>
+      <section class="teil nurchef" id="wetterteil"><h3>Wetter</h3><div class="wahl vierer" id="wetter" role="group" aria-label="Wetter"><button class="zwei" data-v="schoen">Schön</button><button class="zwei" data-v="regen">Regen</button><button class="zwei" data-v="nebel">Nebel</button><button class="zwei" data-v="nacht">Nacht</button><button class="zwei" data-v="gewitter">Gewitter</button><button class="zwei" data-v="schnee">Schnee</button><button class="zwei" data-v="schneenacht">Schneenacht</button><button class="zwei" data-v="zufall">Wechselhaft</button></div></section>
+    </div>
+  </section>
+  <section class="teil" data-s="einst"><h3>Kindermodus</h3>
+    <div class="wahl vierer" id="kinder" role="group" aria-label="Kindermodus"><button class="zwei"></button><button class="zwei"></button><button class="zwei"></button><button class="zwei"></button></div>
+    <p id="kindertext" class="klein">Fährt von selbst und hilft beim Lenken. Eine Taste macht immer, was gerade passt.</p>
+  </section>
+  <section class="teil" data-s="einst"><h3>Ton und Grafik</h3>
+    <div class="reihe" id="l-technik"><button id="ton" class="zwei">Ton: ein</button><button id="musik" class="zwei">Musik: ein</button><button id="sender" class="zwei">Radio</button><button id="grafik" class="zwei">Grafik: hoch</button></div>
+  </section>
+  <section class="teil" data-s="freunde einst">
+    <button class="lade" id="handyan" aria-expanded="false" aria-controls="handy"><b>Handy als Controller</b><small></small></button>
+    <div id="handy" hidden><div id="qr"></div><div><span id="handytext" role="status"></span><ul id="handys"></ul></div></div>
+  </section>
+  <section class="teil" data-s="einst">
+    <button class="lade" id="a-tasten" aria-expanded="false" aria-controls="l-tasten"><b>Tasten</b><small>Tastatur und Controller</small></button>
     <div id="l-tasten" class="fach" hidden><table class="tasten">
     <tr><th></th><th>Spieler 1</th><th>Spieler 2</th><th>Controller</th></tr>
     <tr><td>Gas</td><td>W</td><td>↑</td><td>RT/R2, A/✕</td></tr>
@@ -258,10 +293,18 @@ window.bildDa=Promise.race([b.decode().then(()=>new Promise(f=>requestAnimationF
     <tr><td>Hupe</td><td>Q</td><td>Punkt</td><td>Y/△</td></tr>
     <tr><td>Pause</td><td colspan="2">Esc</td><td>Menu/Options</td></tr><tr><td>Karte (Freie Fahrt)</td><td>M</td><td></td><td></td></tr><tr><td>Radio, nächster Sender (Freie Fahrt)</td><td>H</td><td></td><td>Steuerkreuz ↑ halten</td></tr><tr><td>Geheimcodes (Freie Fahrt)</td><td>G</td><td></td><td></td></tr><tr><td>Zurück auf die Strasse</td><td>R</td><td></td><td></td></tr><tr><td>Helikopter ein, landen</td><td>C</td><td>N</td><td>View/Create</td></tr><tr><td>Aussteigen, einsteigen (Freie Fahrt)</td><td>U</td><td>J</td><td>Y/△ halten, einsteigen: Y/△</td></tr><tr><td>Zu Fuss: rennen, springen</td><td>Q, Leertaste</td><td>Punkt, Shift rechts</td><td>RT/R2, A/✕</td></tr><tr><td>Kanone (Freie Fahrt)</td><td>X</td><td>L</td><td>LB/L1</td></tr><tr><td>Bombe (Freie Fahrt)</td><td>V</td><td>K</td><td>Linken Stick drücken</td></tr><tr><td>Foto (Freie Fahrt)</td><td>T</td><td>O</td><td>Rechten Stick drücken</td></tr><tr><td>Handy (Freie Fahrt)</td><td>P</td><td>I</td><td>Steuerkreuz ↓ halten, zu Fuss View/Create</td></tr><tr><td>Sammelalbum</td><td>B</td><td></td><td></td></tr><tr><td>Hoch, runter</td><td>Leertaste, Q</td><td>Shift rechts, Punkt</td><td>RB/R1, Y/△</td></tr><tr><td>Kindermodus: eine Taste für alles</td><td>Leertaste</td><td>Shift rechts, Enter</td><td>A/✕</td></tr><tr><td>Kindermodus: fliegen, landen</td><td>C</td><td>N</td><td>Y/△</td></tr><tr><td>Venedig: Boot wechseln</td><td>C</td><td>N</td><td>View/Create</td></tr><tr><td>Venedig: Sprung, Ruderschlag</td><td>Leertaste</td><td>Shift rechts</td><td>RB/R1</td></tr>
   </table></div>
-  </div>
+    <button class="lade geht" id="a-codes" aria-haspopup="dialog"><b>Geheimcodes</b><small></small></button>
+    <button id="einbau" class="zwei" hidden>Als App installieren</button>
+  </section>
   </div>
   <div id="neues" tabindex="0" role="region" aria-labelledby="t-neues" hidden></div>
-  <div id="fuss"><button id="nochmal" class="zwei" hidden>Wiederholung ansehen</button><button id="weiter" hidden>Weiterfahren</button><button id="start">Rennen starten</button><button id="version" aria-expanded="false" aria-controls="neues"></button></div>
+  <div id="fuss">
+    <p id="ladehinweis" role="alert" hidden></p>
+    <p id="startinfo" class="nurchef" data-s="start"></p>
+    <div id="knopfreihe"><button id="nochmal" class="zwei" hidden>Wiederholung ansehen</button><button id="weiter" hidden>Weiterfahren</button><button id="start" data-s="start frei rennen pause">Losfahren</button><button id="fertig" data-s="freunde">Weiter</button></div>
+    <div id="leiste" data-s="start pause"><button id="a-garage" aria-haspopup="dialog"><b>Garage</b><small></small></button><button id="a-album" aria-haspopup="dialog"><b>Album</b><small></small></button><button id="a-einst"><b>Einstellungen</b><small>Ton, Tasten, Kinder</small></button></div>
+    <button id="version" data-s="start" aria-expanded="false" aria-controls="neues"></button>
+  </div>
 </section>
 
 <script>
@@ -764,11 +807,11 @@ function kacheln(g,nx,nz,m){ // gleiche Punkte, aber pro Kachel eigene Dreiecke:
   for(let z=0;z<nz;z+=K)for(let x=0;x<nx;x+=K){const u=[];for(let j=z;j<Math.min(nz,z+K);j++){const b=(j*nx+x)*6;for(let q=b;q<b+Math.min(K,nx-x)*6;q++)u.push(ix_[q])}
     const h=new T.BufferGeometry();for(const n in g.attributes)h.setAttribute(n,g.attributes[n]);h.setIndex(u);const box=new T.Box3();for(const q of u)box.expandByPoint(v.fromBufferAttribute(a,q));h.boundingSphere=box.getBoundingSphere(new T.Sphere());const o=mesh(h,m);o.castShadow=false;o.renderOrder=6;l.push(o)}
   return l}
-function baueWelt(){
+function* baueWelt(){ // nach jedem yield darf der Browser ein Bild malen, die Texte dazu stehen in STUFEN
   scene.remove(welt);for(const f of ferne)for(const e of f.l){e.nah.dispose();e.weit.dispose()}ferne=[];welt.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose()});
   baeumeNeu();KOLL.clear();welt=new T.Group();fest=new T.Group();scene.add(welt);gebiete=[];seed=7;kisten.length=kuehe.length=verkehr.length=windraeder.length=TIERL.length=0;
   U.uSchnee.value=ST.schnee;U.uAlpin.value=ST.trocken??ST.alpin;U.uMeer.value=ST.italien?1:0;U.uHalb.value=HALB;U.uEis.value.set(...(EIS||[0,0,1,0]));
-  stierAn();malAn();if(WELT)return baueSchweiz();
+  stierAn();malAn();if(WELT)return yield* baueSchweiz();
   const[mx,mz,bx,bz]=MITTE,gw=bx+330,gh=bz+330,c4=Math.max(3.6,Math.sqrt(gw*gh/92000));
   gelaendeNetz(mx,mz,gw,gh,c4,boden);
   { // ferne Bergketten
@@ -776,7 +819,7 @@ function baueWelt(){
     gelaendeNetz(mx,mz,gw+1700,gh+1700,30,(x,z)=>{const ex=clamp(x-mx,-X,X)+mx,ez=clamp(z-mz,-Z,Z)+mz,a=Math.hypot(x-ex,z-ez),b=boden(ex,ez);if(a<1)return{d:99,h:b.h-26};const u=sm(0,420,a);
       return{d:99,h:lerp(b.h-9,30,sm(0,500,a))+u*(70+230*Math.pow(grat(x*.21+40,z*.21),1.5))+sm(0,160,a)*grat(x*.55,z*.55)*46}}).forEach(o=>{o.receiveShadow=false;o.renderOrder=7});
   }
-  baueStrasse();
+  yield;baueStrasse();yield;
   { // Leitplanken, Randsteine, Bäume, Gras, Felsen
     const pf=[],la=[],stp=[],M=N+(DORF?DORF.m:0);
     for(let j=0;j<M;j+=2)for(const s of[1,-1]){const i=j<N?j:Q0+j-N;if(i<Q0&&(EIG[i][2]>.03||EIG[i][4]||imTunnel(i)||BAHN&&Math.abs(i-BAHN.i)*DS<9||s>0&&gb(i)>.03&&gb(i)<.8))continue;const p=punkt(i,s*(rand(i)+.8)),b=boden(p.x,p.z);if(!gb(i)&&b.d<RAND-.5)continue;const q=punkt(i+2,s*(rand(ix(i+2))+.8)),r=Math.atan2(q.x-p.x,q.z-p.z),l=Math.hypot(q.x-p.x,q.z-p.z);
@@ -795,9 +838,9 @@ function baueWelt(){
     const hm=[];for(let k=0;k<70000&&hm.length<30000;k++){const i=rnd()*(M-1)|0,j=i<N?i:Q0+i-N,s=rnd()<.5?1:-1,l=s*(HB[j]+1.7+rnd()*rnd()*13),p=punkt(j,l);if(j<Q0&&(EIG[j][2]>.02||EIG[j][4]))continue;const y=boden(p.x,p.z);if(y.d<HALB+1.5||y.h>ST.schnee-14)continue;if(SEEN.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<q.r*1.15))continue;const q=.7+rnd()*.5,al=y.h>ST.alpin;hm.push({x:p.x,y:y.h-.06,z:p.z,r:rnd()*3,s:.55+rnd()*.6,f:al?[q*1.15,q,q*.72]:[q*.95,q,q*.78]})}
     halme=viele(karten(1.9,.72,2),pflMat(HALME,false),hm,false,210,80);
   }
-  ST.kuehe.forEach((k,j)=>kuh(naheBei(...k),j));
+  yield;ST.kuehe.forEach((k,j)=>kuh(naheBei(...k),j));
   const ki=[];for(let i=130;i<ZIEL-60;i+=150){let j=i;while(VK[j]<30&&j<i+60)j++;if(!TUNNEL.some(([a,b])=>j>a-5&&j<b+5)&&(!DORF||j<DORF.a-5||j>DORF.b+5)&&(!KREIS||Math.abs(j-KREIS.i)*DS>32))ki.push(j)}if(DORF)ki.push(Q0+Math.round(DORF.m*.62));
-  bogen(20,ST.start);bogen(ZIEL,ST.ziel);passBauten();if(ST.gotthard)baueWindpark();baueVerkehr();baueLeben();baueStreifen();fernBauen();backe(fest,welt);kollHin(welt.userData.koll);
+  bogen(20,ST.start);bogen(ZIEL,ST.ziel);passBauten();if(ST.gotthard)baueWindpark();yield;baueVerkehr();yield;baueLeben();baueStreifen();fernBauen();backe(fest,welt);kollHin(welt.userData.koll);
   for(const i of ki)for(const l of HALB<4.2?[-.45,.45]:[-.57,0,.57]){const p=punkt(i,l*HALB),o=mesh(kasten(1.3,1.3,1.3,.16),new T.MeshStandardMaterial({color:'#ffc81a',emissive:'#7a4b00',emissiveIntensity:.55,roughness:.25,metalness:.2}),p.x,p.y+1.3,p.z);
     for(const r of[0,1,2]){const b=mesh(new T.BoxGeometry(1.34,.2,1.34),mat('#17150f',{stoff:'lack'}),0,0,0,o);if(r==1)b.rotation.x=Math.PI/2;if(r==2)b.rotation.z=Math.PI/2}backe(o,o);
     kisten.push({o,x:p.x,z:p.z,weg:0})}
@@ -2083,15 +2126,15 @@ const halmG=karten(1.9,.72,2),pfostenG=new T.BoxGeometry(.12,1.1,.1),plankeG=(()
 let kircheFlach=false;const hausBild=n=>muster('haus'+n,()=>{const s=seed;seed=[7,1234,777,4321][n];haus(0,0,0,0,n!==1);seed=s});
 function weltWeg(k,neu=null){if(k.g){const w=new Set();k.g.traverse(o=>{if(o.isInstancedMesh){w.add(o);o.dispose()}else if(o.isMesh&&!k.kisten?.some(b=>b.o===o.parent)){o.geometry.dispose();if(o.material.map&&!o.material.userData.art)o.material.map.dispose(),o.material.dispose()}});gebiete=gebiete.filter(g=>!w.has(g.o));kollWeg(k.g.userData.koll);k.g.removeFromParent()}
   if(k.kisten){for(const b of k.kisten){const i=kisten.indexOf(b);if(i>=0)kisten.splice(i,1)}}k.kisten=k.halme=null;k.g=neu}
-function weltTakt(ms,punkte){ // hält die Kacheln rund um die Karts bereit, höchstens ms Millisekunden pro Bild
-  if(ST.venedig)return;
-  const W=WELT,t0=performance.now(),da=()=>performance.now()-t0<ms,ab=(x,z)=>{let m=1e9;for(const p of punkte){const dx=Math.max(x*KACHEL-p.x,0,p.x-(x+1)*KACHEL),dz=Math.max(z*KACHEL-p.z,0,p.z-(z+1)*KACHEL);m=Math.min(m,Math.hypot(dx,dz))}return m};let neu=false;
+function weltTakt(ms,punkte){ // hält die Kacheln rund um die Karts bereit, höchstens ms Millisekunden pro Bild. true, wenn keine mehr fehlt
+  if(ST.venedig)return true;
+  const W=WELT,t0=performance.now(),da=()=>performance.now()-t0<ms,ab=(x,z)=>{let m=1e9;for(const p of punkte){const dx=Math.max(x*KACHEL-p.x,0,p.x-(x+1)*KACHEL),dz=Math.max(z*KACHEL-p.z,0,p.z-(z+1)*KACHEL);m=Math.min(m,Math.hypot(dx,dz))}return m};let neu=false,alles=false;
   do{if(!W.arbeit){let best=null,bw=1e9;const R=5,nah=grafik>1?190:150,weit=grafik>1?1150:800;for(const p of punkte){const a=Math.floor(p.x/KACHEL),b=Math.floor(p.z/KACHEL);for(let x=a-R;x<=a+R;x++)for(let z=b-R;z<=b+R;z++){const d=ab(x,z);if(d>weit)continue;const n=x+'/'+z,k=W.kacheln.get(n),soll=d<nah?2:1;if(k&&k.stufe>=soll)continue;const w=d+(soll===2?0:180);if(w<bw){bw=w;best={x,z,n,soll}}}}
-      if(!best)break;const k={x:best.x,z:best.z};W.arbeit={...best,neu:k,g:baueKachel(k,best.soll===2)}}
+      if(!best){alles=true;break}const k={x:best.x,z:best.z};W.arbeit={...best,neu:k,g:baueKachel(k,best.soll===2)}}
     const r=W.arbeit.g.next();if(r.done){const a=W.arbeit,k=W.kacheln.get(a.n)||{x:a.x,z:a.z,stufe:0};weltWeg(k,r.value);k.stufe=a.soll;k.halme=a.neu.halme;k.feld=a.neu.feld;k.kisten=a.neu.kisten;if(k.kisten)kisten.push(...k.kisten);welt.add(k.g);nachbau(k.g);if(a.soll===2)kollHin(k.g.userData.koll);W.kacheln.set(a.n,k);W.arbeit=null;halme=[...W.kacheln.values()].flatMap(k=>k.halme||[]);neu=true}
   }while(da());
   for(const[n,k]of W.kacheln){const d=ab(k.x,k.z);if(d>1400){weltWeg(k);W.kacheln.delete(n);neu=true}else if(k.stufe===2&&d>420){k.stufe=0}} // wird als grobe Kachel neu gebaut
-  if(neu)ferneNetz()}
+  if(neu)ferneNetz();return alles}
 function ferneNetz(){ // das ganze Land grob, ohne die Kacheln, die es schon genauer gibt
   const W=WELT;if(!W.fern){const X0=Math.floor((-W.r[0]-(W.r[2]-1)*W.r[4])/KACHEL)*KACHEL,Z0=Math.floor(W.r[1]/KACHEL)*KACHEL,c=64,nx=Math.ceil(((W.r[2]-1)*W.r[4]+KACHEL)/c),nz=Math.ceil(((W.r[3]-1)*W.r[4]+KACHEL)/c),p=new Float32Array((nx+1)*(nz+1)*3),q=new Float32Array(p.length),d=new Float32Array((nx+1)*(nz+1)).fill(99);
       for(let b=0,i=0;b<=nz;b++)for(let a=0;a<=nx;a++,i++){const x=X0+a*c,z=Z0+b*c,h=basisHoehe(x,z)*1,u=basisHoehe(x-32,z)-basisHoehe(x+32,z),v=basisHoehe(x,z-32)-basisHoehe(x,z+32),l=Math.hypot(u,64,v);p.set([x,ST.italien?h<.3?-14:h-Math.min(2.5,h*.3):h-2.5,z],i*3);q.set([u/l,64/l,v/l],i*3)}
@@ -2099,11 +2142,11 @@ function ferneNetz(){ // das ganze Land grob, ohne die Kacheln, die es schon gen
   const{g,nx,nz,X0,Z0}=W.fern,id=g.index.array;let n=0;const kx=X0/KACHEL,kz=Z0/KACHEL,weg=new Set([...W.kacheln.values()].filter(k=>k.g).map(k=>(k.x-kx)*4096+k.z-kz));
   for(let b=0;b<nz;b++)for(let a=0;a<nx;a++){if(weg.has((a>>2)*4096+(b>>2)))continue;const i=b*(nx+1)+a,w=nx+1;id[n++]=i;id[n++]=i+w;id[n++]=i+1;id[n++]=i+1;id[n++]=i+w;id[n++]=i+w+1}
   g.setDrawRange(0,n);g.index.needsUpdate=true}
-function baueSchweiz(){ // Gegenstück zu baueWelt
-  if(ST.venedig)return baueVenedig();
+function* baueSchweiz(){ // Gegenstück zu baueWelt
+  if(ST.venedig)return yield* baueVenedig();
   strasseM=stoffMat('strasse',{vertexColors:true,side:T.DoubleSide,envMapIntensity:.55+WT.nass*.75});herde.length=0;leute=[];zug=null;hang=[];tafeln=[];steinO=null;baueLeben.alm=[];halme=[];
   for(const s of WELT.seen){const f=new T.Shape();for(let i=0;i<s.p.length;i+=2)i?f.lineTo(-s.p[i],-s.p[i+1]):f.moveTo(-s.p[i],-s.p[i+1]);const o=mesh(new T.ShapeGeometry(f).rotateX(-Math.PI/2),WASSER.see(),0,s.h,0);WASSER.legeSee(o);if(ST.italien)o.frustumCulled=false}WASSER.baueSee();
-  ladeBahnen();baueBahnen();baueTunnel();backe(fest,welt);kollHin(welt.userData.koll);baueWeltVerkehr();baueStreifen();baueFahndung();baueFelder();baueCoup();fernBauen();schneeNeu()}
+  ladeBahnen();baueBahnen();baueTunnel();backe(fest,welt);kollHin(welt.userData.koll);yield;baueWeltVerkehr();baueStreifen();baueFahndung();yield;baueFelder();baueCoup();fernBauen();schneeNeu()}
 /* ===== Italien: gleiche freie Fahrt, eigene Landschaft, und alle fahren den alten Fiat 500 =====
    Die Daten macht werkzeug/italien.py. Das Meer ist eine Ebene auf Höhe 0, Grimaldi steht Haus für Haus in WELT.dorf. */
 const italMusterN={};
@@ -2422,11 +2465,38 @@ function waehleOrt(o){karteWahl=o;for(const g of $('weltbild').querySelectorAll(
 function springe(o){if(COUP)return melde(karts[0],'Zuerst den Coup beenden!',2);if(o.coup)return coupStart(o.kap);if(o.job)return jobStart(karts[0],o.job);if(CTF||RP)return melde(karts[0],'Springen gilt hier nicht!',2);if(netz){const k=karts[0];if(gesucht(k))return melde(k,'Zuerst die Polizei abhängen!',2);if(MISSION?.mit.includes(k.nr)||MISSION&&o.m&&!o.mit)return melde(k,'Zuerst die Mission beenden!',2);if(o.freund)return karts.includes(o.freund)?nebenKart(k,o.freund):undefined;if(k.haft>0)return melde(k,'Zuerst die Strafe absitzen!',2);startAn(o.m||o.halt||o.rampe||o.heim?o:o.n);weltTakt(1500,[S[WELT.start.i]]);const b=k.busse,a=k.anzeige;start(k);if(o.halt)anHalt(k,o);k.busse=b;k.anzeige=a;if(o.mit&&MISSION?.m===o.m)mitmachen(k);else if(o.m&&!o.mit)missionStart(o,k);return}const h=karts.find(k=>k.haft>0);if(h)return melde(h,'Zuerst die Strafe absitzen!',2);const g=karts.find(gesucht);if(g)return melde(g,'Zuerst die Polizei abhängen!',2);if(MISSION)return melde(karts[0],'Zuerst die Mission beenden!',2);startAn(o.m||o.halt||o.rampe||o.heim?o:o.n);weltTakt(1500,[S[WELT.start.i]]);karts.forEach(k=>{start(k);if(o.halt)anHalt(k,o)});for(const v of verkehr)v.weit=true;for(const g of FELDER){g.weit=true;for(const q of g.l){q.g.visible=false;if(q.wagen)q.wagen.visible=false}}for(let v=0;v<40;v++)for(const g of FELDER)if(g.weit)setzeFeld(g,true);if(o.m)missionStart(o,karts[0])}
 function hudWelt(k){const n=WELT.orte.filter(o=>entdeckt.has(o.n)).length;return WELT.ziel&&WELT.weg&&!WELT.ziel.mission&&k===karts[0]?`→ ${WELT.ziel.n} ${(WELT.weg.m/1000).toFixed(1)} km`:`${n}/${WELT.orte.length} Orte · ${albumZahl(region)}/${MOTIV[region].length} Fotos`}
 let weltNr=0;const startWahl=()=>{if(einAlt)return'Rapperswil';if(netz?.ort)return netz.ort;const w=lies(REGION[region].merk,REGION[region].starts[0]);return w==='Zuhause'&&(netz||!heimDa.has(region))?REGION[region].starts[0]:w};
-async function stelleWelt(){ // Gegenstück zu stelleStrecke. Gibt true zurück, wenn die Welt steht, und false, wenn sie sich nicht laden lässt
-  const nr=++weltNr,L=REGION[region],alt=()=>nr!==weltNr||art!=='frei'||L!==REGION[region];let d;$('start').disabled=true;$('streckentext').textContent='Die Landschaft wird geladen …';try{d=await ladeLand(L)}catch(e){$('start').disabled=false;art='rennen';zeigeWahl();$('streckentext').textContent='Die Landschaft konnte nicht geladen werden. Dafür braucht es beim ersten Mal Internet.';return false}
-  $('start').disabled=false;if(alt())return;await new Promise(f=>setTimeout(f,30));if(alt())return;filmEnde();FILM.b.length=0;$('nochmal').hidden=true;feierEnde();MESS.ruhe=4000;modus='demo';angehalten=false;titel(NAME);$('text').hidden=true;$('rang').hidden=true;$('weiter').hidden=true;
-  if(ST!==L){L.daten=d;ST=L;while(oel.length)oelWeg(0);laibe.length=0;baueKurve();baueWelt();setzeWagen()}
-  startAn(startWahl());weltTakt(2500,[S[WELT.start.i]]);baueKarte();stelleGrafik();karts.forEach(k=>{start(k);k.v=12;k.ki=false;k.msgT=0});for(const o of verkehr)o.weit=true;ansicht();zeigeWahl();return true}
+/* ===== Laden mit Balken: eine Strecke oder Landschaft entsteht erst, wenn man losfährt =====
+   Im Startdialog zeigt ein Bild die gewählte Gegend, darum reagiert er sofort. ladeOrt() baut die Wahl (gewaehlt()) in Schritten auf, dazwischen darf der Browser malen.
+   LADE misst, wie lange jeder Schritt dauert, und merkt es sich pro Gerät: Beim nächsten Mal läuft der Balken gleichmässig. Er bewegt sich auch, während gerechnet wird, weil der Browser ihn getrennt zeichnet. */
+const LADE={auf:false,
+  an(name,art,texte){let g={};try{g=JSON.parse(lies('ladezeit','{}'))||{}}catch(e){}Object.assign(this,{auf:true,art,texte,n:-1,alle:g,alt:Array.isArray(g[art])&&g[art].length===texte.length&&g[art].every(x=>x>=0)?g[art]:null,neu:[],t:performance.now()});
+    $('ladename').textContent=name;$('ladebild').hidden=false;document.body.classList.add('laedt');const b=$('balken').firstElementChild;b.style.transition='none';b.style.transform='scaleX(0)';b.offsetWidth},
+  schritt(){ // nächster Schritt beginnt, wartet ein Bild ab
+    const j=performance.now();if(this.n>=0)this.neu[this.n]=Math.round(j-this.t);this.t=j;const n=Math.min(++this.n,this.texte.length-1),w=this.alt||this.texte.map(()=>600),s=w.reduce((a,b)=>a+b,0)||1,bis=w.slice(0,n+1).reduce((a,b)=>a+b,0)/s*.98,ab=w.slice(0,n).reduce((a,b)=>a+b,0)/s,b=$('balken');
+    $('ladetext').textContent=this.texte[n]+' …';b.setAttribute('aria-valuenow',Math.round(ab*100));b.firstElementChild.style.transition=`transform ${Math.max(150,w[n])}ms linear`;b.firstElementChild.style.transform=`scaleX(${bis.toFixed(3)})`;return naechstesBild()},
+  zu(gut){if(gut){this.neu[this.n]=Math.round(performance.now()-this.t);if(this.neu.length===this.texte.length)merke('ladezeit',JSON.stringify({...this.alle,[this.art]:this.neu}))}this.auf=false;$('ladebild').hidden=true;document.body.classList.remove('laedt')}};
+const naechstesBild=()=>new Promise(f=>{let da=false;const g=()=>{if(!da){da=true;f()}};requestAnimationFrame(()=>setTimeout(g));setTimeout(g,120)}); // in einem verdeckten Fenster kommt kein Bild
+let strecke='gotthard',BAUT=false,bauKette=Promise.resolve();
+const gewaehlt=()=>art==='frei'?REGION[region]:STRECKEN[strecke],ruht=()=>!ST||BAUT||modus==='demo'&&!feier&&gewaehlt()!==ST; // dann gibt es nichts zu rechnen und zu malen
+function hintergrund(){ // Bild der gewählten Gegend, bis sie gebaut ist
+  const b=$('standbild'),da=modus==='demo'&&!feier&&(BAUT||gewaehlt()!==ST);if(!b)return;const u=`start/${art==='frei'?region:strecke}.webp`;if(da&&b.getAttribute('src')!==u)b.src=u;b.hidden=!da}
+function vorladen(){if(art==='frei')ladeLand(REGION[region]).catch(()=>{})} // die Daten schon holen, während man noch wählt
+const STUFEN={strecke:['Berge auftürmen','Strasse teeren','Wald pflanzen','Dörfer bauen','Autos aufstellen','Kühe wecken','Licht einschalten'],land:['Karte holen','Berge auftürmen','Autos aufstellen','Leute wecken','Häuser und Bäume aufstellen','Licht einschalten'],stadt:['Karte holen','Stadt bauen','Boote ins Wasser lassen','Tiere wecken','Laternen aufstellen','Licht einschalten'],bereit:['Karte holen','Häuser und Bäume aufstellen','Licht einschalten'],bereits:['Licht einschalten']};
+async function ladeOrt(){ // true, wenn alles steht. false, wenn es sich nicht laden lässt. undefined, wenn inzwischen etwas anderes gewählt ist
+  const nr=++weltNr,L=gewaehlt(),frei=art==='frei',alt=()=>nr!==weltNr||gewaehlt()!==L,neu=()=>ST!==L,vor=bauKette;let weiter,gut=false;bauKette=new Promise(f=>weiter=f);$('ladehinweis').hidden=true;
+  try{await vor;if(alt())return;const s=neu()?frei?L.venedig?'stadt':'land':'strecke':frei?'bereit':'bereits';LADE.an(L.name,s==='land'?region:s,STUFEN[s]);let d;
+    if(frei){await LADE.schritt();try{d=await ladeLand(L)}catch(e){$('ladehinweis').textContent='Die Landschaft konnte nicht geladen werden. Dafür braucht es beim ersten Mal Internet.';$('ladehinweis').hidden=false;return false}if(alt())return}
+    demoAn();BAUT=true;hintergrund();
+    if(neu()){if(frei)L.daten=d;ST=L;while(oel.length)oelWeg(0);laibe.length=0;await LADE.schritt();baueKurve();for(const _ of baueWelt())await LADE.schritt();setzeWagen()}
+    if(frei){await LADE.schritt();startAn(startWahl());for(let t=0;t<10&&!weltTakt(250,[S[WELT.start.i]]);t++)await naechstesBild()}
+    baueKarte();stelleGrafik();if(!frei&&BAHN)bahnNeu();aufstellen();await LADE.schritt();BAUT=false;const w=wetter==='zufall'||art==='zeit'?'schoen':wetter;if(w!==wid)setzeWetter(w);zeichne();await naechstesBild();if(alt())return;gut=true;return true
+  }catch(e){ST=null;throw e}finally{BAUT=false;weiter();if(nr===weltNr&&LADE.auf)LADE.zu(gut);hintergrund()}}
+function aufstellen(){if(!ST)return ansicht();karts.forEach(k=>{start(k);k.v=WELT?12:15;k.ki=false;k.msgT=0});if(WELT)for(const o of verkehr)o.weit=true;ansicht()}
+function demoAn(){filmEnde();FILM.b.length=0;$('nochmal').hidden=true;feierEnde();MESS.ruhe=4000;modus='demo';angehalten=false;titel(NAME);$('text').hidden=true;$('rang').hidden=true;$('weiter').hidden=true}
+function zurWahl(){demoAn();if(!BAUT)aufstellen();hintergrund();vorladen();zeigeWahl()} // zurück in den Startdialog, oder dort etwas anderes gewählt. Gebaut wird dabei nichts
+const stelleWelt=()=>ladeOrt();
+function merkeStrecke(id){if(art==='frei')art='rennen';strecke=id;merke('strecke',id)}
+function stelleStrecke(id){merkeStrecke(id);return ladeOrt()}
 
 /* ===== Verwandlung in der freien Fahrt: Helikopter, Surfbrett und U-Boot =====
    k.form ist '' (Auto), 'heli', 'surf' oder 'tauch'. In der Luft und auf dem Wasser bewegt flieg() das Kart statt fahre(). Drift heisst dann hoch, Hupe heisst runter. */
@@ -2994,7 +3064,7 @@ const tausche=(l,a,b)=>{[l[a],l[b]]=[l[b],l[a]]};
 function handyPlatz(h,ziel){const i=handy.indexOf(h);if(i===ziel)return;tausche(handy,i,ziel);tausche(wahl,i,ziel);handy.forEach(h=>h&&handyKart(h))} // Handy behält sein Kart
 function waehleKart(pl,d){ // Spieler pl nimmt Fahrer d, der bisherige Besitzer bekommt das alte Kart
   if(netz)return netzKart(d);if(modus==='rennen'||wahl[pl]===d)return;cup=null;FILM.b.length=0;$('nochmal').hidden=true;tausche(wahl,pl,wahl.indexOf(d));merke('wahl',wahl.join(''));
-  if(!feier){besetze(karts.length);karts.forEach(k=>{start(k);k.v=15;k.ki=false;k.msgT=0});ansicht()}else $('weiter').hidden=true;handy.forEach(h=>h&&handyKart(h));handyZeigen();zeigeWahl()}
+  if(!feier){besetze(karts.length);if(!BAUT)aufstellen()}else $('weiter').hidden=true;handy.forEach(h=>h&&handyKart(h));handyZeigen();zeigeWahl()}
 function handyWeg(h){
   const nr=handy.indexOf(h);if(nr<0)return;const dabei=solo?handyFuer(karts[0])===h:nr<karts.length;handy[nr]=null;h.c.close();handyZeigen();
   if(modus==='rennen'&&!angehalten&&dabei){pause();$('text').textContent=`Das Handy von ${FAHRER[wahl[nr]].name} ist nicht mehr verbunden.`}
@@ -3891,11 +3961,7 @@ function ansicht(){
   $('touch').hidden=$('halt').hidden=!(touchAn&&modus==='rennen');$('waffen').hidden=!WELT;$('karteauf').hidden=$('zurueck').hidden=$('fliegen').hidden=!(WELT&&modus==='rennen');$('aussteigen').hidden=!(WELT&&modus==='rennen')||!!CTF||!!RP;if(RP)$('fliegen').hidden=true;if(modus!=='rennen'){$('natelauf').hidden=true;for(const k of ALLE)if(k.natel){k.natel.auf=false;k.natel.el.hidden=true}}$('halt').classList.toggle('frei',!!WELT&&!CTF&&!netz);bootSymbol();
   for(const k of karts){k.h.p.style.bottom=k.h.l.style.bottom=touchAn?'110px':'';k.h.t.style.bottom=touchAn?'128px':'';k.h.l.style.display=einzeln&&!touchAn?'none':''}
 }
-let standbild=document.getElementById('standbild'),standN=0;
-function standbildWeg(){ // erst ausblenden, wenn dahinter zwei fertige Bilder gemalt sind. Die freie Fahrt lädt ihre Landschaft länger
-  if(modus==='demo'&&(art==='frei'&&!WELT||standN++<2))return;const b=standbild;standbild=null;b.style.opacity=0;setTimeout(()=>b.remove(),modus==='demo'?800:0)}
 function zeichne(){
-  if(standbild)standbildWeg();
   if(GARAGE.auf)return maleGarage();codeLicht(true);
   if(WELT&&!angehalten)weltTakt(modus==='demo'?9:5,modus==='demo'?[karts[0]]:freiNetz()?[karts[0]]:CTF?karts.filter(istMensch):karts);const weitsicht=WELT?.2:1;
   const H=innerHeight,W=innerWidth;U.uZeit.value=performance.now()/1000;for(const w of windraeder)w.r.rotation.z=-performance.now()/1000*w.v-w.p;
@@ -4417,9 +4483,9 @@ function zeigeBoot(k,dt){
   const m=k.m,v=Math.abs(k.v);m.schatten.visible=false;if(m.ruder){k.rud=(k.rud||0)+dt*(1.2+v*.28+(k.schlag>0?7:0));rudern(m.ruder,k.rud,clamp(.25+v*.14,0,1.2))}if(!dt||!grafik)return;const B=BOOT[k.boot],s=Math.sin(k.a),c=Math.cos(k.a),nass=k.y<.4,h=B.L+(bootWie(k)==='gondel'?1:.9);if(nass&&v>2.5){k.fz=(k.fz||0)+dt*(bootWie(k)==='gondel'?v*.4:v*(k.drift?3:1.7)*(WASSER.an?.6:1));while(k.fz>1){k.fz--;const q=Math.random()<.5?-1:1;if(bootWie(k)!=='gondel'&&Math.random()<.45){const f=1.6+v*.09;rauch(k.x+c*q*B.R*.8+s*B.L*.4,k.y+.1,k.z-s*q*B.R*.8+c*B.L*.4,c*q*f+s*v*.4,zf_(.7,2.2),-s*q*f+c*v*.4,.6,.8,0)}else rauch(k.x+c*q*.4-s*h,k.y+.1,k.z-s*q*.4-c*h,c*q*zf_(.4,1.6)-s*v*.12,zf_(.6,1+v*.11),-s*q*zf_(.4,1.6)-c*v*.12,.75,.95,0)}}
   if(nass&&v>1.8){const w=[-1,1].map(q=>({x:k.x+c*q*B.R*.8-s*h,y:.06,z:k.z-s*q*B.R*.8-c*h}));if(k.kiel&&Math.hypot(w[0].x-k.kiel[0].x,w[0].z-k.kiel[0].z)>4.5)k.kiel=null;if(!k.kiel)k.kiel=w;else if(Math.hypot(w[0].x-k.kiel[0].x,w[0].z-k.kiel[0].z)>.35){w.forEach((p,i)=>kielwasser(k.kiel[i],p,bootWie(k)==='gondel'?.06:.13));k.kiel=w}}else k.kiel=null}
 const landPfad=()=>WELT.landPfad??=ST.daten.j.land.map(l=>l.map(r=>{let x=0,y=0,t='';for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];t+=(i?'L':'M')+Math.round(x/10)+' '+Math.round(-y/10)}return t+'Z'}).join('')).join('');
-function baueVenedig(){
+function* baueVenedig(){
   strasseM=stoffMat('strasse',{vertexColors:true,side:T.DoubleSide});herde.length=0;leute=[];zug=null;hang=[];tafeln=[];steinO=null;baueLeben.alm=[];halme=[];FELDER.length=STREIFEN.length=GRUPPEN.length=ZELLEN.length=HOLZ.length=0;
-  baueStadt(ST.daten.j);stelleHeim();kollHin(welt.userData.koll);{const n=welt.userData.koll?.length||0;stelleSpritz(spritzOrte());kollHin(welt.userData.koll?.slice(n))}baueVVerkehr();baueFahndung();baueHolz();baueTiereV();fernBauen();schneeNeu();fassadeAn()}
+  baueStadt(ST.daten.j);stelleHeim();kollHin(welt.userData.koll);{const n=welt.userData.koll?.length||0;stelleSpritz(spritzOrte());kollHin(welt.userData.koll?.slice(n))}yield;baueVVerkehr();baueFahndung();baueHolz();yield;baueTiereV();fernBauen();schneeNeu();fassadeAn()}
 
 /* ===== Verfolgungsjagd: wer in der freien Fahrt zu viel sprengt, bekommt Fahndungssterne =====
    tat(k,w) zählt Schaden zusammen, STERNE sagt, ab wann es wie viele Sterne gibt. k.fahnd: h Schaden, s Sterne, weg Sekunden ausser Sicht, fang Verhaftung 0 bis 1, sp Spur, n0 Nummer des ersten Spurpunkts.
@@ -5512,7 +5578,7 @@ function nimmStandWelt(m){ // Gast: was vor seiner Ankunft gesprengt wurde
   if(Array.isArray(m.k)&&ZERST.size<60000)for(const k of m.k.slice(0,300))ZERST.add(String(k));if(Array.isArray(m.b))for(const b of m.b.slice(0,300))nimmBaum(String(b),1,0,8);if(Array.isArray(m.h))for(const e of m.h.slice(0,300))if(Array.isArray(e)&&Number.isFinite(e[1]))HPS.set(String(e[0]),e[1]);
   clearTimeout(standT);standT=setTimeout(()=>{if(!freiNetz())return;for(const k of WELT.kacheln?.values()||[])if(k.g)nachbau(k.g);if(WELT.vk){const l=new Set();for(const v of WELT.vk.values())for(const c of v)if(!c.weg&&ZERST.has(kollK(c)))l.add(c);for(const c of l)vEinsturz(c,c.x,0,c.z,0,true)}nachbau(welt)},300)}
 function freiEnde(){ // der Gastgeber beendet die Fahrt für alle und kann einen anderen Ort wählen
-  if(!freiNetz())return;raubWeg();if(netz.chef)netzAlle({t:'ende'});netz.phase='menu';modus='demo';angehalten=false;if(!$('weltkarte').hidden)weltkarte(false);karts.forEach(k=>{k.fern=false;k.msgT=0});zeigeFreunde(true);menue(NAME,'');stelleWelt();
+  if(!freiNetz())return;raubWeg();if(netz.chef)netzAlle({t:'ende'});netz.phase='menu';modus='demo';angehalten=false;if(!$('weltkarte').hidden)weltkarte(false);karts.forEach(k=>{k.fern=false;k.msgT=0});zeigeFreunde(true);menue(NAME,'');zurWahl();
   onlineText(netz.chef?`Raum ${netz.code} ist offen. Wohin geht es als Nächstes?`:'Der Gastgeber wählt den nächsten Ort.');netzLobby()}
 /* --- Namen über den Freunden, am Bildrand mit Pfeil --- */
 const freundV=new T.Vector3(),freundL=ALLE.map(k=>{const d=document.createElement('div');d.className='freund';d.hidden=true;d.style.setProperty('--f',k.f.farbe);d.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2 21 21 12 16.500 3 21z"/></svg><b></b><i></i>';document.body.append(d);return{d,a:d.children[0],n:d.children[1],m:d.children[2]}});
@@ -6193,12 +6259,12 @@ function los(n,h,N){ // N: Startmeldung im Online-Rennen
   verkehr.forEach(o=>{o.i=o.i0;if(o.art==='polizei')Object.assign(o,{aus:true,letzt:0,wann:12+Math.random()*22});if(o.art==='pflug'&&!WELT)Object.assign(o,{aus:true,wann:o.nr_*8});Object.assign(o,{sx:0,sv:0,sw:0,wv:0,sz:0,dv:0,schreck:0,um:0,sperre:null})});karts.forEach(k=>k.rT_=0);saat=N?N.sa>>>0:Math.random()*4e9>>>0;zeit=0;if(N&&!N.b&&Object.hasOwn(WETTER,N.w)&&N.w!==wid)setzeWetter(N.w);SCHNEED=N&&WELT&&Number.isFinite(N.sn)?clamp(N.sn,0,1):WT.schnee?.55:0;raeumLeer();planeWetter();if(N&&WELT&&!N.b&&!netz.chef)WECHSEL=null;lebenNeu();if(BAHN){bahnNeu();radarNeu();if(art==='zeit'){BAHN.auf=1e9;RADAR.forEach(r=>{r.an=false;r.teile.forEach(o=>o.visible=false)})}if(N){BAHN.auf=N.auf;RADAR.forEach((r,i)=>{r.an=!!N.r[i];r.teile.forEach(o=>o.visible=r.an)})}}geistNeu();karts.forEach(k=>{k.ki=WELT&&(N?N.b:fahnen)?!istMensch(k):s&&k.pl>0&&!k.fern;start(k);k.msgT=0;k.immun=0;k.kt=0;k.laune=Math.random()});
   zeit=0;remp=0;if(WELT){WELT.ziel=WELT.weg=null;for(const o of verkehr){o.weit=true;o.fv=null;o.tot=0;o.jagd=null}if(N)for(const h of HOLZ)Object.assign(h,{x:h.x0,z:h.z0,a:h.a0,vx:0,vz:0,va:0});for(const k of karts)k.beiOrt=null}cd=N?(N.st-uhr())/1000:WELT&&!fahnen?0:3.6;if(WELT&&(N?N.b:fahnen)){fahnenLos(N);baueKarte();if(N)cd=(N.st-uhr())/1000}if(missionFrei()&&auftraege().length){if(!jagdAn())baueKarte();if(!Object.keys(geschafft).length)melde(karts[0],'Neue Missionen auf der Karte'+taste(karts[0],'M'),4)}if(ST.italien)anlassen();letzterCd=4;endeT=0;$('menu').hidden=true;document.activeElement?.blur();ansicht();wachhalten();
 }
-function titel(t){neues(false);$('titel').textContent=t;$('titel').hidden=t===NAME;$('logo').hidden=t!==NAME;$('a-haupt').hidden=t===NAME;$('haupt').hidden=t!==NAME;if(t!==NAME)klappe()} // im Startmenü das Logo, sonst Text
+function titel(t){neues(false);const war=!$('titel').hidden;$('titel').textContent=t;$('titel').hidden=t===NAME;if(t!==NAME)seite('pause');else if(war)seite('start')} // Pause und Rangliste sind eine eigene Seite
 function menue(ueber,text,weiter,liste){titel(ueber);$('text').textContent=text;$('text').hidden=!text;$('weiter').hidden=!weiter;$('weiter').textContent=weiter||'';
   $('rang').hidden=!liste;if(liste)$('rang').replaceChildren(...liste.map(([n,t])=>{const l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=t;l.append(b,s);return l}));$('nochmal').hidden=!liste||!!feier||!filmDa();zeigeWahl();$('menu').hidden=false;$('count').textContent='';(weiter?$('weiter'):$('start')).focus();$('rolle').scrollTop=0}
 function pause(){if(modus!=='rennen')return;if(!$('weltkarte').hidden)return weltkarte(false);if(netz){if(!$('menu').hidden)return weiter();return menue('Menü',(freiNetz()?'Die Fahrt':WELT?'Das Spiel':'Das Rennen')+' läuft weiter, online gibt es keine Pause.','Weiterfahren')}if(angehalten)return weiter();angehalten=true;schritt(0);menue('Pause',WELT?ST.venedig?'Kurz durchatmen, das Wasser wartet.':'Kurz durchatmen, die Strasse wartet.':'Kurz durchatmen, das Rennen wartet.','Weiterfahren')}
 function weiter(){angehalten=false;$('menu').hidden=true;document.activeElement?.blur()}
-const wo=()=>Object.keys(STRECKEN).find(n=>STRECKEN[n]===ST),ort=n=>$('s-'+n).textContent;
+const wo=()=>strecke,ort=n=>$('s-'+n).textContent;
 function ergebnis(){
   const r=[...karts].sort((a,b)=>platz(a)-platz(b)),busse=k=>[k.busse?k.busse+' Fr.':'',k.anzeige?k.anzeige+(k.anzeige>1?' Anzeigen':' Anzeige'):''].filter(Boolean).join(', ');
   const name=k=>netz&&netz.m.includes(k.nr)?`${k.f.name} (Spieler ${netz.m.indexOf(k.nr)+1})`:k.f.name,zeile=k=>[name(k),[k.fertig?zf(k.fertig):solo?'noch unterwegs':'nicht im Ziel',busse(k)&&'Bussen: '+busse(k)].filter(Boolean).join(' · ')];
@@ -6263,9 +6329,11 @@ function filmEnde(){
 $('film').lastChild.onclick=()=>filmEnde();$('nochmal').onclick=()=>filmStart(()=>{$('menu').hidden=false;$('nochmal').focus()});
 /* ===== Alpen-Cup ===== */
 const amStart=()=>!!netz||$('titel').hidden; // sonst Pause oder Rangliste
-function startbild(){cup=null;const war=einAlt?.art;einstiegWeg();einstiegZurueck();if(war&&war!=='frei'){art='frei';return setzeArt(war)}WELT?stelleWelt():stelleStrecke(wo());$('start').focus();$('rolle').scrollTop=0} // aus der Pause und nach dem Rennen geht es immer zuerst hierhin
-function starte(n,h){if(!amStart())return startbild();if(!netz&&art==='frei'&&raub)return raubEinladen();if(netz)return freiNetz()&&netz.chef?freiEnde():netzStarte();if(art==='frei'&&(!WELT||$('start').disabled))return;if(einstiegZuerst(n))return void einstiegStart();if(art==='zeit')n=1;anzahl=n;merke('spieler',n);cup=null;if(art==='cup'){cup={n,et:0,p:{},folge:[...CUP]};stelleStrecke(cup.folge[0])}los(n,h)}
-function weiterKlick(){if(angehalten||netz&&modus==='rennen')weiter();else if(netz&&cup)netzLade(cup.folge[cup.et]);else if(cup){stelleStrecke(cup.folge[cup.et]);los(cup.n)}}
+function startbild(){cup=null;einstiegWeg();einstiegZurueck();zurWahl();$('start').focus();$('rolle').scrollTop=0} // aus der Pause und nach dem Rennen geht es immer zuerst hierhin
+async function starte(n,h){
+  if(LADE.auf)return;if(!amStart())return startbild();if(!netz&&art==='frei'&&raub)return raubEinladen();if(netz)return freiNetz()&&netz.chef?freiEnde():netzStarte();if(einstiegZuerst(n))return void einstiegStart();
+  if(art==='zeit')n=1;anzahl=n;merke('spieler',n);cup=null;tonStart();if(art==='cup'){cup={n,et:0,p:{},folge:[...CUP]};merkeStrecke(cup.folge[0])}const c=cup;if(await ladeOrt()===true&&!netz&&cup===c)los(n,h)}
+function weiterKlick(){if(angehalten||netz&&modus==='rennen')weiter();else if(netz&&cup)netzLade(cup.folge[cup.et]);else if(cup&&!LADE.auf){const c=cup;stelleStrecke(c.folge[c.et]).then(ok=>{if(ok&&!netz&&cup===c)los(c.n)})}}
 const KONF=260,konf=new T.InstancedMesh(new T.PlaneGeometry(.16,.1),new T.MeshBasicMaterial({side:T.DoubleSide}),KONF);konf.frustumCulled=false;konf.visible=false;scene.add(konf);
 {const c=new T.Color();for(let i=0;i<KONF;i++)konf.setColorAt(i,c.set(['#ffd21f','#d8232a','#1f7fd1','#2fa84f','#ffffff'][i%5]))}
 function feiere(st){ // Podest auf der Strasse, der Verkehr hat Pause
@@ -6285,7 +6353,7 @@ function feierEnde(){if(!feier)return;feier.g.removeFromParent();feier=null;konf
 /* ===== Zeitfahren mit Geist: die beste Fahrt wird zehnmal pro Sekunde gespeichert ===== */
 let geist=null,geistM=null,spurZ=[];
 const geistName=n=>'geist-'+n+(kind[0]?'-kind':''); // mit Lenkhilfe gelten eigene Bestzeiten
-function ladeGeist(n){try{const g=JSON.parse(localStorage.getItem(geistName(n)));if(g&&g.v===1&&g.l===Math.round(LAENGE)&&g.z>0&&FAHRER[g.nr]&&Array.isArray(g.p)&&g.p.length>=10&&g.p.length%5===0&&g.p.every(Number.isFinite))return g}catch(e){}return null}
+function ladeGeist(n){try{const g=JSON.parse(localStorage.getItem(geistName(n)));if(g&&g.v===1&&(ST!==STRECKEN[n]||g.l===Math.round(LAENGE))&&g.z>0&&FAHRER[g.nr]&&Array.isArray(g.p)&&g.p.length>=10&&g.p.length%5===0&&g.p.every(Number.isFinite))return g}catch(e){}return null}
 function baueGeist(nr){
   if(geistM?.nr===nr)return;geistM?.g.removeFromParent();const m=bauKart(FAHRER[nr],nr),l=[],tief=new T.MeshBasicMaterial({colorWrite:false,transparent:true}),glas=new T.MeshLambertMaterial({color:'#dcefff',emissive:'#6fa8d8',emissiveIntensity:.5,transparent:true,opacity:.4,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   for(const o of[m.schild,m.schatten,...m.flammen,...m.funken])o.removeFromParent();m.g.traverse(o=>{if(o.isMesh)l.push(o)});
@@ -6437,7 +6505,7 @@ function maleGarage(){const R=garageRaum(),W=innerWidth,H=innerHeight,c=R.c,t=pe
   c.position.set(0,1.3+D*.24,D);c.lookAt(0,R.H*.48,0);c.setViewOffset(W,H,W/2-cx,H/2-cy,W,H);c.updateProjectionMatrix();R.s.environment=scene.environment;const alt=renderer.toneMappingExposure;renderer.toneMappingExposure=1.16;renderer.setViewport(0,0,W,H);renderer.setScissor(0,0,W,H);renderer.render(R.s,c);renderer.toneMappingExposure=alt}
 const muenzSvg='<svg class="muenze" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#ffd21f" stroke="#8a5f0a" stroke-width="1.6"/><path d="M10 5v10M5 10h10" stroke="#8a5f0a" stroke-width="2.6"/></svg>';
 document.head.insertAdjacentHTML('beforeend',`<style>
-#a-garage::after{transform:rotate(-45deg);margin-top:-4px}@media(min-width:601px) and (min-height:431px){#laden{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#a-garage::after{transform:rotate(-45deg);margin-top:-4px}
 .muenze{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.28em}
 .garage #menu,.garage #huds,.garage #karte,.garage #trenn,.garage #touch,.garage #halt,.garage .rund,.garage #count{visibility:hidden!important}.garage #huds *{visibility:hidden!important}
 #garage{position:fixed;inset:0;z-index:7;color:#fff;pointer-events:none}#garagetafel{position:absolute;right:0;top:0;bottom:0;width:clamp(min(290px,62vw),46vw,440px);display:flex;flex-direction:column;background:#12151ae0;pointer-events:auto}
@@ -6716,7 +6784,7 @@ function kindHud(k){
   const d=k.h.kt,an=istKind(k)&&!k.fern&&!k.fertig&&modus==='rennen',ich=touchAn&&k.pl===0,zeig=an&&!ich;if(d.hidden===zeig)d.hidden=!zeig;if(!an)return;
   const[x,y]=ich?[$('kakt'),$('khoch')]:d.children,setzB=(e,b)=>{if(e.dataset.b!==b){e.dataset.b=b;e.innerHTML=KBILD[b]||''}};setzB(x.children[0],k.kW==='salto'?'sprung':k.kW||'hupe');setz(x.children[1],kindName(k));setzB(y.children[0],'heli');setz(y.children[1],hochName(k));if(y.hidden!==!hochName(k))y.hidden=!hochName(k);if(ich)return;
   const K=knopf(k);setz(x.children[2],K.akt);setz(y.children[2],K.form)}
-function zeigeKinder(){const n=netz?1:anzahl;[...$('kinder').children].forEach((b,i)=>{b.hidden=i>=n;b.setAttribute('aria-pressed',kind[i]);setz(b,n>1?`Sp. ${i+1}: Kind`:'Kindermodus')});$('kindertext').hidden=!kind.slice(0,n).some(Boolean)}
+function zeigeKinder(){const n=netz?1:anzahl;[...$('kinder').children].forEach((b,i)=>{b.hidden=i>=n;b.setAttribute('aria-pressed',kind[i]);setz(b,(n>1?`Spieler ${i+1}: `:'Kindermodus: ')+(kind[i]?'ein':'aus'))});$('kindertext').hidden=!kind.slice(0,n).some(Boolean)}
 [...$('kinder').children].forEach((b,i)=>b.onclick=()=>{kind[i]=!kind[i];merke('kind',kind.map(Number).join(''));ansicht();zeigeWahl()});
 
 /* ===== Erste Fahrt: erklärt Fliegen, Surfen, Tauchen, Fotos und Kanone auf dem Obersee bei Rapperswil =====
@@ -6745,8 +6813,8 @@ function bauZiel(p){ // Floss mit Zielscheibe, sie dreht sich zum Spieler
   mesh(new T.CylinderGeometry(.09,.09,2.4,12),h,0,1.4,-.1,s);[[1.75,'#d8232a'],[1.32,'#ffffff'],[.9,'#d8232a'],[.48,'#ffd21f']].forEach(([r,c],n)=>mesh(new T.CylinderGeometry(r,r,.12+n*.05,44).rotateX(Math.PI/2),mat(c,{stoff:'lack'}),0,3.1,0,s));backe(g,g);backe(s,s);g.add(s);g.position.set(p.x,p.y,p.z);scene.add(g);return{...p,g,s,i:naheStrasse(p.x,p.z),c:{art:'ziel',x:p.x,z:p.z,q:1.75,u:p.y-1.5,o:p.y+5.2,r:0},weg:false}}
 HART.ziel=HART.boot;BAUART.einstieg=BAUART.badeente;GROSS.einstieg=1.3;
 async function einstiegStart(){
-  if(netz||einAlt)return;tonStart();angehalten=false;merke('einstieg',lies('einstieg','')||'gesehen');einAlt={art,region,anzahl,fahnen};art='frei';region='ch';anzahl=1;fahnen=false;cup=null;zeigeWahl();
-  if(await stelleWelt()!==true){if(art==='frei')einstiegZurueck();else einAlt=null;return zeigeWahl()}
+  if(netz||einAlt||LADE.auf)return;tonStart();angehalten=false;merke('einstieg',lies('einstieg','')||'gesehen');einAlt={art,region,anzahl,fahnen};art='frei';region='ch';anzahl=1;fahnen=false;cup=null;zeigeWahl();
+  if(await stelleWelt()!==true){einstiegZurueck();return zurWahl()}
   los(1);setzeWetter('schoen');wechselhaft=false;WECHSEL=null;SCHNEED=0;const P=einstiegPlatz(),k=karts[0];if(!P)return;k.msgT=0;
   if(ALBUM.w!==welt)albumLeer();const m={...MOTIV.ve.find(m=>m.id==='badeente'),id:'einstieg',n:'Riesen-Ente',probe:true},e={m,nr:0,o:P.ente,p:{...P.ente,a:Math.atan2(P.see.x-P.ente.x,P.see.z-P.ente.z)},g:null,t:0,weg:0};ALBUM.l.push(e);
   const z=bauZiel(P.ziel);kollHin([z.c]);const s=lichtStrahl('#ffd21f');scene.add(s);EIN={k,w:WELT,n:0,t:0,weg:0,unten:0,see:P.see,ente:e,ziel:z,s,d:1e9,z:null,foto:null,ausgelassen:false};$('einfoto').hidden=true;einstiegKarte()}
@@ -7007,6 +7075,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.54','31.12.2026',['Neuer Startdialog: zuerst wählst du, was du spielen möchtest, dann wo. Alles Weitere liegt unter «Anpassen» und «Einstellungen»','Der Startdialog ist viel schneller bereit, denn die Landschaft entsteht erst, wenn du losfährst','Ein Ladebalken zeigt, wie weit das Spiel ist']],
   ['1.53','30.12.2026',['Fehler behoben: Die Fahndungssterne sind wieder zu sehen, und der Pfeil zum Spritzwerk steht wieder darunter']],
   ['1.52','30.12.2026',['Neue Sehenswürdigkeiten in der Schweiz: das Telldenkmal in Altdorf, das Suworow-Denkmal und der Teufelsstein in der Schöllenen, das Kloster Einsiedeln, die Tellskapelle, der Schillerstein, das Schloss Rapperswil, das Hotel Belvédère und mehr','In Venedig stehen der Markusdom mit seinen goldenen Mosaiken, der Uhrturm, die zwei Säulen, die Seufzerbrücke und das Tor zum Arsenal. In Süditalien findest du das Castello Murat, die Villa Rufolo und den Turm von Cetara','Die Karte (M) zeigt alle Sehenswürdigkeiten. Wer zum ersten Mal hinkommt, erfährt etwas darüber']],
   ['1.51','30.12.2026',['Der grosse Coup: eine Geschichte in fünf Kapiteln in der Schweizer freien Fahrt. Hol mit Tante Trudi und Köbi Kabel das gestohlene Käserezept zurück. Los geht es beim violetten Lichtstrahl in Altdorf oder auf der Karte','Löcher zählen, Milch liefern, an den Wächtern vorbeischleichen, über den Gotthard fliehen und den Lochomat 3000 stoppen','Zum Schluss gibt es Fondue, viele Münzen und die Lackierung «Alpkäse». Geht auch im Kindermodus und im Splitscreen']],
@@ -7061,26 +7130,34 @@ const NEUES=[
   ['1.2','27.12.2026',['Wetter, Nacht, Alpabzug und Steinschlag','Neue Strecke Grimselpass','Musik, die mit dem Rennen mitgeht','Autos und Karts lassen sich wegschubsen, das Gewicht zählt']],
   ['1.1','26.12.2026',['Echte Motorgeräusche und Fototexturen','Grafikstufe «ultra»']],
   ['1.0','25.12.2026',['Rennen über fünf Alpenpässe für bis zu vier Spieler','Polizei mit Blaulicht, Windräder auf dem Gotthardpass']]];
-function neues(auf){$('neues').hidden=!auf;$('rolle').hidden=auf;$('version').setAttribute('aria-expanded',auf);$('version').textContent=auf?'Zurück zum Menü':`Version ${NEUES[0][0]} · Was ist neu?`;if(auf){$('neues').scrollTop=0;$('neues').focus({preventScroll:true})}}
+function neues(auf){$('neues').hidden=!auf;$('rolle').hidden=$('knopfreihe').hidden=$('leiste').hidden=$('startinfo').hidden=auf;$('version').setAttribute('aria-expanded',auf);$('version').textContent=auf?'Zurück zum Menü':`Version ${NEUES[0][0]} · Was ist neu?`;if(auf){$('neues').scrollTop=0;$('neues').focus({preventScroll:true})}}
 $('neues').innerHTML='<h2 id="t-neues">Was ist neu?</h2>'+NEUES.map(([v,d,l])=>`<h3>Version ${v}<span>${d}</span></h3><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul>`).join('');
 $('version').onclick=()=>neues($('neues').hidden);neues(false);
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('neues').hidden&&!$('menu').hidden){e.stopImmediatePropagation();neues(false);$('version').focus()}},true);
-function klappe(id,auf=true){for(const b of $('laden').children){const f=b.getAttribute('aria-controls');if(!f||f==='haupt'&&b.hidden)continue;const o=auf&&f===id;$(f).hidden=!o;b.setAttribute('aria-expanded',o)}if(auf&&id)$(id).scrollIntoView({block:'nearest'})}
+// Seiten des Startdialogs: start, frei, rennen, freunde, einst (Einstellungen) und pause. data-s sagt bei jedem Teil, auf welchen Seiten er steht
+const SEITEN={frei:'Wohin fährst du?',rennen:'Welche Strecke?',freunde:'Mit Freunden spielen',einst:'Einstellungen'};let SEITE='start';
+const wurzel=()=>$('titel').hidden?'start':'pause';
+function seite(n,fokus){SEITE=n;$('kopf').hidden=!SEITEN[n];$('seitentitel').textContent=SEITEN[n]||'';for(const k of[...$('menu').classList])if(k.startsWith('seite-'))$('menu').classList.remove(k);$('menu').classList.add('seite-'+n);klappe();zeigeSeite();$('rolle').scrollTop=0;if(fokus)$(fokus===true?'zurueckm':fokus).focus({preventScroll:true})}
+function zeigeSeite(){for(const e of $('menu').querySelectorAll('[data-s]'))e.classList.toggle('weg',!e.dataset.s.split(' ').includes(SEITE));$('logo').hidden=SEITE!=='start';if(SEITE==='start'&&!einstiegNeu())$('a-einstieg').classList.add('weg');$('a-einstieg').classList.toggle('neu',einstiegNeu());if(['start','freunde'].includes(SEITE)&&!(netz&&!netz.chef))$('mehrteil').classList.add('weg')}
+function zurueck(){const v={frei:'z-frei',rennen:'z-rennen',freunde:'onlinean',einst:'a-einst'}[SEITE],w=wurzel();seite(w,w==='pause'&&v!=='a-einst'?'start':v)}
+function klappe(id,auf=true){if(id==='online')return seite('freunde');if(id==='handy'&&auf&&!['freunde','einst'].includes(SEITE))seite('freunde');for(const b of $('menu').querySelectorAll('.lade[aria-controls]')){const f=b.getAttribute('aria-controls'),o=auf&&f===id;$(f).hidden=!o;b.setAttribute('aria-expanded',o)}if(auf&&id)$(id).scrollIntoView({block:'nearest'})}
 const neben=(id,t)=>setz($(id).lastChild,t);
-function zeigeStarts(){const L=REGION[region],da=!netz&&heimDa.has(region);if(zeigeStarts.l===L&&zeigeStarts.da===da)return;zeigeStarts.l=L;zeigeStarts.da=da;$('startorte').replaceChildren(...[...L.starts,...(da?['Zuhause']:[])].map(n=>{const b=document.createElement('button');b.className='zwei';b.textContent={Sisikon:'Axenstrasse','Campora San Giovanni':'Bergstrasse'}[n]||n;b.dataset.v=n;b.onclick=()=>{if(netzZu())return;merke(L.merk,n);stelleWelt();netzLobby()};return b}))}
+function zeigeStarts(){const L=REGION[region],da=!netz&&heimDa.has(region);if(zeigeStarts.l===L&&zeigeStarts.da===da)return;zeigeStarts.l=L;zeigeStarts.da=da;$('startorte').replaceChildren(...[...L.starts,...(da?['Zuhause']:[])].map(n=>{const b=document.createElement('button');b.className='zwei';b.textContent={Sisikon:'Axenstrasse','Campora San Giovanni':'Bergstrasse'}[n]||n;b.dataset.v=n;b.onclick=()=>{if(netzZu())return;merke(L.merk,n);zeigeWahl();netzLobby()};return b}))}
 function zeigeWahl(){
   for(const[id,w]of[['modi',art],['staerken',staerke],['wetter',wetter]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===w);
   $('menu').classList.toggle('netz',!!netz);$('menu').classList.toggle('gast',!!netz&&!netz.chef);
   [...$('fahrer').children].forEach((b,d)=>{if(netz){const p=netz.wer.indexOf(d);b.setAttribute('aria-pressed',d===netz.nr);b.lastChild.textContent=d===netz.nr?'Du':p>=0?`Sp. ${p+1}`:'';return}const pl=wahl.indexOf(d);b.setAttribute('aria-pressed',pl===fuer);b.lastChild.textContent=pl<anzahl?anzahl>1?`Sp. ${pl+1}`:'Du':''});
   for(const b of $('anzahl').children)b.setAttribute('aria-pressed',+b.dataset.v===anzahl);[...$('spieler').children].forEach((b,i)=>{b.hidden=i>=anzahl;b.setAttribute('aria-pressed',i===fuer)});$('spieler').hidden=anzahl<2;const z=FAHRER[netz?netz.nr:wahl[fuer]].w.z;$('werte').innerHTML=['Tempo','Antritt','Lenkung','Gelände'].map((n,i)=>`<dt>${n}</dt><dd style="--n:${z[i]}" aria-label="${z[i]} von 5"></dd>`).join('');
-  const zf1=art==='zeit',g=zf1&&ST?ladeGeist(wo()):null;$('modi').querySelector('[data-v=zeit]').hidden=anzahl>1;const fr=art==='frei';$('strecken').hidden=fr;$('startorte').hidden=$('laender').hidden=!fr||!!netz&&!netz.chef;$('freiart').hidden=!fr||!!netz&&!netz.chef;for(const b of $('freiart').children)b.setAttribute('aria-pressed',b.dataset.v===(raub?'raub':fahnen?'ja':'nein'));const jagd=fr&&jagdAn(),rau=fr&&(netz?raubAn():raub);$('boote').hidden=!fr||region!=='ve';for(const b of $('boote').children)b.setAttribute('aria-pressed',b.dataset.v===bootWahl);$('t-strecke').textContent=fr?netz&&!netz.chef?region==='ve'?'Welches Boot?':REGION[region].name:'Wo geht es los?':'Welche Strecke?';$('modi').querySelector('[data-v=frei]').textContent='Freie Fahrt';if(fr){$('streckentext').textContent=REGION[region].text;zeigeStarts();const w=startWahl();for(const b of $('laender').children)b.setAttribute('aria-pressed',b.dataset.v===region);for(const b of $('startorte').children)b.setAttribute('aria-pressed',b.dataset.v===w)}$('start').textContent=!amStart()?'Zum Startbildschirm':art==='cup'?'Alpen-Cup starten':freiNetz()?'Fahrt für alle beenden':rau?netz?'Verfolgung starten':'Freunde einladen':jagd?'Fahnenjagd starten':art==='frei'?'Losfahren':zf1?'Zeitfahren starten':netz?'Online-Rennen starten':'Rennen starten';$('wetter').hidden=zf1;$('staerken').hidden=zf1||(jagd?(netz?netz.wer.length:anzahl)>3:fr||anzahl===2&&!netz);
-  zeigeKinder();$('a-einstieg').hidden=!!netz;$('a-einstieg').classList.toggle('neu',einstiegNeu());$('t-modus').textContent=anzahl>1||netz?'Was fahrt ihr?':'Was fährst du?';
+  const zf1=art==='zeit',g=zf1?ladeGeist(wo()):null;$('modi').querySelector('[data-v=zeit]').hidden=anzahl>1;const fr=art==='frei';$('ortteil').hidden=!fr;$('bootteil').hidden=!fr||region!=='ve';for(const n in STRECKEN)$('s-'+n).setAttribute('aria-pressed',art!=='cup'&&n===strecke);$('strecken').hidden=art==='cup';for(const b of $('freiart').children)b.setAttribute('aria-pressed',b.dataset.v===(raub?'raub':fahnen?'ja':'nein'));const jagd=fr&&jagdAn(),rau=fr&&(netz?raubAn():raub);for(const b of $('boote').children)b.setAttribute('aria-pressed',b.dataset.v===bootWahl);if(fr){zeigeStarts();const w=startWahl();for(const b of $('laender').children)b.setAttribute('aria-pressed',b.dataset.v===region);for(const b of $('startorte').children)b.setAttribute('aria-pressed',b.dataset.v===w)}$('start').textContent=!amStart()?'Zum Startbildschirm':art==='cup'?'Alpen-Cup starten':freiNetz()?'Fahrt für alle beenden':rau?netz?'Verfolgung starten':'Freunde einladen':jagd?'Fahnenjagd starten':art==='frei'?'Losfahren':zf1?'Zeitfahren starten':netz?'Online-Rennen starten':'Rennen starten';$('wetterteil').hidden=zf1;$('staerketeil').hidden=zf1||(jagd?(netz?netz.wer.length:anzahl)>3:fr||anzahl===2&&!netz);
+  zeigeKinder();$('a-einstieg').hidden=!!netz;zeigeSeite();
   $('modustext').textContent=zf1?(g?`Bestzeit ${zf(g.z)} mit ${FAHRER[g.nr].name}. Dein Geist fährt mit.`:'Allein gegen die Uhr. Deine beste Fahrt kommt beim nächsten Mal als Geist mit.'):rau?'Nur online, zu zweit bis zu viert: Einer flieht mit der Beute und bringt sie von Versteck zu Versteck. Die anderen jagen ihn im Polizeiauto. Wer nahe dranbleibt, fasst ihn. Jeder ist einmal der Räuber.':jagd?'Rot gegen Blau, zwei gegen zwei. Hol die Fahne der anderen und bring sie zu deiner Basis. Wer eine Fahne trägt und berührt wird, verliert sie. Drei Fahnen gewinnen.':fr&&netz?'Fahrt zusammen, wohin ihr wollt. Auf der Karte (M) seht ihr euch und könnt zueinander springen. Wer den Link später öffnet, kommt einfach dazu.':fr&&region==='ve'?'Fahr, wohin du willst: durch enge Kanäle, unter Brücken und hinaus in die Lagune. Mit der Gondelfahrt auf der Karte (M) verdienst du Münzen. C wechselt das Boot.':fr&&region!=='ve'?`Fahr, wohin du willst, oder verdiene Münzen mit Missionen. Du hast ${MUENZEN.stand}. M öffnet die Karte.`:fr?'Fahr, wohin du willst: über Pässe, auf der Autobahn oder quer über die Wiese. M öffnet die Karte.':art==='cup'?'Alle sechs Pässe nacheinander, mit 10, 7, 5 und 3 Punkten.':netz?'Freie Karts fährt der Computer.':anzahl===1?'Du fährst gegen drei Computergegner.':anzahl===2?'Zu zweit im Splitscreen, ohne Computergegner.':`Zu ${anzahl===3?'dritt':'viert'} im Splitscreen.`;
-  neben('a-kart',netz||anzahl===1?FAHRER[netz?netz.nr:wahl[0]].name:wahl.slice(0,anzahl).map(d=>FAHRER[d].name).join(', '));$('a-rennen').hidden=zf1;if(zf1)$('l-rennen').hidden=true;
-  const wt=[...$('wetter').children].find(b=>b.dataset.v===wetter).textContent;neben('a-rennen',$('staerken').hidden?wt:[...$('staerken').children].find(b=>b.dataset.v===staerke).textContent+', Wetter: '+wt);$('a-rennen').firstChild.textContent=$('staerken').hidden?'Wetter':'Gegner und Wetter';
-  neben('a-haupt',(anzahl>1?anzahl+' Spieler, ':'')+(art==='frei'?REGION[region]:STRECKEN[wo()]||SCHWEIZ).name);zeigeGarageKnopf();neben('onlinean',netz?'Raum '+(netz.code||'verbunden'):'Freunde einladen');zeigeTechnik();zeigeSteuerung();zeigeAlbumZahl();
+  const wt=[...$('wetter').children].find(b=>b.dataset.v===wetter)?.textContent||'Schön',wer=netz?`Raum ${netz.code||''}, ${netz.wer.length} Spieler`:anzahl>1?anzahl+' Spieler':'',ki_=[...$('staerken').children].find(b=>b.dataset.v===staerke)?.textContent;
+  if(matchMedia('(pointer:coarse)').matches)$('modustext').textContent=$('modustext').textContent.replace(/ M öffnet die Karte\./,' Die Karte öffnest du oben rechts.').replace('der Karte (M)','der Karte').replace(/ C wechselt das Boot\./,'');
+  neben('a-mehr',[fr&&!(netz&&!netz.chef)?'Startort':'',fr&&region==='ve'?'Boot':'','Fahrer',$('staerketeil').hidden||netz&&!netz.chef?'':'Gegner: '+ki_,zf1||netz&&!netz.chef?'':'Wetter: '+wt].filter(Boolean).join(', '));
+  $('startinfo').textContent=(einstiegNeu()&&!netz&&fr?'':'Zuletzt gewählt: ')+[fr?{ch:'Freie Fahrt in der Schweiz',it:'Freie Fahrt in Italien',ve:'Freie Fahrt in Venedig'}[region]:art==='cup'?'Alpen-Cup':(zf1?'Zeitfahren ':'Rennen ')+STRECKEN[strecke].name,wer].filter(Boolean).join(', ');
+  zeigeGarageKnopf();neben('onlinean',netz?'Raum '+(netz.code||'verbunden'):anzahl>1?anzahl+' Spieler am gleichen Bildschirm':'Am gleichen Bildschirm oder online');zeigeTechnik();zeigeSteuerung();zeigeAlbumZahl();hintergrund();
 }
-function setzeArt(v){if(netz&&(v==='zeit'||netzZu()))return;const vorher=art;art=v;if(v==='frei'){cup=null;merke('art',v);zeigeWahl();stelleWelt();return netzLobby()}if(vorher==='frei'){const g=lies('strecke','gotthard');stelleStrecke(Object.hasOwn(STRECKEN,g)?g:'gotthard')}if(v==='zeit')anzahl=1;cup=null;fuer=0;merke('art',v);if(!angehalten)$('weiter').hidden=true;zeigeWahl();netzLobby()}
+function setzeArt(v){if(netz&&(v==='zeit'||netzZu()))return;const vorher=art;art=v;if(v==='frei'){cup=null;merke('art',v);zurWahl();return netzLobby()}if(vorher==='frei')zurWahl();if(v==='zeit')anzahl=1;cup=null;fuer=0;merke('art',v);if(!angehalten)$('weiter').hidden=true;zeigeWahl();netzLobby()}
 function setzeAnzahl(n){if(netz)return;anzahl=n;fuer=Math.min(fuer,n-1);merke('spieler',n);if(n>1&&art==='zeit')return setzeArt('rennen');cup=null;if(!angehalten)$('weiter').hidden=true;zeigeWahl()}
 function steuerung(pl,ps){ // Womit lenkt dieser Spieler? Gleiche Verteilung wie im Rennen
   if(netz)pl=0;const wer=anzahl>1&&!netz?`Spieler ${pl+1} fährt`:'Du fährst',einer=anzahl===1||netz;
@@ -7089,33 +7166,25 @@ function steuerung(pl,ps){ // Womit lenkt dieser Spieler? Gleiche Verteilung wie
   if(pl>1)return`Spieler ${pl+1} braucht ein Handy oder einen Controller. Sonst fährt der Computer.`;
   if(einer&&matchMedia('(pointer:coarse)').matches)return'Du fährst mit den Tasten auf dem Bildschirm.';
   return wer+(einer?' mit der Tastatur: W A S D oder Pfeiltasten.':pl?' mit den Pfeiltasten.':' mit W A S D.')+' Handy oder Controller gehen auch.'}
-function zeigeTechnik(){zeigeSender();neben('a-technik',['ton','musik','grafik'].map(n=>$(n).textContent).join(', '));neben('a-tasten','Tastatur und Controller')}
+function zeigeTechnik(){zeigeSender();}
 function zeigeSteuerung(ps=pads()){const hz=handy.filter(Boolean).length;neben('handyan',hz?hz+' verbunden':'QR-Code scannen');let zu=padFehler;try{zu=zu||(document.featurePolicy&&!document.featurePolicy.allowsFeature('gamepad'))}catch(e){}
   setz($('pads'),steuerung(fuer,ps)+(zu&&!handy.some(Boolean)?' Controller sind in dieser Ansicht gesperrt, öffne dafür das Spiel direkt im Browser.':''))}
 function setzeStaerke(v){if(netz&&!netz.chef)return;staerke=v;merke('staerke',v);zeigeWahl()}
 $('fahrer').replaceChildren(...FAHRER.map((f,d)=>{const b=document.createElement('button');b.className='zwei';b.style.setProperty('--f',f.farbe);b.append(document.createElement('i'),f.name,document.createElement('small'));b.onclick=()=>{if(netz)return netzKart(d);if(abgebrochen())waehleKart(fuer,d)};return b}));
 // Wer in der Pause etwas umstellt, beendet das laufende Rennen
-function abgebrochen(){if(angehalten){cup=null;WELT?stelleWelt():stelleStrecke(wo())}return true}
+function abgebrochen(){if(angehalten){cup=null;zurWahl()}return true}
 for(const b of $('modi').children)b.onclick=()=>{abgebrochen();setzeArt(b.dataset.v)};
-function setzeWetterwahl(v){if(netz&&!netz.chef)return;wetter=v;merke('wetter',v);if(modus!=='rennen'&&v!=='zufall')setzeWetter(v);zeigeWahl()}
+function setzeWetterwahl(v){if(netz&&!netz.chef)return;wetter=v;merke('wetter',v);if(ST&&!BAUT&&modus!=='rennen'&&v!=='zufall')setzeWetter(v);zeigeWahl()}
 for(const b of $('wetter').children)b.onclick=()=>setzeWetterwahl(b.dataset.v);
 for(const b of $('staerken').children)b.onclick=()=>setzeStaerke(b.dataset.v);
 for(const b of $('anzahl').children)b.onclick=()=>{abgebrochen();setzeAnzahl(+b.dataset.v)};
 $('spieler').replaceChildren(...[0,1,2,3].map(i=>{const b=document.createElement('button');b.className='zwei';b.textContent='Spieler '+(i+1);b.onclick=()=>{fuer=i;zeigeWahl()};return b}));
 const netzZu=()=>!!netz&&(!netz.chef||modus==='rennen'||netz.phase==='lade'); // Gäste wählen nichts, und während des Rennens niemand
-function waehle(id){if(netzZu())return;cup=null;stelleStrecke(id);netzLobby()}
-function stelleStrecke(id){
-  if(art==='frei')art='rennen'; // zum Beispiel, wenn das Handy eine Strecke wählt
-  filmEnde();FILM.b.length=0;$('nochmal').hidden=true;feierEnde();
-  for(const n in STRECKEN)$('s-'+n).setAttribute('aria-pressed',n===id);
-  MESS.ruhe=2500;modus='demo';angehalten=false;titel(NAME);$('text').hidden=true;$('streckentext').textContent=STRECKEN[id].text;$('rang').hidden=true;$('weiter').hidden=true;
-  if(ST!==STRECKEN[id]){ST=STRECKEN[id];while(oel.length)oelWeg(0);laibe.length=0;baueKurve();baueWelt();setzeWagen();baueKarte();stelleGrafik();if(BAHN)bahnNeu()}
-  karts.forEach(k=>{start(k);k.v=15;k.ki=false;k.msgT=0});ansicht();merke('strecke',id);zeigeWahl()
-}
+function waehle(id){if(netzZu()||LADE.auf)return;cup=null;merkeStrecke(id);zurWahl();netzLobby()}
 for(const n in STRECKEN)$('s-'+n).onclick=()=>waehle(n);
-for(const b of $('boote').children)b.onclick=()=>{bootWahl=b.dataset.v;merke('boot',bootWahl);if(ST.venedig)setzeBoot(karts[0],bootWahl);zeigeWahl()};
+for(const b of $('boote').children)b.onclick=()=>{bootWahl=b.dataset.v;merke('boot',bootWahl);if(ST?.venedig&&!BAUT)setzeBoot(karts[0],bootWahl);zeigeWahl()};
 for(const b of $('freiart').children)b.onclick=()=>{if(netzZu())return;abgebrochen();raub=b.dataset.v==='raub';fahnen=b.dataset.v==='ja';if(!raub)merke('fahnen',b.dataset.v);zeigeWahl();netzLobby();if(raub&&!netz)raubEinladen()};
-for(const b of $('laender').children)b.onclick=()=>{if(region===b.dataset.v||netzZu())return;region=b.dataset.v;merke('region',region);zeigeWahl();stelleWelt();netzLobby()};
+for(const b of $('laender').children)b.onclick=()=>{if(region===b.dataset.v||netzZu())return;region=b.dataset.v;merke('region',region);zurWahl();netzLobby()};
 $('karteauf').onclick=()=>weltkarte();$('zurueck').onclick=()=>{aufStrasse(karts[0]);document.activeElement?.blur()};$('fliegen').onclick=()=>{karts[0].fTipp=true;document.activeElement?.blur()};$('kartezu').onclick=()=>weltkarte(false);
 $('hinfahren').onclick=()=>{WELT.ziel=karteWahl;planeWeg();baueKarte();weltkarte(false)};$('hinspringen').onclick=()=>{const o=karteWahl;weltkarte(false);springe(o)};
 $('start').onclick=()=>starte(anzahl);$('weiter').onclick=weiterKlick;
@@ -7123,18 +7192,20 @@ $('ton').onclick=()=>{tonAn=!tonAn;$('ton').textContent='Ton: '+(tonAn?'ein':'au
 $('musik').textContent='Musik: '+(musikAn?'ein':'aus');$('musik').onclick=()=>{musikAn=!musikAn;$('musik').textContent='Musik: '+(musikAn?'ein':'aus');zeigeTechnik();try{localStorage.setItem('musik',musikAn?'ein':'aus')}catch(e){}};
 $('grafik').onclick=()=>{ // auto, ultra, hoch, mittel, sparsam
   if(!vonHand){vonHand=true;grafik=3}else if(grafik)grafik--;else{vonHand=false;[grafik,fein]=LEITER[sprosse];MESS.oben=7}merke('grafik',vonHand?grafik:'auto');stelleGrafik();ansicht();zeigeTechnik()};
-for(const b of $('laden').children)b.onclick=()=>klappe(b.getAttribute('aria-controls'),b.getAttribute('aria-expanded')!=='true');$('a-garage').onclick=()=>garage(true);$('a-album').onclick=()=>album(true);$('a-codes').onclick=()=>codeDialog(true);zeigeCodeZahl();
+$('z-frei').onclick=()=>{if(art!=='frei')setzeArt('frei');seite('frei',true)};$('z-rennen').onclick=()=>{if(art==='frei')setzeArt('rennen');seite('rennen',true)};$('onlinean').onclick=()=>seite('freunde',true);$('a-einst').onclick=()=>seite('einst',true);
+$('zurueckm').onclick=$('fertig').onclick=zurueck;addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat&&SEITEN[SEITE]&&!$('menu').hidden&&!LADE.auf&&!GARAGE.auf&&$('codes').hidden&&$('album').hidden){e.stopImmediatePropagation();zurueck()}},true);
+for(const b of $('menu').querySelectorAll('.lade[aria-controls]'))b.onclick=()=>klappe(b.getAttribute('aria-controls'),b.getAttribute('aria-expanded')!=='true');$('a-garage').onclick=()=>garage(true);$('a-album').onclick=()=>album(true);$('a-codes').onclick=()=>codeDialog(true);zeigeCodeZahl();
 $('handyan').onclick=()=>{const auf=$('handy').hidden||!laeuft;if(auf)handyStart();klappe('handy',auf)};
 let padAlt={};
 function padMenue(){ // Menü mit Controller bedienen
-  const ps=pads(),druck={};for(const p of ps)for(const n of[0,1,9,12,13])if(p.buttons[n]?.pressed)druck[n]=true;const neu=n=>druck[n]&&!padAlt[n];
+  const ps=pads(),druck={};if(LADE.auf)return;for(const p of ps)for(const n of[0,1,9,12,13])if(p.buttons[n]?.pressed)druck[n]=true;const neu=n=>druck[n]&&!padAlt[n];
   if(film){if((neu(0)||neu(9))&&film.lauf>.8)filmEnde()}
   else if(!$('codes').hidden){const l=[...$('codes').querySelectorAll('button')],i=l.indexOf(document.activeElement);if(neu(1)||neu(9))codeDialog(false);else if(neu(13))l[(i+1)%l.length].focus();else if(neu(12))l[(i-1+l.length)%l.length].focus();else if(neu(0))(l[i]||l[0]).click()}
   else if(!$('album').hidden){if(neu(0)||neu(9))album(false)}
   else if(GARAGE.auf&&(neu(1)||neu(9)))garage(false);
   else if(neu(9)&&modus==='rennen')pause();
   else if(!$('menu').hidden){const bs=[...document.querySelectorAll(GARAGE.auf?'#garage button':'#menu button')].filter(b=>b.offsetParent&&!b.disabled),i=bs.indexOf(document.activeElement);
-    if(neu(13))bs[(i+1)%bs.length].focus();if(neu(12))bs[(i-1+bs.length)%bs.length].focus();if(neu(0)||neu(9))(bs[i]||bs[0]).click()}
+    if(neu(13))bs[(i+1)%bs.length].focus();if(neu(12))bs[(i-1+bs.length)%bs.length].focus();if(neu(0)||neu(9))(bs[i]||($('start').offsetParent?$('start'):bs[0])).click();else if(neu(1)&&!GARAGE.auf&&SEITEN[SEITE])zurueck()}
   padAlt=druck;
   if(!$('menu').hidden)zeigeSteuerung(ps)
 }
@@ -7273,7 +7344,7 @@ function zeigeRaum(){
 let netzWartet=null;
 async function raumAuf(){
   if(netz||netzWartet)return;netzWartet=()=>{};onlineText('Raum wird eröffnet …');zeigeRaum();await Promise.allSettled([window.Peer||ladeSkript(HANDY.peer)]);if(!netzWartet)return;
-  if(modus==='rennen')WELT?stelleWelt():stelleStrecke(wo());angehalten=false;cup=null;if(art==='zeit'){art='rennen'}
+  if(modus==='rennen')zurWahl();angehalten=false;cup=null;if(art==='zeit'){art='rennen'}
   const code=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');let da=false;
   const raum=oeffneRaum(raumName(code),gastDa,()=>{if(da||netz?.code!==code)return;da=true;onlineText('Dein Raum ist offen. Schick den anderen den Link oder den Code: ',code)});
   netzWartet=null;netz={chef:true,code,nr:wahl[0],wer:[wahl[0]],m:[],phase:'menu',gaeste:new Map(),raum,ab:0};setTimeout(()=>{if(!da&&netz?.code===code)raumWeg('Keine Verbindung. Öffne das Spiel direkt im Browser und prüfe das Internet.')},10000);zeigeRaum();
@@ -7281,13 +7352,13 @@ async function raumAuf(){
 async function raumRein(code){
   if(netz||netzWartet)return;netzWartet=()=>{};onlineText('Verbindung zum Raum '+code+' …');zeigeRaum();await Promise.allSettled([window.Peer||ladeSkript(HANDY.peer)]);if(!netzWartet)return;
   netzWartet=betreteRaum(raumName(code),zufallsId(),k=>{
-    if(art==='frei')setzeArt('rennen');if(modus==='rennen')stelleStrecke(wo());angehalten=false;cup=null;netzWartet=null;netz={chef:false,code,nr:wahl[0],wer:[],m:[],phase:'menu',k,ab:0,ping:1e9,zul:performance.now()};k.weg=()=>raumWeg('Die Verbindung zum Gastgeber ist weg.');k.daten=vomChef;
+    if(art==='frei')setzeArt('rennen');if(modus==='rennen')zurWahl();angehalten=false;cup=null;netzWartet=null;netz={chef:false,code,nr:wahl[0],wer:[],m:[],phase:'menu',k,ab:0,ping:1e9,zul:performance.now()};k.weg=()=>raumWeg('Die Verbindung zum Gastgeber ist weg.');k.daten=vomChef;
     k.send({t:'rein',nr:wahl[0],v:NETZV});for(let i=0;i<8;i++)setTimeout(()=>{if(netz?.k===k)k.send({t:'uhr',a:performance.now()})},i*150);onlineText('Verbunden, der Gastgeber wird gefragt …');zeigeRaum()},
     ()=>{netzWartet=null;onlineText('Diesen Raum gibt es gerade nicht. Stimmt der Code, und ist das Spiel beim Gastgeber noch offen?');zeigeRaum()});
 }
 function raumWeg(t){
   const n=netz,w=netzWartet;netz=netzWartet=null;w?.();if(n){if(n.chef){for(const g of n.gaeste.values()){g.k.weg=null;g.k.send({t:'raus',x:'Der Gastgeber hat den Raum geschlossen.'})}setTimeout(()=>n.raum.zu(),400)}else{n.k.weg=null;n.k.close()}
-    cup=null;CTF&&fahnenWeg();raubWeg();if(!$('weltkarte').hidden)weltkarte(false);ALLE.forEach(k=>{k.fern=false;k.sp=undefined});if(art==='frei'){modus='demo';angehalten=false;zeigeWahl();stelleWelt()}else stelleStrecke(wo());if($('menu').hidden)menue(NAME,'')}
+    cup=null;CTF&&fahnenWeg();raubWeg();if(!$('weltkarte').hidden)weltkarte(false);ALLE.forEach(k=>{k.fern=false;k.sp=undefined});zurWahl();if($('menu').hidden)menue(NAME,'')}
   onlineText(t||'Bis zu vier Spieler, jeder am eigenen Bildschirm. Einer eröffnet den Raum und schickt den anderen den Link.');klappe('online');zeigeRaum();if(location.hash.startsWith('#online='))history.replaceState(null,'',location.pathname+location.search);
 }
 const freiesKart=w=>[w,0,1,2,3].find(d=>Number.isInteger(d)&&d>=0&&d<4&&!netz.wer.includes(d));
@@ -7295,7 +7366,7 @@ function netzKart(d){
   if(modus==='rennen'||netz.phase==='lade'||netz.wer.includes(d))return;
   if(netz.chef){if(cup){cup=null;$('weiter').hidden=true}netz.nr=d;netz.wer[0]=d;netzLobby()}else netz.k.send({t:'kart',nr:d});
 }
-function eigenesKart(d){if(wahl[0]===d)return false;tausche(wahl,0,wahl.indexOf(d));if(!feier&&modus!=='rennen'){besetze(karts.length);karts.forEach(k=>{start(k);k.v=15;k.ki=false;k.msgT=0});ansicht()}handy.forEach(h=>h&&handyKart(h));return true}
+function eigenesKart(d){if(wahl[0]===d)return false;tausche(wahl,0,wahl.indexOf(d));if(!feier&&modus!=='rennen'){besetze(karts.length);if(!BAUT)aufstellen()}handy.forEach(h=>h&&handyKart(h));return true}
 function netzLobby(){ // Gastgeber meldet Spieler und Strecke
   if(!netz?.chef)return;eigenesKart(netz.nr);netz.wer=[netz.nr,...[...netz.gaeste.values()].filter(g=>g.nr>=0).map(g=>g.nr)];zeigeRaum();
   for(const g of netz.gaeste.values())if(g.nr>=0)g.k.send({t:'lobby',du:g.nr,wer:netz.wer,s:wo(),art,l:modus==='rennen',...art==='frei'?{reg:region,ort:startWahl(),j:raub?2:+fahnen}:{}})
@@ -7323,10 +7394,10 @@ function vomChef(m){
   if(m.t==='uhr'){const p=netz.zul-m.a;if(p<netz.ping*1.05){netz.ping=Math.min(p,netz.ping);netz.ab=m.b-(m.a+netz.zul)/2}else netz.ping*=1.02}
   else if(m.t==='raus'){raumWeg(m.x)}
   else if(m.t==='lobby'&&Array.isArray(m.wer)&&FAHRER[m.du]){const neu=netz.nr!==m.du||!netz.wer.length;netz.nr=m.du;netz.wer=m.wer.filter(d=>FAHRER[d]);netz.jagd=m.j===1;netz.raub=m.j===2;eigenesKart(m.du);
-    if(modus!=='rennen'&&netz.phase!=='lade'){if(m.art==='frei'){if(nimmOrt(m))stelleWelt()}else if(Object.hasOwn(STRECKEN,m.s)&&(STRECKEN[m.s]!==ST||neu&&!feier))stelleStrecke(m.s);onlineText(m.l?m.art==='frei'&&m.j!==1?'Die anderen fahren schon. Gleich bist du dabei …':m.art==='frei'?'Gerade läuft ein Spiel. Beim nächsten bist du dabei.':'Gerade läuft ein Rennen. Beim nächsten bist du dabei.':`Du bist im Raum ${netz.code}${netz.k.direkt?'':' (über Internet-Umweg)'}. Der Gastgeber wählt ${m.art==='frei'?'den Ort':'die Strecke'} und startet.`)}
+    if(modus!=='rennen'&&netz.phase!=='lade'){if(m.art==='frei'){if(nimmOrt(m))zurWahl()}else if(Object.hasOwn(STRECKEN,m.s)&&(m.s!==strecke||art==='frei'||neu&&!feier)){merkeStrecke(m.s);zurWahl()}onlineText(m.l?m.art==='frei'&&m.j!==1?'Die anderen fahren schon. Gleich bist du dabei …':m.art==='frei'?'Gerade läuft ein Spiel. Beim nächsten bist du dabei.':'Gerade läuft ein Rennen. Beim nächsten bist du dabei.':`Du bist im Raum ${netz.code}${netz.k.direkt?'':' (über Internet-Umweg)'}. Der Gastgeber wählt ${m.art==='frei'?'den Ort':'die Strecke'} und startet.`)}
     zeigeRaum()}
   else if(m.t==='lade'&&m.art==='frei'&&Object.hasOwn(REGION,m.reg)){netz.phase='lade';netz.jagd=m.j===1;netz.raub=m.j===2;nimmOrt(m);wechselhaft=!!m.x;onlineText('Gleich geht es los …');const n=netz;stelleWelt().then(ok=>{if(netz!==n||ok===undefined)return;if(!ok)return raumWeg('Die Landschaft konnte nicht geladen werden.');setzeWetter(Object.hasOwn(WETTER,m.w)?m.w:'schoen');n.k.send({t:'bereit'})})}
-  else if(m.t==='lade'&&Object.hasOwn(STRECKEN,m.s)){netz.phase='lade';stelleStrecke(m.s);wechselhaft=!!m.x;setzeWetter(Object.hasOwn(WETTER,m.w)?m.w:'schoen');onlineText('Gleich geht es los …');netz.k.send({t:'bereit'})}
+  else if(m.t==='lade'&&Object.hasOwn(STRECKEN,m.s)){netz.phase='lade';onlineText('Gleich geht es los …');const n=netz;stelleStrecke(m.s).then(ok=>{if(netz!==n||!ok)return;wechselhaft=!!m.x;setzeWetter(Object.hasOwn(WETTER,m.w)?m.w:'schoen');n.k.send({t:'bereit'})})}
   else if(m.t==='los'&&netz.phase==='lade')netzLos(m);
   else if(m.t==='erg'){if(RP&&modus==='rennen')raubSchluss(m.T);if(CTF&&modus==='rennen')fahnenSchluss(m.T===1?1:0);if(modus==='rennen')karts.forEach(k=>{k.msgT=0;k.fern=false});modus='demo';netz.phase='menu';ansicht();filmDann(()=>{if(Array.isArray(m.f)&&m.f.every(d=>FAHRER[d]))feiere(m.f.map(d=>ALLE[d]));
     menue(String(m.ti),m.tx?String(m.tx):'',null,Array.isArray(m.li)?m.li.map(([a,b])=>[String(a),String(b)]):null)});onlineText(m.w?'Der Gastgeber startet die nächste Etappe.':WELT?'Der Gastgeber startet das nächste Spiel.':'Der Gastgeber startet das nächste Rennen.')}
@@ -7351,9 +7422,9 @@ function nimmOrt(m){ // Gast: Region und Startort vom Gastgeber, true, wenn sich
 const netzAn=(nr,x)=>{if(netz?.chef)for(const g of netz.gaeste.values())if(g.nr===nr)g.k.send(x)};
 /* --- Start --- */
 function netzStarte(){if(netzZu())return;cup=null;if(art==='frei')return netzLadeWelt();if(art==='cup'){cup={n:1,et:0,p:{},folge:[...CUP]}}netzLade(cup?cup.folge[0]:wo())}
-function netzLade(s){if(!netz.chef||netz.phase==='lade')return;netz.phase='lade';netz.selbst=true;for(const g of netz.gaeste.values())g.bereit=false;const w=wetterRennen();netzAlle({t:'lade',s,w,x:+wechselhaft});stelleStrecke(s);setzeWetter(w);onlineText('Warte, bis alle geladen haben …');const n=netz;clearTimeout(n.frist);n.frist=setTimeout(()=>{if(netz===n&&n.phase==='lade'){for(const g of n.gaeste.values())if(!g.bereit&&g.nr>=0)gastWeg(g);netzBereit()}},25000);netzBereit()}
+function netzLade(s){if(!netz.chef||netz.phase==='lade')return;netz.phase='lade';netz.selbst=false;for(const g of netz.gaeste.values())g.bereit=false;const w=wetterRennen();netzAlle({t:'lade',s,w,x:+wechselhaft});onlineText('Warte, bis alle geladen haben …');const n=netz;stelleStrecke(s).then(ok=>{if(netz!==n||!ok)return;setzeWetter(w);n.selbst=true;netzBereit()});clearTimeout(n.frist);n.frist=setTimeout(()=>{if(netz===n&&n.phase==='lade'){for(const g of n.gaeste.values())if(!g.bereit&&g.nr>=0)gastWeg(g);netzBereit()}},60000)}
 function netzLadeWelt(){
-  if(!WELT||$('start').disabled)return;const alt=[...netz.gaeste.values()].find(g=>g.nr>=0&&!(g.v>=NETZV));if(alt)return onlineText(`${FAHRER[alt.nr].name} hat noch eine ältere Version des Spiels. Einmal neu laden, dann klappt es.`);
+  const alt=[...netz.gaeste.values()].find(g=>g.nr>=0&&!(g.v>=NETZV));if(alt)return onlineText(`${FAHRER[alt.nr].name} hat noch eine ältere Version des Spiels. Einmal neu laden, dann klappt es.`);
   if(raub&&netz.wer.length<2)return onlineText('Für Räuber und Polizist braucht es mindestens zwei. Schick den anderen den Link oder den Code: ',netz.code);
   const n=netz,w=wetterRennen();n.phase='lade';n.selbst=false;for(const g of n.gaeste.values())g.bereit=false;netzAlle({t:'lade',art,j:raub?2:+fahnen,reg:region,ort:startWahl(),w,x:+wechselhaft});onlineText('Warte, bis alle geladen haben …');clearTimeout(n.frist);
   n.frist=setTimeout(()=>{if(netz===n&&n.phase==='lade'){for(const g of n.gaeste.values())if(!g.bereit&&g.nr>=0)gastWeg(g);netzBereit()}},60000);
@@ -7441,7 +7512,6 @@ setInterval(()=>{
   const w=netz.tick%10===0&&!WELT?{v:verkehr.map(o=>r2(o.i)),k:kuehe.map(c=>r2(c.ph)),b:BAHN?[r2(BAHN.t),r2(BAHN.auf)]:null}:undefined;
   for(const g of netz.gaeste.values())if(netz.m.includes(g.nr)&&(g.k.direkt||netz.tick%2===0)){const k={...alle};delete k[g.nr];const x={t:'z',k};if(w)x.w=w;g.k.send(x);const jede=g.k.direkt?4:8;if(WELT&&netz.tick%jede===0)g.k.send(packeVerkehr(ALLE[g.nr],netz.tick/jede))}
 },50);
-$('onlinean').onclick=()=>klappe('online',$('online').hidden);
 $('raumauf').onclick=raumAuf;$('raumweg').onclick=()=>raumWeg();
 $('beitritt').onsubmit=e=>{e.preventDefault();const c=$('raumcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6)return onlineText('Der Code hat sechs Zeichen.');raumRein(c)};
 $('raumlink').onclick=async()=>{const u=(location.protocol==='https:'&&location.hostname.endsWith('.github.io')?location.origin+location.pathname:HANDY.seite.replace('controller.html',''))+'#online='+netz.code;let t='Link kopiert';try{await navigator.clipboard.writeText(u)}catch(e){t='Link: '+u}$('raumlink').textContent=t;setTimeout(()=>$('raumlink').textContent='Link kopieren',t.length>20?15000:2500)};
@@ -7509,14 +7579,15 @@ function funkSchild(S,t){ // Anzeige: Sender und Stück, beim Reden der Text daz
 function zeigeSender(){$('sender').textContent='Radio: '+(senderJetzt().id==='aus'?'aus':senderJetzt().n)}
 $('radio').onclick=()=>{senderWeiter();document.activeElement?.blur()};$('sender').onclick=()=>senderWeiter();
 
-let gemerkt;try{gemerkt=localStorage.getItem('strecke')}catch(e){}{const s=gemerkt in STRECKEN?gemerkt:'gotthard';if(art==='frei'&&location.hash.startsWith('#online='))art='rennen';if(art==='frei'){waehle(s);art='frei';stelleWelt()}else waehle(s)}
+if(Object.hasOwn(STRECKEN,lies('strecke','')))strecke=lies('strecke','');if(art==='frei'&&location.hash.startsWith('#online='))art='rennen';seite('start');zurWahl();
 try{if(sessionStorage.getItem('raum')){klappe('handy');handyStart()}}catch(e){}
 {const c=(location.hash.match(/^#online=([A-Za-z0-9]{6})$/)||[])[1];if(c){klappe('online');raumRein(c.toUpperCase())}}
 let vor=0,manuell=false;
 function takt(t){if(manuell)return;if(vor&&!document.hidden)messe(t-vor);requestAnimationFrame(takt);let dt=Math.min(.1,(t-vor)/1000||0);const db=dt;vor=t;padMenue();dt*=zeitlupe();
+  if(ruht()){netzUhr();if(GARAGE.auf)zeichne();return}
   if(!angehalten&&!GARAGE.auf)while(dt>1e-4){const s=Math.min(dt,1/60);schritt(s);dt-=s}netzUhr();if(!GARAGE.auf)belebe(db*zeitlupe());zeichne()}
-requestAnimationFrame(takt);
-window.spiel={get COUP(){return COUP},KAPITEL,coupStart,coupStand,coupMerk,redeWeiter,kLokal,HEIM,heim,JOBS,jobStart,jobSchluss,jobAngebote,jobOrte,jobStand,rampen,STUNTS,zeitlupe,luftFahrt,SPRITZ,spritzOrte,steigAus,steigEin,fahrzeugeBei,liefere,umTaste,PARKT,LEIH,RAUB,get RP(){return RP},ladeBahnen,zugStand,kabine,bahnPunkt,halteListe,aufZug,aufSchlitten,miTu,teilVon,beladen,auftragVon,tu,mitmachen,missionSchluss,freiNetz,nebenKart,freiEnde,tat,fd,JAGD,STERNE,imDienst,MUENZEN,MISSIONEN,auftraege,missionStart,get MISSION(){return MISSION},HPS,nimmBaum,get CTF(){return CTF},fahnenPlan,fahnenFahrer,waehleBasen,sucheWeg,knotenWeg,explodiere,bisKoll,wasserBei,feuere,KUGELN,WRACK,KIPP,ZERST,ZURUECK,LOCH,SCHIRM,trummL,kollUm,get welt(){return welt},TIERE,HOLZ,BOOT,sdV,setzeBoot,FELDER,trifftFelder,setzeFeld,feldAn,begehbar,WESEN,KOLL,GEFAELLT,prallt,knicke,baeumeNeu,kollBei,fallL,get ST(){return ST},setzeRegion(n){region=n;return stelleWelt()},boden,basisHoehe,STREIFEN,GRUPPEN,streifenTakt,stoppDauer,verhafte,get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,verwandle,wasserBei,grund,setzeWetter,wechsleWetter,geraeumt,glaette,griff,inWehe,raeume,pflugStart,get WEHEN(){return WEHEN},get SCHNEED(){return SCHNEED},set SCHNEED(v){SCHNEED=v},get wid(){return wid},get WECHSEL(){return WECHSEL},setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
+requestAnimationFrame(takt);document.body.classList.remove('boot');$('ladebild').hidden=true;$('start').focus({preventScroll:true});merke('bootzeit',Math.round(performance.now()));
+window.spiel={LADE,ladeOrt,seite,get SEITE(){return SEITE},get COUP(){return COUP},KAPITEL,coupStart,coupStand,coupMerk,redeWeiter,kLokal,HEIM,heim,JOBS,jobStart,jobSchluss,jobAngebote,jobOrte,jobStand,rampen,STUNTS,zeitlupe,luftFahrt,SPRITZ,spritzOrte,steigAus,steigEin,fahrzeugeBei,liefere,umTaste,PARKT,LEIH,RAUB,get RP(){return RP},ladeBahnen,zugStand,kabine,bahnPunkt,halteListe,aufZug,aufSchlitten,miTu,teilVon,beladen,auftragVon,tu,mitmachen,missionSchluss,freiNetz,nebenKart,freiEnde,tat,fd,JAGD,STERNE,imDienst,MUENZEN,MISSIONEN,auftraege,missionStart,get MISSION(){return MISSION},HPS,nimmBaum,get CTF(){return CTF},fahnenPlan,fahnenFahrer,waehleBasen,sucheWeg,knotenWeg,explodiere,bisKoll,wasserBei,feuere,KUGELN,WRACK,KIPP,ZERST,ZURUECK,LOCH,SCHIRM,trummL,kollUm,get welt(){return welt},TIERE,HOLZ,BOOT,sdV,setzeBoot,FELDER,trifftFelder,setzeFeld,feldAn,begehbar,WESEN,KOLL,GEFAELLT,prallt,knicke,baeumeNeu,kollBei,fallL,get ST(){return ST},setzeRegion(n){region=n;return stelleWelt()},boden,basisHoehe,STREIFEN,GRUPPEN,streifenTakt,stoppDauer,verhafte,get WELT(){return WELT},stelleWelt,startAn,springe,weltTakt,weltkarte,aufStrasse,planeWeg,PROBE,NACH,U,get ferne(){return ferne},FILM,get film(){return film},filmStart,filmEnde,filmWahl,messe,MESS,get sprosse(){return sprosse},setzeSprosse,setzeAnzahl,steuerung,get anzahl(){return anzahl},herde,steine,stellen,get zug(){return zug},get hang(){return hang},alm:()=>baueLeben.alm,verwandle,wasserBei,grund,setzeWetter,wechsleWetter,geraeumt,glaette,griff,inWehe,raeume,pflugStart,get WEHEN(){return WEHEN},get SCHNEED(){return SCHNEED},set SCHNEED(v){SCHNEED=v},get wid(){return wid},get WECHSEL(){return WECHSEL},setzeWetterwahl,WETTER,get WT(){return WT},blitze_:()=>{blitzT=0},get mus(){return mus},musikMischung,ladeMusik,finale,rumms,beben,schub,nimmEv,rempeln,polizei,polizeiStart,windraeder,get netz(){return netz},netzUhr,raumAuf,raumRein,raumWeg,oel,kisten,starte,waehleKart,setzeArt,setzeStaerke,weiterKlick,laibe,benutze,ITEMS,zieh,KI,FAHRER,feiere,get feier(){return feier},get cup(){return cup},get wahl(){return wahl},get geist(){return geist},get geistM(){return geistM},handy,eingabe,HANDY,get raum(){return raum},F,lageK,naechster,blitze,get w(){return{AB,GB,EIG,KANAL,DORF,KREIS,BAHN,RADAR,HB,VK,Q0}},baueTon,ladeAufnahmen,U,stelleStufe:g=>{grafik=g;vonHand=true;stelleGrafik();ansicht()},get A(){return A},klang,motorRegler,get karts(){return karts},ALLE,platz,padFuer,kuehe,verkehr,waehle,musikNote,imTunnel,renderer,get g(){return{N,DS,LAENGE,ZIEL,BRUECKE,TUNNEL,TREMOLA,ORT,punkt,richtung,boden,S}},los,schritt,zeichne,stopp:()=>manuell=true,get modus(){return modus},get zeit(){return zeit},T_};
 </script>
 </body>
 </html>
