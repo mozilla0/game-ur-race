@@ -4535,10 +4535,12 @@ function bauVBoot(art,n){
 function baueVVerkehr(){
   for(const[art,l]of[['vgondel',8],['vtaxi',7],['vlast',5],['vvapo',4],['vjet',4],['vsanit',1],['vpol',2],['vpolt',2]])for(let n=0;n<l;n++){const b=bauVBoot(art,n),V=VBOOT[art];verkehr.push({art,teile:[b.o],licht:b.licht,ruder:b.ruder,mann:b.mann,...V,b:V.b,len:V.l*2,hl:V.l,i0:0,i:0,s:1,lat:0,hops:0,weit:true,farbe:{vgondel:'#16171a',vtaxi:'#7a3f1c',vlast:'#2f6fb0',vvapo:'#f1efe8',vjet:'#2f8a4a',vsanit:'#f0a01a'}[art]||'#0a0c12',x:0,z:0,a:0,vi:0,px:0,pz:0,klang:0,ph:n})}}
 const istPol=o=>o.art==='vpol'||o.art==='vpolt';
+// Wie in Italien üblich: Das Blaulicht läuft auf Streife meistens, die Sirene nur im Einsatz (o.blau oder o.jagd)
+const streifenLicht=o=>istPol(o)&&(zeit*.012+o.ph*.37)%1<.8;
 function setzeVBoot(o,sofort){ // ausser Sichtweite neu beginnen
   const k=karts[Math.random()*karts.length|0],a=Math.floor(k.x/FELD_),b=Math.floor(k.z/FELD_);for(let v=0;v<14;v++){const l=WELT.felder.get((a+(Math.random()*7|0)-3)*4096+b+(Math.random()*7|0)-3);if(!l)continue;const i=l[Math.random()*l.length|0],e=WELT.kanten[WELT.kante[i]];if(e.w<o.w||o.art==='vgondel'&&HB[i]>30)continue;const p=S[i];
       if(karts.some(q=>{const dx=p.x-q.x,dz=p.z-q.z,w=Math.hypot(dx,dz),vorn=(dx*Math.sin(q.a)+dz*Math.cos(q.a))/(w||1)>.3;return w<(sofort?28:vorn?120:55)})||Math.hypot(p.x-k.x,p.z-k.z)>330||verkehr.some(q=>q!==o&&!q.weit&&Math.hypot(q.x-p.x,q.z-p.z)<q.hl+o.hl+6))continue;
-      const s=Math.random()<.5?1:-1;Object.assign(o,{i,s,x:p.x,z:p.z,a:richtung(i)+(s<0?Math.PI:0),rw:false,vi:o.v*.6,px:0,pz:0,weit:false,alter:0,wart:0,geist:0,weg:0,jagd:null,blau:istPol(o)&&Math.random()<.45||o.art==='vsanit',kr:0});return true}return false}
+      const s=Math.random()<.5?1:-1;Object.assign(o,{i,s,x:p.x,z:p.z,a:richtung(i)+(s<0?Math.PI:0),rw:false,vi:o.v*.6,px:0,pz:0,weit:false,alter:0,wart:0,geist:0,weg:0,jagd:null,blau:o.art==='vsanit',kr:0});return true}return false}
 function venedigVerkehr(dt){
   const an=modus==='rennen';if(an)polizeiRuf(dt);
   for(const o of verkehr){const g=o.teile[0];if(o.fahnd&&fahnderBoot(o,dt))continue;if(o.weit){g.visible=false;o.k=null;if(Math.random()>(zeit<.5?1:.08)||!setzeVBoot(o,zeit<.5))continue}
@@ -4552,9 +4554,8 @@ function venedigVerkehr(dt){
     zeigeVBoot(o,dt,h,dw,d,J)}}
 function zeigeVBoot(o,dt,h,dw,d,J){const g=o.teile[0],an=modus==='rennen',s=Math.sin(o.a+(o.rw?Math.PI:0)),c=Math.cos(o.a+(o.rw?Math.PI:0));
     const u=clamp((h-3)/30,.12,1),gr=clamp(o.alter*1.5,.02,1);g.visible=true;g.scale.setScalar(gr);o.hops=Math.max(0,o.hops-dt);g.position.set(o.x,(o.art==='vvapo'?.3:1)*welle(o.x,o.z,zeit)*u+(o.hops?Math.abs(Math.sin(o.hops*9))*.25/(1+o.m*.3):0),o.z);g.rotation.order='YXZ';g.rotation.set(-Math.sin(zeit*1.7+o.ph)*.018*u-clamp(o.vi/60,0,.09)*(o.m<5?1:0),o.a,Math.sin(zeit*1.4+o.ph*2)*.025*u+(o.hops?Math.sin(o.hops*12)*.16/(1+o.m*.2):0)-clamp(dw,-.5,.5)*(o.m<1&&o.art!=='vgondel'?.5:.1));o.k=[{x:o.x,y:0,z:o.z}];
-    if(o.ruder){rudern(o.ruder,zeit*2.1+o.ph,.5+Math.min(1,o.vi/2));o.mann?.(zeit*2.1+o.ph)}const ein=o.blau||J||istPol(o);if(o.licht)o.licht.forEach((l,n)=>{const an=blitzt(ein,n);l.m.color.set(an?'#9cc2ff':'#0d2a99');l.sp.visible=an});
-    if(an&&ein&&o.licht&&(o.klang-=dt)<=0){o.klang=1.3;const l=hoerbar(o.x,o.z,J?170:o.blau?120:90); // wo das Blaulicht blinkt, läuft auch die Sirene, auf Streife weniger weit
-      if(l>.012)klang('sirene',null,A,undefined,Math.min(1,l*(J?1.1:.7)),[o.x,o.z])}
+    if(o.ruder){rudern(o.ruder,zeit*2.1+o.ph,.5+Math.min(1,o.vi/2));o.mann?.(zeit*2.1+o.ph)}const ein=o.blau||J||streifenLicht(o);if(o.licht)o.licht.forEach((l,n)=>{const an=blitzt(ein,n);l.m.color.set(an?'#9cc2ff':'#0d2a99');l.sp.visible=an});
+    if(an&&(o.blau||J)&&o.licht&&(o.klang-=dt)<=0){o.klang=1.3;const l=hoerbar(o.x,o.z,J?170:120);if(l>.012)klang('sirene',null,A,undefined,Math.min(1,l*(J?1.1:.7)),[o.x,o.z])}
     if(grafik>0&&o.vi>2.6&&d<130&&o.art!=='vgondel'){o.kz=(o.kz||0)+dt*o.vi*.8;while(o.kz>1){o.kz--;const q=Math.random()<.5?-1:1;rauch(o.x-s*o.hl*.95+c*q*o.b*.5,.1,o.z-c*o.hl*.95-s*q*o.b*.5,c*q*1.2-s*o.vi*.1,zf_(.3,1),-s*q*1.2-c*o.vi*.1,.7,.7+o.b*.25,0)}const w=[-1,1].map(q=>({x:o.x+c*q*o.b*.8-s*o.hl,y:.05,z:o.z-s*q*o.b*.8-c*o.hl}));if(o.kiel&&Math.hypot(o.kiel[0].x-w[0].x,o.kiel[0].z-w[0].z)>.5){w.forEach((p,i)=>kielwasser(o.kiel[i],p,.14));o.kiel=w}else o.kiel??=w}else o.kiel=null}
 const rudern=(g,t,w=1)=>{g.rotation.order='YXZ';g.rotation.set(g.userData.n+Math.cos(t)*.10*w,Math.PI+Math.PI-.42+Math.sin(t)*.36*w,0)};
 /* --- Polizei: Blaulicht und Sirene, sie verfolgt Raser in engen Kanälen auf deren Spur --- */
@@ -4728,7 +4729,7 @@ function bewegeFahnder(o,dt){
   const l=lageK(o.x,o.z,o.i);let y=hoehe(o.x,o.z,l);const w=wasserBei(o.x,o.z);if(o.y!==undefined&&w!==null&&y<w-.5&&!WELT.tu[l.i]){o.x=ax;o.z=az;o.vi=0;y=o.y}else{o.i=l.i;o.lat=l.lat}
   o.stau=F&&!o.fest&&soll>6&&Math.hypot(o.x-ax,o.z-az)<1.2*dt?o.stau+dt:0;if(o.stau>2.5)return fahnderWeg(o);if(!o.fest)o.s=Math.cos(wrapA(o.a-richtung(o.i)))>=0?1:-1;
   o.y=o.y===undefined?y:lerp(o.y,y,1-Math.exp(-20*dt));const vor=(a,m)=>{const x=o.x+Math.sin(a)*m,z=o.z+Math.cos(a)*m;return hoehe(x,z,lageK(x,z,o.i))},st=o.art==='sperre'?0:clamp(Math.atan2(vor(o.a,1.5)-vor(o.a,-1.5),3),-.7,.7);o.nick=lerp(o.nick||0,st,1-Math.exp(-10*dt));
-  g.visible=true;g.scale.setScalar(gr);g.position.set(o.x,o.y+(o.hops?Math.abs(Math.sin(o.hops*9))*.25:0),o.z);g.rotation.order='YXZ';g.rotation.set(-o.nick,o.a,0);o.k=[{x:o.x,y:o.y,z:o.z}];blauAn(o,!!F&&o.art==='polizei')}
+  g.visible=true;g.scale.setScalar(gr);g.position.set(o.x,o.y+(o.hops?Math.abs(Math.sin(o.hops*9))*.25:0),o.z);g.rotation.order='YXZ';g.rotation.set(-o.nick,o.a,0);o.k=[{x:o.x,y:o.y,z:o.z}];blauAn(o,(!!F||!!ST.italien)&&o.art==='polizei')}
 function fliegeFahnder(o,k,d,dt){ // Helikopter: hält Sicht, der Scheinwerfer folgt dem Kart
   const g=o.teile[0];if(!k){o.ende=(o.ende||0)+dt;o.y+=9*dt;if(o.ende>7)return fahnderWeg(o)}
   if(k){const J=k.fahnd.s,flug=k.form==='heli',w=k.camA+(flug?2.6:.55)*(Math.sin(zeit*.13)>0?1:-1),r=flug?9:17,zx=k.x+Math.sin(w)*r+Math.sin(k.va)*k.v*.5,zz=k.z+Math.cos(w)*r+Math.cos(k.va)*k.v*.5,dx=zx-o.x,dz=zz-o.z,e=Math.hypot(dx,dz)||1,max=J>3?47:40,v=Math.min(max,e*1.6),u=1-Math.exp(-2.2*dt);
@@ -5719,7 +5720,7 @@ function fremderFahnder(o,dt){ // Gast: Wagen, Helikopter und Latten der Polizei
   const g=o.teile[0];if(o.art==='sperre'){if(ST.venedig){const Q=o.sicht[0];o.x=o.sx_=Q.x+o.ox;o.z=o.sz_=Q.z+o.oz;o.a=Q.a;o.y=0;g.visible=true;g.scale.setScalar(clamp(o.alter*2,.02,1));g.position.set(o.x,welle(o.x,o.z,zeit)*.3-.05,o.z);g.rotation.set(0,o.a,Math.sin(zeit*1.6+o.ph)*.04);o.k=[{x:o.x,y:0,z:o.z}]}return true}
   if(ST.venedig)return false;if(o.art==='polheli'){drehRotor(o,dt);const k=karts.reduce((a,b)=>Math.hypot(b.x-g.position.x,b.z-g.position.z)<Math.hypot(a.x-g.position.x,a.z-g.position.z)?b:a),K=o.kg;K.visible=o.blau&&WT.nacht>.4&&!WELT.tu[ix(k.i)];
     if(K.visible){const p=g.position,q=kV.set(p.x-k.x,p.y+.3-k.y,p.z-k.z),L=q.length();K.position.set(p.x,p.y+.3,p.z);K.quaternion.setFromUnitVectors(kW.set(0,1,0),q.normalize());K.scale.set(2.1,L,2.1)}}
-  blauAn(o,o.blau);return true}
+  blauAn(o,o.blau||!!ST.italien&&o.art==='polizei');return true}
 let standT=null;
 function nimmStandWelt(m){ // Gast: was vor seiner Ankunft gesprengt wurde
   if(Array.isArray(m.k)&&ZERST.size<60000)for(const k of m.k.slice(0,300))ZERST.add(String(k));if(Array.isArray(m.b))for(const b of m.b.slice(0,300))nimmBaum(String(b),1,0,8);if(Array.isArray(m.h))for(const e of m.h.slice(0,300))if(Array.isArray(e)&&Number.isFinite(e[1]))HPS.set(String(e[0]),e[1]);
@@ -7369,6 +7370,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.69','31.12.2026',['Polizei wie in Italien: In Venedig und in Italien läuft das Blaulicht meistens, die Sirene aber nur im Einsatz, zum Beispiel bei einer Verfolgung']],
   ['1.68','31.12.2026',['Das Polizeiboot in Venedig fährt jetzt immer mit Sirene, wenn das Blaulicht blinkt']],
   ['1.67','31.12.2026',['Das Polizeiboot in Venedig blinkt jetzt richtig: Auf Streife leuchtete das Blaulicht bisher dauernd','Bei allen Polizeifahrzeugen wechselt das Blaulicht nun deutlich zwischen links und rechts']],
   ['1.66','31.12.2026',['Kreisel sind jetzt Sprungschanzen: Fahr mit Schwung mitten auf die Insel, und du fliegst darüber, statt abzuprallen. Das geht in der freien Fahrt in der Schweiz und in Italien und im Rennen am Gotthard','Wo eine Strasse geradeaus weiterführt, landest du gleich in der Ausfahrt. Langsam rollst du einfach über die Insel']],
