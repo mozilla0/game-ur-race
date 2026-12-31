@@ -32,7 +32,7 @@ Der Startdialog fragt Schritt für Schritt. Zuerst wählst du, was du spielen m�
 
 - **Freie Fahrt:** Schweiz, Italien oder Venedig, dazu Herumfahren, Fahnenjagd oder Räuber und Polizist.
 - **Rennen:** Einzelrennen, Alpen-Cup oder Zeitfahren und die Strecke.
-- **Mit Freunden:** zwei bis vier Spieler am gleichen Bildschirm, ein Raum im Internet oder [Handys als Controller](#handy-als-controller).
+- **Mit Freunden:** zwei bis vier Spieler am gleichen Bildschirm, ein Raum im Internet oder [Handys als Controller](#handy-als-controller). Danach wählt ihr dort gleich, was ihr spielt: Freie Fahrt, Rennen, Fahnenjagd oder Räuber und Polizist. Unter «Freie Fahrt» und «Rennen» führt auch der Knopf **Mitspieler** dorthin.
 
 Der rote Knopf auf der ersten Seite startet gleich, was du zuletzt gewählt hast. Unter **Anpassen** liegen Startort, Fahrer, Gegner und Wetter. Am unteren Rand führen drei Knöpfe weiter: [Garage](#garage), [Album](#sammelalbum) und **Einstellungen** mit [Kindermodus und Erster Fahrt](#erste-fahrt-und-kindermodus), Ton, Grafik, Tasten und [Geheimcodes](#geheimcodes). Zurück geht es mit dem Pfeil, mit `Esc` oder am Controller mit `B`.
 

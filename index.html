@@ -173,7 +173,7 @@ body.erst .hud .meldung{top:38%}
 .lade.geht::after,#a-einstieg::after{transform:rotate(-45deg);margin-top:-5px}
 .netz:not(.seite-freunde) #onlineteil{order:-1}#menu:not(.netz):not(.seite-freunde) #onlineteil{display:none}
 .netz #splitwahl{display:none!important}
-.gast #ziele,.seite-frei #raumda,.seite-rennen #raumda{display:none}
+#game button:disabled{opacity:.45;cursor:default}.netz #a-mit,.gast #ziele,.seite-frei #raumda,.seite-rennen #raumda{display:none}
 #online{background:#ffffff1f;color:#fff}#online button{background:#fff;color:var(--ink)}#online .rand{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}#raumcode{border-color:#fff}
 #fuss{display:grid;gap:10px;padding:12px 28px 14px}#fuss::after{display:none}#fuss p{margin:0;text-align:center;font-size:15px}
 #ladehinweis{padding:8px 14px;border-radius:12px;background:#fff;color:var(--ink)}
@@ -255,6 +255,11 @@ addEventListener('error',e=>{if(!document.body.classList.contains('boot')||e.tar
         <div id="raumda" class="paarweise" hidden><button id="raumlink">Link kopieren</button><button id="raumweg" class="rand">Raum verlassen</button></div>
     </div>
   </section>
+  <section class="teil nurchef" id="gameteil" data-s="freunde"><h2>Was spielt ihr?</h2>
+    <p id="gametext" class="klein"></p>
+    <div class="wahl paar" id="game" role="group" aria-label="Was spielt ihr?"><button class="zwei" data-v="frei">Freie Fahrt</button><button class="zwei" data-v="rennen">Rennen</button><button class="zwei" data-v="jagd">Fahnenjagd</button><button class="zwei" data-v="raub">Räuber und Polizist</button></div>
+  </section>
+  <button class="lade geht" id="a-mit" data-s="frei rennen"><b>Mitspieler</b><small></small></button>
   <section class="teil" id="mehrteil" data-s="start frei rennen freunde">
     <button class="lade" id="a-mehr" aria-expanded="false" aria-controls="mehr"><b>Anpassen</b><small></small></button>
     <div id="mehr" class="fach" hidden>
@@ -7104,6 +7109,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.56','31.12.2026',['Zusammen spielen ist wieder leicht zu finden: Unter «Mit Freunden» wählst du jetzt direkt Freie Fahrt, Rennen, Fahnenjagd oder Räuber und Polizist','Auch bei «Freie Fahrt» und «Rennen» holst du über «Mitspieler» Freunde dazu']],
   ['1.55','31.12.2026',['Nach «Losfahren» geht es schneller los: Tiere, Menschen, Fahrzeuge und Berge entstehen rascher, und einen Teil bereitet das Spiel schon vor, während du im Startdialog wählst']],
   ['1.54','31.12.2026',['Neuer Startdialog: zuerst wählst du, was du spielen möchtest, dann wo. Alles Weitere liegt unter «Anpassen» und «Einstellungen»','Der Startdialog ist viel schneller bereit, denn die Landschaft entsteht erst, wenn du losfährst','Ein Ladebalken zeigt, wie weit das Spiel ist']],
   ['1.53','30.12.2026',['Fehler behoben: Die Fahndungssterne sind wieder zu sehen, und der Pfeil zum Spritzwerk steht wieder darunter']],
@@ -7167,9 +7173,10 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('neues').hidden&&!$('men
 // Seiten des Startdialogs: start, frei, rennen, freunde, einst (Einstellungen) und pause. data-s sagt bei jedem Teil, auf welchen Seiten er steht
 const SEITEN={frei:'Wohin fährst du?',rennen:'Welche Strecke?',freunde:'Mit Freunden spielen',einst:'Einstellungen'};let SEITE='start';
 const wurzel=()=>$('titel').hidden?'start':'pause';
-function seite(n,fokus){SEITE=n;$('kopf').hidden=!SEITEN[n];$('seitentitel').textContent=SEITEN[n]||'';for(const k of[...$('menu').classList])if(k.startsWith('seite-'))$('menu').classList.remove(k);$('menu').classList.add('seite-'+n);klappe();zeigeSeite();$('rolle').scrollTop=0;if(fokus)$(fokus===true?'zurueckm':fokus).focus({preventScroll:true})}
+function seite(n,fokus){SEITE=n;$('kopf').hidden=!SEITEN[n];$('seitentitel').textContent=n==='frei'&&(netz||anzahl>1)?'Wohin fahrt ihr?':SEITEN[n]||'';for(const k of[...$('menu').classList])if(k.startsWith('seite-'))$('menu').classList.remove(k);$('menu').classList.add('seite-'+n);klappe();zeigeSeite();$('rolle').scrollTop=0;if(fokus)$(fokus===true?'zurueckm':fokus).focus({preventScroll:true})}
 function zeigeSeite(){for(const e of $('menu').querySelectorAll('[data-s]'))e.classList.toggle('weg',!e.dataset.s.split(' ').includes(SEITE));$('logo').hidden=SEITE!=='start';if(SEITE==='start'&&!einstiegNeu())$('a-einstieg').classList.add('weg');$('a-einstieg').classList.toggle('neu',einstiegNeu());if(['start','freunde'].includes(SEITE)&&!(netz&&!netz.chef))$('mehrteil').classList.add('weg')}
-function zurueck(){const v={frei:'z-frei',rennen:'z-rennen',freunde:'onlinean',einst:'a-einst'}[SEITE],w=wurzel();seite(w,w==='pause'&&v!=='a-einst'?'start':v)}
+let HER=null; // von «Mit Freunden» aus gewählt: dorthin geht es auch zurück
+function zurueck(){if(HER&&(SEITE==='frei'||SEITE==='rennen')){HER=null;return seite('freunde','fertig')}const v={frei:'z-frei',rennen:'z-rennen',freunde:'onlinean',einst:'a-einst'}[SEITE],w=wurzel();seite(w,w==='pause'&&v!=='a-einst'?'start':v)}
 function klappe(id,auf=true){if(id==='online')return seite('freunde');if(id==='handy'&&auf&&!['freunde','einst'].includes(SEITE))seite('freunde');for(const b of $('menu').querySelectorAll('.lade[aria-controls]')){const f=b.getAttribute('aria-controls'),o=auf&&f===id;$(f).hidden=!o;b.setAttribute('aria-expanded',o)}if(auf&&id)$(id).scrollIntoView({block:'nearest'})}
 const neben=(id,t)=>setz($(id).lastChild,t);
 function zeigeStarts(){const L=REGION[region],da=!netz&&heimDa.has(region);if(zeigeStarts.l===L&&zeigeStarts.da===da)return;zeigeStarts.l=L;zeigeStarts.da=da;$('startorte').replaceChildren(...[...L.starts,...(da?['Zuhause']:[])].map(n=>{const b=document.createElement('button');b.className='zwei';b.textContent={Sisikon:'Axenstrasse','Campora San Giovanni':'Bergstrasse'}[n]||n;b.dataset.v=n;b.onclick=()=>{if(netzZu())return;merke(L.merk,n);zeigeWahl();netzLobby()};return b}))}
@@ -7185,6 +7192,8 @@ function zeigeWahl(){
   if(matchMedia('(pointer:coarse)').matches)$('modustext').textContent=$('modustext').textContent.replace(/ M öffnet die Karte\./,' Die Karte öffnest du oben rechts.').replace('der Karte (M)','der Karte').replace(/ C wechselt das Boot\./,'');
   neben('a-mehr',[fr&&!(netz&&!netz.chef)?'Startort':'',fr&&region==='ve'?'Boot':'','Fahrer',$('staerketeil').hidden||netz&&!netz.chef?'':'Gegner: '+ki_,zf1||netz&&!netz.chef?'':'Wetter: '+wt].filter(Boolean).join(', '));
   $('startinfo').textContent=(einstiegNeu()&&!netz&&fr?'':'Zuletzt gewählt: ')+[fr?{ch:'Freie Fahrt in der Schweiz',it:'Freie Fahrt in Italien',ve:'Freie Fahrt in Venedig'}[region]:art==='cup'?'Alpen-Cup':(zf1?'Zeitfahren ':'Rennen ')+STRECKEN[strecke].name,wer].filter(Boolean).join(', ');
+  const mit=netz||anzahl>1,spiel=!fr?'rennen':(netz?raubAn():raub)?'raub':fahnen?'jagd':'frei';for(const b of $('game').children){b.disabled=!mit||b.dataset.v==='raub'&&!netz;b.setAttribute('aria-pressed',!!mit&&b.dataset.v===spiel)}$('gametext').textContent=mit?netz?'':'Räuber und Polizist geht nur mit eigenen Geräten.':'Wähle zuerst oben die Anzahl Spieler oder eröffne einen Raum.';$('gametext').hidden=!!netz;
+  neben('a-mit',anzahl>1?anzahl+' Spieler am gleichen Bildschirm':'Allein. Hier lädst du Freunde ein');
   zeigeGarageKnopf();neben('onlinean',netz?'Raum '+(netz.code||'verbunden'):anzahl>1?anzahl+' Spieler am gleichen Bildschirm':'Am gleichen Bildschirm oder online');zeigeTechnik();zeigeSteuerung();zeigeAlbumZahl();hintergrund();
 }
 function setzeArt(v){if(netz&&(v==='zeit'||netzZu()))return;const vorher=art;art=v;if(v==='frei'){cup=null;merke('art',v);zurWahl();return netzLobby()}if(vorher==='frei')zurWahl();if(v==='zeit')anzahl=1;cup=null;fuer=0;merke('art',v);if(!angehalten)$('weiter').hidden=true;zeigeWahl();netzLobby()}
@@ -7222,8 +7231,10 @@ $('ton').onclick=()=>{tonAn=!tonAn;$('ton').textContent='Ton: '+(tonAn?'ein':'au
 $('musik').textContent='Musik: '+(musikAn?'ein':'aus');$('musik').onclick=()=>{musikAn=!musikAn;$('musik').textContent='Musik: '+(musikAn?'ein':'aus');zeigeTechnik();try{localStorage.setItem('musik',musikAn?'ein':'aus')}catch(e){}};
 $('grafik').onclick=()=>{ // auto, ultra, hoch, mittel, sparsam
   if(!vonHand){vonHand=true;grafik=3}else if(grafik)grafik--;else{vonHand=false;[grafik,fein]=LEITER[sprosse];MESS.oben=7}merke('grafik',vonHand?grafik:'auto');stelleGrafik();ansicht();zeigeTechnik()};
-$('z-frei').onclick=()=>{if(art!=='frei')setzeArt('frei');seite('frei',true)};$('z-rennen').onclick=()=>{if(art==='frei')setzeArt('rennen');seite('rennen',true)};$('onlinean').onclick=()=>seite('freunde',true);$('a-einst').onclick=()=>seite('einst',true);
-$('zurueckm').onclick=$('fertig').onclick=zurueck;addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat&&SEITEN[SEITE]&&!$('menu').hidden&&!LADE.auf&&!GARAGE.auf&&$('codes').hidden&&$('album').hidden){e.stopImmediatePropagation();zurueck()}},true);
+$('z-frei').onclick=()=>{HER=null;if(art!=='frei')setzeArt('frei');seite('frei',true)};$('z-rennen').onclick=()=>{HER=null;if(art==='frei')setzeArt('rennen');seite('rennen',true)};$('onlinean').onclick=()=>seite('freunde',true);$('a-einst').onclick=()=>seite('einst',true);
+function weiterMit(){if(netz&&!netz.chef)return zurueck();HER='freunde';seite(art==='frei'?'frei':'rennen',true)}
+for(const b of $('game').children)b.onclick=()=>{if(netzZu()||LADE.auf)return;const v=b.dataset.v,f=v!=='rennen';if(f!==(art==='frei')||art==='zeit')setzeArt(f?'frei':'rennen');if(f)$('freiart').querySelector(`[data-v=${{frei:'nein',jagd:'ja',raub:'raub'}[v]}]`).click();weiterMit()};
+$('a-mit').onclick=()=>seite('freunde',true);$('fertig').onclick=weiterMit;$('zurueckm').onclick=zurueck;addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat&&SEITEN[SEITE]&&!$('menu').hidden&&!LADE.auf&&!GARAGE.auf&&$('codes').hidden&&$('album').hidden){e.stopImmediatePropagation();zurueck()}},true);
 for(const b of $('menu').querySelectorAll('.lade[aria-controls]'))b.onclick=()=>klappe(b.getAttribute('aria-controls'),b.getAttribute('aria-expanded')!=='true');$('a-garage').onclick=()=>garage(true);$('a-album').onclick=()=>album(true);$('a-codes').onclick=()=>codeDialog(true);zeigeCodeZahl();
 $('handyan').onclick=()=>{const auf=$('handy').hidden||!laeuft;if(auf)handyStart();klappe('handy',auf)};
 let padAlt={};
