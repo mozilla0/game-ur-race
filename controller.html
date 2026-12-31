@@ -85,7 +85,8 @@ input{min-width:0;font:800 24px/1 ui-monospace,monospace;letter-spacing:.16em;te
     <p class="wer"><i></i><span id="wer"></span></p>
     <button id="weiter" hidden>Weiterfahren</button>
     <div class="wahl" id="strecken" role="group" aria-label="Strecke"></div>
-    <div class="wahl" id="karts" role="group" aria-label="Kart"></div>
+    <div class="wahl" id="karts" role="group" aria-label="Fahrer"></div>
+    <div class="wahl" id="wagen" role="group" aria-label="Fahrzeug"></div>
     <div class="drei" id="arten" role="group" aria-label="Modus"><button class="zwei" data-v="rennen">Rennen</button><button class="zwei" data-v="cup">Cup</button><button class="zwei" data-v="zeit">Zeitfahren</button></div>
     <div class="drei" id="staerken" role="group" aria-label="Stärke des Computers"><button class="zwei" data-v="leicht">Leicht</button><button class="zwei" data-v="mittel">Mittel</button><button class="zwei" data-v="schwer">Schwer</button></div>
     <div class="drei" id="mehrere"><button data-n="2">2 Spieler</button><button data-n="3">3 Spieler</button><button data-n="4">4 Spieler</button></div>
@@ -199,7 +200,8 @@ function zeige(){
   else{$('menu').hidden=false;$('titel').textContent=s.ti||'Bereit';$('text').textContent=s.ti==='Wiederholung'?'Auf dem grossen Bildschirm laufen die besten Szenen.':s.m==='pause'?'Das Rennen wartet.':s.m==='zu'?'Dieses Rennen läuft ohne dich. Beim nächsten bist du wieder dabei.':'Strecke wählen und losfahren.';$('weiter').hidden=!s.w;$('weiter').textContent=s.w;$('staerken').hidden=s.ar==='zeit';$('mehrere').hidden=s.ar==='zeit'||!!s.zb;$('allein').textContent=s.zb?'Zum Startbildschirm':s.ar==='zeit'?'Zeitfahren starten':'Allein gegen den Computer';
     for(const[id,v]of[['arten',s.ar],['staerken',s.st]])for(const b of $(id).children){b.setAttribute('aria-pressed',b.dataset.v===v);b.disabled=s.m!=='menu'}
     [...$('karts').children].forEach((b,i)=>b.disabled=!!s.b[i]&&b.getAttribute('aria-pressed')!=='true'||s.m!=='menu');for(const b of document.querySelectorAll('[data-n],#strecken button'))b.disabled=s.m==='zu';
-    for(const b of $('strecken').children)b.setAttribute('aria-pressed',b.dataset.id===s.s)}
+    for(const b of $('strecken').children)b.setAttribute('aria-pressed',b.dataset.id===s.s);
+    const wg=Array.isArray(s.wg)?s.wg:[],wj=JSON.stringify(wg);if($('wagen').dataset.j!==wj){$('wagen').dataset.j=wj;$('wagen').replaceChildren(...wg.map(([id,n,an])=>{const b=document.createElement('button');b.className='zwei';b.textContent=n;b.setAttribute('aria-pressed',!!an);b.onclick=()=>sende({k:'wagen',v:id});return b}))}for(const b of $('wagen').children)b.disabled=s.m!=='menu'}
 }
 $('eingabe').onsubmit=e=>{e.preventDefault();code=sauber($('code').value);if(code.length<6)return melde('Der Code hat sechs Zeichen.',true);history.replaceState(null,'','#'+code);$('code').blur();stand=null;verbinde()};
 for(const[id,k]of[['arten','art'],['staerken','staerke']])for(const b of $(id).children)b.onclick=()=>sende({k,v:b.dataset.v});

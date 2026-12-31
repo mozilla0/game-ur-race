@@ -114,6 +114,7 @@ button:focus-visible{outline:4px solid var(--rot);outline-offset:2px}
 #rang li::before{content:counter(r) ".";font-family:"Lilita One",sans-serif;font-weight:400;width:1.3em}
 #rang b{flex:1}#rang span{text-align:right;font-variant-numeric:tabular-nums}
 .klein{font-size:15px}.wahl.drei button{flex-basis:28%;font-size:16px}.wahl.paar button{flex-basis:44%;display:flex;gap:9px;align-items:center;justify-content:center;font-size:16px}
+#wagen #mehrwagen{background:#ffffff1f;color:#fff}#wagen button,#polwagen button{flex:1 1 17%;font-size:15px;padding:8px 4px;display:flex;flex-wrap:wrap;gap:0 7px;align-items:center;justify-content:center}#wagenwer small{display:block;font:600 13px/1.2 Nunito,sans-serif;opacity:.85}#wagen small{font:600 13px/1.2 Nunito,sans-serif;width:100%;text-align:center}#wagen small:empty{display:none}#wagenteil [hidden]{display:none!important}@media(max-width:600px){#wagen button,#polwagen button{flex-basis:28%}}
 #fahrer i{flex:none;width:17px;height:17px;border-radius:50%;border:3px solid var(--ink);background:var(--f)}#fahrer small{font:800 13px/1 Nunito,sans-serif;opacity:.8}
 #werte{margin:0;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px 8px;align-items:center;font-size:14px}#werte dd{margin:0;height:9px;border-radius:5px;background:linear-gradient(var(--gelb),var(--gelb)) 0/calc(var(--n)*20%) 100% no-repeat #fff3}
 #start,#weiter{background:var(--rot);font-size:21px;min-height:58px}#weiter:not([hidden])~#start{background:#ffffff2b}
@@ -240,7 +241,7 @@ addEventListener('error',e=>{if(!document.body.classList.contains('boot')||e.tar
     <button class="karte" id="onlinean" style="--b:url(start/klein/freunde.webp)"><b>Mit Freunden</b><small></small></button>
   </div>
   <section class="teil nurchef" data-s="frei">
-    <div class="karten drei" id="laender" role="group" aria-label="Land"><button class="karte" data-v="ch" style="--b:url(start/klein/ch.webp)"><b>Schweiz</b><small>Mit dem Kart</small></button><button class="karte" data-v="it" style="--b:url(start/klein/it.webp)"><b>Italien</b><small>In der Nocciolina</small></button><button class="karte" data-v="ve" style="--b:url(start/klein/ve.webp)"><b>Venedig</b><small>Mit dem Boot</small></button></div>
+    <div class="karten drei" id="laender" role="group" aria-label="Land"><button class="karte" data-v="ch" style="--b:url(start/klein/ch.webp)"><b>Schweiz</b><small>Pässe, Seen und Dörfer</small></button><button class="karte" data-v="it" style="--b:url(start/klein/it.webp)"><b>Italien</b><small>Küste und Bergdörfer</small></button><button class="karte" data-v="ve" style="--b:url(start/klein/ve.webp)"><b>Venedig</b><small>Mit dem Boot</small></button></div>
     <div class="wahl drei" id="freiart" role="group" aria-label="Spielart"><button class="zwei" data-v="nein">Herumfahren</button><button class="zwei" data-v="ja">Fahnenjagd</button><button class="zwei" data-v="raub">Räuber und Polizist</button></div>
   </section>
   <section class="teil nurchef" data-s="rennen">
@@ -263,12 +264,16 @@ addEventListener('error',e=>{if(!document.body.classList.contains('boot')||e.tar
     <p id="gametext" class="klein"></p>
     <div class="wahl paar" id="game" role="group" aria-label="Was spielt ihr?"><button class="zwei" data-v="frei">Freie Fahrt</button><button class="zwei" data-v="rennen">Rennen</button><button class="zwei" data-v="jagd">Fahnenjagd</button><button class="zwei" data-v="raub">Räuber und Polizist</button></div>
   </section>
+  <section class="teil" id="wagenteil" data-s="frei rennen freunde"><h3 id="t-wagen">Fahrzeug</h3>
+    <div class="wahl vierer" id="wagenwer" role="group" aria-label="Für wen?"></div>
+    <div class="wahl" id="wagen" role="group" aria-labelledby="t-wagen"></div>
+    <div class="teil" id="polteil"><h3>Als Polizist</h3><div class="wahl" id="polwagen" role="group" aria-label="Als Polizist"></div></div>
+  </section>
   <button class="lade geht" id="a-mit" data-s="frei rennen"><b>Mitspieler</b><small></small></button>
   <section class="teil" id="mehrteil" data-s="start frei rennen freunde">
     <button class="lade" id="a-mehr" aria-expanded="false" aria-controls="mehr"><b>Anpassen</b><small></small></button>
     <div id="mehr" class="fach" hidden>
       <section class="teil nurchef" id="ortteil"><h3>Startort</h3><div class="wahl strecken" id="startorte" role="group" aria-label="Startort"></div></section>
-      <section class="teil" id="bootteil"><h3>Boot</h3><div class="wahl drei" id="boote" role="group" aria-label="Boot"><button class="zwei" data-v="speed">Speedboot</button><button class="zwei" data-v="gondel">Gondel</button><button class="zwei" data-v="toeff">Wassertöff</button></div></section>
       <section class="teil"><h3>Fahrer</h3>
         <div class="wahl vierer" id="spieler" role="group" aria-label="Einstellungen für"></div>
         <div class="wahl paar" id="fahrer" role="group" aria-label="Kart"></div>
@@ -3157,6 +3162,7 @@ function handyDaten(h,m){
   else if(m.k==='schuss'&&(m.v==='ka'||m.v==='bo'||m.v==='fo'))h.schuss=m.v;
   else if(m.k==='weiter'&&film)filmEnde();
   else if(m.k==='weiter'&&imMenu&&!$('weiter').hidden)weiterKlick();
+  else if(m.k==='wagen'&&imMenu&&!angehalten&&typeof m.v==='string'){if(menuBoot()||Object.hasOwn(WAGEN,m.v)&&gehoert('w',m.v))waehleWagen(netz?0:handy.indexOf(h),m.v)}
   else if(netz&&!netz.chef&&m.k!=='kart')return;
   else if(m.k==='los'&&imMenu&&[1,2,3,4].includes(m.v))starte(m.v,h);
   else if(m.k==='kart'&&imMenu&&!angehalten&&[0,1,2,3].includes(m.v)){if(netz)netzKart(m.v);else if(!handy[wahl.indexOf(m.v)])waehleKart(handy.indexOf(h),m.v)}
@@ -3164,11 +3170,12 @@ function handyDaten(h,m){
   else if(m.k==='staerke'&&imMenu&&!angehalten&&Object.hasOwn(KI,m.v))setzeStaerke(m.v);
   else if(m.k==='strecke'&&imMenu&&Object.hasOwn(STRECKEN,m.v))waehle(m.v);
 }
+const handyWagen=pl=>{const g=GARAGE.an[pl],ve=menuBoot(),w=ve?g.b:wagenVon(g,menuIt());return(ve?BOOTE:Object.keys(WAGEN).filter(id=>gehoert('w',id))).map(id=>[id,(ve?BOOT:WAGEN)[id].n,+(id===w)])};
 setInterval(()=>handy.forEach((h,nr)=>{ // Stand ans Handy melden und stille Verbindungen lösen
   if(!h)return;h.leer=h.neu?0:h.leer+1;h.neu=false;if(h.leer>3)h.e=[0,0,0,0,0,0];if(h.leer>50)return handyWeg(h);
   const k=solo&&modus==='rennen'?karts[0]:ALLE[wahl[nr]],dabei=modus!=='rennen'||(solo?handyFuer(k)===h:karts.includes(k)),km=Math.round(Math.abs(k.v)*3.6/2)*2;
   const s={t:'s',m:modus!=='rennen'?'menu':angehalten?'pause':dabei?'rennen':'zu',b:FAHRER.map((_,d)=>+!!handy[wahl.indexOf(d)]),zb:+!amStart(),ar:art,st:staerke,w:film?'Wiederholung überspringen':$('weiter').hidden?'':urtext($('weiter')),s:Object.keys(STRECKEN).find(n=>STRECKEN[n]===ST),ti:film?'Wiederholung':$('titel').hidden?'':urtext($('titel')),
-    i:k.item||'',il:k.items,p:dabei&&!CTF&&(netz||art!=='zeit')?platz(k):0,v:km,z:+k.h.t.classList.contains('schnell'),l:k.lad>F.stufe2?2:k.lad>F.stufe1?1:0,fo:WELT&&modus==='rennen'?k.form||'auto':'',kd:modus==='rennen'&&istKind(k)?kindName(k):'',kh:hochName(k),na:modus==='rennen'&&dabei?NATEL.fuers(k):0},j=JSON.stringify(s);
+    i:k.item||'',il:k.items,p:dabei&&!CTF&&(netz||art!=='zeit')?platz(k):0,v:km,z:+k.h.t.classList.contains('schnell'),l:k.lad>F.stufe2?2:k.lad>F.stufe1?1:0,fo:WELT&&modus==='rennen'?k.form||'auto':'',kd:modus==='rennen'&&istKind(k)?kindName(k):'',kh:hochName(k),na:modus==='rennen'&&dabei?NATEL.fuers(k):0,wg:modus==='rennen'?0:handyWagen(netz?0:nr)},j=JSON.stringify(s);
   if((j!==h.stand||++h.ruhe>=10)&&h.c.open){h.stand=j;h.ruhe=0;try{h.c.send(s)}catch(e){}}
 }),100);
 
@@ -3870,10 +3877,10 @@ function fahre(k,e,dt){
     ki=k.ki&&modus!=='demo'?K.t*(rest>60?K.g[0]:rest<-60?K.g[1]:1)*(k.nebel?.8:1):1;
   if(k.ki&&modus==='rennen'&&k.boost<=0&&k.v>20&&Math.abs(k.lenk)<.2&&Math.random()<K.b*dt)k.boost=.75;
   const bahn=WELT&&!wiese&&WELT.kanten[WELT.kante[k.i]].art==='a'?1.22:1; // auf der Autobahn läuft es besser
-  const fi=ST.italien;let max=F.tempo*bahn*traegt(k)*W.t*(fi?.86:1)*ki*(k.boost>0?F.boost:1)*(wiese&&k.boost<=0?F.wiese*W.g:1);
+  const fi=ST.italien;let max=F.tempo*bahn*traegt(k)*W.t*(fi?.905:1)*ki*(k.boost>0?F.boost:1)*(wiese&&k.boost<=0?F.wiese*W.g:1);
   if(k.limit>0)max=Math.min(max,LIMIT/3.6);
   if(k.v>max)k.v=Math.max(max,k.v-(wiese?26:14)*dt);
-  else k.v=Math.min(max,k.v+(k.boost>0?42:F.beschl*W.b*(fi?.8:1)*e.gas*(1-glaette(k)*.32)*(1.15-k.v/max*.75))*dt);
+  else k.v=Math.min(max,k.v+(k.boost>0?42:F.beschl*W.b*(fi?.825:1)*e.gas*(1-glaette(k)*.32)*(1.15-k.v/max*.75))*dt);
   if(e.br)k.v=k.v>0?Math.max(0,k.v-F.bremse*(.4+.6*griff(k))*e.br*dt)-(k.v<.5&&!e.gas?1:0)*dt:Math.max(-8,k.v-10*e.br*dt);
   else if(!e.gas&&k.boost<=0)k.v-=Math.sign(k.v)*Math.min(Math.abs(k.v),7*dt);
   if(modus==='rennen'&&k.v>4&&!k.limit){const h=Math.sin(k.nick);k.v-=h*(h>0?W.h:1)*4.2*dt}
@@ -4453,9 +4460,9 @@ function bauBoot(f,nr,art){ // wie bauNoccio: Kopf, Flammen und Funken des Karts
   backe(a,a);const z={speed:[-.36,.4,-3.3],gondel:[0,.4,-4.7],toeff:[0,.2,-2.1]}[art];m.flammen.forEach(o=>o.position.set(...z));m.funken.forEach((o,i)=>o.position.set((i?1:-1)*.8,.15,art==='toeff'?-1.4:-2.5));m.schatten.visible=false;m.g.visible=false;return m}
 function setzeBoot(k,art,laut){ // Boot wechseln, auch während der Fahrt
   k.boot=art;const alt=k.m;k.boote??={};const neu=k.boote[art]??=bauBoot(k.f,k.nr,art);if(alt!==neu){alt.g.visible=false;k.m=neu;neu.g.visible=k.pl>=0;for(const o of ALLE)if(o!==k)for(const n in o.boote||{})if(o.boote[n]!==o.m)o.boote[n].g.visible=false}
-  if(k===karts?.[0]){bootWahl=art;merke('boot',art)}
   if(laut){const T=BOOT[art],n=gelernt[k.nr+art]=(gelernt[k.nr+art]||0)+1;spritzer(k,16);klangBei('platsch',k);melde(k,n<3&&!touchAn&&!istKind(k)?T.tipp[+(!!handyFuer(k)||k.pl>0)]:T.n+'!',n<3?2.4:1.1);k.v=Math.min(k.v,T.v);k.vy=0;k.drift=k.lad=0}}
-const wechsleBoot=k=>k.umst?melde(k,'Das ist nur ausgeliehen!',1.4):RP?melde(k,'Jetzt wird das Boot nicht gewechselt!',1.4):beladen(k)?melde(k,'Die Gäste möchten Gondel fahren!',1.6):setzeBoot(k,BOOTE[(BOOTE.indexOf(k.boot)+1)%3],true);
+const wechsleBoot=k=>k.umst?melde(k,'Das ist nur ausgeliehen!',1.4):RP?melde(k,'Jetzt wird das Boot nicht gewechselt!',1.4):beladen(k)?melde(k,'Die Gäste möchten Gondel fahren!',1.6):(setzeBoot(k,BOOTE[(BOOTE.indexOf(k.boot)+1)%3],true),bootMerke(k,k.boot));
+const flott=k=>(RP||CTF)&&bootWie(k)==='gondel'; // bei Fahnenjagd und Räuber und Polizist hält auch die Gondel mit
 /* --- Fahren --- */
 function amUfer(o,R,L,dt,kart){ // schiebt ein Boot vom Ufer weg, an drei Punkten über die Länge
   let stark=0;for(const v of L>1.2?[L,0,-L]:[L,-L]){const s=Math.sin(o.a),c=Math.cos(o.a),x=o.x+s*v,z=o.z+c*v,d=sdV(x,z);if(d>=R)continue;const[nx,nz]=zumWasser(x,z),t=Math.min(R-d,.7);o.x+=nx*t;o.z+=nz*t;if(!kart){o.a+=clamp(v*(c*nx-s*nz)*.05,-.04,.04);continue}
@@ -4467,13 +4474,13 @@ function krumen(k,dt){ // Spur und Tempo fürs Auge der Polizei
   const eng=HB[k.i]<9;k.raser=clamp((k.raser||0)+(eng&&Math.abs(k.v)>12.5?dt:-dt*.5),0,4);}
 function bootFahrt(k,e,dt){
   for(const n of['boost','dreh','schild','immun','msgT','limit','blitz','kmsg','nebel','stossT'])k[n]=Math.max(0,(k[n]||0)-dt);
-  if(e.f&&!k.fAlt&&modus==='rennen')wechsleBoot(k);k.fAlt=e.f;if(!k.boot)setzeBoot(k,bootWahl);const B=BOOT[k.boot],up=!!e.d,frisch=up&&!k.upAlt;k.upAlt=up;
+  if(e.f&&!k.fAlt&&modus==='rennen')wechsleBoot(k);k.fAlt=e.f;if(!k.boot)setzeBoot(k,'speed');const B=BOOT[k.boot],BV=flott(k)?22:B.v,up=!!e.d,frisch=up&&!k.upAlt;k.upAlt=up;
   if(e.w&&!k.wAlt&&k.items.length)k.iw=(k.iw+e.w+k.items.length)%k.items.length;k.wAlt=e.w;const setz_=n=>{if(['turbo','schild'].includes(k.items[n]))benutze(k,n)};if(e.n>=0){if(e.n!==k.nAlt)setz_(e.n)}else if(e.i&&!k.itemAlt)setz_(k.iw);k.nAlt=e.n;k.itemAlt=e.i;hupen(k,!!e.h,dt);if(k.dreh>0)e={gas:0,br:0,l:0};
-  k.gas=e.gas;k.fed=0;k.lenk=lerp(k.lenk,e.l,1-Math.exp(-8*dt));k.schlag=Math.max(0,(k.schlag||0)-dt);const W=k.f.w,max=B.v*traegt(k)*(bootWie(k)==='gondel'?1:W.t)*(k.boost>0?1.4:1),luft=k.y>.35&&k.vy!==0;
+  k.gas=e.gas;k.fed=0;k.lenk=lerp(k.lenk,e.l,1-Math.exp(-8*dt));k.schlag=Math.max(0,(k.schlag||0)-dt);const W=k.f.w,max=BV*traegt(k)*(bootWie(k)==='gondel'?1:W.t)*(k.boost>0?1.4:1),luft=k.y>.35&&k.vy!==0;
   if(!luft){const soll=e.br?B.zur*e.br:max*(e.gas||0),an=e.br&&k.v>0?1.7:!e.gas&&k.v>0?.42:k.boost>0?2.4:B.an*W.b;k.v=lerp(k.v,soll,1-Math.exp(-an*dt))}
   // Leertaste: Drift, Ruderschlag oder Sprung
   if(bootWie(k)==='speed'){if(up&&!k.drift&&Math.abs(e.l||0)>.25&&k.v>9)k.drift=Math.sign(e.l);if(k.drift){if(k.v<6)k.drift=k.lad=0;else if(!up){if(k.lad>F.stufe1){k.boost=k.lad>F.stufe2?1.5:.75;klang('turbo',k)}k.drift=k.lad=0}else k.lad+=dt*(k.lenk*k.drift>0?1.1:.6)*W.d}}
-  else if(bootWie(k)==='gondel'){if(frisch&&!k.schlag){k.schlag=.75;k.v=Math.min(k.v+3.4,11);klangBei('ruder',k);spritzer(k,4,.6)}}
+  else if(bootWie(k)==='gondel'){if(frisch&&!k.schlag){k.schlag=.75;k.v=Math.max(k.v,Math.min(k.v+3.4,BV+3.5));klangBei('ruder',k);spritzer(k,4,.6)}}
   else if(frisch&&!luft&&Math.abs(k.v)>3){k.vy=8.2;spritzer(k,7);klangBei('gischt',k)}
   const dr=k.drift?k.drift*.75+k.lenk*1.15:k.lenk;k.a+=dr*B.dreh*(bootWie(k)==='gondel'?1:W.l)*clamp(.22+Math.abs(k.v)/8,0,1)*(k.v<-.5?-1:1)*(1-.28*clamp(k.v/26,0,1))*(luft?.5:1)*dt;k.va+=wrapA(k.a-k.va)*(1-Math.exp(-(luft?.3:k.drift?1:B.halt)*dt));
   k.x+=Math.sin(k.va)*k.v*dt;k.z+=Math.cos(k.va)*k.v*dt;if(k.stossT>0){k.x+=(k.sx_||0)*dt;k.z+=(k.sz_||0)*dt}
@@ -4483,14 +4490,14 @@ function bootFahrt(k,e,dt){
   // Auf und ab: offenes Wasser schaukelt mehr als ein enger Kanal
   const weit=clamp(s/30,.12,1),ruhe=(welle(k.x,k.z,zeit)+Math.sin(zeit*1.3+k.nr)*.03)*weit;if(k.vy!==0){k.vy-=18*codeG()*dt;k.y+=k.vy*dt;if(k.y>.8)for(const b of WELT.br)if(Math.abs(b[0]-k.x)<3.5&&Math.abs(b[1]-k.z)<3.5&&k.y>b[3]-2.3){k.y=Math.max(.3,b[3]-2.3);k.vy=Math.min(k.vy,0)}if(k.y<=ruhe&&k.vy<0){const h=-k.vy;k.y=ruhe;k.vy=0;if(h>4){spritzer(k,11);klangBei('gischt',k);beben(k,.12)}}}else k.y=lerp(k.y,ruhe,1-Math.exp(-9*dt));
   {const br=luft?null:rampenFahrt(k,ruhe);if(k.flug)return;if(br!==null&&br>ruhe){k.y=Math.max(k.y,br);k.vy=0;k.nick=lerp(k.nick,Math.cos(k.a-k.brett.a)*k.steil*1.3,1-Math.exp(-14*dt))}}
-  const gl=clamp(k.v/B.v,0,1.3),ni=bootWie(k)==='gondel'?.012*Math.sin(zeit*2.2):bootWie(k)==='toeff'?.09*gl:.075*Math.sin(Math.min(1,gl*1.4)*Math.PI*.7)+.02*gl;k.nick=lerp(k.nick,(k.vy!==0?k.vy*.028:ni)+Math.sin(zeit*2.1+k.nr)*.022*weit,1-Math.exp(-5*dt));k.roll=lerp(k.roll||0,(bootWie(k)==='gondel'?-.05+k.lenk*.05:-k.lenk*(bootWie(k)==='toeff'?.5:.24)*clamp(Math.abs(k.v)/14,0,1))+Math.sin(zeit*1.6+k.nr*2)*.02*weit,1-Math.exp(-5*dt));k.vA=k.v;
+  const gl=clamp(k.v/BV,0,1.3),ni=bootWie(k)==='gondel'?.012*Math.sin(zeit*2.2):bootWie(k)==='toeff'?.09*gl:.075*Math.sin(Math.min(1,gl*1.4)*Math.PI*.7)+.02*gl;k.nick=lerp(k.nick,(k.vy!==0?k.vy*.028:ni)+Math.sin(zeit*2.1+k.nr)*.022*weit,1-Math.exp(-5*dt));k.roll=lerp(k.roll||0,(bootWie(k)==='gondel'?-.05+k.lenk*.05:-k.lenk*(bootWie(k)==='toeff'?.5:.24)*clamp(Math.abs(k.v)/14,0,1))+Math.sin(zeit*1.6+k.nr*2)*.02*weit,1-Math.exp(-5*dt));k.vA=k.v;
   if(modus!=='rennen')return;for(const b of kisten)if(!b.weg&&(b.x-k.x)**2+(b.z-k.z)**2<4.8){b.weg=6;netzEv({e:'kiste',x:b.x,z:b.z});if(k.items.length<VORRAT){k.items.push(Math.random()<.68?'turbo':'schild');klang('kiste',k)}}
   krumen(k,dt);
   k.fest=e.gas&&Math.abs(k.v)<.5&&!(k.dreh>0)?(k.fest||0)+dt:0;if(k.fest>3){inKanal(k);melde(k,'Zurück in die Mitte des Kanals',1.5)}
   if(!k.ki&&(k.ruT=(k.ruT||0)-dt)<0&&s<2.2&&k.v>9){k.ruT=.12;stoss(k,18)}ortTakt(k,dt)}
 function inKanal(k,i=null){const j=i??naheStrasse(k.x,k.z),s=Math.cos(wrapA(k.a-richtung(j)))>=0?1:-1,a=richtung(j)+(s<0?Math.PI:0);Object.assign(k,{x:S[j].x,z:S[j].z,y:0,vy:0,v:0,vA:0,i:j,hi:j,drift:0,lad:0,fest:0,stossT:0,dreh:0,cy:undefined,a,va:a,camA:a,krume:[]})}
 function startV(k){const{i,s}=WELT.start,pl=Math.max(0,k.sp??k.pl),e=WELT.kanten[WELT.kante[i]],j=clamp(i-s*(pl>>1)*6,e.von,e.bis),h=HB[j],l=h>3.4&&karts.length>1?(pl%2?-1:1)*1.5:0,p=punkt(j,l),a=richtung(j)+(s<0?Math.PI:0);
-  Object.assign(k,{x:p.x,z:p.z,y:0,vy:0,a,va:a,v:0,i:j,hi:j,prog:j,lat:99,ort:0,cy:undefined,dorf:0,busse:0,anzeige:0,limit:0,blitz:0,kmsg:0,drift:0,lad:0,boost:0,dreh:0,schild:0,item:null,fertig:0,falsch:0,rT:0,haft:0,schubT:-9,strD:null,runde:[],lenk:0,itemAlt:false,nick:0,nebel:0,stossT:0,beb:0,schramm:-1,fest:0,camA:a,krume:[],raser:0,schon:0,np:null});setzeBoot(k,k.boot||(k===karts[0]?bootWahl:BOOTE[k.pl%3]));k.form='boot'}
+  Object.assign(k,{x:p.x,z:p.z,y:0,vy:0,a,va:a,v:0,i:j,hi:j,prog:j,lat:99,ort:0,cy:undefined,dorf:0,busse:0,anzeige:0,limit:0,blitz:0,kmsg:0,drift:0,lad:0,boost:0,dreh:0,schild:0,item:null,fertig:0,falsch:0,rT:0,haft:0,schubT:-9,strD:null,runde:[],lenk:0,itemAlt:false,nick:0,nebel:0,stossT:0,beb:0,schramm:-1,fest:0,camA:a,krume:[],raser:0,schon:0,np:null});setzeBoot(k,eigenPl(k)>=0?bootVon(k):k.boot||BOOTE[k.pl%3]);k.bootPl=k.pl;k.form='boot'}
 function lotse(k,dt){ // Autopilot für die Fahrt hinter dem Menü
   const o=k.np??={i:WELT.start.i,s:WELT.start.s,b:1.2,lat:0};o.x=k.x;o.z=k.z;moehre(o,6+Math.abs(k.v)*.55);const w=wrapA(Math.atan2(o.zx-k.x,o.zz-k.z)-k.a),ziel=(HB[k.i]<4?7:13)*(1-Math.min(.75,Math.abs(w)*.9));return{gas:k.v<ziel?.75:0,br:k.v>ziel+3?.4:0,l:clamp(w*2.4,-1,1),d:false,i:false}}
 /* --- Verkehr auf dem Wasser --- */
@@ -4801,7 +4808,7 @@ function fahnenLos(N){ // nach dem Aufstellen der Karts. N: Startmeldung online,
   const b=N?N.b:waehleBasen(),platz_=k=>k.sp??k.pl;if(!b)return;CTF={b,f:b.map((q,T)=>({T,art:'heim',k:null,x:q.x,y:q.y,z:q.z,t:0,sperre:0})),p:[0,0],bald:0,lauf:0,q:0,sT:0};
   b.forEach((q,T)=>{const w=sucheWeg(knotenWeg(q.i),b[1-T].i).st[0],s=Math.sign(w[1]-w[0])||1,e=WELT.kanten[WELT.kante[q.i]];q.s=s;q.wache=clamp(q.i+s*(ST.venedig?-10:28),e.von,e.bis);
     for(const k of karts)if(team(k)===T){k.a=richtung(q.i)+(s<0?Math.PI:0);aufStrasse(k,clamp(q.i-s*(platz_(k)>>1)*6,e.von,e.bis))}});
-  if(ST.venedig)for(const k of karts)if(k.ki||k.pl&&bootWie(k)==='gondel')setzeBoot(k,k.ki&&platz_(k)>1?'toeff':'speed'); // eine Gondel holt niemand ein
+  if(ST.venedig)for(const k of karts)if(k.ki)setzeBoot(k,platz_(k)>1?'toeff':'speed');
   for(const k of karts){k.fahne=null;k.ctf={t:Math.random()*.4,z:null,w:null,fest:0,zur:0,um:0,x:k.x,z_:k.z,lang:0,it:0};k.tat={p:0,r:0};if(!k.ki&&!k.fern)melde(k,`Du bist Team ${TEAM[team(k)].n}!`,4)}
   if(!solo||N)weltTakt(N?1500:900,N?[karts[0]]:karts.filter(istMensch));baueFahnen()}
 function fahneNimm(k,f){f.art='bei';f.k=k;f.seit=zeit;k.fahne=f;k.fSchutz=zeit+2.2;k.drift=k.lad=0;klang('kiste',k);ruf(1-f.T,k.ki?`${k.f.name} hat die ${TEAM[f.T].adj} Fahne!`:'Fahne geholt!',2,k);sage(k,'Bring die Fahne heim!',2.2);ruf(f.T,'Eure Fahne ist weg!',2.2);klang('schildweg');if(k.ki)rufe(k,'Hab sie!','kart')}
@@ -6373,7 +6380,7 @@ function heimTakt(dt){ // einmal pro Schritt
     if(h.m==='ch'&&dt&&grafik>0&&(HEIMW.r=(HEIMW.r||0)+dt*2.2)>1){HEIMW.r=0;const p=h.an(HUETTE+2.3,-1.6);rauch(p.x,h.y+9.5,p.z,zf_(-.2,.5),zf_(.9,1.5),zf_(-.2,.2),3.4,1.5,.35)}}
   for(const k of eigene())if(istKind(k)&&heimTuer(k)&&!(k.msgT>0))melde(k,heimText(k),1.4)}
 function heimNimm(k,e){ // einsteigen: das eigene Fahrzeug ist jetzt dieses, das bisherige kommt auf seinen Platz zurück
-  umNeu(k);heimWeg(e);if(ST.venedig){setzeBoot(k,e.w);k.bootPl=k.pl;return}GARAGE.an[netz?0:k.pl].w=e.w;garageMerke();setzeWagen();if(netz)netzEv({e:'garage',nr:k.nr,g:GARAGE.an[0]})}
+  umNeu(k);heimWeg(e);if(ST.venedig){setzeBoot(k,e.w);bootMerke(k,e.w);k.bootPl=k.pl;return}nimmWagen(GARAGE.an[netz?0:k.pl],e.w);garageMerke();setzeWagen();if(netz)netzEv({e:'garage',nr:k.nr,g:GARAGE.an[0]})}
 /* --- Haustür --- */
 const heimTuer=k=>{if(!zuFuss(k)||k.hopp||!heimAn())return null;const h=heim();return Math.hypot(k.x-h.tuer.x,k.z-h.tuer.z)<2.6&&Math.abs(k.y-h.y)<2?h:null};
 const heimFrage=k=>k.kaufT>zeit&&k.kaufT<zeit+7;
@@ -6495,16 +6502,16 @@ function bewegeFeier(dt){feier.t+=dt;const M=new T.Matrix4(),q=new T.Quaternion(
   bewegeRauch(dt);feier.k.forEach(([k],j)=>{zeige(k,0);if(!j&&!ruhig)k.m.k.position.y=Math.abs(Math.sin(t*5))*.22});tonRegler()}
 function feierEnde(){if(!feier)return;feier.g.removeFromParent();feier=null;konf.visible=false;for(const o of verkehr)(o.teile||[o.velo.g]).forEach(q=>q.visible=true);for(const c of kuehe)c.g.visible=true}
 /* ===== Zeitfahren mit Geist: die beste Fahrt wird zehnmal pro Sekunde gespeichert ===== */
-let geist=null,geistM=null,spurZ=[];
-const geistName=n=>'geist-'+n+(kind[0]?'-kind':''); // mit Lenkhilfe gelten eigene Bestzeiten
-function ladeGeist(n){try{const g=JSON.parse(localStorage.getItem(geistName(n)));if(g&&g.v===1&&(ST!==STRECKEN[n]||g.l===Math.round(LAENGE))&&g.z>0&&FAHRER[g.nr]&&Array.isArray(g.p)&&g.p.length>=10&&g.p.length%5===0&&g.p.every(Number.isFinite))return g}catch(e){}return null}
-function baueGeist(nr){
-  if(geistM?.nr===nr)return;geistM?.g.removeFromParent();const m=bauKart(FAHRER[nr],nr),l=[],tief=new T.MeshBasicMaterial({colorWrite:false,transparent:true}),glas=new T.MeshLambertMaterial({color:'#dcefff',emissive:'#6fa8d8',emissiveIntensity:.5,transparent:true,opacity:.4,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+let geist=null,geistM=null,geistW='kart',spurZ=[]; // geistW: Fahrzeug dieser Fahrt
+const geistName=(n,w)=>'geist-'+n+(w==='kart'?'':'-'+w)+(kind[0]?'-kind':''); // mit Lenkhilfe und für jedes Fahrzeug gelten eigene Bestzeiten
+function ladeGeist(n,w=GARAGE.an[0].w){try{const g=JSON.parse(localStorage.getItem(geistName(n,w)));if(g&&g.v===1&&(ST!==STRECKEN[n]||g.l===Math.round(LAENGE))&&g.z>0&&FAHRER[g.nr]&&Array.isArray(g.p)&&g.p.length>=10&&g.p.length%5===0&&g.p.every(Number.isFinite))return g}catch(e){}return null}
+function baueGeist(nr,w){
+  if(geistM?.nr===nr&&geistM.w===w)return;geistM?.g.removeFromParent();const m=bauModell(kleide(FAHRER[nr],GSTD,w),nr,w),l=[],tief=new T.MeshBasicMaterial({colorWrite:false,transparent:true}),glas=new T.MeshLambertMaterial({color:'#dcefff',emissive:'#6fa8d8',emissiveIntensity:.5,transparent:true,opacity:.4,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   for(const o of[m.schild,m.schatten,...m.flammen,...m.funken])o.removeFromParent();m.g.traverse(o=>{if(o.isMesh)l.push(o)});
-  for(const o of l){const v=new T.Mesh(o.geometry,tief);v.renderOrder=50;o.add(v);o.material=glas;o.renderOrder=51;o.castShadow=o.receiveShadow=false}
-  geistM={g:m.g,m,nr};
+  for(const o of l){if(o.isInstancedMesh){o.visible=false;continue}const v=new T.Mesh(o.geometry,tief);v.renderOrder=50;o.add(v);o.material=glas;o.renderOrder=51;o.castShadow=o.receiveShadow=false}
+  geistM={g:m.g,m,nr,w};
 }
-function geistNeu(){spurZ=[];geist=art==='zeit'?ladeGeist(wo()):null;if(geist){baueGeist(geist.nr);geist.n=0}if(geistM)geistM.g.visible=false}
+function geistNeu(){spurZ=[];geistW=karts[0].m.art||'kart';geist=art==='zeit'?ladeGeist(wo(),geistW):null;if(geist){baueGeist(geist.nr,geistW);geist.n=0}if(geistM)geistM.g.visible=false}
 function geistTakt(){
   if(modus!=='rennen'||art!=='zeit'){if(geistM)geistM.g.visible=false;return}
   const k=karts[0];if(!k.fertig)while(spurZ.length/5<=zeit*10)spurZ.push(Math.round(k.x*20),Math.round(k.y*20),Math.round(k.z*20),Math.round(k.a*200),Math.round(k.hi*10));
@@ -6515,8 +6522,8 @@ function geistAbstand(k){ // Vorsprung oder Rückstand an der gleichen Stelle de
   if(!geist||k.fertig||zeit<1)return'';const p=geist.p,h=k.hi*10;while(geist.n+9<p.length&&p[geist.n+9]<h)geist.n+=5;const a=p[geist.n+4],b=p[geist.n+9]??a,d=zeit-(geist.n/5+clamp((h-a)/Math.max(1,b-a),0,1))/10;return`  ${d<0?'−':'+'}${Math.abs(d).toFixed(1)}`;
 }
 function zeitErgebnis(k){
-  const n=wo(),alt=ladeGeist(n);let t=`${ort(n)} mit ${k.f.name}: ${zf(k.fertig)}. `,neu=!alt||k.fertig<alt.z;
-  if(neu){t+=alt?`Das sind ${(alt.z-k.fertig).toFixed(2)} Sekunden schneller als vorher.`:'Beim nächsten Mal fährt dein Geist mit.';if(!merke(geistName(n),JSON.stringify({v:1,l:Math.round(LAENGE),z:k.fertig,nr:k.nr,p:spurZ})))t+=' Die Zeit konnte in diesem Browser nicht gespeichert werden.'}
+  const n=wo(),alt=ladeGeist(n,geistW);let t=`${ort(n)} mit ${k.f.name}: ${zf(k.fertig)}. `,neu=!alt||k.fertig<alt.z;
+  if(neu){t+=alt?`Das sind ${(alt.z-k.fertig).toFixed(2)} Sekunden schneller als vorher.`:'Beim nächsten Mal fährt dein Geist mit.';if(!merke(geistName(n,geistW),JSON.stringify({v:1,l:Math.round(LAENGE),z:k.fertig,nr:k.nr,p:spurZ})))t+=' Die Zeit konnte in diesem Browser nicht gespeichert werden.'}
   else t+=`Auf die Bestzeit ${zf(alt.z)} fehlen ${(k.fertig-alt.z).toFixed(2)} Sekunden.`;
   menue(neu?'Neue Bestzeit!':'Im Ziel',t);
 }
@@ -6525,7 +6532,7 @@ function zeitErgebnis(k){
    Gekauftes gilt für alle Spieler am Gerät, gewählt wird pro Spieler. Gespeichert unter «garage», das Konto führt MUENZEN. */
 const WAGEN={ // w: Faktoren auf die Werte des Fahrers, dz: Änderung der vier Balken, masse: Schwung beim Rammen, kam/hoch: Abstand und Höhe der Kamera, ton: Tonlage des Motors
   kart:{n:'Kart',p:0,text:'Schnell und wendig, der Klassiker.'},
-  noccio:{n:'Nocciolina',p:300,text:'Die kleine Italienerin. Sehr wendig, aber nicht die Schnellste.',w:{t:.95,b:.97,l:1.1,g:1.05,h:1},dz:[-1,0,1,0],masse:1},
+  noccio:{n:'Nocciolina',p:0,text:'Die kleine Italienerin. Sehr wendig, aber nicht die Schnellste.',w:{t:.95,b:.97,l:1.1,g:1.05,h:1},dz:[-1,0,1,0],masse:1},
   traktor:{n:'Traktor',p:450,text:'Gemütlich auf der Strasse, dafür kaum langsamer auf der Wiese. Hinten fahren zwei Milchkannen mit.',w:{t:.82,b:1.08,l:1.02,g:1.7,h:.3},dz:[-2,0,0,3],masse:1.4,kam:6.6,hoch:.35,ton:.5},
   postauto:{n:'Postauto',p:700,text:'Gross und schwer: Wer dich rammt, zieht den Kürzeren. Der Dreiklang ist schon dabei.',w:{t:1,b:.8,l:.86,g:.9,h:1.2},dz:[0,-2,-2,-1],masse:1.8,kam:8.8,hoch:1.15,ton:.56},
   piste:{n:'Pistenfahrzeug',p:900,text:'Rutscht auf Schnee nie, pflügt durch jede Verwehung und klettert über Wiesen.',w:{t:.86,b:1.1,l:1.08,g:1.75,h:.2},dz:[-2,1,1,3],masse:1.7,kam:7.4,hoch:.6,ton:.52}};
@@ -6544,17 +6551,20 @@ const HUPEN={ // k: Name in klang(), v: leiser als normal
   std:{n:'Original',p:0},velo:{n:'Veloglocke',p:60,k:'velo'},ente:{n:'Ente',p:80,k:'quak'},troete:{n:'Clown-Tröte',p:80,k:'troete'},noccio:{n:'Nocciolina',p:100,k:'nocciohupe'},kuh:{n:'Muh!',p:120,k:'kuh'},
   dreiklang:{n:'Postauto-Dreiklang',p:160,k:'postauto'},schiff:{n:'Dampfschiff',p:200,k:'schiff'},zug:{n:'Zug',p:200,k:'zughorn',v:.5},alphorn:{n:'Alphorn',p:260,k:'alphorn'},jodel:{n:'Jodler',p:320,k:'jodel'}};
 Object.assign(ECHO,{jodel:.9,schiff:.9,troete:.3});
-const FACH={w:['Fahrzeuge',WAGEN],l:['Lackierungen',LACK],h:['Hupen',HUPEN]},GSTD={w:'kart',l:'std',h:'std'};
+const FACH={w:['Fahrzeuge',WAGEN],l:['Lackierungen',LACK],h:['Hupen',HUPEN]},GSTD={w:'kart',l:'std',h:'std',i:'noccio',p:'polizei',b:''}; // w Fahrzeug, i Fahrzeug in Italien (bis jemand selbst wählt der kleine Italiener), p als Polizist, b Boot
 const GARAGE={hat:new Set(),an:[0,1,2,3].map(()=>({...GSTD})),auf:false,fach:'w',pl:0,probe:null};
-const gueltig=g=>{const o={...GSTD};for(const f in FACH)if(g&&typeof g[f]==='string'&&Object.hasOwn(FACH[f][1],g[f]))o[f]=g[f];return o};
+const gueltig=g=>{const o={...GSTD};for(const f in FACH)if(g&&typeof g[f]==='string'&&Object.hasOwn(FACH[f][1],g[f]))o[f]=g[f];const w=n=>typeof g?.[n]==='string'&&Object.hasOwn(WAGEN,g[n]);o.i=w('i')?g.i:o.w==='kart'?'noccio':o.w;if(w('p'))o.p=g.p;if(BOOTE.includes(g?.b))o.b=g.b;return o};
+const wagenVon=(g,it=ST?.italien)=>it?g.i:g.w,nimmWagen=(g,id)=>{g.w=g.i=id},eigenPl=k=>netz?k.nr===netz.nr?0:-1:wahl.indexOf(k.nr)<anzahl?wahl.indexOf(k.nr):-1; // eigenPl: Platz des Spielers an diesem Gerät, sonst -1
+const bootVon=k=>GARAGE.an[eigenPl(k)].b,bootMerke=(k,id)=>{const g=GARAGE.an[eigenPl(k)];if(g&&g.b!==id){g.b=id;garageMerke()}};
 const gehoert=(f,id)=>!FACH[f][1][id].p||GARAGE.hat.has(f+':'+id);
 function garageLies(){let d=null;try{d=JSON.parse(lies('garage','null').replace(/"(w:|h:)?(fiat|cinque)"/g,'"$1noccio"'))}catch(e){} // vor 1.62 hiess die Nocciolina anders
   GARAGE.hat=new Set((Array.isArray(d?.hat)?d.hat:[]).filter(x=>{const[f,id]=String(x).split(':');return Object.hasOwn(FACH,f)&&Object.hasOwn(FACH[f][1],id)}));
-  GARAGE.an=[0,1,2,3].map(i=>{const g=gueltig(d?.an?.[i]);for(const f in FACH)if(!gehoert(f,g[f]))g[f]=GSTD[f];return g})}
+  GARAGE.an=[0,1,2,3].map(i=>{const g=gueltig(d?.an?.[i]);for(const f in FACH)if(!gehoert(f,g[f]))g[f]=GSTD[f];if(!gehoert('w',g.i))g.i=GSTD.i;if(g.p!=='polizei'&&!gehoert('w',g.p))g.p='polizei';g.b||=i?BOOTE[i%3]:bootWahl;return g})}
 const garageMerke=()=>merke('garage',JSON.stringify({v:1,hat:[...GARAGE.hat],an:GARAGE.an}));
 garageLies();
+queueMicrotask(()=>{if(GARAGE.hat.delete('w:noccio')){if(garageMerke())MUENZEN.gib(300);else GARAGE.hat.add('w:noccio')}}); // früher kostete er 300 Münzen
 /* --- Wer fährt was? Computergegner behalten ihr Kart, online kommt die Wahl der anderen als Ereignis «garage» --- */
-function garageVon(k){const pl=netz?k.nr===netz.nr?0:-1:wahl.indexOf(k.nr)<anzahl?wahl.indexOf(k.nr):-1,g=pl>=0?mitSpritz(GARAGE.an[pl],k.nr):netz&&k.gNetz||GSTD;return RP&&karts.includes(k)?istPolizist(k)?{...g,w:'polizei',l:'polizei'}:{...g,w:'kart'}:art==='zeit'?{...g,w:'kart'}:g} // im Zeitfahren zählt das Kart, sonst sind die Bestzeiten nicht vergleichbar
+function garageVon(k){const pl=eigenPl(k),g=pl>=0?mitSpritz(GARAGE.an[pl],k.nr):netz&&k.gNetz||GSTD;return istPolizist(k)&&karts.includes(k)?{...g,w:g.p,i:g.p,l:'polizei'}:g} // als Polizist: Streifenwagen oder das gewählte Fahrzeug in Polizeiblau
 const hupeVon=k=>{const lh=k.m.leih;if(lh){if(lh.hupe==='sirene')k.hupLicht=zeit+1.6;return lh.hupe==='nocciohupe'&&!A?.auf?'hupe':lh.hupe||'horn'+k.nr}if(istPolizist(k))return'sirene';const h=HUPEN[k.ga?.h]?.k||(k.m.art==='noccio'?'nocciohupe':k.m.art==='postauto'?'postauto':'horn'+k.nr);return h==='nocciohupe'&&!A?.auf?'hupe':h};
 const masseVon=k=>(k.m?.leih?.masse||WAGEN[k.m?.art]?.masse||1)*codeM(k);
 const wegMit=m=>{m.g.removeFromParent();m.g.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose()})};
@@ -6568,9 +6578,10 @@ function lade(k,o){const m=MISSION?.D.art,b=k.m.mass?.b||0,[y,z]=KAESEPLATZ[k.m.
 function setzeWagen(){kleideAlle()} // eine Ladung zieht im nächsten Schritt um, siehe halte()
 function kleideAlle(){for(const k of ALLE){if(k.umst){if(k.umst.w===WELT&&k.pl>=0)continue;umNeu(k)}k.kart??=k.m;const g=k.ga=garageVon(k),grund=FAHRER[k.nr];
   if(ST?.venedig){k.f=kleide(grund,g,'kart');const l=k.f.lack||'';if((k.bootLack||'')!==l){k.bootLack=l;for(const n in k.boote||{})wegMit(k.boote[n]);k.boote={}}
-    setzeBoot(k,k.pl>0?(k.boot&&k.bootPl===k.pl?k.boot:BOOTE[k.pl%3]):k.pl<0?k.boot||bootWahl:bootWahl);k.bootPl=k.pl;continue}
+    setzeBoot(k,k.boot&&k.bootPl===k.pl?k.boot:eigenPl(k)>=0?bootVon(k):k.pl<0?k.boot||'speed':BOOTE[k.pl%3]);k.bootPl=k.pl;continue}
   if(k.boote)for(const n in k.boote)k.boote[n].g.visible=false;
-  const w=ST?.italien&&g.w==='kart'?'noccio':g.w;k.f=kleide(grund,g,w==='noccio'&&ST?.italien?'kart':w);const l=k.f.lack||'';let soll; // in Italien ist die Nocciolina schon in den Werten von fahre()
+  const w=wagenVon(g);k.f=kleide(grund,g,w);if(RP)k.f.w={...k.f.w,t:grund.w.t}; // bei Räuber und Polizist sind alle Fahrzeuge gleich schnell
+  const l=k.f.lack||'';let soll;
   if(!l&&w==='kart')soll=k.kart;else if(!l&&w==='noccio')soll=k.noccio??=bauNoccio(k.f,k.nr);
   else{const s=w+l;if(k.eigen?.s!==s){if(k.eigen)wegMit(k.eigen.m);k.eigen={s,m:bauModell(k.f,k.nr,w)}}soll=k.eigen.m}
   if(k.m!==soll){k.m.g.visible=false;k.m=soll;k.spA=k.spB=null}soll.g.visible=k.pl>=0}}
@@ -6643,7 +6654,7 @@ function garageRaum(){if(gRaum)return gRaum;const s=new T.Scene(),c=new T.Perspe
   const d=new T.Group();s.add(d);const sch=new T.Group();d.add(sch);mesh(new T.CylinderGeometry(3.5,3.6,.12,72),mat('#33373d',{stoff:'metall'}),0,-.06,0,sch);mesh(new T.TorusGeometry(3.5,.05,8,90).rotateX(Math.PI/2),mat('#ffd21f',{stoff:'lack'}),0,0,0,sch);backe(sch,sch);welt=alt;
   return gRaum={s,c,d,m:null,k:'',a:.6,t:0}}
 function garageModell(){ // baut nur neu, wenn sich am Bild etwas ändert
-  const R=garageRaum(),nr=netz?netz.nr:wahl[GARAGE.pl],g=GARAGE.probe||GARAGE.an[GARAGE.pl],s=nr+g.w+g.l;if(R.k===s)return;if(R.m)wegMit(R.m);R.k=s;const m=R.m=bauModell(kleide(FAHRER[nr],g,g.w),nr,g.w);R.d.add(m.g);m.g.visible=true;m.schatten.visible=m.schild.visible=false;for(const o of[...m.flammen,...m.funken])o.visible=false;R.L=m.mass?.l||1.9;R.H=m.mass?.h||1.7}
+  const R=garageRaum(),nr=netz?netz.nr:wahl[GARAGE.pl],g=GARAGE.probe||garageAn(),s=nr+g.w+g.l;if(R.k===s)return;if(R.m)wegMit(R.m);R.k=s;const m=R.m=bauModell(kleide(FAHRER[nr],g,g.w),nr,g.w);R.d.add(m.g);m.g.visible=true;m.schatten.visible=m.schild.visible=false;for(const o of[...m.flammen,...m.funken])o.visible=false;R.L=m.mass?.l||1.9;R.H=m.mass?.h||1.7}
 function maleGarage(){const R=garageRaum(),W=innerWidth,H=innerHeight,c=R.c,t=performance.now()/1000,dt=Math.min(.1,t-R.t);R.t=t;garageModell();if(!ruhig)R.a+=dt*.45;R.d.rotation.y=R.a;R.m.kopf.rotation.y=ruhig?0:Math.sin(t*.8)*.35;R.m.takt?.({v:0,a:0,x:0,y:-99,z:0,gas:0},0);
   const P=$('garagetafel').getBoundingClientRect(),hoch=P.width>W*.7,fw=hoch?W:P.left,fh=hoch?P.top:H,cx=fw/2,cy=fh/2;c.aspect=W/H;const tan=Math.tan(c.fov*Math.PI/360),gr=R.L*2.25,D=Math.max(gr/(2*tan*(fw/H)),(R.H+1.5)/(2*tan*(fh/H)))+R.L*.75; // passt ganz in die freie Fläche
   c.position.set(0,1.3+D*.24,D);c.lookAt(0,R.H*.48,0);c.setViewOffset(W,H,W/2-cx,H/2-cy,W,H);c.updateProjectionMatrix();R.s.environment=scene.environment;const alt=renderer.toneMappingExposure;renderer.toneMappingExposure=1.16;renderer.setViewport(0,0,W,H);renderer.setScissor(0,0,W,H);renderer.render(R.s,c);renderer.toneMappingExposure=alt}
@@ -6665,31 +6676,32 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 document.body.insertAdjacentHTML('beforeend',`<div id="garage" role="dialog" aria-modal="true" aria-labelledby="t-garage" hidden><div id="garagetafel"><div id="garagekopf"><h2 id="t-garage">Garage<span id="garagestand" aria-live="polite"></span></h2><div class="leiste" id="garagewer" role="group" aria-label="Für wen?"></div><div class="leiste" id="garagefach" role="group" aria-label="Abteilung"></div></div><div id="garageliste" role="group" aria-label="Angebot"></div><div id="garagefuss"><p id="garagetext" role="status"></p><dl id="garagewerte"></dl><div class="leiste"><button id="kaufen"></button><button id="garagezu">Fertig</button></div></div></div></div>`);
 function zeigeGarage(hinweis){
-  const G=GARAGE,[,L]=FACH[G.fach],an=G.an[G.pl],pr=G.probe||an,id=pr[G.fach],x=L[id],hat=gehoert(G.fach,id),fehlt=x.p-MUENZEN.stand;
+  const G=GARAGE,[,L]=FACH[G.fach],an=garageAn(),pr=G.probe||an,id=pr[G.fach],x=L[id],hat=gehoert(G.fach,id),fehlt=x.p-MUENZEN.stand;
   $('garagestand').innerHTML=muenzSvg+MUENZEN.stand;$('garagewer').hidden=anzahl<2||!!netz;[...$('garagewer').children].forEach((b,i)=>{b.hidden=i>=anzahl;b.setAttribute('aria-pressed',i===G.pl)});[...$('garagefach').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===G.fach));
   if($('garageliste').dataset.f!==G.fach){$('garageliste').dataset.f=G.fach;$('garageliste').scrollTop=0;$('garageliste').replaceChildren(...Object.entries(L).map(([n,o])=>{const b=document.createElement('button');b.dataset.v=n;if(G.fach==='l'){const i=document.createElement('i');i.style.background=o.b||o.f;b.append(i)}b.append(o.n,document.createElement('small'));b.onclick=()=>garageKlick(n);return b}))}
   for(const b of $('garageliste').children){const n=b.dataset.v,h=gehoert(G.fach,n);b.setAttribute('aria-pressed',n===id);b.classList.toggle('hat',h);const s=n===an[G.fach]?'Gewählt':h?(L[n].p?'Gekauft':'Gehört dir'):muenzSvg+L[n].p;if(b.lastChild.dataset.s!==s){b.lastChild.dataset.s=s;b.lastChild.innerHTML=s}}
   const z=FAHRER[netz?netz.nr:wahl[G.pl]].w.z,dz=WAGEN[pr.w].dz||[0,0,0,0];$('garagewerte').hidden=G.fach!=='w';$('garagewerte').innerHTML=['Tempo','Antritt','Lenkung','Gelände'].map((n,i)=>{const v=clamp(z[i]+dz[i],1,5);return`<dt>${n}</dt><dd style="--n:${v}" role="img" aria-label="${v} von 5"></dd>`}).join('');
-  setz($('garagetext'),hinweis||(G.fach==='w'?x.text+(id!=='kart'?' In Venedig fährst du Boot, im Zeitfahren immer das Kart.':''):G.fach==='l'?(id==='std'?'Jedes Fahrzeug in seiner eigenen Farbe.':'Gilt für alle Fahrzeuge und auch für die Boote in Venedig.'):id==='std'?'Jedes Fahrzeug hupt, wie es soll.':'Antippen und hören. Im Spiel hupst du mit Q.'));
+  setz($('garagetext'),hinweis||(G.fach==='w'?x.text+' Im Zeitfahren hat jedes Fahrzeug eigene Bestzeiten.':G.fach==='l'?(id==='std'?'Jedes Fahrzeug in seiner eigenen Farbe.':'Gilt für alle Fahrzeuge und auch für die Boote in Venedig.'):id==='std'?'Jedes Fahrzeug hupt, wie es soll.':'Antippen und hören. Im Spiel hupst du mit Q.'));
   const k=$('kaufen');k.disabled=!hat&&fehlt>0;k.innerHTML=hat?'Ausgewählt':fehlt>0?`Dir fehlen ${muenzSvg}${fehlt}`:`Kaufen für ${muenzSvg}${x.p}`;k.hidden=hat}
 const garageTon=n=>{if(!tonAn)return;tonStart();if(!A)return;const h=HUPEN[n].k||'horn'+(netz?netz.nr:wahl[GARAGE.pl]);A.fx.gain.setTargetAtTime(1.5,ac.currentTime,.02);klang(h==='nocciohupe'&&!A.auf?'hupe':h,null,A,ac.currentTime+.02,HUPEN[n].v)};
-function garageKlick(n){const G=GARAGE,f=G.fach;if(gehoert(f,n)){if(f==='l')SPRITZ.l.delete(netz?netz.nr:wahl[G.pl]);G.an[G.pl][f]=n;G.probe=null;garageMerke()}else G.probe={...G.an[G.pl],[f]:n};if(f==='h')garageTon(n);zeigeGarage()}
+const menuIt=()=>art==='frei'&&region==='it',menuBoot=()=>art==='frei'&&region==='ve',garageAn=()=>{const g=GARAGE.an[GARAGE.pl];return{...g,w:wagenVon(g,menuIt())}},garageSetz=(f,n)=>{const g=GARAGE.an[GARAGE.pl];f==='w'?nimmWagen(g,n):g[f]=n};
+function garageKlick(n){const G=GARAGE,f=G.fach;if(gehoert(f,n)){if(f==='l')SPRITZ.l.delete(netz?netz.nr:wahl[G.pl]);garageSetz(f,n);G.probe=null;garageMerke()}else G.probe={...garageAn(),[f]:n};if(f==='h')garageTon(n);zeigeGarage()}
 function garageKauf(){const G=GARAGE,f=G.fach,n=G.probe?.[f];if(!n||gehoert(f,n))return;const an=G.an.map(a=>({...a}));garageLies();G.an=an;if(gehoert(f,n))return garageKlick(n); // in einem anderen Fenster gekauft
-  const x=FACH[f][1][n];if(!MUENZEN.zahle(x.p))return zeigeGarage('Dafür reichen die Münzen nicht. Missionen bringen neue.');G.hat.add(f+':'+n);G.an[G.pl][f]=n;if(f==='l')SPRITZ.l.delete(netz?netz.nr:wahl[G.pl]);
+  const x=FACH[f][1][n];if(!MUENZEN.zahle(x.p))return zeigeGarage('Dafür reichen die Münzen nicht. Missionen bringen neue.');G.hat.add(f+':'+n);garageSetz(f,n);if(f==='l')SPRITZ.l.delete(netz?netz.nr:wahl[G.pl]);
   if(!garageMerke()){G.hat.delete(f+':'+n);G.an=an;MUENZEN.gib(x.p);return zeigeGarage('Dieser Browser speichert nichts, darum geht der Kauf nicht. Die Münzen sind zurück.')}
   G.probe=null;if(tonAn&&(tonStart(),A))klang('kiste',null,A,ac.currentTime+.02);zeigeGarage(`${x.n} gehört jetzt dir!`);[...$('garageliste').children].find(b=>b.dataset.v===n)?.focus()}
 function garage(auf){const G=GARAGE;if(auf===G.auf||auf&&(netz&&modus==='rennen'||$('menu').hidden))return;G.auf=auf;G.probe=null;$('garage').hidden=!auf;document.body.classList.toggle('garage',auf);MESS.n=MESS.sum=0;MESS.ruhe=1500;
   if(auf){const an=G.an;garageLies();if(!lies('garage',''))G.an=an;G.pl=netz?0:Math.min(fuer,anzahl-1);garageRaum().t=performance.now()/1000;zeigeGarage();$('garagezu').focus()}
-  else{if(modus!=='rennen'||WELT)setzeWagen();if(angehalten)for(const k of karts)zeige(k,0);zeigeWahl();$('a-garage').focus()}} // im laufenden Rennen gilt die neue Wahl ab dem nächsten Start
+  else{if(modus!=='rennen'||WELT)setzeWagen();if(angehalten)for(const k of karts)zeige(k,0);zeigeWahl();($('a-garage').offsetParent?$('a-garage'):$('wagen').querySelector('[aria-pressed=true]'))?.focus()}} // im laufenden Rennen gilt die neue Wahl ab dem nächsten Start
 $('garagewer').replaceChildren(...[0,1,2,3].map(i=>{const b=document.createElement('button');b.textContent='Spieler '+(i+1);b.onclick=()=>{GARAGE.pl=i;GARAGE.probe=null;zeigeGarage()};return b}));
 $('garagefach').replaceChildren(...Object.entries(FACH).map(([v,[t]])=>{const b=document.createElement('button');b.dataset.v=v;b.textContent=t;b.onclick=()=>{GARAGE.fach=v;GARAGE.probe=null;zeigeGarage()};return b}));
 $('kaufen').onclick=garageKauf;$('garagezu').onclick=()=>garage(false);queueMicrotask(()=>MUENZEN.hoer(()=>{if(GARAGE.auf)zeigeGarage();zeigeGarageKnopf()})); // hoer() ruft sofort an, netz gibt es erst weiter unten
-function zeigeGarageKnopf(){const g=GARAGE.an[netz?0:Math.min(fuer,anzahl-1)];neben('a-garage',`${WAGEN[g.w].n}, ${MUENZEN.stand} Münzen`);$('a-garage').disabled=!!netz&&modus==='rennen'}
+function zeigeGarageKnopf(){const g=GARAGE.an[netz?0:Math.min(fuer,anzahl-1)];neben('a-garage',`${WAGEN[wagenVon(g,menuIt())].n}, ${MUENZEN.stand} Münzen`);$('a-garage').disabled=!!netz&&modus==='rennen'}
 addEventListener('keydown',e=>{if(!GARAGE.auf)return;e.stopImmediatePropagation();if(e.code==='Escape'){e.preventDefault();garage(false)}
   if(e.code==='Tab'){const l=[...$('garage').querySelectorAll('button')].filter(b=>b.offsetParent&&!b.disabled),i=l.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===l.length-1){e.preventDefault();l.at(e.shiftKey?-1:0).focus()}}},true);
 /* --- Online: alle zwei Sekunden, damit ein verlorenes Paket nichts ausmacht. Ältere Versionen überlesen es --- */
 function garageSende(){if(netz&&modus==='rennen'&&netz.tick%40===2)netzEv({e:'garage',nr:netz.nr,g:mitSpritz(GARAGE.an[0],netz.nr),k:+kind[0]})}
-function nimmGarage(k,g){const n=gueltig(g);if(k.gNetz&&n.w===k.gNetz.w&&n.l===k.gNetz.l&&n.h===k.gNetz.h&&(k.umst||RP||k.ga===k.gNetz))return;k.gNetz=n;k.umst?neuKleiden(k):setzeWagen()}
+function nimmGarage(k,g){const n=gueltig(g);if(k.gNetz&&n.w===k.gNetz.w&&n.l===k.gNetz.l&&n.h===k.gNetz.h&&n.i===k.gNetz.i&&n.p===k.gNetz.p&&(k.umst||RP||k.ga===k.gNetz))return;k.gNetz=n;k.umst?neuKleiden(k):setzeWagen()}
 
 /* ===== Handy im Spiel: Aufträge, Nachrichten, Fotos und Fahrzeuge liefern =====
    Heisst im Code NATEL, weil handy und HANDY schon das Handy als Controller sind. Nur in der freien Fahrt. Wer es in der Hand hat, hält an.
@@ -6762,7 +6774,7 @@ const NATEL=(()=>{
   const bilder=()=>Object.values(MOTIV).flat().filter(m=>ALBUM.da[m.id]?.b);
   app('fotos',{n:'Fotos',farbe:'#2a6fb0',bild:natelSym.foto,seite(k){const l=bilder();return{titel:'Fotos',sp:2,inhalt:l.length?l.map(m=>({foto:ALBUM.da[m.id].b,t:m.n,tu:k=>geh(k,'foto',m)})):[{p:`Noch keine Fotos. Drück ${istKind(k)?'die grosse Taste':touchAn||handyFuer(k)?'«Foto»':k.pl>1?'den rechten Stick':k.pl?'O':'T'}, wenn ein Tier oder etwas Verstecktes im Sucher ist.`}]}}});
   app('foto',{seite(k,m){const a=ALBUM.da[m.id];if(!a?.b)return null;return{titel:m.n,inhalt:[{img:a.b,t:m.n},{p:`${'★'.repeat(a.s)}${'☆'.repeat(3-a.s)}  ${m.fakt}`},{t:L.bg===m.id?'Hintergrund entfernen':'Als Hintergrund',art:'haupt',tu:k=>{L.bg=L.bg===m.id?'':m.id;merke('natel',L.bg);hin(k,L.bg?'Sieht gut aus!':'Wieder wie vorher')}},{t:'Nächstes Foto',tu:k=>{const l=bilder();k.natel.st.at(-1).arg=l[(l.indexOf(m)+1)%l.length]}}]}}});
-  app('wagen',{n:'Fahrzeuge',farbe:'#d9730d',bild:natelSym.wagen,seite(k){const jetzt=lieferJetzt(k),g=lieferNicht(k);return{titel:'Fahrzeug liefern',inhalt:[...lieferListe(k).map(o=>({t:o.n,u:k.lief&&!k.lief.fern&&k.lief.w===o.id?'Unterwegs zu dir':o.p?`${o.p} Münzen in der Garage`:o.id===jetzt?k.umst?'Steht noch irgendwo, bringen lassen':'Damit fährst du gerade':k.umst?'Zu dir bringen':'Gegen dein Fahrzeug tauschen',bild:natelIcon(o.p?'#4a4f58':'#d9730d',wagenBild[ST.italien&&o.id==='kart'?'noccio':o.id]||natelSym.wagen),aus:!!o.p,tu:k=>{if(o.p)return hin(k,'Das gibt es im Menü in der Garage');if(o.id===jetzt&&!k.umst)return hin(k,'Da sitzt du schon drin!');if(g)return hin(k,g);bestelle(k,o);zu(k)}})),{p:'Gratis! Es findet dich ganz von selbst.'}]}}});
+  app('wagen',{n:'Fahrzeuge',farbe:'#d9730d',bild:natelSym.wagen,seite(k){const jetzt=lieferJetzt(k),g=lieferNicht(k);return{titel:'Fahrzeug liefern',inhalt:[...lieferListe(k).map(o=>({t:o.n,u:k.lief&&!k.lief.fern&&k.lief.w===o.id?'Unterwegs zu dir':o.p?`${o.p} Münzen in der Garage`:o.id===jetzt?k.umst?'Steht noch irgendwo, bringen lassen':'Damit fährst du gerade':k.umst?'Zu dir bringen':'Gegen dein Fahrzeug tauschen',bild:natelIcon(o.p?'#4a4f58':'#d9730d',wagenBild[o.id]||natelSym.wagen),aus:!!o.p,tu:k=>{if(o.p)return hin(k,'Das gibt es im Menü in der Garage');if(o.id===jetzt&&!k.umst)return hin(k,'Da sitzt du schon drin!');if(g)return hin(k,g);bestelle(k,o);zu(k)}})),{p:'Gratis! Es findet dich ganz von selbst.'}]}}});
   app('karte',{n:'Karte',farbe:'#7a4ab8',bild:natelSym.karte,tu:k=>{zu(k);weltkarte(true)}});
   app('kamera',{n:'Kamera',farbe:'#3a4048',bild:natelSym.kamera,tu:k=>{zu(k);k.fotoT=0;knipse(k)}});
   /* Anzeige */
@@ -6805,8 +6817,8 @@ NATEL.anbieter('mission',{
     const Z=WELT.ziel;return Z?.m?{titel:Z.n,text:`Fahr zum goldenen Ring${WELT.weg?`, noch ${(WELT.weg.m/1000).toFixed(1)} km`:''}`,abText:'Doch nicht',ab:()=>{WELT.ziel=WELT.weg=null;baueKarte()}}:null}});
 const natelDanke=m=>{const T_=NATELTEXT[m];if(T_?.[2].length)NATEL.nachricht(null,{von:T_[0],text:ziehe(T_[2]),nach:5})};
 /* --- Fahrzeug liefern: Es rollt von selbst an. Wer im eigenen sitzt, tauscht an Ort --- */
-const lieferPl=k=>netz?0:wahl.indexOf(k.nr),lieferJetzt=k=>ST.venedig?k.umst?.eigen.boot||k.boot:ST.italien&&GARAGE.an[lieferPl(k)].w==='noccio'?'kart':GARAGE.an[lieferPl(k)].w;
-const lieferListe=()=>ST.venedig?BOOTE.map(id=>({id,n:BOOT[id].n,p:0})):Object.entries(WAGEN).filter(([id])=>!(ST.italien&&id==='noccio')).map(([id,W])=>({id,n:ST.italien&&id==='kart'?'Nocciolina':W.n,p:gehoert('w',id)?0:W.p})); // in Italien ist die Nocciolina das Kart
+const lieferPl=k=>netz?0:wahl.indexOf(k.nr),lieferJetzt=k=>ST.venedig?k.umst?.eigen.boot||k.boot:wagenVon(GARAGE.an[lieferPl(k)]);
+const lieferListe=()=>ST.venedig?BOOTE.map(id=>({id,n:BOOT[id].n,p:0})):Object.entries(WAGEN).map(([id,W])=>({id,n:W.n,p:gehoert('w',id)?0:W.p}));
 function lieferNicht(k){if(k.lief&&!k.lief.fern)return'Eines ist schon unterwegs!';if(gesucht(k))return'Zuerst die Polizei abhängen!';if(MISSION&&(!netz||MISSION.mit.includes(k.nr)||beladen(k)))return'Zuerst die Mission beenden!';if(!k.umst&&k.form&&k.form!=='boot')return k.form==='heli'?'Zuerst landen!':'Zuerst an Land!';if(reitet(k))return'Zuerst aussteigen!';if(k.job)return'Zuerst Feierabend machen!';if(COUP?.k===k)return'Zuerst den Coup beenden!';return''}
 function bestelle(k,o){k.lief={w:o.id,n:o.n,t:3,welt:WELT};melde(k,`${o.n}: unterwegs!`,1.8);klang('natel',k)}
 function sitzer(l){ // welche Teile zum Fahrer gehören: alles aus Anzugstoff, dazu Handschuhe, Schuhe, Kragen und Weste, die daran anstehen
@@ -6827,7 +6839,7 @@ function lieferTakt(k,dt){
   const L=k.lief;if(!L)return;if(L.welt!==WELT||!missionFrei()){k.lief=null;return}
   if(!L.e){if((L.t-=dt)>0)return;if(gesucht(k)||MISSION&&(!netz||MISSION.mit.includes(k.nr))){k.lief=null;return melde(k,'Lieferung abgesagt!',1.6)}if(k.hopp||k.haft>0||k.zuO||reitet(k))return;
     if(!k.umst&&(k.form&&k.form!=='boot'||Math.abs(k.v)>3||k.dreh>0||k.sw||k.flug||k.brett)){if(!L.sagt){L.sagt=true;melde(k,`Halt! ${L.n} ist da`,2)}if((L.wart=(L.wart||0)+dt)>40){k.lief=null;melde(k,'Der Lieferdienst ist wieder heimgefahren',2)}return}
-    if(!ST.venedig){GARAGE.an[lieferPl(k)].w=L.w;garageMerke()}neuKleiden(k,ST.venedig?L.w:'');
+    if(ST.venedig)bootMerke(k,L.w);else{nimmWagen(GARAGE.an[lieferPl(k)],L.w);garageMerke()}neuKleiden(k,ST.venedig?L.w:'');
     if(!k.umst){k.lief=null;klangBei(ST.venedig?'platsch':'umbau',k);if(ST.venedig)spritzer(k,14);else for(let i=0;i<14;i++)rauch(k.x+zf_(-1.4,1.4),k.y+.4,k.z+zf_(-1.4,1.4),zf_(-1.5,1.5),zf_(.8,2),zf_(-1.5,1.5),.9,.9,0);return melde(k,`${L.n}: bitte sehr!`,1.8)}
     const e=liefere(k);if(!e){k.lief=null;return melde(k,'Hier findet dich niemand!',1.6)}const s=Math.cos(wrapA(k.camA-richtung(e.i)))>=0?-1:1;if(freiNetz())netzEv({e:'lief',nr:k.nr,i:e.i,s,b:ST.venedig?L.w:0});rolleAn(k,e,e.i,s);return}
   const e=L.e;if(!PARKT.includes(e)){k.lief=null;return} // schon eingestiegen
@@ -7219,6 +7231,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.63','31.12.2026',['Jeder Spieler wählt sein Fahrzeug jetzt direkt vor der Fahrt, in allen Spielarten, auch online und am Handy: Kart, Nocciolina und alles, was ihr in der Garage gekauft habt. In Venedig wählt jeder sein Boot','Die Nocciolina ist jetzt gratis. Wer schon bezahlt hat, bekommt die 300 Münzen zurück','Im Zeitfahren hat jedes Fahrzeug eine eigene Bestzeit und einen eigenen Geist. Bei Räuber und Polizist kannst du auch als Polizist dein eigenes Fahrzeug nehmen, dann mit Blaulicht']],
   ['1.62','31.12.2026',['Italien hat jetzt eigene Autos: Der kleine Flitzer heisst Nocciolina, und dich jagt die Polizia Limoncello im schwarzgelben Gelato Turbo','Deine gekauften Fahrzeuge und Hupen bleiben dir erhalten']],
   ['1.61','31.12.2026',['Das Spiel gibt es jetzt in vier Sprachen: Deutsch, Französisch, Italienisch und Englisch. Es nimmt die Sprache deines Geräts, umschalten kannst du oben rechts im Startdialog','Auch das Handy als Controller zeigt die Texte in seiner Sprache, und Geheimwörter gelten auch übersetzt']],
   ['1.60','31.12.2026',['Fehler behoben: Beim Umkippen und neben der Strasse steckt dein Fahrzeug nicht mehr im Boden, sondern liegt und steht genau auf der Wiese']],
@@ -7290,7 +7303,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('neues').hidden&&!$('men
 const SEITEN={frei:'Wohin fährst du?',rennen:'Welche Strecke?',freunde:'Mit Freunden spielen',einst:'Einstellungen'};let SEITE='start';
 const wurzel=()=>$('titel').hidden?'start':'pause';
 function seite(n,fokus){SEITE=n;$('kopf').hidden=!SEITEN[n];$('seitentitel').textContent=n==='frei'&&(netz||anzahl>1)?'Wohin fahrt ihr?':SEITEN[n]||'';for(const k of[...$('menu').classList])if(k.startsWith('seite-'))$('menu').classList.remove(k);$('menu').classList.add('seite-'+n);klappe();zeigeSeite();$('rolle').scrollTop=0;if(fokus)$(fokus===true?'zurueckm':fokus).focus({preventScroll:true})}
-function zeigeSeite(){for(const e of $('menu').querySelectorAll('[data-s]'))e.classList.toggle('weg',!e.dataset.s.split(' ').includes(SEITE));$('logo').hidden=SEITE!=='start';if(SEITE==='start'&&!einstiegNeu())$('a-einstieg').classList.add('weg');$('a-einstieg').classList.toggle('neu',einstiegNeu());if(['start','freunde'].includes(SEITE)&&!(netz&&!netz.chef))$('mehrteil').classList.add('weg')}
+function zeigeSeite(){for(const e of $('menu').querySelectorAll('[data-s]'))e.classList.toggle('weg',!e.dataset.s.split(' ').includes(SEITE));$('logo').hidden=SEITE!=='start';if(SEITE==='start'&&!einstiegNeu())$('a-einstieg').classList.add('weg');$('a-einstieg').classList.toggle('neu',einstiegNeu());if(['start','freunde'].includes(SEITE)&&!(netz&&!netz.chef))$('mehrteil').classList.add('weg');if(SEITE==='freunde'&&!(netz&&!netz.chef))$('wagenteil').classList.add('weg')}
 let HER=null; // von «Mit Freunden» aus gewählt: dorthin geht es auch zurück
 function zurueck(){if(HER&&(SEITE==='frei'||SEITE==='rennen')){HER=null;return seite('freunde','fertig')}const v={frei:'z-frei',rennen:'z-rennen',freunde:'onlinean',einst:'a-einst'}[SEITE],w=wurzel();seite(w,w==='pause'&&v!=='a-einst'?'start':v)}
 function klappe(id,auf=true){if(id==='online')return seite('freunde');if(id==='handy'&&auf&&!['freunde','einst'].includes(SEITE))seite('freunde');for(const b of $('menu').querySelectorAll('.lade[aria-controls]')){const f=b.getAttribute('aria-controls'),o=auf&&f===id;$(f).hidden=!o;b.setAttribute('aria-expanded',o)}if(auf&&id)$(id).scrollIntoView({block:'nearest'})}
@@ -7300,18 +7313,32 @@ function zeigeWahl(){
   for(const[id,w]of[['modi',art],['staerken',staerke],['wetter',wetter]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===w);
   $('menu').classList.toggle('netz',!!netz);$('menu').classList.toggle('gast',!!netz&&!netz.chef);
   [...$('fahrer').children].forEach((b,d)=>{if(netz){const p=netz.wer.indexOf(d);b.setAttribute('aria-pressed',d===netz.nr);b.lastChild.textContent=d===netz.nr?'Du':p>=0?`Sp. ${p+1}`:'';return}const pl=wahl.indexOf(d);b.setAttribute('aria-pressed',pl===fuer);b.lastChild.textContent=pl<anzahl?anzahl>1?`Sp. ${pl+1}`:'Du':''});
-  for(const b of $('anzahl').children)b.setAttribute('aria-pressed',+b.dataset.v===anzahl);[...$('spieler').children].forEach((b,i)=>{b.hidden=i>=anzahl;b.setAttribute('aria-pressed',i===fuer)});$('spieler').hidden=anzahl<2;const z=FAHRER[netz?netz.nr:wahl[fuer]].w.z;$('werte').innerHTML=['Tempo','Antritt','Lenkung','Gelände'].map((n,i)=>`<dt>${n}</dt><dd style="--n:${z[i]}" aria-label="${z[i]} von 5"></dd>`).join('');
-  const zf1=art==='zeit',g=zf1?ladeGeist(wo()):null;$('modi').querySelector('[data-v=zeit]').hidden=anzahl>1;const fr=art==='frei';$('ortteil').hidden=!fr;$('bootteil').hidden=!fr||region!=='ve';for(const n in STRECKEN)$('s-'+n).setAttribute('aria-pressed',art!=='cup'&&n===strecke);$('strecken').hidden=art==='cup';for(const b of $('freiart').children)b.setAttribute('aria-pressed',b.dataset.v===(raub?'raub':fahnen?'ja':'nein'));const jagd=fr&&jagdAn(),rau=fr&&(netz?raubAn():raub);for(const b of $('boote').children)b.setAttribute('aria-pressed',b.dataset.v===bootWahl);if(fr){zeigeStarts();const w=startWahl();for(const b of $('laender').children)b.setAttribute('aria-pressed',b.dataset.v===region);for(const b of $('startorte').children)b.setAttribute('aria-pressed',b.dataset.v===w)}$('start').textContent=!amStart()?'Zum Startbildschirm':art==='cup'?'Alpen-Cup starten':freiNetz()?'Fahrt für alle beenden':rau?netz?'Verfolgung starten':'Freunde einladen':jagd?'Fahnenjagd starten':art==='frei'?'Losfahren':zf1?'Zeitfahren starten':netz?'Online-Rennen starten':'Rennen starten';$('wetterteil').hidden=zf1;$('staerketeil').hidden=zf1||(jagd?(netz?netz.wer.length:anzahl)>3:fr||anzahl===2&&!netz);
-  zeigeKinder();$('a-einstieg').hidden=!!netz;zeigeSeite();
-  $('modustext').textContent=zf1?(g?`Bestzeit ${zf(g.z)} mit ${FAHRER[g.nr].name}. Dein Geist fährt mit.`:'Allein gegen die Uhr. Deine beste Fahrt kommt beim nächsten Mal als Geist mit.'):rau?'Nur online, zu zweit bis zu viert: Einer flieht mit der Beute und bringt sie von Versteck zu Versteck. Die anderen jagen ihn im Polizeiauto. Wer nahe dranbleibt, fasst ihn. Jeder ist einmal der Räuber.':jagd?'Rot gegen Blau, zwei gegen zwei. Hol die Fahne der anderen und bring sie zu deiner Basis. Wer eine Fahne trägt und berührt wird, verliert sie. Drei Fahnen gewinnen.':fr&&netz?'Fahrt zusammen, wohin ihr wollt. Auf der Karte (M) seht ihr euch und könnt zueinander springen. Wer den Link später öffnet, kommt einfach dazu.':fr&&region==='ve'?'Fahr, wohin du willst: durch enge Kanäle, unter Brücken und hinaus in die Lagune. Mit der Gondelfahrt auf der Karte (M) verdienst du Münzen. C wechselt das Boot.':fr&&region!=='ve'?`Fahr, wohin du willst, oder verdiene Münzen mit Missionen. Du hast ${MUENZEN.stand}. M öffnet die Karte.`:fr?'Fahr, wohin du willst: über Pässe, auf der Autobahn oder quer über die Wiese. M öffnet die Karte.':art==='cup'?'Alle sechs Pässe nacheinander, mit 10, 7, 5 und 3 Punkten.':netz?'Freie Karts fährt der Computer.':anzahl===1?'Du fährst gegen drei Computergegner.':anzahl===2?'Zu zweit im Splitscreen, ohne Computergegner.':`Zu ${anzahl===3?'dritt':'viert'} im Splitscreen.`;
+  for(const b of $('anzahl').children)b.setAttribute('aria-pressed',+b.dataset.v===anzahl);[...$('spieler').children].forEach((b,i)=>{b.hidden=i>=anzahl;b.setAttribute('aria-pressed',i===fuer)});$('spieler').hidden=anzahl<2;const dz=!menuBoot()&&WAGEN[wagenVon(GARAGE.an[netz?0:fuer],menuIt())].dz||[0,0,0,0],z=FAHRER[netz?netz.nr:wahl[fuer]].w.z.map((v,i)=>clamp(v+dz[i],1,5));$('werte').innerHTML=['Tempo','Antritt','Lenkung','Gelände'].map((n,i)=>`<dt>${n}</dt><dd style="--n:${z[i]}" aria-label="${z[i]} von 5"></dd>`).join('');
+  const zf1=art==='zeit',g=zf1?ladeGeist(wo()):null;$('modi').querySelector('[data-v=zeit]').hidden=anzahl>1;const fr=art==='frei';$('ortteil').hidden=!fr;for(const n in STRECKEN)$('s-'+n).setAttribute('aria-pressed',art!=='cup'&&n===strecke);$('strecken').hidden=art==='cup';for(const b of $('freiart').children)b.setAttribute('aria-pressed',b.dataset.v===(raub?'raub':fahnen?'ja':'nein'));const jagd=fr&&jagdAn(),rau=fr&&(netz?raubAn():raub);if(fr){zeigeStarts();const w=startWahl();for(const b of $('laender').children)b.setAttribute('aria-pressed',b.dataset.v===region);for(const b of $('startorte').children)b.setAttribute('aria-pressed',b.dataset.v===w)}$('start').textContent=!amStart()?'Zum Startbildschirm':art==='cup'?'Alpen-Cup starten':freiNetz()?'Fahrt für alle beenden':rau?netz?'Verfolgung starten':'Freunde einladen':jagd?'Fahnenjagd starten':art==='frei'?'Losfahren':zf1?'Zeitfahren starten':netz?'Online-Rennen starten':'Rennen starten';$('wetterteil').hidden=zf1;$('staerketeil').hidden=zf1||(jagd?(netz?netz.wer.length:anzahl)>3:fr||anzahl===2&&!netz);
+  zeigeWagen();zeigeKinder();$('a-einstieg').hidden=!!netz;zeigeSeite();
+  $('modustext').textContent=zf1?(g?`Bestzeit ${zf(g.z)} mit ${FAHRER[g.nr].name}. Dein Geist fährt mit.`:'Allein gegen die Uhr. Deine beste Fahrt kommt beim nächsten Mal als Geist mit.'):rau?'Nur online, zu zweit bis zu viert: Einer flieht mit der Beute und bringt sie von Versteck zu Versteck. Die anderen jagen ihn mit Blaulicht. Wer nahe dranbleibt, fasst ihn. Jeder ist einmal der Räuber.':jagd?'Rot gegen Blau, zwei gegen zwei. Hol die Fahne der anderen und bring sie zu deiner Basis. Wer eine Fahne trägt und berührt wird, verliert sie. Drei Fahnen gewinnen.':fr&&netz?'Fahrt zusammen, wohin ihr wollt. Auf der Karte (M) seht ihr euch und könnt zueinander springen. Wer den Link später öffnet, kommt einfach dazu.':fr&&region==='ve'?'Fahr, wohin du willst: durch enge Kanäle, unter Brücken und hinaus in die Lagune. Mit der Gondelfahrt auf der Karte (M) verdienst du Münzen. C wechselt das Boot.':fr&&region!=='ve'?`Fahr, wohin du willst, oder verdiene Münzen mit Missionen. Du hast ${MUENZEN.stand}. M öffnet die Karte.`:fr?'Fahr, wohin du willst: über Pässe, auf der Autobahn oder quer über die Wiese. M öffnet die Karte.':art==='cup'?'Alle sechs Pässe nacheinander, mit 10, 7, 5 und 3 Punkten.':netz?'Freie Karts fährt der Computer.':anzahl===1?'Du fährst gegen drei Computergegner.':anzahl===2?'Zu zweit im Splitscreen, ohne Computergegner.':`Zu ${anzahl===3?'dritt':'viert'} im Splitscreen.`;
   const wtB=[...$('wetter').children].find(b=>b.dataset.v===wetter),wt=wtB?urtext(wtB):'Schön',wer=netz?`Raum ${netz.code||''}, ${netz.wer.length} Spieler`:anzahl>1?anzahl+' Spieler':'',ki_=urtext([...$('staerken').children].find(b=>b.dataset.v===staerke));
   if(matchMedia('(pointer:coarse)').matches)$('modustext').textContent=$('modustext').textContent.replace(/ M öffnet die Karte\./,' Die Karte öffnest du oben rechts.').replace('der Karte (M)','der Karte').replace(/ C wechselt das Boot\./,'');
-  neben('a-mehr',[fr&&!(netz&&!netz.chef)?'Startort':'',fr&&region==='ve'?'Boot':'','Fahrer',$('staerketeil').hidden||netz&&!netz.chef?'':'Gegner: '+ki_,zf1||netz&&!netz.chef?'':'Wetter: '+wt].filter(Boolean).join(', '));
+  neben('a-mehr',[fr&&!(netz&&!netz.chef)?'Startort':'','Fahrer',$('staerketeil').hidden||netz&&!netz.chef?'':'Gegner: '+ki_,zf1||netz&&!netz.chef?'':'Wetter: '+wt].filter(Boolean).join(', '));
   $('startinfo').textContent=(einstiegNeu()&&!netz&&fr?'':'Zuletzt gewählt: ')+[fr?{ch:'Freie Fahrt in der Schweiz',it:'Freie Fahrt in Italien',ve:'Freie Fahrt in Venedig'}[region]:art==='cup'?'Alpen-Cup':(zf1?'Zeitfahren ':'Rennen ')+STRECKEN[strecke].name,wer].filter(Boolean).join(', ');
   const mit=netz||anzahl>1,spiel=!fr?'rennen':(netz?raubAn():raub)?'raub':fahnen?'jagd':'frei';for(const b of $('game').children){b.disabled=!mit||b.dataset.v==='raub'&&!netz;b.setAttribute('aria-pressed',!!mit&&b.dataset.v===spiel)}$('gametext').textContent=mit?netz?'':'Räuber und Polizist geht nur mit eigenen Geräten.':'Wähle zuerst oben die Anzahl Spieler oder eröffne einen Raum.';$('gametext').hidden=!!netz;
   neben('a-mit',anzahl>1?anzahl+' Spieler am gleichen Bildschirm':'Allein. Hier lädst du Freunde ein');
   zeigeGarageKnopf();neben('onlinean',netz?'Raum '+(netz.code||'verbunden'):anzahl>1?anzahl+' Spieler am gleichen Bildschirm':'Am gleichen Bildschirm oder online');zeigeTechnik();zeigeSteuerung();zeigeAlbumZahl();hintergrund();
 }
+// Fahrzeug pro Spieler, in Venedig das Boot. Gezeigt wird, was allen gehört, der letzte Knopf führt in die Garage
+for(const[id,l]of[['wagen',[...Object.entries(WAGEN).map(e=>[...e,'w']),...BOOTE.map(n=>[n,BOOT[n],'b'])]],['polwagen',[['polizei',{n:'Polizeiauto'},'w'],...Object.entries(WAGEN).map(e=>[...e,'w'])]]])$(id).replaceChildren(...l.map(([v,o,a])=>{const b=document.createElement('button');b.className='zwei';b.dataset.v=v;b.dataset.a=a;b.append(o.n,document.createElement('small'));b.onclick=()=>waehleWagen(wagenPl(),v,id==='polwagen');return b}));
+{const b=document.createElement('button');b.id='mehrwagen';b.append('Mehr Fahrzeuge',document.createElement('small'));b.onclick=()=>{garage(true);if(!GARAGE.auf)return;GARAGE.pl=wagenPl();GARAGE.fach='w';zeigeGarage()};$('wagen').append(b)}
+$('wagenwer').replaceChildren(...[0,1,2,3].map(i=>{const b=document.createElement('button');b.className='zwei';b.append('Spieler '+(i+1),document.createElement('small'));b.onclick=()=>{fuer=i;zeigeWahl()};return b}));
+const wagenPl=()=>netz?0:Math.min(fuer,anzahl-1);
+function zeigeWagen(){const ve=menuBoot(),pl=wagenPl(),g=GARAGE.an[pl],jetzt=g=>ve?g.b:wagenVon(g,menuIt());setz($('t-wagen'),ve?'Boot':'Fahrzeug');
+  $('wagenwer').hidden=anzahl<2||!!netz;[...$('wagenwer').children].forEach((b,i)=>{b.hidden=i>=anzahl;b.setAttribute('aria-pressed',i===pl);const w=jetzt(GARAGE.an[i]);setz(b.lastChild,(ve?BOOT:WAGEN)[w].n)});
+  for(const b of $('wagen').children){const n=b.dataset.v;if(!n)continue;b.hidden=(b.dataset.a==='b')!==ve||!ve&&!gehoert('w',n);b.setAttribute('aria-pressed',n===jetzt(g))}
+  const fehlt=ve?0:Object.keys(WAGEN).filter(n=>!gehoert('w',n)).length;$('mehrwagen').hidden=!fehlt;setz($('mehrwagen').lastChild,`${fehlt} in der Garage`);
+  $('polteil').hidden=ve||art!=='frei'||!(netz?raubAn():raub);for(const b of $('polwagen').children){b.hidden=b.dataset.v!=='polizei'&&!gehoert('w',b.dataset.v);b.setAttribute('aria-pressed',b.dataset.v===g.p)}}
+function waehleWagen(pl,id,pol){const g=GARAGE.an[pl];if(!g||LADE.auf||modus==='rennen')return;
+  if(menuBoot()){if(!BOOTE.includes(id))return;g.b=id;garageMerke();if(ST?.venedig&&!BAUT)for(const k of ALLE)if(eigenPl(k)===pl){setzeBoot(k,id);k.bootPl=k.pl}return zeigeWahl()}
+  if(!Object.keys(WAGEN).includes(id)&&!(pol&&id==='polizei')||!gehoert('w',id))return;
+  if(pol)g.p=id;else nimmWagen(g,id);garageMerke();if(!BAUT)setzeWagen();zeigeWahl()}
 function setzeArt(v){if(netz&&(v==='zeit'||netzZu()))return;const vorher=art;art=v;if(v==='frei'){cup=null;merke('art',v);zurWahl();return netzLobby()}if(vorher==='frei')zurWahl();if(v==='zeit')anzahl=1;cup=null;fuer=0;merke('art',v);if(!angehalten)$('weiter').hidden=true;zeigeWahl();netzLobby()}
 function setzeAnzahl(n){if(netz)return;anzahl=n;fuer=Math.min(fuer,n-1);merke('spieler',n);if(n>1&&art==='zeit')return setzeArt('rennen');cup=null;if(!angehalten)$('weiter').hidden=true;zeigeWahl()}
 function steuerung(pl,ps){ // Womit lenkt dieser Spieler? Gleiche Verteilung wie im Rennen
@@ -7337,7 +7364,6 @@ $('spieler').replaceChildren(...[0,1,2,3].map(i=>{const b=document.createElement
 const netzZu=()=>!!netz&&(!netz.chef||modus==='rennen'||netz.phase==='lade'); // Gäste wählen nichts, und während des Rennens niemand
 function waehle(id){if(netzZu()||LADE.auf)return;cup=null;merkeStrecke(id);zurWahl();netzLobby()}
 for(const n in STRECKEN)$('s-'+n).onclick=()=>waehle(n);
-for(const b of $('boote').children)b.onclick=()=>{bootWahl=b.dataset.v;merke('boot',bootWahl);if(ST?.venedig&&!BAUT)setzeBoot(karts[0],bootWahl);zeigeWahl()};
 for(const b of $('freiart').children)b.onclick=()=>{if(netzZu())return;abgebrochen();raub=b.dataset.v==='raub';fahnen=b.dataset.v==='ja';if(!raub)merke('fahnen',b.dataset.v);zeigeWahl();netzLobby();if(raub&&!netz)raubEinladen()};
 for(const b of $('laender').children)b.onclick=()=>{if(region===b.dataset.v||netzZu())return;region=b.dataset.v;merke('region',region);zurWahl();netzLobby()};
 $('karteauf').onclick=()=>weltkarte();$('zurueck').onclick=()=>{aufStrasse(karts[0]);document.activeElement?.blur()};$('fliegen').onclick=()=>{karts[0].fTipp=true;document.activeElement?.blur()};$('kartezu').onclick=()=>weltkarte(false);
@@ -7430,7 +7456,7 @@ function nimmRaub(m){
 function raubWechsel(){
   const k=karts[0],ich=istRaeuber(k),r=raeuber();
   if(RP.vn!==RP.n){const erst=!RP.vn;RP.vn=RP.n;RP.vb=RP.b;RP.vz=RP.vph=null;RP.spur=null;for(const o of ALLE)o.haft=0;if(!$('weltkarte').hidden)weltkarte(false);setzeWagen();
-    if(ST.venedig&&bootWie(k)!=='speed')setzeBoot(k,'speed');if(!erst||zeit<RP.ab+3)raubPlatz(k);k.items=ich?['turbo','schild','oel']:['turbo'];if(ST.venedig)k.items=k.items.filter(i=>i!=='oel');k.iw=0;k.immun=0;klang(ich?'schildweg':'sirene',k);ansicht();if(erst)onlineText(`Raum ${netz.code}: Räuber und Polizist läuft.${netz.chef?' Lass dieses Fenster offen und sichtbar, dein Gerät ist der Schiedsrichter.':''}`);
+    if(!erst||zeit<RP.ab+3)raubPlatz(k);k.items=ich?['turbo','schild','oel']:['turbo'];if(ST.venedig)k.items=k.items.filter(i=>i!=='oel');k.iw=0;k.immun=0;klang(ich?'schildweg':'sirene',k);ansicht();if(erst)onlineText(`Raum ${netz.code}: Räuber und Polizist läuft.${netz.chef?' Lass dieses Fenster offen und sichtbar, dein Gerät ist der Schiedsrichter.':''}`);
     melde(k,ich?'Du bist der Räuber! Ab ins Versteck':`${r.f.name} hat die Beute! Gleich gehts los`,4);baueKarte()}
   if(RP.vb<RP.b){RP.vb=RP.b;klang('ziel');funken(r.x,r.y+2,r.z,22,0,0,8);melde(k,ich?'Beutel versteckt! Weiter zum nächsten':'Ein Beutel ist weg!',2.4)}
   if(RP.vz!==RP.z){RP.vz=RP.z;raubRing(ich&&!RP.ph?RP.z:null);if(ich){WELT.ziel={n:'Versteck',i:RP.z.i,x:RP.z.x,z:RP.z.z,mission:true,raub:true};planeWeg()}else if(WELT.ziel?.raub)WELT.ziel=WELT.weg=null;baueKarte()}
@@ -7457,8 +7483,8 @@ const SACKPLATZ={kart:[.92,-1.12],noccio:[1.62,-1.05]};
 function blauBlink(l,k,an){const d=karts[0].cam?karts[0].cam.position.distanceTo(k.m.g.position):99;l.forEach((q,n)=>{q.sp.material.opacity=clamp((d-4)/10,.12,1);const h=an&&(zeit*2.2+n*.5)%1<.5&&(ruhig||(zeit*11)%1<.62);q.m.color.set(h?'#9cc2ff':'#0d2a99');q.sp.visible=h})}
 function zeigeRaub(){
   baueRaub();const B_=raubBild,r=raeuber(),V=ST.venedig;B_.g.visible=true;B_.s.visible=karts.includes(r)&&!(RP.ph&&RP.gs===1);
-  if(B_.s.visible){const[y,b]=V?[.72,-1.6]:SACKPLATZ[r.m.art||'kart']||[1.4,-1],s=Math.sin(r.a),c=Math.cos(r.a);B_.s.position.set(r.x+s*b,r.m.g.position.y+y,r.z+c*b);B_.s.rotation.set(-r.nick,r.a,Math.sin(zeit*9)*.03*clamp(Math.abs(r.v)/20,0,1),'YXZ')}
-  ALLE.forEach((k,n)=>{const da=karts.includes(k)&&istPolizist(k),L=B_.boote[n];L.o.visible=V&&da;if(!da)return;if(V){L.o.position.set(k.x-Math.sin(k.a)*1.15,k.m.g.position.y+1.3,k.z-Math.cos(k.a)*1.15);L.o.rotation.y=k.a;blauBlink(L.licht,k,!RP.ph)}else if(k.m.licht)blauBlink(k.m.licht,k,!RP.ph)});
+  if(B_.s.visible){const[y,b]=V?[.72,-1.6]:SACKPLATZ[r.m.art||'kart']||KAESEPLATZ[r.m.art]||[1.4,-1],s=Math.sin(r.a),c=Math.cos(r.a);B_.s.position.set(r.x+s*b,r.m.g.position.y+y,r.z+c*b);B_.s.rotation.set(-r.nick,r.a,Math.sin(zeit*9)*.03*clamp(Math.abs(r.v)/20,0,1),'YXZ')}
+  ALLE.forEach((k,n)=>{const da=karts.includes(k)&&istPolizist(k),L=B_.boote[n];L.o.visible=da&&(V||!k.m.licht);if(!da)return;if(!V&&!k.m.licht){const[y,b]=KAESEPLATZ[k.m.art||'kart']||[1.4,-1];L.o.position.set(k.x+Math.sin(k.a)*b,k.m.g.position.y+y+.08,k.z+Math.cos(k.a)*b);L.o.rotation.y=k.a;blauBlink(L.licht,k,!RP.ph)}else if(V){L.o.position.set(k.x-Math.sin(k.a)*1.15,k.m.g.position.y+1.3,k.z-Math.cos(k.a)*1.15);L.o.rotation.y=k.a;blauBlink(L.licht,k,!RP.ph)}else if(k.m.licht)blauBlink(k.m.licht,k,!RP.ph)});
   if(B_.ring)blass(B_.ring.children.at(-1),RP.z)}
 /* --- Anzeige und Karte --- */
 for(const k of ALLE){const d=document.createElement('div');d.className='ctf rp gross';d.hidden=true;d.innerHTML='<p><b></b><i></i></p><span><svg viewBox="0 0 24 24"><path d="M12 2 21 21 12 16.500 3 21z"/></svg><em></em></span><u hidden><s></s></u>';k.h.h.append(d);k.h.rp=d;k.h.ro=d.querySelector('b');k.h.rn=d.querySelector('i');k.h.ra=d.querySelector('svg');k.h.rt=d.querySelector('em');k.h.rf=d.querySelector('u')}

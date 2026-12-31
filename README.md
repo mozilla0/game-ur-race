@@ -69,10 +69,10 @@ Das Autoradio, Ortsnamen, Schilder in der Landschaft und ältere Einträge unter
 
 - **Rennen:** allein gegen drei Computergegner (leicht, mittel oder schwer) oder zu zweit bis zu viert im Splitscreen. Das Spiel merkt sich, wie viele zuletzt gefahren sind.
 - **Alpen-Cup:** alle sechs Pässe nacheinander mit 10, 7, 5 und 3 Punkten, am Schluss mit Siegerehrung. Die Linthebene ist kein Pass und zählt nicht zum Cup.
-- **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
+- **Zeitfahren:** allein gegen die Uhr. Die beste Fahrt pro Strecke und Fahrzeug wird im Browser gespeichert und fährt beim nächsten Mal als durchsichtiger Geist mit.
 - **Freie Fahrt:** ohne Gegner und ohne Uhr durch die offene Schweiz, durch Süditalien oder durch Venedig, allein oder zu viert im Splitscreen. Auch [online zusammen](#freie-fahrt-online).
 - **Capture the Flag:** Rot gegen Blau in der freien Fahrt, zwei gegen zwei. Mehr dazu [weiter unten](#capture-the-flag).
-- **Räuber und Polizist:** nur online, zu zweit bis zu viert. Einer flieht mit der Beute, die anderen jagen im Polizeiauto. Mehr dazu [weiter unten](#räuber-und-polizist).
+- **Räuber und Polizist:** nur online, zu zweit bis zu viert. Einer flieht mit der Beute, die anderen jagen im Polizeiauto oder im eigenen Fahrzeug mit Blaulicht. Mehr dazu [weiter unten](#räuber-und-polizist).
 - **Feste Häuser, fällbare Bäume:** An Häusern, Kirchen und Felsen prallt man ab. Bäume brechen, wenn der Schwung reicht: ein dünner ab etwa 18 km/h, ein dicker ab etwa 52 km/h. Im Boost und mit Schild geht es leichter. Beim nächsten Start steht der Wald wieder. In den Rennen stehen Bäume und Häuser hinter der Leitplanke.
 - **Neigung am Hang:** Wer quer zum Berg fährt, liegt schräg am Hang. Ab etwa 8° zieht es das Fahrzeug talwärts, bei Schnee und Nässe früher. Im Stand hält es bis etwa 30°.
 - **Umkippen (Freie Fahrt):** Ist der Hang neben der Strasse zu steil, hebt das Fahrzeug zuerst zwei Räder. Wer talwärts lenkt, fängt es ab, sonst kippt es um, rollt den Hang hinunter und stellt sich danach von selbst wieder auf. Das Kart kippt ab etwa 37°, Postauto, Bus, Lastwagen und Traktor ab etwa 31°, das Pistenfahrzeug erst ab 40°. Bäume und Häuser halten es auf. Mit Anhänger, auf der ersten Fahrt und bei Computergegnern kippt nichts.
@@ -299,7 +299,7 @@ Im Menü und in der Pause führt **Garage** in den Laden. Antippen zeigt die War
 | Fahrzeug | Münzen | Eigenheit |
 |---|---|---|
 | Kart | gratis | schnell und wendig |
-| Nocciolina | 300 | sehr wendig, etwas langsamer |
+| Nocciolina | gratis | sehr wendig, etwas langsamer |
 | Traktor | 450 | gemütlich auf der Strasse, stark auf der Wiese |
 | Postauto | 700 | gross und schwer, mit Dreiklanghorn |
 | Pistenfahrzeug | 900 | rutscht auf Schnee nicht und pflügt durch jede Verwehung |
@@ -308,7 +308,9 @@ Dazu kommen zwölf Lackierungen (80 bis 600 Münzen), von Kuhflecken und Alpkäs
 
 - Gekauftes gehört allen Spielern am Gerät, jeder wählt für sich. Gespeichert wird im Browser.
 - In der freien Fahrt gilt die Wahl sofort, in Rennen ab dem nächsten Start. Online sehen die anderen dein Fahrzeug, eingekauft wird vor der Fahrt.
-- Im Zeitfahren fahren alle das Kart, damit die Bestzeiten vergleichbar bleiben. In Venedig gilt die Lackierung für das Boot.
+- Gewählt wird direkt vor der Fahrt unter **Fahrzeug**, für jeden Spieler und in allen Spielarten, auch als Gast online und am Handy. In Venedig stehen dort die drei Boote.
+- Im Zeitfahren hat jedes Fahrzeug eine eigene Bestzeit und einen eigenen Geist. In Venedig gilt die Lackierung für das Boot.
+- Bei Räuber und Polizist sind alle Fahrzeuge gleich schnell. Bei Fahnenjagd und Räuber und Polizist hält auch die Gondel mit.
 
 ## Capture the Flag
 
@@ -395,7 +397,7 @@ Liegt Schnee, bleiben Kühe, Schafe und Traktoren im Stall.
 
 <img src="bilder/italien-amalfi.jpg" alt="Gelbe Nocciolina auf der Amalfitana bei Positano" width="640">
 
-In der freien Fahrt lässt sich oben zwischen **Schweiz im Kart**, **Italien in der Nocciolina** und **Venedig im Boot** wählen. In Italien fahren alle Spieler die Nocciolina, einen erfundenen Kleinwagen mit Glotzaugen, lachendem Grill, offenem Faltdach, Zweizylinder und eigener Hupe. Sie ist etwas gemütlicher als das Kart.
+In der freien Fahrt lässt sich oben zwischen **Schweiz**, **Italien** und **Venedig** wählen. In Italien fahren, solange niemand etwas anderes wählt, alle Spieler die Nocciolina, einen erfundenen Kleinwagen mit Glotzaugen, lachendem Grill, offenem Faltdach, Zweizylinder und eigener Hupe. Sie ist etwas gemütlicher als das Kart.
 
 - **Amalfiküste:** Sorrent, Positano, Amalfi, Ravello, der Valico di Chiunzi und Salerno.
 - **Kalabrien:** die Küstenstrasse über Pizzo nach Tropea und Capo Vaticano, dazu die Autobahn A2 bis Cosenza.
@@ -475,7 +477,7 @@ Raum eröffnen, **Freie Fahrt**, **Frei herumfahren** und den Ort wählen, dann 
 Raum eröffnen, **Freie Fahrt**, **Räuber und Polizist** und den Ort wählen. Zwei bis vier Menschen spielen, jeder ist einmal der Räuber.
 
 - **Räuber:** Mit dem Beutesack von Versteck zu Versteck fahren. Pfeil, Lichtstrahl und Route zeigen den Weg. Er hat 7 Sekunden Vorsprung, einen Turbo, einen Schild und einen Ölfleck, und nur er darf schiessen.
-- **Polizei:** Im Polizeiauto, in Venedig im Polizeiboot. Der Räuber ist nur aus der Nähe zu sehen und alle paar Sekunden über Funk. Wer dicht an ihm dranbleibt, füllt den roten Balken und fasst ihn. Ein Schild hält das auf.
+- **Polizei:** Im Polizeiauto oder im eigenen Fahrzeug mit Blaulicht, in Venedig im Boot. Der Räuber ist nur aus der Nähe zu sehen und alle paar Sekunden über Funk. Wer dicht an ihm dranbleibt, füllt den roten Balken und fasst ihn. Ein Schild hält das auf.
 - **Punkte:** 1 pro Versteck, 2 fürs Entwischen nach 2:20 Minuten, 3 für die Verhaftung und 1 für jeden anderen Polizisten. Jeder Punkt bringt 20 Münzen.
 - Fliegen, Tauchen und Springen auf der Karte gelten hier nicht. Wer später dazukommt, fährt bei der Polizei mit und kommt auch noch als Räuber dran.
 
