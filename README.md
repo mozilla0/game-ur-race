@@ -481,6 +481,7 @@ Im Menü lässt sich unter **Anpassen** das Wetter wählen: Schön, Regen, Nebel
 
 - **Regen und Gewitter:** Die Strasse ist rutschig, der Bremsweg länger und die Karts ziehen Gischt hinter sich her. Auch die Computergegner fahren vorsichtiger.
 - **Schnee:** Landschaft und Strasse werden nach und nach weiss, die Strasse wird glatt. Schneeverwehungen ragen in die Fahrbahn und bremsen, rot-weisse Stangen markieren sie. Mit Turbo pflügst du hindurch. Nach dem Schneefall taut es wieder.
+- **Spuren:** Im Schnee hinterlässt jedes Fahrzeug Spuren, auf der Strasse und daneben, bei Regen und Gewitter braune Spuren in der Wiese. Breite und Abstand passen zum Fahrzeug. Neuer Schnee deckt sie nach ein bis drei Minuten zu, auf der geräumten Spur bleibt nichts zurück.
 - **Winterdienst:** Bei Schneefall sind Räumfahrzeuge mit orangem Blinklicht unterwegs, räumen ihre Spur und streuen Salz. Dahinter greift die Strasse wieder, bis sie nach ein bis zwei Minuten zugeschneit ist.
 - **Nebel:** Kurven und Gegenverkehr tauchen erst spät auf.
 - **Nacht:** Karts und Verkehr fahren mit Licht, in den Häusern brennen die Lampen.
@@ -649,6 +650,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `FORM`, `flieg`, `formBild`, `tauchBlick`: Helikopter, Surfbrett und U-Boot
 - `WETTER`: Licht, Nebel, Nässe, Regen und Schnee pro Wetter
 - `planeWetter`, `wechsleWetter`, `wetterTakt`: Wetterwechsel während der Fahrt. `ohneSchnee` bei einer Strecke hält den Schnee aus «Wechselhaft» heraus
+- `tiefeSpur`, `tiefBoden`, `TIEFB`: Spuren in Schnee und nasser Wiese, Breite pro Fahrzeug
 - `SCHNEED`, `glaette`, `raeume`, `WEHEN`, `bauPflug`: Schneedecke, Glätte, geräumte Spuren, Verwehungen und Räumfahrzeuge
 - `baueLeben`, `lebenNeu`, `bewegeLeben`: Alpabzug und Steinschlag
 - `FELDER`, `WESEN`, `bewegeFelder`: Wanderer, Tiere und Traktoren abseits der Strasse

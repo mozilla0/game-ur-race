@@ -2785,10 +2785,41 @@ function bewegeBaeume(dt){
       f.dw*=-.2*s;if(f.ab>4||Math.abs(f.dw)<.03)f.ruht=true}
     f.hub=Math.max(.2,f.hub);kippe(f.c,f.x,f.z,f.w);faM.elements[13]+=f.hub;f.o.setMatrixAt(i,faM)})}
 function baeumeNeu(){ // vor jedem Rennen steht der Wald wieder
-  weltGanz();  for(const c of WACKEL.keys())baumZeigen(c,true);WACKEL.clear();for(const c of GEFAELLT.values())if(c.o_)baumZeigen(c,true);GEFAELLT.clear();fallL.forEach((f,i)=>{fallL[i]={t:-1}});for(const o of[strunkO,splitterO,...TOPF.values()])leer(o)}
+  weltGanz();tiefLeer();for(const c of WACKEL.keys())baumZeigen(c,true);WACKEL.clear();for(const c of GEFAELLT.values())if(c.o_)baumZeigen(c,true);GEFAELLT.clear();fallL.forEach((f,i)=>{fallL[i]={t:-1}});for(const o of[strunkO,splitterO,...TOPF.values()])leer(o)}
 const farbeVon=o=>o.farbe||{bus:'#f5b800',polizei:'#f4f6f8'}[o.art]||'#8f959b';
 const SPUR=1800,spurG=new T.BufferGeometry();spurG.setAttribute('position',new T.BufferAttribute(new Float32Array(SPUR*18),3));const spurO=new T.Mesh(spurG,new T.MeshBasicMaterial({color:'#050505',transparent:true,opacity:.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));spurO.frustumCulled=false;scene.add(spurO);let spurI=0;
 function spur(a,b,br){const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.02||l>3)return;const nx=-dz/l*br,nz=dx/l*br,p=spurG.attributes.position,o=spurI*6,h=.035;[[a.x+nx,a.y,a.z+nz],[a.x-nx,a.y,a.z-nz],[b.x+nx,b.y,b.z+nz],[a.x-nx,a.y,a.z-nz],[b.x-nx,b.y,b.z-nz],[b.x+nx,b.y,b.z+nz]].forEach((v,i)=>p.setXYZ(o+i,v[0],v[1]+h,v[2]));p.needsUpdate=true;spurI=(spurI+1)%SPUR}
+/* ===== Tiefe Spuren: im Schnee überall, bei Nässe neben der Strasse. Ein Ring aus kurzen Bandstücken, das älteste verschwindet zuerst. Das Band färbt nur, was darunter liegt, darum stimmen Licht, Nacht und Schatten von selbst =====
+   aQ = quer (-1 bis 1), Meter seit Beginn, Schnee, Matsch. aR = Nummer, Zeit, Firn (Schnee, der immer liegt), Strasse */
+const TIEF=8000,tiefG=new T.BufferGeometry(),TIEFB={fiat:.13,traktor:.30,postauto:.21,piste:.42,velo:.05,toeff:.09,vespa:.08,ape:.10,lkw:.26,bus:.24,pflug:.26};let tiefN=0,tiefT=0;
+for(const[n,z]of[['position',3],['aQ',4],['aR',4]])tiefG.setAttribute(n,new T.BufferAttribute(new Float32Array(TIEF*4*z),z));
+{const x=new Uint16Array(TIEF*6);for(let i=0;i<TIEF;i++)x.set([0,1,2,1,3,2].map(v=>v+i*4),i*6);tiefG.setIndex(new T.BufferAttribute(x,1));tiefG.setDrawRange(0,0)}
+const tiefO=new T.Mesh(tiefG,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.DstColorFactor,blendDst:T.SrcColorFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,uniforms:{uN:U.uN,uDecke:U.uDecke,uFlocke:U.uFlocke,uD:{value:0},uI:{value:0},uT:{value:0}},
+  vertexShader:`attribute vec4 aQ,aR;varying vec4 vQ,vR;varying vec3 vP;varying float vW;void main(){vQ=aQ;vR=aR;vP=position;vec4 p=modelViewMatrix*vec4(position,1.);vW=-p.z;gl_Position=projectionMatrix*p;
+   vec4 n=projectionMatrix*(p+vec4(0.,0.,min(.3+.05*vW,vW*.5),0.));gl_Position.z=n.z/n.w*gl_Position.w;}`, // etwas näher zur Kamera, sonst verschluckt der grobe Boden das Band
+  fragmentShader:`varying vec4 vQ,vR;varying vec3 vP;varying float vW;uniform sampler2D uN;uniform float uDecke,uFlocke,uD,uI,uT;void main(){
+   float n=texture2D(uN,vP.xz*.9).g,m=texture2D(uN,vP.xz*.13).r,q=abs(vQ.x)+(n-.5)*.22,weg=1.-smoothstep(${(TIEF*.8).toFixed(1)},${(TIEF*.98).toFixed(1)},uI-vR.x);
+   float sn=vQ.z*max(smoothstep(.05,.28,uDecke),vR.z)*(1.-smoothstep(70.,170.,uT-vR.y)*min(1.,uFlocke*1.5)),ma=vQ.w*(1.-smoothstep(.08,.35,uDecke));
+   float innen=smoothstep(.78,.60,q),wall=smoothstep(.60,.80,q)*smoothstep(1.,.86,q),pr=vQ.y*28.+abs(vQ.x)*5.,st=(.5+.5*sin(pr))*(1.-smoothstep(.6,2.2,fwidth(pr)));
+   vec3 fs=mix(vec3(.50,.58,.70),vec3(.40,.43,.48),vR.w)*(.92+.24*st+.16*(m-.5)),fm=vec3(.68,.47,.45)*(.80+.30*st+.5*(n-.5));
+   vec3 f=mix(vec3(1.),fs,innen*sn)*mix(vec3(1.),fm,innen*ma)*(1.+wall*(.16*sn-.22*ma));
+   float a=weg*exp(-uD*uD*vW*vW);if(a*(sn+ma)<.01||q>1.)discard;gl_FragColor=vec4(.5*linearToOutputTexel(vec4(mix(vec3(1.),f,a),1.)).rgb,1.);}`}));
+tiefO.frustumCulled=false;tiefO.onBeforeRender=()=>{const u=tiefO.material.uniforms;u.uD.value=scene.fog.density;u.uI.value=tiefN;u.uT.value=tiefT};scene.add(tiefO);
+function tiefLeer(){tiefN=0;tiefG.setDrawRange(0,0);spurG.attributes.position.array.fill(0);spurG.attributes.position.needsUpdate=true;for(const k of ALLE)k.tf=k.spA=null}
+function tiefBand(a,b,A,B,t){ // vom Querschnitt a zum Querschnitt b, je [links, rechts]
+  const o=tiefN%TIEF;[[a[0],-1,A],[a[1],1,A],[b[0],-1,B],[b[1],1,B]].forEach(([p,q,W],i)=>{const v=o*4+i;tiefG.attributes.position.setXYZ(v,p.x,p.y,p.z);tiefG.attributes.aQ.setXYZW(v,q,W.m,W.sn,W.ma);tiefG.attributes.aR.setXYZW(v,tiefN,t,W.fi,W.st)});
+  for(const n of['position','aQ','aR']){const g=tiefG.attributes[n],z=g.itemSize*4,r=g.updateRanges,l=r[r.length-1];if(l&&l.start+l.count===o*z)l.count+=z;else g.addUpdateRange(o*z,z);g.needsUpdate=true}
+  tiefN++;tiefG.setDrawRange(0,Math.min(tiefN,TIEF)*6)}
+function tiefMass(m){ // Achsen, die eine Spur ziehen: Abstand von der Mitte, halbe Breite, wie weit hinten
+  if(m.tiefM)return m.tiefM;const L=m.leih,b=TIEFB[L?m.leihArt:m.art]||(L?.16:.21);let x=.95,z=-.95;if(L){x=L.sitz?0:L.b-b;z=-L.l*.6}else if(m.raeder?.length){const h=m.raeder.reduce((a,r)=>r.position.z<a.position.z?r:a);x=Math.abs(h.position.x);z=h.position.z}
+  return m.tiefM={x:x?[-x,x]:[0],b:b*1.45,z}}
+function tiefBoden(k,ab){ // wie weich ist es unter den Rädern?
+  if(imTunnel(k.hi)||WELT&&WELT.tu[ix(k.i)])return null;const fi=ab?sm(ST.schnee-4,ST.schnee+16,k.y):0,sn=Math.max(fi,sm(.10,.42,SCHNEED)*(ab?1:1-geraeumt(k.i,k.lat))),fl=Math.cos(k.nick||0)*Math.cos(k.quer||0),ma=ab?sm(.3,.7,U.uNass.value)*(1-sn)*sm(.74,.86,fl):0;return sn+ma>.05?{sn,ma,fi,st:ab?0:1}:null}
+function tiefeSpur(k,ab){
+  const W=k.form||k.flug||k.brett||k.anlauf||k.mo?.luft||k.haft>0||liegt(k)||film||ST.venedig?null:tiefBoden(k,ab);if(!W){k.tf=null;return}
+  const M=tiefMass(k.m),g=k.cs||1,r=k.a+k.slip,c=Math.cos(r),s=Math.sin(r),x=k.x+s*M.z*g,z=k.z+c*M.z*g,F_=k.tf,d=F_?Math.hypot(x-F_.x,z-F_.z):0;if(F_&&d<.7)return;
+  const lx=F_&&d<5?(x-F_.x)/d:s,lz=F_&&d<5?(z-F_.z)/d:c,vor=lx*s+lz*c<0?-1:1,p=M.x.map(q=>[-1,1].map(e=>{const X=x+(c*q+lz*vor*e*M.b)*g,Z=z+(-s*q-lx*vor*e*M.b)*g;return{x:X,y:grundBei(X,Z,k.i).h+.02,z:Z}})); // quer zur Fahrt, damit das Band auch im Rutschen gleich breit bleibt
+  W.m=F_?F_.W.m+d:0;if(F_&&d<5&&F_.M===M)p.forEach((b,i)=>tiefBand(F_.p[i],b,F_.W,W,tiefT));k.tf={x,z,p,W,M}}
 const ALLE=FAHRER.map((f,nr)=>({nr,f,m:bauKart(f,nr),cam:new T.PerspectiveCamera(64,1,.35,2600)}));let karts; // karts: wer gerade mitfährt. k.nr = Fahrer, k.pl = Platz des Spielers (0 bis 3)
 const lies=(k,std)=>{try{return localStorage.getItem(k)??std}catch(e){return std}},merke=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 {const r=lies('region','ch');if(Object.hasOwn(REGION,r))region=r}
@@ -3906,7 +3937,7 @@ function schritt(dt){
   }
   if(los)karts.forEach((a,i)=>{for(const b of karts.slice(i+1)){const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),nah=2.2*Math.max(codeR(a),codeR(b));
     if(d<nah&&d>.01&&!zuFuss(a)&&!zuFuss(b)&&Math.abs(a.y-b.y)<1.8){for(const k of[a,b])if(Math.abs(k.v)<3)k.schubT=zeit;const u=(nah-d)/2/d,m=(a.v+b.v)/2;if(!(a.rT_>zeit)&&!(b.rT_>zeit))rempeln(a,b,dx,dz);if(!a.fern){a.x-=dx*u;a.z-=dz*u;a.v=lerp(a.v,m,.3)}if(!b.fern){b.x+=dx*u;b.z+=dz*u;b.v=lerp(b.v,m,.3)}if(d<1.9&&zeit-remp>.4){remp=zeit;klangBei('rempler',!a.pl||!solo?a:b)}}}});
-  fahnenTakt(dt);raubTakt(dt);missionTakt(dt);coupTakt(dt);jobTakt(dt);if(WELT)bahnenNach(dt);albumTakt(dt);spritzTakt(dt);fahndungTakt(dt);stuntTakt(dt);einstiegTakt(dt);NATEL.takt(dt);bewegeRauch(dt);bewegeFunken(dt);bewegeBaeume(dt);bewegeSprengung(dt);bewegeSeeleben(dt);standTakt(dt);heimTakt(dt);for(const k of karts){zeige(k,dt);codeBild(k,dt)}coupKamera(dt);bewegeWetter(dt);if(modus==='rennen'&&los&&!WELT)filmNimm(dt);
+  fahnenTakt(dt);raubTakt(dt);missionTakt(dt);coupTakt(dt);jobTakt(dt);if(WELT)bahnenNach(dt);albumTakt(dt);spritzTakt(dt);fahndungTakt(dt);stuntTakt(dt);einstiegTakt(dt);NATEL.takt(dt);tiefT+=dt;bewegeRauch(dt);bewegeFunken(dt);bewegeBaeume(dt);bewegeSprengung(dt);bewegeSeeleben(dt);standTakt(dt);heimTakt(dt);for(const k of karts){zeige(k,dt);codeBild(k,dt)}coupKamera(dt);bewegeWetter(dt);if(modus==='rennen'&&los&&!WELT)filmNimm(dt);
   if(modus==='rennen'&&netz){if(netz.chef&&!WELT)netzEnde()}
   else if(modus==='rennen'){if(karts.every(k=>k.fertig)&&endeT>zeit+3)endeT=zeit+3;if(endeT&&zeit>endeT)ergebnis()}
   tonRegler();
@@ -3923,9 +3954,8 @@ function zeige(k,dt){
   if(WELT||m.form)zeigeForm(k,dt);
   // Rauch, Staub, Reifenspuren
   const rutscht=!k.flug&&((k.drift&&v>11)||Math.abs(k.rutsch||0)>1.1||k.dreh>0||(k.gas<.1&&(k.fed||0)>.07&&v>7)),ri=k.a+k.slip,c=Math.cos(ri),s=Math.sin(ri),hr=[-1,1].map(q=>({x:k.x+c*q*.95-s*.95,y:k.y-Math.sin(k.nick)*.95+Math.sin(quer)*q*.95,z:k.z-s*q*.95-c*.95}));
-  const sg=k.form||k.flug?0:glaette(k);if(sg>.3){const d=k.spB?Math.hypot(hr[0].x-k.spB[0].x,hr[0].z-k.spB[0].z):9;if(d>.8){if(d<3&&!ab)hr.forEach((p,i)=>spur(k.spB[i],p,.15));k.spB=hr}k.spA=hr} // im Schnee bleibt immer eine Spur
-  else{k.spB=null;if(rutscht&&!ab&&k.spA)hr.forEach((p,i)=>spur(k.spA[i],p,.17));k.spA=hr}
-  if(dt&&grafik>0){k.rz=(k.rz||0)+dt*(rutscht?38:ab&&v>4?34:k.boost>0?16:0);while(k.rz>1){k.rz--;const p=hr[Math.random()*2|0];rauch(p.x,p.y+.15,p.z,zf_(-1,1)-Math.sin(k.a)*1.5,zf_(.4,1.3),zf_(-1,1)-Math.cos(k.a)*1.5,ab?.9:1.2,ab?1.5:1.7,ab?1:0)}
+  const sg=k.form||k.flug?0:glaette(k),weich=ab&&(SCHNEED>.2||k.y>ST.schnee+6);if(dt)tiefeSpur(k,ab);if(rutscht&&!ab&&k.spA&&sg<=.3)hr.forEach((p,i)=>spur(k.spA[i],p,.17));k.spA=hr;
+  if(dt&&grafik>0){k.rz=(k.rz||0)+dt*(rutscht?38:ab&&v>4?34:k.boost>0?16:0);while(k.rz>1){k.rz--;const p=hr[Math.random()*2|0];rauch(p.x,p.y+.15,p.z,zf_(-1,1)-Math.sin(k.a)*1.5,zf_(.4,1.3),zf_(-1,1)-Math.cos(k.a)*1.5,ab?.9:1.2,ab?1.5:1.7,ab&&!weich?1:0)}
     if((sg>.3&&v>6||WT.nass>.5&&v>9)&&griff(k)<1){k.gz=(k.gz||0)+dt*v*1.1;while(k.gz>1){k.gz--;const p=hr[Math.random()*2|0];rauch(p.x,p.y+.1,p.z,zf_(-1.6,1.6)+Math.sin(k.va)*v*.45,zf_(.8,2.4),zf_(-1.6,1.6)+Math.cos(k.va)*v*.45,.5,1.05,0)}}}
   // Kamera
   k.camA+=wrapA((k.dreh>0||k.flug?k.va:k.a+(k.form==='seil'?.38:0))-k.camA)*(1-Math.exp(-6*dt));
@@ -7146,6 +7176,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.58','31.12.2026',['Dein Fahrzeug hinterlässt jetzt richtige Spuren: im Schnee auf der Strasse und daneben, bei Regen braune Spuren in der Wiese','Postauto, Traktor, Pistenfahrzeug, Velo und Töff haben je eigene Spuren. Schneit es weiter, werden sie langsam wieder zugedeckt']],
   ['1.57','31.12.2026',['Freie Fahrt: An sehr steilen Hängen kippt dein Fahrzeug um und rollt den Berg hinunter. Zuerst steht es auf zwei Rädern: Wer dann talwärts lenkt, fängt es ab','Hohe Fahrzeuge wie Postauto und Traktor kippen früher als das Kart, das Pistenfahrzeug zuletzt. Danach stellt sich das Fahrzeug von selbst wieder auf']],
   ['1.56','31.12.2026',['Zusammen spielen ist wieder leicht zu finden: Unter «Mit Freunden» wählst du jetzt direkt Freie Fahrt, Rennen, Fahnenjagd oder Räuber und Polizist','Auch bei «Freie Fahrt» und «Rennen» holst du über «Mitspieler» Freunde dazu']],
   ['1.55','31.12.2026',['Nach «Losfahren» geht es schneller los: Tiere, Menschen, Fahrzeuge und Berge entstehen rascher, und einen Teil bereitet das Spiel schon vor, während du im Startdialog wählst']],
