@@ -525,7 +525,7 @@ function lageK(x,z,i0){ // wie lage, wechselt an den Gabelungen auf den näheren
   const n=lage(x,z,j),ende=l.i===Q0&&l.along<0||l.i===Q0+m-1&&l.along>0,nEnde=n.i===Q0&&n.along<0||n.i===Q0+m-1&&n.along>0;
   return ende||(!nEnde&&Math.abs(n.lat)<Math.abs(l.lat)-.4)?n:l;
 }
-function hoehe(x,z,l){const a=abstand(l.i,l.lat);if(WELT&&WELT.tu[l.i])return l.h+.05;return a<HALB+.8?l.h+.05:lerp(l.h+.05,boden(x,z).h,sm(HALB+.8,HALB<5?HALB+2.2:HALB+4,a))}
+function hoehe(x,z,l){const a=abstand(l.i,l.lat);if(WELT&&WELT.tu[l.i]&&a<HALB+3)return l.h+.05;return a<HALB+.8?l.h+.05:lerp(l.h+.05,boden(x,z).h,sm(HALB+.8,HALB<5?HALB+2.2:HALB+4,a))}
 
 /* ===== Licht, Himmel, Materialien ===== */
 const renderer=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
@@ -1827,7 +1827,7 @@ function bodenRoh(x,z){
   return{d,h:heimBoden(x,z,stierBoden(x,z,lerp(rh-.45*(1-sm(HALB+.8,HALB+4,d)),natur,sm(HALB+4,HALB+4+breit,d)),d),d),i:bi}}
 // Leitplanken, Mittelstreifen und Tunnelwände: liefert, wohin das Kart quer zur Strasse zurückmuss, sonst null
 function wandWelt(k,l){
-  const i=l.i,g=GB[i],aussen=HB[i]+g*(SPALT+GEGEN);if(WELT.tu[i]){if(g>.9){const m=HB[i]+SPALT/2,[a,b]=(k.lat>m?1:0)?[HB[i]+SPALT-.2,aussen+.2]:[-HB[i]-.2,HB[i]+.2];return l.lat<a?a:l.lat>b?b:null}return Math.abs(l.lat)>HB[i]+.2?Math.sign(l.lat)*(HB[i]+.2):null}
+  const i=l.i,g=GB[i],aussen=HB[i]+g*(SPALT+GEGEN);if(WELT.tu[i]){if(l.lat<-HB[i]-3||l.lat>aussen+3)return null;if(g>.9){const m=HB[i]+SPALT/2,[a,b]=(k.lat>m?1:0)?[HB[i]+SPALT-.2,aussen+.2]:[-HB[i]-.2,HB[i]+.2];return l.lat<a?a:l.lat>b?b:null}return Math.abs(l.lat)>HB[i]+.2?Math.sign(l.lat)*(HB[i]+.2):null}
   const gleich=WELT.kante[i]===WELT.kante[k.i]&&Math.abs(i-k.i)<12,w=[];if(WELT.plan[i]&1)w.push(-HB[i]-1.7);if(WELT.plan[i]&2)w.push(aussen+1.7);if(g>.85)w.push(HB[i]+SPALT/2);
   if(durchsLoch(k.x,k.z))return null;for(const q of w){const vor=gleich?k.lat:l.lat;if((vor-q)*(l.lat-q)<=0||Math.abs(l.lat-q)<.8)return q+(vor<q?-.8:.8)}return null}
 /* ===== Max, der Uristier: der Holzstier vom Schwingfest in Mollis, geplant auf dem Nätschen über Andermatt. In echt 35,5 m lang, 9,8 m breit, 19,9 m hoch, hier gleich gross.
@@ -2166,7 +2166,7 @@ function* baueSchweiz(){ // Gegenstück zu baueWelt
   if(ST.venedig)return yield* baueVenedig();
   strasseM=stoffMat('strasse',{vertexColors:true,side:T.DoubleSide,envMapIntensity:.55+WT.nass*.75});herde.length=0;leute=[];zug=null;hang=[];tafeln=[];steinO=null;baueLeben.alm=[];halme=[];
   for(const s of WELT.seen){const f=new T.Shape();for(let i=0;i<s.p.length;i+=2)i?f.lineTo(-s.p[i],-s.p[i+1]):f.moveTo(-s.p[i],-s.p[i+1]);const o=mesh(new T.ShapeGeometry(f).rotateX(-Math.PI/2),WASSER.see(),0,s.h,0);WASSER.legeSee(o);if(ST.italien)o.frustumCulled=false}WASSER.baueSee();
-  ladeBahnen();baueBahnen();baueTunnel();backe(fest,welt);kollHin(welt.userData.koll);yield;baueWeltVerkehr();baueStreifen();baueFahndung();yield;baueFelder();baueCoup();fernBauen();schneeNeu()}
+  ladeBahnen();baueBahnen();baueTunnel();backe(fest,welt);if(WELT.bahn)kollDazu(welt,bahnWand(WELT.bahn.g));kollDazu(welt,tunnelWand());kollHin(welt.userData.koll);yield;baueWeltVerkehr();baueStreifen();baueFahndung();yield;baueFelder();baueCoup();fernBauen();schneeNeu()}
 /* ===== Italien: gleiche freie Fahrt, eigene Landschaft, und alle fahren den alten Fiat 500 =====
    Die Daten macht werkzeug/italien.py. Das Meer ist eine Ebene auf Höhe 0, Grimaldi steht Haus für Haus in WELT.dorf. */
 const italMusterN={};
@@ -2543,7 +2543,7 @@ function seeRaster(){ // welcher See liegt in welchem Feld des Höhenrasters? Se
 function wasserBei(x,z){ // Höhe des Wasserspiegels oder null
   if(ST.venedig)return sdV(x,z)>0?0:null;
   const{r,seeNr}=WELT,u=Math.round((-x-r[0])/r[4]),v=Math.round((z-r[1])/r[4]);if(!seeNr||u<0||v<0||u>=r[2]||v>=r[3])return null;const n=seeNr[v*r[2]+u];return n?WELT.seen[n-1].h:null}
-const dachBei=(x,z,y)=>{let o=-1e9;for(const c of kollBei(x,z)){if(!c.b||c.weg||y<c.o-2.2)continue;const X=x-c.x,Z=z-c.z;if(Math.abs(c.c*X-c.s*Z)<c.b+1.2&&Math.abs(c.s*X+c.c*Z)<c.l+1.2)o=Math.max(o,c.o+.6)}return o}; // Hausdach unter dem Helikopter
+const dachBei=(x,z,y)=>{let o=-1e9;for(const c of kollBei(x,z)){if(!c.b||c.weg||c.art==='damm'||y<c.o-2.2)continue;const X=x-c.x,Z=z-c.z;if(Math.abs(c.c*X-c.s*Z)<c.b+1.2&&Math.abs(c.s*X+c.c*Z)<c.l+1.2)o=Math.max(o,c.o+.6)}return o}; // Hausdach unter dem Helikopter
 const grund=(x,z)=>bodenWelt(x,z).h,welle=(x,z,t)=>Math.sin(x*.21+t*1.7)*.10+Math.sin(z*.17-t*1.3)*.09;
 const kannSchwimmen=k=>{if(!abseits(k)||WELT.tu[k.i])return false;const w=wasserBei(k.x,k.z);return w!==null&&k.y<w-.75&&k.y>w-60&&grund(k.x,k.z)<w-.75};
 const TIPP={heli:['Leertaste hoch, Q runter','Drift hoch, Hupe runter'],surf:['Q taucht ab','Hupe taucht ab'],tauch:['Leertaste auf, Q ab','Drift auf, Hupe ab']},FORMNAME={heli:'Helikopter!',surf:'Surfbrett!',tauch:'U-Boot!'},gelernt={};
@@ -2569,7 +2569,7 @@ function flieg(k,e,dt){ // ein Schritt in der Luft, auf dem Wasser oder darunter
   k.x+=Math.sin(k.va)*k.v*dt;k.z+=Math.cos(k.va)*k.v*dt;prallt(k,dt);
   const r=WELT.r,X=clamp(-k.x,r[0]+150,r[0]+(r[2]-1)*r[4]-150),Z=clamp(k.z,r[1]+150,r[1]+(r[3]-1)*r[4]-150);if(X!==-k.x||Z!==k.z){k.x=-X;k.z=Z;k.v*=Math.exp(-3*dt);if(!(k.msgT>0))melde(k,'Hier endet die Karte',1.5)}
   const l=lageWelt(k.x,k.z,k.i);if(!WELT.tu[l.i])k.i=k.hi=l.i;k.lat=99;
-  const g=grund(k.x,k.z),w=wasserBei(k.x,k.z),nass_=w!==null&&g<w-.3,b=nass_?w:g;k.grund=b;k.falsch=0;let nick=0;
+  const g=Math.max(grund(k.x,k.z),f==='heli'?deckHoch(k.x,k.z,k.y-(k.vy||0)*dt):-1e9),w=wasserBei(k.x,k.z),nass_=w!==null&&g<w-.3,b=nass_?w:g;k.grund=b;k.falsch=0;let nick=0;
   if(f==='heli'){
     let s=(up?15:0)-(ab?15:0);if(up)k.land=false;if(k.land&&!ab)s=-14;if(k.hochBis!==null){if(k.y>=k.hochBis||ab)k.hochBis=null;else s=Math.max(s,11)}
     if(s<0)s=-Math.min(-s,2.2+Math.max(0,k.y-b)*.95);else{let vb=b;for(const t of[.3,.6,.9]){const x=k.x+Math.sin(k.va)*k.v*t,z=k.z+Math.cos(k.va)*k.v*t;vb=Math.max(vb,grund(x,z),wasserBei(x,z)??-1e9,dachBei(x,z,1e9)-2.5)}if(k.hochBis===null&&k.y<vb+4.5)s=Math.max(s,(vb+4.5-k.y)*1.9)} // hält von selbst Abstand zu Hang und Haus
@@ -2725,7 +2725,7 @@ function rumms(x,y,z,s,farbe,vx,vz){ // sichtbarer Teil eines Zusammenstosses, s
   if(modus==='rennen')FILM.fx.push([zeit,x,y,z,s,farbe,vx,vz]);
   funken(x,y,z,6+s*34|0,vx,vz,3+s*6);if(s>.4&&farbe)blechteile(x,y,z,s*9|0,farbe,vx,vz);if(grafik>0)for(let q=0;q<s*6;q++)rauch(x,y,z,zf_(-2,2),zf_(.5,2),zf_(-2,2),.7,1.3,0)}
 /* ===== Häuser und Bäume: Zusammenstösse, umknickende Tannen ===== */
-const HART={boot:{e:.2,reib:.25},haus:{e:.18,reib:.45},fels:{e:.25,reib:.4},baum:{e:.2,reib:.2}}, // Rückprall und Reibung
+const HART={boot:{e:.2,reib:.25},haus:{e:.18,reib:.45},fels:{e:.25,reib:.4},damm:{e:.18,reib:.45},baum:{e:.2,reib:.2}}, // Rückprall und Reibung
   baumMasse=s=>.25*s**3,baumHalt=s=>2+5.5*s*s; // im Verhältnis zum Kart; Aufpralltempo in m/s, ab dem der Stamm bricht
 function kollHin(l){for(const c of l||[]){const r=(c.b?Math.hypot(c.b,c.l)+7:c.q+2.5),a0=Math.floor((c.x-r)/RASTER),a1=Math.floor((c.x+r)/RASTER),b0=Math.floor((c.z-r)/RASTER),b1=Math.floor((c.z+r)/RASTER);
   for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){const n=a*65536+b;let f=KOLL.get(n);if(!f)KOLL.set(n,f=new Set());f.add(c);(c.f??=[]).push(n)}
@@ -3687,7 +3687,7 @@ function explodiere(x,y,z,art,von){
   if(!nass&&y<B.h+R*.5&&!(ST.venedig&&sdV(x,z)>-R*.4))brandfleck(x,z,R*.62,i);
   // Feste Körper
   const h=[...kollUm(x,z,R+2)].map(c=>[bisKoll(c,x,z),c]).filter(([d,c])=>y>c.u-R*.5&&y<c.o+R*.6).sort((a,b)=>a[0]-b[0]);let baeume=0;
-  for(const[d,c]of h){if(c.weg||c.heim||ST.venedig&&heim()?.haus?.(c))continue; // das eigene Haus hält alles aus
+  for(const[d,c]of h){if(c.weg||c.heim||c.art==='damm'||ST.venedig&&heim()?.haus?.(c))continue; // das eigene Haus hält alles aus
     if(c.art==='baum'){if(d<R*.95&&baeume++<9)knicke(c,c.x-x||.1,c.z-z,9+13*(1-d/R))}
     else if(c.art==='boot'){if(d<R*.8){bootWeg(c,x,z,i);tw+=10;was||=c.l?'Schiffbruch!':'Rumms!'}}
     else if(c.art==='ziel'){if(d<R*.7&&(einstiegTreffer(c,x,y,z)||coupTreffer(c,von)))was='Volltreffer!'}
@@ -3731,7 +3731,7 @@ function feuerTasten(k,e,dt){ // freie Fahrt: Kanone und Bomben sind immer gelad
   k.kanT=Math.max(0,(k.kanT||0)-dt);k.bomT=Math.max(0,(k.bomT||0)-dt);if(!e.ka&&!e.bo||k.dreh>0||liegt(k))return;if(k.form==='tauch')return void(k.msgT>0||melde(k,'Unter Wasser geht das nicht',1.2));
   if(e.ka&&!k.kanT){k.kanT=SPRENG.kanone.takt;feuere(k,'kanone')}if(e.bo&&!k.bomT){k.bomT=SPRENG.bombe.takt;feuere(k,'bombe')}}
 function kugelAn(o,t){ // Was berührt die Kugel? 2 ist ein lohnendes Ziel, 1 etwas anderes. t: so viele Sekunden voraus
-  for(const c of ST.venedig?[...kollBei(o.x,o.z),...vkBei(o.x,o.z)]:kollBei(o.x,o.z))if(!c.weg&&o.y>c.u&&o.y<c.o&&bisKoll(c,o.x,o.z)<(c.art==='haus'?.3:.45))return c.art==='baum'||c.art==='fels'?1:2;
+  for(const c of ST.venedig?[...kollBei(o.x,o.z),...vkBei(o.x,o.z)]:kollBei(o.x,o.z))if(!c.weg&&o.y>c.u&&o.y<c.o&&bisKoll(c,o.x,o.z)<(c.art==='haus'?.3:.45))return c.art==='baum'||c.art==='fels'||c.art==='damm'?1:2;
   const nah=(p,r,h=2.4,a=0,v=0)=>(p.x+Math.sin(a)*v*t-o.x)**2+(p.z+Math.cos(a)*v*t-o.z)**2<r*r&&Math.abs(p.y+.8-o.y)<h;
   if(verkehr.some(v=>{if(!v.k||v.weit)return false;const s=(v.vi||0)*t;if(ST.venedig){const a=v.a+(v.rw?Math.PI:0);return o.y<(v.art==='vvapo'?4:2.4)&&bootAb(v,o.x-Math.sin(a)*s,o.z-Math.cos(a)*s)<.4}const a=v.teile?v.teile[0].rotation.y:0;return v.k.some(p=>nah(p,v.teile?2.1:1.3,v.art==='bus'||v.art==='lkw'?3.4:2.2,a,v.teile?v.vi||0:0))}))return 2;
   if(karts.some(k=>k!==o.von&&nah(k,1.8,2.4,k.va,k.v)))return karts.some(k=>k!==o.von&&imTeam(k,o.von)&&nah(k,1.8,2.4,k.va,k.v))?1:2;
@@ -3793,7 +3793,7 @@ function hupen(k,an,dt){ // wer hupt, bekommt Platz: Verkehr rückt nach rechts,
 /* Hangneigung: k.quer ist der Winkel quer zum Fahrzeug, positiv heisst links höher. k.rutsch ist das Tempo talwärts in m/s, positiv nach rechts */
 const HANG={halt:.14,parkiert:.5,zug:9,dreh:.045}; // so steil (Sinus) hält der Reifen beim Fahren und im Stand, wie stark der Hang zieht und die Nase talwärts drückt
 function neigeQuer(k,dt){
-  const c=Math.cos(k.a),s=Math.sin(k.a),h=q=>{const x=k.x+c*q,z=k.z-s*q;return hoehe(x,z,lageK(x,z,k.i))};const w=Math.atan2(h(.95)-h(-.95),1.9);k.hang=lerp(k.hang??w,w,1-Math.exp(-8*dt));k.quer=lerp(k.quer||0,clamp(w,-.8,.8),1-Math.exp(-8*dt))}
+  const c=Math.cos(k.a),s=Math.sin(k.a),h=q=>{const x=k.x+c*q,z=k.z-s*q;return bodenKart(x,z,lageK(x,z,k.i),k.y,k.deck?1:0)};const w=Math.atan2(h(.95)-h(-.95),1.9);k.hang=lerp(k.hang??w,w,1-Math.exp(-8*dt));k.quer=lerp(k.quer||0,clamp(w,-.8,.8),1-Math.exp(-8*dt))}
 function rutsche(k,dt){
   if(liegt(k)){k.rutsch=0;return}
   const q=Math.sin(k.quer||0),v=Math.abs(k.v),halt=lerp(HANG.parkiert,HANG.halt,sm(.5,7,v))*griff(k),z=Math.sign(q)*Math.max(0,Math.abs(q)-halt)*HANG.zug;k.rutsch=lerp(k.rutsch||0,z,1-Math.exp(-(z?2.5:6)*dt));if(Math.abs(k.rutsch)<.01)return;
@@ -3899,9 +3899,9 @@ function fahre(k,e,dt){
   }
   if(WELT&&modus==='rennen')freiTakt(k,e,dt);
   if(modus==='rennen'&&!k.ki&&!k.fertig)ruettle(k,dt);
-  let y=hoehe(k.x,k.z,l);const vx=k.x+Math.sin(k.a)*1.6,vz=k.z+Math.cos(k.a)*1.6,br=WELT?rampenFahrt(k,y):null;if(k.flug)return;if(br!==null&&br>y)y=br;
+  let y=bodenKart(k.x,k.z,l,k.y);const deck=!!WELT?.trasse&&deckHoch(k.x,k.z,k.y)===y;if(k.deck&&!deck&&k.y-y>.5&&modus==='rennen'){k.deck=false;abheben(k,{x:k.x,z:k.z,si:0,co:1,l:1e9,g:19},y);return}k.deck=deck;const vx=k.x+Math.sin(k.a)*1.6,vz=k.z+Math.cos(k.a)*1.6,br=WELT?rampenFahrt(k,y):null;if(k.flug)return;if(br!==null&&br>y)y=br;
   k.y=lerp(k.y,y,1-Math.exp(-22*dt));if(k.y<y-.15)k.y=y-.15;
-  k.nick=lerp(k.nick,Math.atan2(hoehe(vx,vz,lageK(vx,vz,k.i))-y,1.6),1-Math.exp(-9*dt));if(k.brett){k.nick=lerp(k.nick,Math.cos(k.a-k.brett.a)*k.steil,1-Math.exp(-20*dt));k.quer=lerp(k.quer||0,0,1-Math.exp(-9*dt))}else neigeQuer(k,dt);
+  k.nick=lerp(k.nick,Math.atan2(bodenKart(vx,vz,lageK(vx,vz,k.i),k.y,deck?1.7:0)-y,1.6),1-Math.exp(-9*dt));if(k.brett){k.nick=lerp(k.nick,Math.cos(k.a-k.brett.a)*k.steil,1-Math.exp(-20*dt));k.quer=lerp(k.quer||0,0,1-Math.exp(-9*dt))}else neigeQuer(k,dt);
 }
 function rempeln(a,b,dx,dz){ // Kart gegen Kart: wer mit mehr Schwung kommt, schubst den anderen weg
   const r=richtung(a.i),cx=Math.cos(r),cz=-Math.sin(r),q=dx*cx+dz*cz,s=Math.abs(q)>.05?Math.sign(q):b.lat>=a.lat?1:-1,qa=Math.sin(a.va-r)*a.v*s+(a.stossT>0?a.stossL*s:0),qb=-Math.sin(b.va-r)*b.v*s-(b.stossT>0?b.stossL*s:0),kraft=(k,quer)=>(Math.max(0,quer)+Math.abs(k.v)*.05+(k.boost>0?5:0))*(k.schild>0?1.8:1)*masseVon(k);
@@ -5712,17 +5712,35 @@ function ladeBahnen(){ // aus welt/bahn.json, bevor die erste Kachel entsteht
   const g=linie_(D.bahn.p,true),B=WELT.bahn={g,halte:[],z:[],seile:[],w:WELT};for(const p of g)merk(p,3.6,'gleis');
   const auf=ZUGTEILE[3].c;for(const[n,i]of D.bahn.halte){const s=g[i].s,h={n,s,q:bahnPunkt(g,s+auf,6.6)};B.halte.push(h);for(let u=-32;u<=32;u+=2)merk(bahnPunkt(g,s+u,8),5.5,'platz')}
   B.halte.sort((a,b)=>a.s-b.s);fahrplan(B);
-  D.seil.forEach((q,nr)=>{const u=q.unten,o=q.oben,W=Math.hypot(o[0]-u[0],o[1]-u[1]),dx=(o[0]-u[0])/W,dz=(o[1]-u[1])/W,w=linie_(q.weg),yu=w.at(-1).y,yo=w[0].y,K={nr,n:q.n,berg:q.berg,dreh:q.dreh,W,dx,dz,x:u[0],z:u[1],yu,yo,weg:w,a:Math.atan2(dx,dz)},P=(s,lat)=>({x:u[0]+dx*s+dz*lat,z:u[1]+dz*s-dx*lat});K.P=P;
+  D.seil.forEach((q,nr)=>{const u=q.unten,o=q.oben,W=Math.hypot(o[0]-u[0],o[1]-u[1]),dx=(o[0]-u[0])/W,dz=(o[1]-u[1])/W,w=linie_(q.weg),yu=q.yu??w.at(-1).y,yo=q.yo??w[0].y,K={nr,n:q.n,berg:q.berg,dreh:q.dreh,W,dx,dz,x:u[0],z:u[1],yu,yo,weg:w,a:Math.atan2(dx,dz)},P=(s,lat)=>({x:u[0]+dx*s+dz*lat,z:u[1]+dz*s-dx*lat});K.P=P;
     // Seil: straff über die Masten, die sich aus dem Gelände ergeben
     const l=[[0,yu+KHAENGT+.35]];for(let s=26;s<W-20;s+=4){const p=P(s,0);l.push([s,Math.max(bodenRoh(p.x,p.z).h,-99)+13])}l.push([W,yo+KHAENGT+.35]);const h=[];for(const p of l){while(h.length>1){const a=h.at(-2),b=h.at(-1);if((b[1]-a[1])*(p[0]-a[0])<=(p[1]-a[1])*(b[0]-a[0]))h.pop();else break}h.push(p)}
     let zu=0;K.seil=h.filter((p,i)=>{if(i&&i<h.length-1&&(p[0]-zu<16||W-p[0]<16))return false;zu=p[0];return true});K.r=3.5;K.len=2*W+2*Math.PI*K.r;K.zahl=Math.max(4,Math.round(K.len/KABSTAND));K.ab=K.len/K.zahl;
-    const pl=(s,lat,y)=>({...P(s,lat),y,tx:dx,tz:dz,sl:0});for(const v of[-5,0,5]){merk(pl(v,0,yu),11,'platz');merk(pl(W+v,0,yo),11,'platz')}for(let s=6;s<W-6;s+=4)merk(pl(s,0,0),4,'schneise');
+    const pl=(s,lat,y)=>({...P(s,lat),y,tx:dx,tz:dz,sl:0});for(const v of[-5,0,5]){merk({...pl(v,0,yu),v},11,'platz');merk({...pl(W+v,0,yo),v},11,'platz')}for(let s=6;s<W-6;s+=4)merk(pl(s,0,0),4,'schneise');
     K.ein=[{...P(1.5,K.r),y:yu},{...P(W-1.5,-K.r),y:yo}];for(const p of w)merk(p,9.5,'schnee');B.seile.push(K)});
   B.rampen=rampenOrte(B).map(([s])=>{const p=bahnPunkt(g,s,12.5),a=Math.atan2(p.tx,p.tz)-.38,tx=Math.sin(a),tz=Math.cos(a);for(let u=-48;u<=22;u+=3)merk({x:p.x+tx*u,y:p.y,z:p.z+tz*u,tx,tz,sl:0},5,'schneise');return{x:p.x,z:p.z,a}})}
 function trassenBoden(x,z,b){ // ebnet ein, wo Gleise, Bahnhöfe und Schlittelwege liegen, und hält Bäume und Häuser fern
   const l=WELT.trasse.get(Math.floor(x/32)*65536+Math.floor(z/32));if(!l)return b;let best=null,bd=24,y=0,d=b.d;
   for(const p of l){const X=x-p.x,Z=z-p.z,al=X*p.tx+Z*p.tz,la=Math.abs(X*p.tz-Z*p.tx),r=(Math.abs(al)>1.3?Math.hypot(la,Math.abs(al)-1):la)-p.hw;if(r>=24)continue;if(p.art==='schneise'||p.art==='schnee')d=Math.min(d,Math.max(8.6,r+8.6));else d=Math.min(d,Math.max(4,r+4));if(p.art!=='schneise'&&r<bd){bd=r;best=p;y=p.y+clamp(al,-2,2)*p.sl}}
   if(!best)return d===b.d?b:{...b,d};y-=.32;const D=y-b.h,w=(1-sm(0,3+1.3*Math.abs(D),bd))*(best.art==='gleis'?1-sm(2,3.2,D):1)*sm(HALB+.9,HALB+5,b.d);return{...b,d,h:lerp(b.h,y,w)}}
+/* --- Oberkante von Gleis, Bahnsteig und Talstation. Der Boden darunter liegt tiefer, auf Mauern und Brücken bis zu mehreren Metern --- */
+const SCHNEEQ=[[9.3,-.7],[8.4,-.25],[7.2,.2],[6.2,.56],[5.5,.74],[4.9,.78],[4,.42],[2.6,.17],[1.2,.04],[0,0]]; // Querschnitt der Schlittelwege, aussen flach genug zum Hinüberfahren
+function deckBei(x,z,rand=0,von=1e9){ // {y Oberkante, u Unterkante} oder null, rand: so viele Meter über die Kante hinaus, von: nur was man aus dieser Höhe erreicht. Zwei Gleise liegen oft verschieden hoch nebeneinander
+  const l=WELT?.trasse?.get(Math.floor(x/32)*65536+Math.floor(z/32));if(!l)return null;let y=-1e9,u=0,gy=null,sd=2,sy=null;
+  for(const p of l){if(p.art==='schneise')continue;const X=x-p.x,Z=z-p.z;if(Math.abs(X)+Math.abs(Z)>20)continue;const al=Math.abs(X*p.tx+Z*p.tz),la=X*p.tz-Z*p.tx,h=p.y+(X*p.tx+Z*p.tz)*p.sl;
+    if(p.art==='gleis'){if(al<1.4&&Math.abs(la)<2.35+rand&&von>h+.02-DSTUFE)gy=Math.max(gy??-1e9,h+.02)}
+    else if(p.art==='schnee'){const q=Math.abs(la);if(al<sd&&q<9.3){sd=al;let i=1;while(SCHNEEQ[i][0]>q)i++;const[a,b]=[SCHNEEQ[i-1],SCHNEEQ[i]];sy=h+lerp(b[1],a[1],(q-b[0])/(a[0]-b[0]))}}
+    else if(p.v!==undefined){if(!p.v&&Math.hypot(X,Z)<11.5+rand&&p.y+.02>y&&von>p.y+.02-DSTUFE){y=p.y+.02;u=y-6}}
+    else if(al<1.4&&la<4.6+rand&&la>-5.5&&h+.04>y&&von>h+.04-DSTUFE){y=h+.04;u=y-.54}}
+  if(gy!==null&&gy>y-.1){y=gy;u=gy-1.22}if(sy!==null&&sy>y&&von>sy-DSTUFE){y=sy;u=sy-1}return y>-1e8?{y,u}:null}
+const DSTUFE=.66,deckHoch=(x,z,y,rand=0)=>{const d=deckBei(x,z,rand,y);return d?d.y:-1e9}; // so hohe Stufen nimmt man, was höher ist, ist eine Wand
+const bodenKart=(x,z,l,y,rand=0)=>{const h=hoehe(x,z,l);return WELT?.trasse&&!WELT.tu[l.i]?Math.max(h,deckHoch(x,z,y,rand)):h}; // worauf ein Kart in der Höhe y steht
+function bahnWand(g){ // feste Mauer unter dem Gleis, in kurzen Stücken der Kurve nach. Darunter kommt durch, wer 2 m Platz hat
+  const n=Math.ceil(g.L/3.6),d=g.L/n,l=[];for(let i=0;i<n;i++){const p=bahnPunkt(g,(i+.5)*d),r=Math.atan2(p.tx,p.tz);l.push({art:'damm',x:p.x,z:p.z,b:2.35,l:d/2+.1,r,c:Math.cos(r),s:Math.sin(r),u:p.y-1.9,o:p.y-.32})}for(const K of WELT.bahn.seile)for(const[s,y,v]of[[0,K.yu,1],[K.W,K.yo,-1]]){l.push({art:'damm',...K.P(s,0),q:11.5,u:y-6,o:y-.32});for(const x of[-6.3,6.3])for(const z of[-6.4,5.4])l.push({art:'damm',...K.P(s+z*v,x),q:.24,u:y,o:y+8})} // Sockel und Pfosten der Seilbahnstationen
+  return l}
+function tunnelWand(){ // der Fels rund um die Tunnel, von aussen fest. Innen hält wandWelt
+  const l=[];for(const[a,b]of TUNNEL)for(let i=a;i<=b;i+=2){if(WELT.tu[i]!==1)continue;const y=S[i].y,r=richtung(i),re=GB[i]>.9?(SPALT+GEGEN):0;for(const[v,q0,q1]of[[-1,HALB+1.8,HALB+9.3],[1,HALB+1.8+re,HALB+9.3+re]])l.push({art:'damm',...(({x,z})=>({x,z}))(punkt(i,v*(q0+q1)/2)),b:(q1-q0)/2,l:DS+.1,r,c:Math.cos(r),s:Math.sin(r),u:y-3,o:y+14})}
+  return l.filter(c=>{let frei=true;umkreis(c.x,c.z,i=>{if(frei)for(const q of[-HB[i],0,HB[i]+GB[i]*(SPALT+GEGEN)]){const p=punkt(i,q);if(p.y+1.3>c.u&&p.y<c.o&&bisKoll(c,p.x,p.z)<.86)frei=false}});return frei})} // wo eine Strasse vorbeiführt, bleibt sie frei
 function bahnPunkt(l,s,lat=0){const n=l.length;if(l.zu)s=((s%l.L)+l.L)%l.L;else s=clamp(s,0,l.L);const f=s/l.d,i=Math.min(Math.floor(f),l.zu?n-1:n-2),u=f-i,a=l[i],b=l[(i+1)%n],tx=lerp(a.tx,b.tx,u),tz=lerp(a.tz,b.tz,u),m=Math.hypot(tx,tz)||1;return{x:lerp(a.x,b.x,u)+tz/m*lat,y:lerp(a.y,b.y,u),z:lerp(a.z,b.z,u)-tx/m*lat,tx:tx/m,tz:tz/m,sl:lerp(a.sl,b.sl,u),s}}
 /* --- Fahrplan --- */
 function fahrplan(B){ // H[i]: Ankunft und Abfahrt am Halt i, danach die Strecke bis zum nächsten
@@ -5736,7 +5754,7 @@ function streifen(l,von,bis,Q,m,o,yb=0){ // Band mit dem Querschnitt Q ([quer, h
     // Kanten hart: jede Fläche bekommt eigene Ecken
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(id);const h=g.toNonIndexed();h.computeVertexNormals();const x=mesh(h,m,M.x,M.y,M.z,o);x.castShadow=true}}
 function baueBahnen(){ // vor baueTunnel(): Festes in fest, der Rest in eine eigene Gruppe
-  const B=WELT.bahn;if(!B)return;const g=B.g,o=new T.Group(),n=g.length,schw=[],mast=[],arm=[],st=mat('#a9a79f',{stoff:'stein'}),ko=mat('#77716a'),me=mat('#9aa0a6',{stoff:'metall'}),be=mat('#c4c1b8',{stoff:'putz'}),ho=mat('#6b4a2f',{stoff:'holz'}),rot=mat('#c4152a',{stoff:'lack'}),gelb=mat('#f2c21a'),dk=mat('#3a3f46',{stoff:'metall'});
+  const B=WELT.bahn;if(!B)return;const g=B.g,o=new T.Group(),n=g.length,schw=[],mast=[],arm=[],st=mat('#a9a79f',{stoff:'stein'}),ko=mat('#77716a',{stoff:'putz'}),me=mat('#9aa0a6',{stoff:'metall'}),be=mat('#c4c1b8',{stoff:'putz'}),ho=mat('#6b4a2f',{stoff:'holz'}),rot=mat('#c4152a',{stoff:'lack'}),gelb=mat('#f2c21a'),dk=mat('#3a3f46',{stoff:'metall'});
   streifen(g,0,n,[[2.35,-1.2],[2.35,-.12]],st,o);streifen(g,0,n,[[-2.35,-.12],[-2.35,-1.2]],st,o);streifen(g,0,n,[[2.35,-.12],[-2.35,-.12]],ko,o);streifen(g,0,n,[[-2.35,-1.2],[2.35,-1.2]],st,o);
   for(const s of[-.78,.78])streifen(g,0,n,[[s+.06,-.02],[s+.05,.14],[s-.05,.14],[s-.06,-.02]],me,o);B.draht=new T.Group();welt.add(B.draht);streifen(g,0,n,[[.03,6.62],[0,6.67],[-.03,6.62],[.03,6.62]],dk,B.draht);
   const amHalt=s=>B.halte.some(h=>Math.abs(((s-h.s)%g.L+1.5*g.L)%g.L-g.L/2)<34);
@@ -5749,14 +5767,14 @@ function baueBahnen(){ // vor baueTunnel(): Festes in fest, der Rest in eine eig
     const tu=mat('#5b3a22',{stoff:'holz'}),gl=mat('#26333d',{stoff:'glas'});for(const z of[-3.8,3.8])for(const y of[1.6,4.1])mesh(new T.BoxGeometry(.1,1.3,1.5),gl,-2.12,y,z,H);mesh(new T.BoxGeometry(.12,2.4,1.5),tu,-2.12,1.2,0,H);
     const tx=tafelBild(h.n,'#1d3f8f','#ffffff',512,110);for(const[u,la]of[[14,8.95],[-26,11.8]]){const t=G(u,la,-Math.PI/2);if(u<0)for(const x of[-2,2])mesh(new T.CylinderGeometry(.07,.07,3.4,8),me,x,1.6,-.12,t);mesh(new T.BoxGeometry(5.1,1.1,.08),me,0,u<0?3:3.05,-.06,t);mesh(new T.PlaneGeometry(5,1.02),tx,0,u<0?3:3.05,0,t)}}
   for(const K of B.seile){const P=K.P,F=(s,la,y)=>{const p=P(s,la),q=new T.Group();q.position.set(p.x,y,p.z);q.rotation.y=K.a;fest.add(q);return q};
-    for(const[s,y,v]of[[0,K.yu,1],[K.W,K.yo,-1]]){const q=F(s,0,y);mesh(new T.CylinderGeometry(11.5,11.5,.5,40),be,0,-.23,0,o).position.set(q.position.x,y-.23,q.position.z);
+    for(const[s,y,v]of[[0,K.yu,1],[K.W,K.yo,-1]]){const q=F(s,0,y);mesh(new T.CylinderGeometry(11.5,11.5,6,48),be,0,0,0,o).position.set(q.position.x,y-2.98,q.position.z);
       mesh(new T.CylinderGeometry(.55,.7,8.4,18),dk,0,3.6,0,q);mesh(new T.CylinderGeometry(K.r,K.r,.28,44),rot,0,KHAENGT+.35,0,q);mesh(new T.CylinderGeometry(K.r-.35,K.r-.35,.34,44),mat('#eceae4',{stoff:'lack'}),0,KHAENGT+.35,0,q);
       const D=mesh(new T.BoxGeometry(13.6,.35,14.5),ho,0,8.1,-v*.8,q);D.rotation.x=v*.05;mesh(new T.BoxGeometry(14,.5,14.8),mat('#8a2f26',{stoff:'ziegel'}),0,8.45,-v*.8,q).rotation.x=v*.05;for(const x of[-6.3,6.3])for(const z of[-6.4,5.4])mesh(new T.CylinderGeometry(.2,.24,8.4,12),ho,x,3.9,z*v,q);
       const t=tafelBild(v>0?K.n:K.berg,'#8a1f1f','#ffffff',1024,120);for(const r of[0,Math.PI]){const b=mesh(new T.PlaneGeometry(11,1.3),t,0,7.1,(r?-1:1)*(v*0+7)+(-v*.8),q);b.rotation.y=r}}
     K.seil.forEach(([s,y],i)=>{if(!i||i===K.seil.length-1)return;const p=P(s,0),b=bodenRoh(p.x,p.z).h,q=F(s,0,b),h=y-b;mesh(new T.CylinderGeometry(.38,.75,h+2,16),dk,0,h/2-1,0,q);mesh(new T.BoxGeometry(K.r*2+1.4,.4,.5),dk,0,h+.12,0,q);for(const x of[-K.r,K.r])for(const z of[-.7,0,.7])mesh(new T.CylinderGeometry(.24,.24,.16,14).rotateZ(Math.PI/2),mat('#17181a',{stoff:'gummi'}),x,h-.12,z,q);mesh(new T.CylinderGeometry(1.5,1.7,.8,18),st,0,.2,0,q)});
     for(const la of[-K.r,K.r])for(let i=1;i<K.seil.length;i++){const a=K.seil[i-1],b=K.seil[i],p=P(a[0],la),q=P(b[0],la),v=new T.Vector3(q.x-p.x,b[1]-a[1],q.z-p.z),L=v.length(),z=mesh(new T.CylinderGeometry(.055,.055,1,6).translate(0,.5,0),dk,p.x,a[1],p.z,o);z.scale.y=L;z.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}
     // Schlittelweg: Schneebahn mit Wällen, Stangen, Start und Ziel
-    const w=K.weg,m=w.length-1,sn=mat('#ffffff',{stoff:'schnee'}),Q=[[6.6,-1.6],[5.6,.62],[4.9,.78],[4,.42],[2.6,.17],[1.2,.04],[0,0],[-1.2,.04],[-2.6,.17],[-4,.42],[-4.9,.78],[-5.6,.62],[-6.6,-1.6]];streifen(w,0,m,Q,sn,o);const pf=[];for(let s=6;s<w.L-4;s+=9)for(const la of[-5.3,5.3]){const p=bahnPunkt(w,s,la);pf.push({x:p.x,y:p.y+1.3,z:p.z,f:(s/9|0)%2?[.85,.12,.05]:[.95,.55,.03]})}viele(new T.CylinderGeometry(.06,.06,1.6,8),mat('#ffffff',{stoff:'plastik'}),pf,true,260);
+    const w=K.weg,m=w.length-1,sn=mat('#ffffff',{stoff:'schnee'}),Q=[...SCHNEEQ,...SCHNEEQ.slice(0,-1).reverse().map(([a,b])=>[-a,b])];streifen(w,0,m,Q,sn,o);const pf=[];for(let s=6;s<w.L-4;s+=9)for(const la of[-5.3,5.3]){const p=bahnPunkt(w,s,la);pf.push({x:p.x,y:p.y+1.3,z:p.z,f:(s/9|0)%2?[.85,.12,.05]:[.95,.55,.03]})}viele(new T.CylinderGeometry(.06,.06,1.6,8),mat('#ffffff',{stoff:'plastik'}),pf,true,260);
     for(const[s,t]of[[5,'START'],[w.L-9,'ZIEL']]){const p=bahnPunkt(w,s),q=new T.Group();q.position.set(p.x,p.y,p.z);q.rotation.y=Math.atan2(p.tx,p.tz);o.add(q);for(const x of[-5.4,5.4])mesh(new T.CylinderGeometry(.14,.14,5.4,12),rot,x,2.4,0,q);const T1=tafelBild(t,'#c4152a','#ffffff',1024,130);for(const r of[0,Math.PI]){const b=mesh(new T.PlaneGeometry(11,1.4),T1,0,4.6,r?-.05:.05,q);b.rotation.y=r}}
     K.buckel=[];for(let s=70;s<w.L-60;s+=95){K.buckel.push(s);const p=bahnPunkt(w,s),b=mesh(new T.CylinderGeometry(1,1,7.4,20,1,false,0,Math.PI).rotateZ(Math.PI/2),sn,p.x,p.y-.05,p.z,o);b.scale.set(1,.5,1.9);b.rotation.set(-Math.atan(p.sl),Math.atan2(p.tx,p.tz),0,'YXZ')}
     K.muenz=[];for(let q=0;q<12;q++){const s=34+q*(w.L-70)/12,p=bahnPunkt(w,s,Math.sin(q*1.9)*2.6),c=mesh(muenzG,muenzStoff(),p.x,p.y+1.15,p.z);c.scale.setScalar(.62);c.castShadow=false;K.muenz.push({o:c,x:p.x,y:p.y,z:p.z,weg:0})}
@@ -5807,7 +5825,7 @@ function setzMit(k,x,y,z,a,dt){ // stellt das Kart hin, beim Umsteigen in einem 
   let h=0;if(k.um){const U_=k.um;U_.t+=dt;const u=sm(0,1,U_.t/U_.d);x=lerp(U_.x,x,u);y=lerp(U_.y,y,u);z=lerp(U_.z,z,u);a=U_.a+wrapA(a-U_.a)*u;h=Math.sin(Math.min(1,U_.t/U_.d)*Math.PI)*2.2;if(U_.t>=U_.d)k.um=null}
   k.x=x;k.y=y+h;k.z=z;k.a=a;k.grund=k.y;const l=lageWelt(x,z,k.i);if(!WELT.tu[l.i])k.i=k.hi=l.i;k.lat=99}
 function runter(k,x,z,a){ // steht wieder auf dem Boden
-  k.form='';k.zg=k.sg=k.sl=k.um=null;k.x=x??k.x;k.z=z??k.z;if(a!==undefined)k.a=k.va=a;const l=lageWelt(k.x,k.z,k.i);k.i=k.hi=l.i;k.lat=l.lat;k.vy=0;k.y=hoehe(k.x,k.z,l);k.falsch=0}
+  k.form='';k.zg=k.sg=k.sl=k.um=null;k.x=x??k.x;k.z=z??k.z;if(a!==undefined)k.a=k.va=a;const l=lageWelt(k.x,k.z,k.i);k.i=k.hi=l.i;k.lat=l.lat;k.vy=0;const h=hoehe(k.x,k.z,l);k.y=bodenKart(k.x,k.z,l,x===undefined?k.y:h);k.falsch=0}
 function mitfahren(k,e,dt){ // ein Schritt in einer der vier Formen, statt fahre()
   for(const n of['boost','dreh','schild','immun','msgT','limit','blitz','kmsg','nebel','stossT'])k[n]=Math.max(0,(k[n]||0)-dt);hupen(k,!!e.h,dt);k.gas=e.gas*.5;k.fed=0;k.rutsch=0;const f=k.form,auf=!!e.d&&!k.upAlt;k.upAlt=!!e.d;k.lenk=lerp(k.lenk,e.l,1-Math.exp(-8*dt));k.nAlt=e.n;k.itemAlt=e.i;
   const beruehrt=k.pl===0&&touchAn;(f==='zug'?zugFahrt:f==='seil'?seilFahrt:f==='schlitten'?schlittenFahrt:sprungFlug)(k,e,dt,auf,beruehrt);if(!k.form)return;k.falsch=0;ortTakt(k,dt)}
@@ -5826,7 +5844,7 @@ function zugFahrt(k,e,dt,auf,ber){
 function absprung(k,vy){k.form='sprung';k.um=k.zg=k.sg=k.sl=null;k.vy=vy;k.lat=99;k.luft=0}
 function sprungFlug(k,e,dt){
   k.luft=(k.luft||0)+dt;if(k.rampe>0)k.rampe-=dt;else k.vy-=17*dt;k.a+=k.lenk*.5*dt;k.x+=Math.sin(k.va)*k.v*dt;k.z+=Math.cos(k.va)*k.v*dt;k.y+=k.vy*dt;prallt(k,dt);k.nick=lerp(k.nick,clamp(k.vy*.03,-.4,.35),1-Math.exp(-6*dt));k.roll=lerp(k.roll||0,-k.lenk*.2,1-Math.exp(-4*dt));k.quer=0;const l=lageWelt(k.x,k.z,k.i);if(!WELT.tu[l.i])k.i=k.hi=l.i;k.lat=99;
-  if(k.vy<5&&zugFang(k,4.4,3.2,-1.4))return;const w=wasserBei(k.x,k.z),b=hoehe(k.x,k.z,l),nass_=w!==null&&b<w-.3;k.grund=nass_?w:b;if(k.y>k.grund||k.vy>0&&k.y>k.grund-1.5)return;const h=-k.vy;if(nass_){k.y=w;verwandle(k,'surf');spritzer(k,14);return}
+  if(k.vy<5&&zugFang(k,4.4,3.2,-1.4))return;const w=wasserBei(k.x,k.z),b=bodenKart(k.x,k.z,l,k.y-k.vy*dt),nass_=w!==null&&b<w-.3;k.grund=nass_?w:b;if(k.y>k.grund||k.vy>0&&k.y>k.grund-1.5)return;const h=-k.vy;if(nass_){k.y=w;verwandle(k,'surf');spritzer(k,14);return}
   runter(k);beben(k,clamp(h/26,.08,.5));klangBei('rempler',k);if(grafik>0)for(let q=0;q<8;q++)rauch(k.x+zf_(-1,1),k.y+.2,k.z+zf_(-1,1),zf_(-2,2),zf_(.4,1.6),zf_(-2,2),.9,1.3,1)}
 function zugFang(k,seit,hoch,tief){ // ist ein Wagen unter oder neben dem Kart? Dann landet es darauf
   const B=WELT.bahn;if(!B||RP||k.ki||k.fahne||CTF&&k.fahne)return false;for(const Z of B.z){if(k.zSperre?.Z===Z.nr&&k.zSperre.t>zeit)continue;for(const w of Z.w){const X=k.x-w.x,Y=k.z-w.z,s=Math.sin(w.a),c=Math.cos(w.a),u=X*s+Y*c,q=X*c-Y*s,o=k.y-(w.y+w.h);if(Math.abs(u)>w.l/2+1||Math.abs(q)>seit||o>hoch||o<tief)continue;aufZug(k,Z,w.c+clamp(u,-w.l/2+1.3,w.l/2-1.3),clamp(q,-.7,.7),w.art==='auto'?'Auf dem Autowagen!':'Auf dem Zugdach!');beben(k,.25);return true}}return false}
@@ -5957,7 +5975,7 @@ function fussModell(k){if(k.fussM)return k.fussM;const f=FAHRER[k.nr],m=k.fussM=
 function brueckeBei(x,z,y=1e9){ // Höhe des Wegs auf einer Brücke in Venedig, null daneben oder darunter
   let h=null;for(const b of WELT.br){const w=b.weg;if(!w||b[3]>90)continue;const dx=x-b[0],dz=z-b[1];if(Math.abs(dx)+Math.abs(dz)>w.E*1.5+w.B)continue;const s=dx*w.dx+dz*w.dz,q=dx*w.dz-dz*w.dx;if(Math.abs(s)>w.E||Math.abs(q)>w.B)continue;const e=w.y(s);if(e<y+1.1)h=Math.max(h??-1e9,e)}return h}
 function bodenFuss(x,z,i,y){const br=rampFuss(x,z,y);if(br!==null)return br;if(ST.venedig){const st=heimSteg(x,z),h=Math.max(grundV(x,z),st!==null&&y>st-1.6?st:-99),b=brueckeBei(x,z,y);return b===null?h:Math.max(h,b)}
-  const l=lageK(x,z,i);if(WELT.tu[l.i]||abstand(l.i,l.lat)<HALB+2.5)return hoehe(x,z,l);return feldAn(x,z)?.h(x,z)??hoehe(x,z,l)}
+  const l=lageK(x,z,i);if(WELT.tu[l.i]||abstand(l.i,l.lat)<HALB+2.5)return hoehe(x,z,l);return Math.max(feldAn(x,z)?.h(x,z)??hoehe(x,z,l),deckHoch(x,z,y))}
 function mauern(p,R=FUSS.r){ // schiebt p {x, y, z} aus allem Festen. true, wenn etwas im Weg war
   let da=rampWand(p,R);const x0=p.x,z0=p.z;
   for(const c of kollBei(p.x,p.z)){if(c.weg||p.y+1.5<c.u||p.y+.35>c.o)continue;const dx=p.x-c.x,dz=p.z-c.z;if(c.b){da=ausKasten(p,c.x,c.z,c.s,c.c,c.b,c.l,R)||da}else{const d=Math.hypot(dx,dz)||.01,t=c.q+R-d;if(t>0){p.x+=dx/d*t;p.z+=dz/d*t;da=true}}}
@@ -6155,7 +6173,7 @@ function luftFahrt(k,e,dt){
     const j=ix(clamp(Math.round(k.i+f.r.s*26/DS),WELT.kanten[WELT.kante[ix(k.i)]].von,WELT.kanten[WELT.kante[ix(k.i)]].bis)),p=punkt(j,V?0:-f.r.s*HB[j]*.45),w=wrapA(Math.atan2(p.x-k.x,p.z-k.z)-f.h);if(Math.abs(w)<.6)f.h+=clamp(w,-.28*dt,.28*dt)}
   k.x+=Math.sin(f.h)*f.v*dt;k.z+=Math.cos(f.h)*f.v*dt;k.a=k.va=f.h;k.v=f.v;prallt(k,dt);if(V)amUfer(k,BOOT[k.boot].R,BOOT[k.boot].L,dt,true);if(k.v!==f.v){if(k.v<0){f.v=-k.v;f.h=k.va+Math.PI}else{f.v=k.v;f.h=k.va}}
   k.vy-=G*dt;k.y+=k.vy*dt;const l=lageK(k.x,k.z,k.i);k.i=k.hi=l.i;k.lat=V?99:l.lat;if(V){k.prog=l.i;k.sd=sdV(k.x,k.z)}k.falsch=0;
-  let g=V?0:hoehe(k.x,k.z,l),w=V?null:wasserBei(k.x,k.z);if(w!==null&&w>g+.5)g=w;else w=null;const b=rampeBei(k.x,k.z);if(b&&b.u>=0&&b.u<=b.r.l&&Math.abs(b.w)<b.r.b/2)g=Math.max(g,rampenHoehe(b.r,b.u));
+  let g=V?0:bodenKart(k.x,k.z,l,k.y-k.vy*dt),w=V?null:wasserBei(k.x,k.z);if(w!==null&&w>g+.5)g=w;else w=null;const b=rampeBei(k.x,k.z);if(b&&b.u>=0&&b.u<=b.r.l&&Math.abs(b.w)<b.r.b/2)g=Math.max(g,rampenHoehe(b.r,b.u));
   if(f.echt)for(const o of verkehr)if(!o.weit&&o.k)for(const p of o.k)if((p.x-k.x)**2+(p.z-k.z)**2<(o.hl?16:8)&&k.y>p.y+1.1)f.ueber.add(o);
   k.grund=g;k.a=f.h+f.a0+f.dreh;k.va=f.h;k.vA=k.v=f.v;k.salto=f.salto;k.nick=lerp(k.nick,clamp(Math.atan2(k.vy,Math.max(6,f.v))*.7,-.5,.5),1-Math.exp(-6*dt));if(k.y<=g&&k.vy<0||f.t>8)landen(k,g,w!==null)}
 const PATZER=['Bauchlandung!','Räder nach unten!','Das war kopfüber!','Kopf unten, Räder oben!'];
@@ -7176,6 +7194,7 @@ queueMicrotask(()=>{ // steht das Handy im Spiel bereit, kommt der Coup auch dor
 // Eingeklappte Einstellungen: es ist immer höchstens ein Fach offen
 /* ===== Version und Änderungen: bei jeder Veröffentlichung oben eine Zeile ergänzen, die oberste Nummer steht im Startdialog ===== */
 const NEUES=[
+  ['1.59','31.12.2026',['Freie Fahrt: Bahnmauern, Brückenpfeiler, Tunnel und Seilbahnstationen sind jetzt fest, du steckst nicht mehr mitten in der Wand','Auf Gleisen, Bahnsteigen, Talstationen und Schlittelwegen rollen die Räder obenauf statt halb im Boden. Von einer hohen Bahnmauer fällst du hinunter','Andermatt–Gemsstock: Der Schlittelweg führt nicht mehr durch die beiden Stationen und ist dadurch etwas kürzer']],
   ['1.58','31.12.2026',['Dein Fahrzeug hinterlässt jetzt richtige Spuren: im Schnee auf der Strasse und daneben, bei Regen braune Spuren in der Wiese','Postauto, Traktor, Pistenfahrzeug, Velo und Töff haben je eigene Spuren. Schneit es weiter, werden sie langsam wieder zugedeckt']],
   ['1.57','31.12.2026',['Freie Fahrt: An sehr steilen Hängen kippt dein Fahrzeug um und rollt den Berg hinunter. Zuerst steht es auf zwei Rädern: Wer dann talwärts lenkt, fängt es ab','Hohe Fahrzeuge wie Postauto und Traktor kippen früher als das Kart, das Pistenfahrzeug zuletzt. Danach stellt sich das Fahrzeug von selbst wieder auf']],
   ['1.56','31.12.2026',['Zusammen spielen ist wieder leicht zu finden: Unter «Mit Freunden» wählst du jetzt direkt Freie Fahrt, Rennen, Fahnenjagd oder Räuber und Polizist','Auch bei «Freie Fahrt» und «Rennen» holst du über «Mitspieler» Freunde dazu']],
@@ -7564,7 +7583,7 @@ function netzFahre(k,dt){
   k.v=lerp(k.v,s.v,1-Math.exp(-12*dt));k.va+=wrapA(s.va-k.va)*u;k.a+=wrapA(s.a-k.a)*u;k.lenk=lerp(k.lenk,k.lenkZ||0,u);k.x+=Math.sin(k.va)*k.v*dt;k.z+=Math.cos(k.va)*k.v*dt;
   if(Math.hypot(zx-k.x,zz-k.z)>14){k.x=zx;k.z=zz;k.spA=null}else{k.x=lerp(k.x,zx,u);k.z=lerp(k.z,zz,u)}
   if(WELT){ // Höhe und Neigung kommen vom anderen Computer, auf der Strasse sitzt das Kart auf dem eigenen Belag auf
-    let y=s.y+s.vy*alt;k.i=k.hi=s.i;k.prog=s.prog;if(k.form){k.lat=99;k.grund=k.form==='boot'?0:k.form==='fuss'?bodenFuss(k.x,k.z,s.i,y):Math.max(grund(k.x,k.z),wasserBei(k.x,k.z)??-1e9)}else{const l=lageK(k.x,k.z,s.i);k.lat=l.lat;const h=hoehe(k.x,k.z,l);if(Math.abs(h-y)<1.2)y=h}
+    let y=s.y+s.vy*alt;k.i=k.hi=s.i;k.prog=s.prog;if(k.form){k.lat=99;k.grund=k.form==='boot'?0:k.form==='fuss'?bodenFuss(k.x,k.z,s.i,y):Math.max(grund(k.x,k.z),wasserBei(k.x,k.z)??-1e9)}else{const l=lageK(k.x,k.z,s.i);k.lat=l.lat;const h=bodenKart(k.x,k.z,l,y);if(Math.abs(h-y)<1.2)y=h}
     k.y=Math.abs(k.y-y)>9?y:lerp(k.y,y,1-Math.exp(-16*dt));k.nick+=wrapA(s.nick-k.nick)*u;k.roll=wrapA((k.roll||0)+wrapA(s.roll-(k.roll||0))*u);k.quer=lerp(k.quer||0,s.quer,u);if(k.form==='boot'&&netz.chef&&!k.ki)krumen(k,dt);return}
   const l=lageK(k.x,k.z,k.i);k.i=l.i;k.lat=l.lat;k.hi=haupt(l.i);k.prog=s.prog+s.v*alt/DS;
   const y=hoehe(k.x,k.z,l),vx=k.x+Math.sin(k.a)*1.6,vz=k.z+Math.cos(k.a)*1.6;k.y=Math.max(y-.15,lerp(k.y,y,1-Math.exp(-22*dt)));k.nick=lerp(k.nick,Math.atan2(hoehe(vx,vz,lageK(vx,vz,k.i))-y,1.6),1-Math.exp(-9*dt));k.roll=lerp(k.roll||0,-k.lenk*clamp(k.v/24,0,1)*.075,1-Math.exp(-7*dt));neigeQuer(k,dt);

@@ -83,4 +83,6 @@ if __name__=='__main__':
         if r:ax.plot(r[0][:,0],r[0][:,1],'r',lw=1.5)
         else:print('  kein Weg')
         aus['seil'].append(dict(n=b['n'],berg=b['berg'],unten=u,oben=o,dreh=b.get('dreh',0),weg=[round(float(v),2) for q in zip(r[0][:,0],r[1],r[0][:,1]) for v in q] if r else []))
+        if 'schnitt' in b: # Weg vor den Stationen kürzen, damit er nicht durch sie hindurchführt. Die Höhe der Stationen bleibt
+            s=aus['seil'][-1];v=s['weg'];i,j=b['schnitt'];s.update(yo=v[1],yu=v[-2],weg=v[i*3:j*3])
     p.tight_layout();p.savefig('plan.png',dpi=60);json.dump(aus,open('bahn.json','w'),separators=(',',':'),ensure_ascii=False)
