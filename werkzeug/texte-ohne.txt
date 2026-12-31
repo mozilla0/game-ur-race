@@ -40,7 +40,7 @@ Bravissimo!
 Bristen
 Brunnen
 Buonissima!
-CARABINIERI
+POLIZIA LIMONCELLO
 CC 112 KR
 CC·112 500
 CH
@@ -86,7 +86,7 @@ Eschenbach ↗
 F. SCHILLER
 FP 284 KT
 Fahrmusik
-Fiat 500
+Nocciolina
 Flüelen
 Fr.
 Fruttberg
@@ -439,3 +439,8 @@ Français
 Italiano
 English
 NFD
+GELATO TURBO
+PL 112 LI
+PL·112 007
+CS·007 01
+CS·007 0{}

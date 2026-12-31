@@ -1,6 +1,6 @@
-"""Berechnet die Klänge für Italien: Zweizylinder des Fiat 500, Anlasser, Hupe, Zikaden und Meeresrauschen.
+"""Berechnet die Klänge für Italien: Zweizylinder der Nocciolina, Anlasser, Hupe, Zikaden und Meeresrauschen.
 
-Aufruf: python3 werkzeug/fiat.py sounds    (braucht numpy, scipy, soundfile und ffmpeg)
+Aufruf: python3 werkzeug/nocciolina.py sounds    (braucht numpy, scipy, soundfile und ffmpeg)
 Alle Klänge sind gerechnet, es stecken keine fremden Aufnahmen darin. Die Schlaufen sind kreisförmig gefaltet und darum nahtlos.
 """
 import sys,os,subprocess,numpy as np,soundfile as sf
@@ -24,13 +24,13 @@ def motor(f,sek=2.2):
     Y=np.fft.rfft(y);q=np.fft.rfftfreq(n,1/SR);y=np.fft.irfft(Y*(np.clip(q,40,2600)/300)**1.15,n);y=np.tanh(y/np.abs(y).max()*2.2);tick=band(tick,1800,6500);tick/=np.abs(tick).max();luft=band(rng.standard_normal(n),350,1700);luft/=luft.std()
     puls=.55+.45*np.sin(2*np.pi*k*u);sing=np.sin(2*np.pi*round(k*9)*u)*.5+np.sin(2*np.pi*round(k*4.5)*u)*.5 # Gebläse der Luftkühlung
     dreh=(f-14)/62;return band(y+.16*tick*(1.25-.5*dreh)+.035*luft*puls*(.6+1.6*dreh)+.045*sing*dreh,45,9000)
-for i,f in enumerate((14,28,48,76)):schreibe(f'fiat-{i+1}',motor(f))
+for i,f in enumerate((14,28,48,76)):schreibe(f'noccio-{i+1}',motor(f))
 # Anlasser mit Seilzug: Ritzel rückt ein, Motor wird gedreht, springt an
 n=int(1.7*SR);t=np.arange(n)/SR;an=np.zeros(n);w=2*np.pi*np.cumsum(330+70*np.sin(2*np.pi*7.5*t))/SR
 an+=(np.sign(np.sin(w))*.25+np.sin(w*2.02)*.3+rng.standard_normal(n)*.25)*(.55+.45*np.sin(2*np.pi*7.5*t))*np.clip(t/.03,0,1)*np.clip((1.0-t)/.05,0,1);an=band(an,250,3500)*.6;an[:int(.03*SR)]+=band(rng.standard_normal(n),900,5000)[:int(.03*SR)]*1.2
-m=motor(24,1.2)[:int(.8*SR)];m=m/np.abs(m).max()*np.minimum(1,np.arange(len(m))/SR/.05)*np.clip((.8-np.arange(len(m))/SR)/.3,0,1);an[int(.9*SR):int(.9*SR)+len(m)]+=m*1.1;schreibe('fiat-start',an,False,.12)
+m=motor(24,1.2)[:int(.8*SR)];m=m/np.abs(m).max()*np.minimum(1,np.arange(len(m))/SR/.05)*np.clip((.8-np.arange(len(m))/SR)/.3,0,1);an[int(.9*SR):int(.9*SR)+len(m)]+=m*1.1;schreibe('noccio-start',an,False,.12)
 # Hupe: eine einzige, etwas heisere Membran
-n=int(.42*SR);t=np.arange(n)/SR;h=sum(np.sin(2*np.pi*415*k*t+k)*g for k,g in((1,.7),(2,.9),(3,1),(4,.7),(5,.75),(6,.4),(7,.45),(8,.25),(9,.2),(11,.12)));h=np.tanh(h*.7)*(1+.12*np.sin(2*np.pi*83*t));e=np.clip(t/.012,0,1)*np.clip((.42-t)/.05,0,1);schreibe('fiat-hupe',np.r_[h*e,np.zeros(int(.05*SR))],False,.2)
+n=int(.42*SR);t=np.arange(n)/SR;h=sum(np.sin(2*np.pi*415*k*t+k)*g for k,g in((1,.7),(2,.9),(3,1),(4,.7),(5,.75),(6,.4),(7,.45),(8,.25),(9,.2),(11,.12)));h=np.tanh(h*.7)*(1+.12*np.sin(2*np.pi*83*t));e=np.clip(t/.012,0,1)*np.clip((.42-t)/.05,0,1);schreibe('noccio-hupe',np.r_[h*e,np.zeros(int(.05*SR))],False,.2)
 # Zikaden: mehrere Tiere, jedes schnarrt in eigenen Schüben
 n=int(5*SR);u=np.arange(n)/n;z=np.zeros(n)
 for i in range(9):

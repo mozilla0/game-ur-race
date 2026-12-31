@@ -2,7 +2,7 @@
 
 <h1 align="center">Kehrenkönig</h1>
 
-<p align="center">3D-Kartrennen über sechs Alpenpässe und durch die Linthebene, dazu freie Fahrt durch die offene Schweiz von Rapperswil bis Airolo und im alten Fiat 500 durch Süditalien und mit dem Boot durch die Kanäle von Venedig. Für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
+<p align="center">3D-Kartrennen über sechs Alpenpässe und durch die Linthebene, dazu freie Fahrt durch die offene Schweiz von Rapperswil bis Airolo und in der alten Nocciolina durch Süditalien und mit dem Boot durch die Kanäle von Venedig. Für bis zu vier Spieler im Splitscreen, online oder allein gegen den Computer. Mit Verkehr, Wetter, Alpabzug und Steinschlag. Das Handy wird auf Wunsch zum Controller.<br>Läuft im Browser und dient als Prototyp für eine spätere Version auf dem Apple TV.</p>
 
 <p align="center"><img src="bilder/klausen.gif" alt="Karts fahren auf der Passstrasse bei Urigen am Klausen" width="640"></p>
 
@@ -145,14 +145,14 @@ Dein Haus hält alles aus, auch Bomben. Online sehen alle die Häuser, gekauft w
 In der freien Fahrt steigst du mit `U` aus (Spieler 2 mit `J`, Controller Y/△ halten, am Bildschirm der Knopf mit dem Männchen) und gehst als dein Tier zu Fuss weiter:
 
 - **Zu Fuss:** gehen, rennen, springen und schwimmen, mit Schwimmring. Am Kai in Venedig zieht sich die Figur von selbst hoch. Kommt ein Auto, springt sie zur Seite, verletzt wird niemand.
-- **Ausleihen:** Neben einem Fahrzeug nochmals `U`: Autos, Wohnwagen, Lastwagen, Postautos, Traktoren, Schneepflüge, Velos und Töffs, in Italien Fiat 500, Vespa und Ape, in Venedig Gondel, Wassertaxi, Lastkahn, Vaporetto, Ambulanz, Wassertöff und Polizeiboot. Jedes fährt sich anders. Der Fahrer steigt aus, macht einen Spruch und spaziert weiter. Wer ein Polizeiboot nimmt, hat einen Fahndungsstern.
+- **Ausleihen:** Neben einem Fahrzeug nochmals `U`: Autos, Wohnwagen, Lastwagen, Postautos, Traktoren, Schneepflüge, Velos und Töffs, in Italien Nocciolina, Vespa und Ape, in Venedig Gondel, Wassertaxi, Lastkahn, Vaporetto, Ambulanz, Wassertöff und Polizeiboot. Jedes fährt sich anders. Der Fahrer steigt aus, macht einen Spruch und spaziert weiter. Wer ein Polizeiboot nimmt, hat einen Fahndungsstern.
 - **Eigenes Fahrzeug:** bleibt stehen, bis du zurückkommst. Zu Fuss setzt dich `R` sofort wieder hinein.
 - **Zug, Seilbahn, Schlitten:** gehen auch zu Fuss.
 - **Nicht möglich** beim Aussteigen: Capture the Flag, Räuber und Polizist, während einer Mission und in der ersten Fahrt.
 
 ## Fliegen, surfen, tauchen
 
-<img src="bilder/fliegen.jpg" alt="Fiat 500 mit ausgeklapptem Rotor über der Küste bei Tropea" width="640">
+<img src="bilder/fliegen.jpg" alt="Nocciolina mit ausgeklapptem Rotor über der Küste bei Tropea" width="640">
 
 In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Süditalien (in Venedig wechselt die gleiche Taste das Boot):
 
@@ -165,7 +165,7 @@ In der freien Fahrt verwandelt sich das Auto, in der Schweiz wie in Süditalien 
 | | |
 |---|---|
 | **Urnersee bei Sisikon** ![Kart auf dem Surfbrett, die Felswände spiegeln sich im Urnersee](bilder/wasser-urnersee.jpg) | **Strand bei Amalfi** ![Türkises Meer mit Brandung vor Amalfi](bilder/wasser-amalfi.jpg) |
-| **Surfen vor Tropea** ![Fiat 500 auf einem Surfbrett](bilder/surfen.jpg) | **Tauchen im Meer** ![Fiat 500 als U-Boot neben einem Fischschwarm](bilder/tauchen.jpg) |
+| **Surfen vor Tropea** ![Nocciolina auf einem Surfbrett](bilder/surfen.jpg) | **Tauchen im Meer** ![Nocciolina als U-Boot über dem Meeresgrund](bilder/tauchen.jpg) |
 
 ## Missionen und Münzen
 
@@ -271,9 +271,9 @@ Wer in der freien Fahrt zu viel in die Luft sprengt, wird von der Polizei gesuch
 - **Entkommen:** 11 bis 19 Sekunden ausser Sicht bleiben, je nach Sternen. Dann blinken die Sterne. Oder ab ins [Spritzwerk](#spritzwerk). Unter Wasser sieht einen niemand.
 - **Erwischt:** wer stehen bleibt und Polizei neben sich hat, sitzt 10 Sekunden im Gefängnis und bekommt 100 Franken Busse pro Stern. In Venedig sind es 50 Euro pro Stern ohne Gefängnis. Münzen kostet es keine.
 
-In Italien fahren die Carabinieri im schwarzen Alfa Romeo und im alten Fiat 500, beide mit weissem Dach. In Venedig kommen Polizeiboote und Kanalsperren. Solange man gesucht wird, geht kein Sprung auf der Karte. Bei Capture the Flag gibt es keine Fahndung.
+In Italien fährt die Polizia Limoncello: im schnellen Gelato Turbo und in der kleinen Nocciolina, beide schwarz und gelb. Polizei und Autos sind frei erfunden. In Venedig kommen Polizeiboote und Kanalsperren. Solange man gesucht wird, geht kein Sprung auf der Karte. Bei Capture the Flag gibt es keine Fahndung.
 
-<img src="bilder/carabinieri.jpg" alt="Alfa Romeo und Fiat 500 der Carabinieri in Tropea, oben am Tag, unten nachts mit Blaulicht und Scheinwerfern" width="100%">
+<img src="bilder/polizia-limoncello.jpg" alt="Gelato Turbo und Nocciolina der Polizia Limoncello in Tropea, oben am Tag, unten nachts mit Blaulicht und Scheinwerfern" width="100%">
 
 ## Spritzwerk
 
@@ -299,7 +299,7 @@ Im Menü und in der Pause führt **Garage** in den Laden. Antippen zeigt die War
 | Fahrzeug | Münzen | Eigenheit |
 |---|---|---|
 | Kart | gratis | schnell und wendig |
-| Fiat 500 | 300 | sehr wendig, etwas langsamer |
+| Nocciolina | 300 | sehr wendig, etwas langsamer |
 | Traktor | 450 | gemütlich auf der Strasse, stark auf der Wiese |
 | Postauto | 700 | gross und schwer, mit Dreiklanghorn |
 | Pistenfahrzeug | 900 | rutscht auf Schnee nicht und pflügt durch jede Verwehung |
@@ -385,29 +385,29 @@ In der freien Fahrt ist auch neben der Strasse etwas los:
 
 Liegt Schnee, bleiben Kühe, Schafe und Traktoren im Stall.
 
-## Italien im Fiat 500
+## Italien in der Nocciolina
 
 <img src="bilder/kanone.jpg" alt="Ein gesprengtes Haus in Maseltrangen, Balken fliegen durch die Luft" width="640">
 
-<img src="bilder/baum-faellen.jpg" alt="Fiat 500 knickt bei Tropea eine Pinie um, der Strunk bleibt stehen" width="640">
+<img src="bilder/baum-faellen.jpg" alt="Nocciolina knickt in Tropea eine Zypresse um" width="640">
 
-<img src="bilder/hangneigung.jpg" alt="Fiat 500 liegt bei Amalfi schräg am Hang über dem Meer" width="640">
+<img src="bilder/hangneigung.jpg" alt="Nocciolina liegt bei Amalfi schräg am Hang über dem Meer" width="640">
 
-<img src="bilder/italien-amalfi.jpg" alt="Gelber Fiat 500 auf der Amalfitana, vorne Positano am Hang" width="640">
+<img src="bilder/italien-amalfi.jpg" alt="Gelbe Nocciolina auf der Amalfitana bei Positano" width="640">
 
-In der freien Fahrt lässt sich oben zwischen **Schweiz im Kart**, **Italien im Fiat 500** und **Venedig im Boot** wählen. In Italien fahren alle Spieler den alten Fiat 500 (1957 bis 1975), mit offenem Faltdach, Zweizylinder und eigener Hupe. Er ist etwas gemütlicher als das Kart.
+In der freien Fahrt lässt sich oben zwischen **Schweiz im Kart**, **Italien in der Nocciolina** und **Venedig im Boot** wählen. In Italien fahren alle Spieler die Nocciolina, einen erfundenen Kleinwagen mit Glotzaugen, lachendem Grill, offenem Faltdach, Zweizylinder und eigener Hupe. Sie ist etwas gemütlicher als das Kart.
 
 - **Amalfiküste:** Sorrent, Positano, Amalfi, Ravello, der Valico di Chiunzi und Salerno.
 - **Kalabrien:** die Küstenstrasse über Pizzo nach Tropea und Capo Vaticano, dazu die Autobahn A2 bis Cosenza.
 - **Bergstrasse:** von Campora San Giovanni die Kehren hinauf über Aiello Calabro nach Grimaldi (Provinz Cosenza).
 - **Grimaldi:** Das Strassennetz des Dorfs stammt aus OpenStreetMap und ist fast in Originalgrösse. Dort sind nur 29 Gebäude erfasst, darum hat `werkzeug/italien.py` rund 1100 weitere Häuser entlang der echten Gassen aufgestellt. Wie überall sind die Hauswände fest.
-- **Unterwegs:** alte Fiat 500, Vespas, dreirädrige Kleinlaster mit Zitronen und blaue Busse. Zikaden zirpen, am Ufer rauscht das Meer.
+- **Unterwegs:** alte Nocciolinas, Vespas, dreirädrige Kleinlaster mit Zitronen und blaue Busse. Zikaden zirpen, am Ufer rauscht das Meer.
 
 Ausserhalb von Grimaldi gilt der gleiche Massstab wie in der Schweiz. Die Amalfiküste ist näher an Kalabrien gerückt, damit die Fahrt dazwischen nicht zu lang wird.
 
 | | |
 |---|---|
-| **Bergstrasse nach Grimaldi** ![Fiat 500 in den Kehren bei Aiello Calabro](bilder/italien-bergstrasse.jpg) | **Im Dorf Grimaldi** ![Fiat 500 in einer Gasse mit Fensterläden und Balkonen](bilder/italien-grimaldi.jpg) |
+| **Bergstrasse nach Grimaldi** ![Nocciolina in den Kehren bei Aiello Calabro](bilder/italien-bergstrasse.jpg) | **Im Dorf Grimaldi** ![Nocciolina in einer Gasse mit Fensterläden und Balkonen](bilder/italien-grimaldi.jpg) |
 | **Bei Tropea** ![Küstenstrasse mit Pinien, Zypressen und Zitronen](bilder/italien-tropea.jpg) | **Karte** ![Übersichtskarte von Tropea bis zur Amalfiküste](bilder/italien-karte.jpg) |
 
 ## Venedig im Boot
@@ -635,8 +635,8 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `LEIH`, `steigAus`, `steigEin`, `laufeFuss`, `bodenFuss`, `PARKT`, `liefere`: Aussteigen und Umsteigen. `LEIH` hat pro Fahrzeugart Mass, Fahrverhalten und Sitzplatz, `PARKT` sind die abgestellten Fahrzeuge
 - `SCHRITTE`, `einstiegStart`: Erste Fahrt. Ein neuer Schritt ist ein Eintrag in `SCHRITTE`
 - `ladeBahnen`, `baueBahnen`, `stelleZuege`, `mitfahren`, `zugFahrt`, `seilFahrt`, `schlittenFahrt`: Zug, Seilbahnen und Schlitten. Züge und Kabinen stehen nach der gemeinsamen Uhr, darum sehen online alle dasselbe. `trassenBoden` ebnet den Boden unter Gleis und Schlittelweg ein. Gleis und Wege in `welt/bahn.json` plant `werkzeug/bahn/plan.py`
-- `bauPolizei`, `bauAlfa`, `bauFiatCarabinieri`: Streifenwagen, in der Schweiz ein Kombi, in Italien Alfa Romeo und Fiat 500 der Carabinieri. Bei Räuber und Polizist fährt die Polizei in Italien den Alfa
-- `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauFiat`: Italien und der Fiat 500. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/fiat.py`
+- `bauPolizei`, `bauLimousine`, `bauNoccioPolizei`: Streifenwagen, in der Schweiz ein Kombi, in Italien Gelato Turbo und Nocciolina der Polizia Limoncello. Bei Räuber und Polizist fährt die Polizei in Italien den Gelato Turbo
+- `ITALIEN`, `REGION`, `baueItalWelt`, `italHaeuser`, `italPflanzen`, `bauNoccio`: Italien und die Nocciolina. Die Daten macht `werkzeug/italien.py`, Motor, Hupe, Zikaden und Meer rechnet `werkzeug/nocciolina.py`
 - `WASSER`: Wasser in Venedig, in den Seen und im Meer (`see`, `vorSee`; Tiefe aus dem Höhenraster und aus einem Bild des Grundes von oben). Spiegelbild aus einer gespiegelten Kamera, Wellenfeld rund um jeden Spieler auf der Grafikkarte, Schaum und Farbe im Material
 - `tierForm`, `neuesTier`, `stelleTier`, `menschForm`, `bauPerson`, `stelleMensch`, `starrerMensch`, `belebe`: Tiere und Menschen mit glatter Haut und Skelett. `belebe` misst einmal pro Bild den Weg und bewegt danach Beine, Arme und Räder. Eine feste Haltung (sitzen, Velo fahren) steht in `p.m.haltung`, Beispiele sind `SITZ`, `STAND` und `TOEFFSITZ`
 - `VENEDIG`, `BOOT`, `bootFahrt`, `baueStadt`, `baueBruecken`, `baueWahrzeichen`, `venedigVerkehr`, `jage`, `HOLZ`, `TIERE`: Venedig, die drei Boote, Bootsverkehr, Verfolgungsjagd, Treibholz und Tiere. Die Daten macht `werkzeug/venedig.py`. Ufer und Kanalbreite stehen als Abstandsraster in `welt/venedig.bin`, `sdV(x,z)` liest den Abstand zum Ufer in Metern
@@ -668,7 +668,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `szene`, `filmWahl`, `filmBlick`: Auswahl und Kameras der Wiederholung
 - `leib`, `karosse`: Formen für Tiere, Fahrer und Fahrzeuge
 - `hautNetz`, `tierForm`, `neuesTier`: Tiere aus einem Guss mit Skelett. `GANG` und `stelleTier` rechnen Schritt, Trab und Galopp von den Füssen her
-- `belebe`: misst einmal pro Bild den Weg von Tieren und Fahrzeugen und bewegt danach Beine und Räder. `rad` und `fiatRad` melden ihre Räder selbst an, `backe` gibt ihnen eigene Knochen
+- `belebe`: misst einmal pro Bild den Weg von Tieren und Fahrzeugen und bewegt danach Beine und Räder. `rad` und `noccioRad` melden ihre Räder selbst an, `backe` gibt ihnen eigene Knochen
 - `FAHRER`: Namen, Farben, Kontrollschilder und Stärken der vier Karts
 - `KI`: Stärke der Computergegner
 - `HANDY`: Adresse der Handy-Steuerung und Vermittlungsserver
@@ -741,7 +741,7 @@ Alle ausser der Moderation im Autoradio stehen unter [CC0](https://creativecommo
 | Musik: Bläser, Streicher, Klarinette, Pauken | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) von Versilian Studios |
 | Musik: Schlagzeug | [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) von Versilian Studios und Karoryfer Samples |
 | Musik: Gitarren, Bass | [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), [Black And Blue Basses](https://github.com/sfzinstruments/karoryfer.black-and-blue-basses) von Karoryfer Samples |
-| `fiat-1` bis `fiat-4`, `fiat-start`, `fiat-hupe`, `zikaden`, `meer` | berechnet mit `werkzeug/fiat.py`, keine Aufnahme |
+| `noccio-1` bis `noccio-4`, `noccio-start`, `noccio-hupe`, `zikaden`, `meer` | berechnet mit `werkzeug/nocciolina.py`, keine Aufnahme |
 | Musik Italien: Akkordeon, Mandoline, Gitarre, Kontrabass | berechnet mit `werkzeug/musik.py`, keine Aufnahme |
 | Musik: Zither | [Hungarian Zither](https://github.com/sfzinstruments/hungarian_zither) |
 | `asphalt`, `fels`, `kies`, `pflaster` | [Poly Haven](https://polyhaven.com): Tarred Gravel, Rock Boulder Dry, Gray Rocks, Cobblestone Square |
