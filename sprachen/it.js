@@ -1929,5 +1929,21 @@ window.SPRACHE.da('it',{
 "{} Im Zeitfahren hat jedes Fahrzeug eigene Bestzeiten.":"{} A cronometro ogni veicolo ha i suoi record.",
 "Jeder Spieler wählt sein Fahrzeug jetzt direkt vor der Fahrt, in allen Spielarten, auch online und am Handy: Kart, Nocciolina und alles, was ihr in der Garage gekauft habt. In Venedig wählt jeder sein Boot":"Ogni giocatore ora sceglie il suo veicolo subito prima della partenza, in tutte le modalità, anche online e sul telefono: kart, Nocciolina e tutto ciò che avete comprato in garage. A Venezia ognuno sceglie la sua barca",
 "Die Nocciolina ist jetzt gratis. Wer schon bezahlt hat, bekommt die 300 Münzen zurück":"La Nocciolina ora è gratis. Chi ha già pagato riceve indietro le 300 monete",
-"Im Zeitfahren hat jedes Fahrzeug eine eigene Bestzeit und einen eigenen Geist. Bei Räuber und Polizist kannst du auch als Polizist dein eigenes Fahrzeug nehmen, dann mit Blaulicht":"A cronometro ogni veicolo ha il suo record e il suo fantasma. A Guardie e ladro puoi usare il tuo veicolo anche come poliziotto, con il lampeggiante"
+"Im Zeitfahren hat jedes Fahrzeug eine eigene Bestzeit und einen eigenen Geist. Bei Räuber und Polizist kannst du auch als Polizist dein eigenes Fahrzeug nehmen, dann mit Blaulicht":"A cronometro ogni veicolo ha il suo record e il suo fantasma. A Guardie e ladro puoi usare il tuo veicolo anche come poliziotto, con il lampeggiante",
+"Rutschauto":"Macchinina a spinta",
+"Für die Kleinsten: Angeschoben wird mit den Füssen. Federleicht, sehr wendig und mit Nuggi.":"Per i più piccoli: si spinge con i piedi. Leggerissima, molto agile e con il ciuccio.",
+"Badewanne":"Vasca da bagno",
+"Baden bei voller Fahrt, mit Schaum, Dusche und Quietschente. Liegt satt auf der Strasse.":"Un bagno a tutta velocità, con schiuma, doccia e paperella. Tiene bene la strada.",
+"Fondue-Mobil":"Fonduemobile",
+"Ein Caquelon auf Rädern. Der Käse blubbert, die Flamme brennt, und wer sein Brot verliert, zahlt eine Runde.":"Un caquelon su ruote. Il formaggio ribolle, la fiamma arde e chi perde il pane paga un giro.",
+"Einhorn-Auto":"Auto unicorno",
+"Goldenes Horn, Regenbogenmähne und bei Tempo ein Regenbogen hinter dir. Beim Hupen wiehert es.":"Corno dorato, criniera arcobaleno e, in velocità, un arcobaleno dietro di te. Se suoni il clacson, nitrisce.",
+"Dino-Auto":"Auto dino",
+"Stampft über jede Wiese und rempelt kräftig. Beim Hupen reisst er das Maul auf und brüllt.":"Attraversa ogni prato e dà forti spintoni. Se suoni il clacson, spalanca le fauci e ruggisce.",
+"Quietschtier":"Giocattolo che squittisce",
+"Einhorn":"Unicorno",
+"Dino-Gebrüll":"Ruggito di dino",
+"Fünf neue Spassfahrzeuge in der Garage: Rutschauto, Badewanne, Fondue-Mobil, Einhorn-Auto und Dino-Auto. Du fährst damit überall, wo du dein Fahrzeug wählen kannst":"Cinque nuovi veicoli buffi nel garage: macchinina a spinta, vasca da bagno, fonduemobile, auto unicorno e auto dino. Li guidi ovunque tu possa scegliere il veicolo",
+"Es lebt an Bord: Auf dem Rutschauto schieben die Beine an, aus der Badewanne steigen Seifenblasen, das Einhorn zieht bei Tempo einen Regenbogen hinter sich her, und der Dino brüllt beim Hupen":"C’è vita a bordo: le gambe spingono la macchinina, dalla vasca salgono bolle di sapone, l’unicorno in velocità lascia un arcobaleno e il dino ruggisce quando suoni il clacson",
+"Drei neue Hupen: Quietschtier, Einhorn und Dino-Gebrüll":"Tre nuovi clacson: giocattolo che squittisce, unicorno e ruggito di dino"
 });

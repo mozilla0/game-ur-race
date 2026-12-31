@@ -303,8 +303,15 @@ Im Menü und in der Pause führt **Garage** in den Laden. Antippen zeigt die War
 | Traktor | 450 | gemütlich auf der Strasse, stark auf der Wiese |
 | Postauto | 700 | gross und schwer, mit Dreiklanghorn |
 | Pistenfahrzeug | 900 | rutscht auf Schnee nicht und pflügt durch jede Verwehung |
+| Rutschauto | 150 | federleicht und sehr wendig, die Beine schieben an |
+| Badewanne | 400 | ruhig auf der Strasse, mit Schaum, Dusche und Quietschente |
+| Fondue-Mobil | 550 | zieht gut an, der Käse blubbert |
+| Einhorn-Auto | 750 | schnell, bei Tempo mit Regenbogen |
+| Dino-Auto | 850 | stark auf der Wiese, brüllt beim Hupen |
 
-Dazu kommen zwölf Lackierungen (80 bis 600 Münzen), von Kuhflecken und Alpkäse bis Gold, und zehn Hupen (60 bis 320 Münzen), von der Veloglocke bis zum Jodel.
+<img src="bilder/spassautos.jpg" alt="Rutschauto, Badewanne, Fondue-Mobil, Einhorn-Auto und Dino-Auto" width="100%">
+
+Dazu kommen zwölf Lackierungen (80 bis 600 Münzen), von Kuhflecken und Alpkäse bis Gold, und dreizehn Hupen (60 bis 320 Münzen), von der Veloglocke bis zum Jodel.
 
 - Gekauftes gehört allen Spielern am Gerät, jeder wählt für sich. Gespeichert wird im Browser.
 - In der freien Fahrt gilt die Wahl sofort, in Rennen ab dem nächsten Start. Online sehen die anderen dein Fahrzeug, eingekauft wird vor der Fahrt.

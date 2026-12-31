@@ -1929,5 +1929,21 @@ window.SPRACHE.da('fr',{
 "{} Im Zeitfahren hat jedes Fahrzeug eigene Bestzeiten.":"{} Au contre-la-montre, chaque véhicule a ses propres records.",
 "Jeder Spieler wählt sein Fahrzeug jetzt direkt vor der Fahrt, in allen Spielarten, auch online und am Handy: Kart, Nocciolina und alles, was ihr in der Garage gekauft habt. In Venedig wählt jeder sein Boot":"Chaque joueur choisit désormais son véhicule juste avant le départ, dans tous les modes, aussi en ligne et sur le téléphone : kart, Nocciolina et tout ce que vous avez acheté au garage. À Venise, chacun choisit son bateau",
 "Die Nocciolina ist jetzt gratis. Wer schon bezahlt hat, bekommt die 300 Münzen zurück":"La Nocciolina est désormais gratuite. Si tu as déjà payé, tu récupères les 300 pièces",
-"Im Zeitfahren hat jedes Fahrzeug eine eigene Bestzeit und einen eigenen Geist. Bei Räuber und Polizist kannst du auch als Polizist dein eigenes Fahrzeug nehmen, dann mit Blaulicht":"Au contre-la-montre, chaque véhicule a son propre record et son propre fantôme. À Gendarmes et voleur, tu peux aussi prendre ton propre véhicule comme policier, avec gyrophare"
+"Im Zeitfahren hat jedes Fahrzeug eine eigene Bestzeit und einen eigenen Geist. Bei Räuber und Polizist kannst du auch als Polizist dein eigenes Fahrzeug nehmen, dann mit Blaulicht":"Au contre-la-montre, chaque véhicule a son propre record et son propre fantôme. À Gendarmes et voleur, tu peux aussi prendre ton propre véhicule comme policier, avec gyrophare",
+"Rutschauto":"Porteur",
+"Für die Kleinsten: Angeschoben wird mit den Füssen. Federleicht, sehr wendig und mit Nuggi.":"Pour les tout-petits : on pousse avec les pieds. Léger comme une plume, très maniable et avec lolette.",
+"Badewanne":"Baignoire",
+"Baden bei voller Fahrt, mit Schaum, Dusche und Quietschente. Liegt satt auf der Strasse.":"Un bain à pleine vitesse, avec mousse, douche et canard en plastique. Tient bien la route.",
+"Fondue-Mobil":"Fonduemobile",
+"Ein Caquelon auf Rädern. Der Käse blubbert, die Flamme brennt, und wer sein Brot verliert, zahlt eine Runde.":"Un caquelon sur roues. Le fromage fait des bulles, la flamme brûle, et qui perd son pain paie sa tournée.",
+"Einhorn-Auto":"Voiture licorne",
+"Goldenes Horn, Regenbogenmähne und bei Tempo ein Regenbogen hinter dir. Beim Hupen wiehert es.":"Corne dorée, crinière arc-en-ciel et, à bonne vitesse, un arc-en-ciel derrière toi. Klaxonne et elle hennit.",
+"Dino-Auto":"Voiture dino",
+"Stampft über jede Wiese und rempelt kräftig. Beim Hupen reisst er das Maul auf und brüllt.":"Traverse tous les prés et bouscule fort. Klaxonne et il ouvre la gueule et rugit.",
+"Quietschtier":"Jouet qui couine",
+"Einhorn":"Licorne",
+"Dino-Gebrüll":"Rugissement de dino",
+"Fünf neue Spassfahrzeuge in der Garage: Rutschauto, Badewanne, Fondue-Mobil, Einhorn-Auto und Dino-Auto. Du fährst damit überall, wo du dein Fahrzeug wählen kannst":"Cinq nouveaux véhicules rigolos au garage : porteur, baignoire, fonduemobile, voiture licorne et voiture dino. Tu les conduis partout où tu peux choisir ton véhicule",
+"Es lebt an Bord: Auf dem Rutschauto schieben die Beine an, aus der Badewanne steigen Seifenblasen, das Einhorn zieht bei Tempo einen Regenbogen hinter sich her, und der Dino brüllt beim Hupen":"Ça vit à bord : des jambes poussent le porteur, des bulles de savon montent de la baignoire, la licorne traîne un arc-en-ciel à bonne vitesse et le dino rugit quand tu klaxonnes",
+"Drei neue Hupen: Quietschtier, Einhorn und Dino-Gebrüll":"Trois nouveaux klaxons : jouet qui couine, licorne et rugissement de dino"
 });

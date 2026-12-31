@@ -1929,5 +1929,21 @@ window.SPRACHE.da('en',{
 "{} Im Zeitfahren hat jedes Fahrzeug eigene Bestzeiten.":"{} In time trials every vehicle has its own best times.",
 "Jeder Spieler wählt sein Fahrzeug jetzt direkt vor der Fahrt, in allen Spielarten, auch online und am Handy: Kart, Nocciolina und alles, was ihr in der Garage gekauft habt. In Venedig wählt jeder sein Boot":"Every player now picks a vehicle right before the ride, in all game modes, online and on the phone too: kart, Nocciolina and everything you have bought in the garage. In Venice everyone picks a boat",
 "Die Nocciolina ist jetzt gratis. Wer schon bezahlt hat, bekommt die 300 Münzen zurück":"The Nocciolina is now free. If you already paid, you get the 300 coins back",
-"Im Zeitfahren hat jedes Fahrzeug eine eigene Bestzeit und einen eigenen Geist. Bei Räuber und Polizist kannst du auch als Polizist dein eigenes Fahrzeug nehmen, dann mit Blaulicht":"In time trials every vehicle has its own best time and its own ghost. In Cops and robber you can also use your own vehicle as police, with flashing blue lights"
+"Im Zeitfahren hat jedes Fahrzeug eine eigene Bestzeit und einen eigenen Geist. Bei Räuber und Polizist kannst du auch als Polizist dein eigenes Fahrzeug nehmen, dann mit Blaulicht":"In time trials every vehicle has its own best time and its own ghost. In Cops and robber you can also use your own vehicle as police, with flashing blue lights",
+"Rutschauto":"Ride-on car",
+"Für die Kleinsten: Angeschoben wird mit den Füssen. Federleicht, sehr wendig und mit Nuggi.":"For the little ones: you push along with your feet. Light as a feather, very nimble and comes with a dummy.",
+"Badewanne":"Bathtub",
+"Baden bei voller Fahrt, mit Schaum, Dusche und Quietschente. Liegt satt auf der Strasse.":"Take a bath at full speed, with foam, shower and rubber duck. Sits firmly on the road.",
+"Fondue-Mobil":"Fondue mobile",
+"Ein Caquelon auf Rädern. Der Käse blubbert, die Flamme brennt, und wer sein Brot verliert, zahlt eine Runde.":"A fondue pot on wheels. The cheese bubbles, the flame burns, and whoever loses their bread buys a round.",
+"Einhorn-Auto":"Unicorn car",
+"Goldenes Horn, Regenbogenmähne und bei Tempo ein Regenbogen hinter dir. Beim Hupen wiehert es.":"Golden horn, rainbow mane and, at speed, a rainbow behind you. Honk and it neighs.",
+"Dino-Auto":"Dino car",
+"Stampft über jede Wiese und rempelt kräftig. Beim Hupen reisst er das Maul auf und brüllt.":"Stomps across any meadow and bumps hard. Honk and it opens its jaws and roars.",
+"Quietschtier":"Squeaky toy",
+"Einhorn":"Unicorn",
+"Dino-Gebrüll":"Dino roar",
+"Fünf neue Spassfahrzeuge in der Garage: Rutschauto, Badewanne, Fondue-Mobil, Einhorn-Auto und Dino-Auto. Du fährst damit überall, wo du dein Fahrzeug wählen kannst":"Five new fun vehicles in the garage: ride-on car, bathtub, fondue mobile, unicorn car and dino car. You can drive them wherever you can choose your vehicle",
+"Es lebt an Bord: Auf dem Rutschauto schieben die Beine an, aus der Badewanne steigen Seifenblasen, das Einhorn zieht bei Tempo einen Regenbogen hinter sich her, und der Dino brüllt beim Hupen":"There is life on board: legs push the ride-on car along, soap bubbles rise from the bathtub, the unicorn trails a rainbow at speed, and the dino roars when you honk",
+"Drei neue Hupen: Quietschtier, Einhorn und Dino-Gebrüll":"Three new horns: squeaky toy, unicorn and dino roar"
 });
