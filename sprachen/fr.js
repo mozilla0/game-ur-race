@@ -1896,6 +1896,8 @@ window.SPRACHE.da('fr',{
 "Hinauf auf die {}!":"En route vers {} !",
 "Hinauf auf den {}!":"En route vers {} !",
 "Spieler {}":"Joueur {}",
+"Kreisel sind jetzt Sprungschanzen: Fahr mit Schwung mitten auf die Insel, und du fliegst darüber, statt abzuprallen. Das geht in der freien Fahrt in der Schweiz und in Italien und im Rennen am Gotthard":"Les giratoires sont maintenant des tremplins : fonce au milieu de l’îlot et tu voles par-dessus au lieu de rebondir. Ça marche en balade libre en Suisse et en Italie, et dans la course du Gothard",
+"Wo eine Strasse geradeaus weiterführt, landest du gleich in der Ausfahrt. Langsam rollst du einfach über die Insel":"Si une route continue tout droit, tu atterris directement dans la sortie. À petite vitesse, tu roules simplement par-dessus l’îlot",
 "Noch mehr erfundene Fahrzeuge: Der Passbus ist türkis und hupt vier Töne, der Roller Libellula hat Flügel, und der Bombo ist gestreift wie eine Hummel":"Encore plus de véhicules inventés : le Passbus est turquoise et klaxonne quatre notes, le scooter Libellula a des ailes et le Bombo est rayé comme un bourdon",
 "Auch in Venedig fährt jetzt die Polizia Limoncello":"La Polizia Limoncello patrouille maintenant aussi à Venise",
 "Italien hat jetzt eigene Autos: Der kleine Flitzer heisst Nocciolina, und dich jagt die Polizia Limoncello im schwarzgelben Gelato Turbo":"L’Italie a maintenant ses propres voitures : la petite puce s’appelle Nocciolina, et la Polizia Limoncello te poursuit en Gelato Turbo noire et jaune",

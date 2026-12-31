@@ -345,6 +345,7 @@ Ein zusammenhängendes Netz von rund 72 km Strasse im Spiel, ohne Ladepause: Lin
 - **Karte:** `M` öffnet die Übersicht. Einen Ort anklicken, dann die Route anzeigen lassen oder direkt hinspringen. 66 Orte lassen sich entdecken, das Spiel merkt sie sich.
 - **Uristier:** Auf dem Nätschen über Andermatt steht Max, der Holzstier vom Schwingfest 2025 in Mollis, in echter Grösse neben den Fahrzeugen (35,5 m lang, 9,8 m breit, 19,9 m hoch). Man kann unter ihm durchfahren.
 - **Reusstal:** Von Flüelen bis Göschenen führt neben der A2 auch die Kantonsstrasse durch alle Dörfer: Altdorf, Schattdorf, Erstfeld, Silenen, Amsteg, Intschi, Gurtnellen und Wassen. Links der Reuss liegen Seedorf und Attinghausen, am Klausen Bürglen und Spiringen, und ab Amsteg geht es über Kehren hinauf nach Bristen.
+- **Kreisel zum Springen:** Jede Kreiselinsel ist eine runde Schanze mit gelben Pfeilen. Ab rund 30 km/h fliegt man darüber, wenn möglich bis in die Ausfahrt geradeaus. Langsamer rollt man über die Insel. Das gilt auch in Italien, bei Capture the Flag, bei Räuber und Polizist und im Rennen am Gotthard. Mit Anhänger und mit Bus oder Lastwagen bleibt man am Boden.
 - **Kreisel und Wegweiser:** An jeder Verzweigung steht eine Tafel mit den Zielen, grün für die Autobahn, blau für alles andere.
 - **Abseits der Strasse:** Die Wiese ist befahrbar, sehr steile Hänge nicht. `R` stellt das Kart von Spieler 1 zurück auf die Strasse. Am Kartenrand oder wenn ein Kart feststeckt, geschieht das von selbst.
 - **Verkehr:** Auf Landstrassen und Pässen fahren Traktoren, zum Teil mit Heuballen. Auf der Autobahn halten sich Lastwagen rechts und werden von den schnelleren Autos überholt.
@@ -661,6 +662,7 @@ Das ganze Spiel steckt in `index.html`, die Handy-Steuerung in `controller.html`
 - `MALE`, `malKasten`, `stelleMale`, `malTakt`: Sehenswürdigkeiten. Eine neue ist ein Eintrag in `MALE` mit einem Modell, `beimMal` hält ihren Platz frei von Häusern, Bäumen und Rampen
 - `spritzOrte`, `spritzTakt`, `umspritzen`: Spritzwerke, `imSpritz` hält ihren Platz frei von Häusern und Bäumen
 - `STERNE`, `JAGD`, `tat`, `fahndungTakt`, `stelleSperre`: Verfolgungsjagd mit Fahndungssternen, Verfolgern, Sperren und Helikopter
+- `SCHANZE`, `bauSchanze`, `inselHoch`, `schanzenSprung`: Kreiselinseln als Sprungschanzen, Höhe unter den Rädern, Absprung mit Ziel in der Ausfahrt
 - `rampen`, `rampenFahrt`, `luftFahrt`, `landen`, `stuntTakt`, `knappVorbei`: Stuntrampen, Flug mit Zeitlupe, Landung, Punkte und Combos. Die Plätze folgen allein aus den Kartendaten
 - `CTF`, `fahnenTakt`, `fahnenFahrer`: Capture the Flag mit Basen, Fahnen und Computerfahrern
 - `freiNetz`, `freiDazu`, `freiWeg`, `nimmStandWelt`, `zeigeFreunde`: Freie Fahrt online, dazukommen während der Fahrt, Namen über den Freunden

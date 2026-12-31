@@ -1896,6 +1896,8 @@ window.SPRACHE.da('en',{
 "Hinauf auf die {}!":"Up to {}!",
 "Hinauf auf den {}!":"Up to {}!",
 "Spieler {}":"Player {}",
+"Kreisel sind jetzt Sprungschanzen: Fahr mit Schwung mitten auf die Insel, und du fliegst darüber, statt abzuprallen. Das geht in der freien Fahrt in der Schweiz und in Italien und im Rennen am Gotthard":"Roundabouts are now ski jumps for cars: drive straight at the island with some speed and you fly over it instead of bouncing off. It works in free roam in Switzerland and Italy and in the Gotthard race",
+"Wo eine Strasse geradeaus weiterführt, landest du gleich in der Ausfahrt. Langsam rollst du einfach über die Insel":"Where a road continues straight ahead, you land right in the exit. At low speed you simply roll over the island",
 "Noch mehr erfundene Fahrzeuge: Der Passbus ist türkis und hupt vier Töne, der Roller Libellula hat Flügel, und der Bombo ist gestreift wie eine Hummel":"Even more made-up vehicles: the Passbus is turquoise and honks four notes, the Libellula scooter has wings, and the Bombo is striped like a bumblebee",
 "Auch in Venedig fährt jetzt die Polizia Limoncello":"The Polizia Limoncello now patrols Venice too",
 "Italien hat jetzt eigene Autos: Der kleine Flitzer heisst Nocciolina, und dich jagt die Polizia Limoncello im schwarzgelben Gelato Turbo":"Italy now has its own cars: the nippy little one is called Nocciolina, and the Polizia Limoncello chases you in the black and yellow Gelato Turbo",
